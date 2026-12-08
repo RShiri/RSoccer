@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+/* RSoccer home-page summary: hub.js at the repo root (window.RS_HUB), read by index.html.
+ *
+ *   node tools/build_hub.js            (tools/make_pages.py runs it after writing the pages)
+ *
+ * For each live competition it loads <key>/data/index.js + the default season bundle exactly as the
+ * site does, and keeps only what the home page shows: the table, the last results, the next
+ * fixtures and the player leaders. The World Cup (finished, frozen site) contributes its final and
+ * its top scorers. About 60 KB instead of the ~8 MB of season bundles behind it.
+ */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.dirname(__dirname);
+
+function load(files) {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  for (const f of files) vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: f });
+  return ctx.window;
+}
+
+function leagues() {
+  return fs.readdirSync(path.join(ROOT, "leagues"))
+    .map(k => path.join(ROOT, "leagues", k, "league.json"))
+    .filter(p => fs.existsSync(p))
+    .map(p => JSON.parse(fs.readFileSync(p, "utf8")))
+    .sort((a, b) => (a.order || 99) - (b.order || 99));
+}
+
+const r2 = x => (x == null ? null : Math.round(x * 100) / 100);
+
+function playerRow(p) {
+  return { n: p.name, t: p.team, pos: p.pos, g: p.g || 0, a: p.a || 0, xg: r2(p.xg), xa: r2(p.xa),
+           mp: p.mp || 0, min: p.mins || 0, r: p.rating != null ? r2(p.rating) : null, pid: p.pid || null, ph: p.photo || null };
+}
+
+function leaders(players, minMins) {
+  const pool = players.filter(p => (p.mins || 0) > 0);
+  const top = (key, n, f) => pool.filter(f || (() => true)).slice().sort((a, b) => (b[key] || 0) - (a[key] || 0)
+    || (a.mins || 0) - (b.mins || 0)).slice(0, n).map(playerRow);
+  return {
+    goals: top("g", 10), assists: top("a", 10), xg: top("xg", 10),
+    ga: pool.slice().sort((a, b) => ((b.g || 0) + (b.a || 0)) - ((a.g || 0) + (a.a || 0)) || (b.xg || 0) - (a.xg || 0))
+      .slice(0, 10).map(playerRow),
+    minMins: minMins,
+  };
+}
+
+function matchRow(m) {
+  return { id: m.id, d: m.date, k: m.kickoff || null, md: m.matchday || null, st: m.stage || null,
+           h: m.home, a: m.away, hs: m.hs, as: m.as, xh: r2(m.xg_home), xa: r2(m.xg_away),
+           ev: !!m.has_events, pen: m.pens || null, aet: !!m.aet };
+}
+
+function league(lg) {
+  const dir = path.join(ROOT, lg.key, "data");
+  const idxW = load([path.join(dir, "index.js")]);
+  const IDX = idxW.LL_INDEX;
+  const s = IDX.defaultSeason;
+  const W = load([path.join(dir, s + ".js")]);
+  const D = W.LL_DATA.seasons[s];
+  const players = W.LL_PLAYERS[s] || [];
+  const played = D.matches.filter(m => m.played && m.hs != null);
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = D.matches.filter(m => !m.played && m.date >= today);
+  const overdue = D.matches.filter(m => !m.played && m.date < today).length;   // kicked off, no result yet
+  const byDate = (a, b) => (a.kickoff || a.date).localeCompare(b.kickoff || b.date);
+  const last = played.slice().sort(byDate).reverse().slice(0, 12).map(matchRow);
+  const next = upcoming.slice().sort(byDate).slice(0, 12).map(matchRow);
+  const c = D.counts || {};
+  const maxMins = Math.max(0, ...players.map(p => p.mins || 0));
+  return {
+    key: lg.key, name: lg.name, he: lg.name_he, accent: lg.accent, format: lg.format, country: lg.country || "",
+    country_he: lg.country_he || "", season: s, status: D.status || "", stageNow: D.stageNow || null,
+    counts: { played: c.played, total: c.total, xg: c.with_xg, md: Math.max(0, ...(D.standings || []).map(r => r.P || 0)), mds: c.matchdays },
+    champion: D.champion || null, overdue,
+    crests: Object.fromEntries(Object.entries(D.crests || {}).map(([t, u]) => [t, String(u).replace(/^\.\.\//, "")])),
+    table: (D.standings || []).map(r => ({ r: r.rank, t: r.team, p: r.P, w: r.W, d: r.D, l: r.L, gf: r.GF, ga: r.GA,
+                                           gd: r.GD, pts: r.Pts, f: (r.form || []).slice(-5) })),
+    xgTable: xgTable(D),
+    last, next,
+    leaders: leaders(players, Math.round(maxMins * 0.3)),
+    seasons: Object.keys(IDX.seasons || {}).sort(),
+  };
+}
+
+/* expected-goals table: xG for / against per team over the played matches that have xG */
+function xgTable(D) {
+  const T = {};
+  for (const m of D.matches) {
+    if (!m.played || m.xg_home == null || m.xg_away == null) continue;
+    for (const [t, f, a] of [[m.home, m.xg_home, m.xg_away], [m.away, m.xg_away, m.xg_home]]) {
+      const o = T[t] || (T[t] = { t, n: 0, f: 0, a: 0 });
+      o.n++; o.f += f; o.a += a;
+    }
+  }
+  return Object.values(T).map(o => ({ t: o.t, n: o.n, xgf: r2(o.f), xga: r2(o.a), xgd: r2(o.f - o.a) }))
+    .sort((a, b) => b.xgd - a.xgd);
+}
+
+function worldCup(lg) {
+  const W = load([path.join(ROOT, "wc", "data.js"), path.join(ROOT, "wc", "players.js")]);
+  const D = W.WC_DATA;
+  const fin = D.matches.find(m => m.stage === "Final");
+  const third = D.matches.find(m => /third/i.test(m.stage || ""));
+  const winner = fin ? (fin.hs > fin.as || (fin.hpen || 0) > (fin.apen || 0) ? fin.home : fin.away) : null;
+  const players = W.WC_PLAYERS || [];
+  return {
+    key: lg.key, name: lg.name, he: lg.name_he, accent: lg.accent, format: "cup", status: "finished", season: "2026",
+    country: lg.country, country_he: lg.country_he, counts: { played: D.counts.played, total: D.counts.total, teams: D.counts.teams },
+    champion: winner, final: fin ? matchRow(fin) : null, third: third ? matchRow(third) : null,
+    leaders: leaders(players, 0),
+  };
+}
+
+function main() {
+  const out = [];
+  for (const lg of leagues()) {
+    try {
+      if (lg.key === "wc") out.push(worldCup(lg));
+      else if (fs.existsSync(path.join(ROOT, lg.key, "data", "index.js"))) out.push(league(lg));
+    } catch (e) {
+      console.error("  hub: " + lg.key + " skipped: " + e.message);
+    }
+  }
+  const text = "// AUTO-GENERATED by tools/build_hub.js — the home page's summary of every competition.\n" +
+    "window.RS_HUB = " + JSON.stringify({ generated: new Date().toISOString().slice(0, 16).replace("T", " "), leagues: out }) + ";\n";
+  const p = path.join(ROOT, "hub.js");
+  const old = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
+  // ignore the timestamp when deciding whether anything changed
+  const strip = t => t.replace(/"generated":"[^"]*"/, "");
+  if (strip(old) !== strip(text)) fs.writeFileSync(p, text);
+  console.log("  hub.js: " + out.length + " competitions, " + Math.round(text.length / 1024) + " KB" +
+              (strip(old) !== strip(text) ? "" : " (unchanged)"));
+}
+
+main();

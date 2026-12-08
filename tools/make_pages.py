@@ -162,6 +162,8 @@ def main():
             continue
         print(f"  {lg['key']}: {render(lg, base, all_l)} files written")
     print("  leagues.js:", "written" if home(all_l) else "unchanged")
+    import subprocess
+    subprocess.run(["node", os.path.join(HERE, "build_hub.js")], check=False)   # home page summary (hub.js)
 
 
 if __name__ == "__main__":

@@ -1,75 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-league="home">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0c0d10" />
-<title>RSoccer · Football analytics</title>
-<meta name="description" content="Match-by-match football analytics: La Liga, Premier League, Champions League, Serie A and the 2026 World Cup. xG, shot maps, pass networks, player profiles." />
+<title>RSoccer · Football stats</title>
+<meta name="description" content="Football stats for La Liga, the Premier League, the Champions League, Serie A and the 2026 World Cup: tables, results, fixtures, xG, shot maps and player profiles." />
 <link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
 <script src="https://rshiri.github.io/assets/brand/brand.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<style>
-  :root { --ground:#0c0d10; --ink:#e9ecef; --muted:#8a919c; --line:#23262d; --plate:#14161b; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--ground); color:var(--ink); font-family:Barlow, system-ui, sans-serif;
-    background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 1px, transparent 1px 9px); min-height:100vh; }
-  main { max-width:1120px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic; font-size:clamp(44px,8vw,84px);
-    letter-spacing:.01em; margin:0; text-transform:uppercase; line-height:.95; }
-  h1 span { color:#d7ff3a; }
-  .lede { color:var(--muted); max-width:640px; font-size:17px; line-height:1.5; margin:14px 0 36px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
-  a.card { --acc:#d7ff3a; display:flex; flex-direction:column; gap:10px; text-decoration:none; color:inherit;
-    background:var(--plate); border:1px solid var(--line); border-top:4px solid var(--acc); padding:20px 20px 18px;
-    clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%); transition:transform .15s ease, border-color .15s ease; }
-  a.card:hover, a.card:focus-visible { transform:translateY(-2px); border-color:var(--acc); outline:none; }
-  .card .k { font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:12px; color:var(--muted); }
-  .card .n { font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:30px; text-transform:uppercase; line-height:1; }
-  .card .s { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
-  .card .s b { font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:13px; letter-spacing:.04em; padding:2px 7px;
-    border:1px solid var(--line); color:var(--muted); }
-  .card .s b.cur { color:var(--ground); background:var(--acc); border-color:var(--acc); }
-  .card .tag { align-self:flex-start; font-family:"Barlow Condensed",sans-serif; font-size:12px; text-transform:uppercase;
-    letter-spacing:.1em; padding:1px 7px; border:1px solid var(--acc); color:var(--acc); }
-  footer { color:var(--muted); font-size:13px; margin-top:40px; }
-  html[dir="rtl"] .lede, html[dir="rtl"] footer { text-align:right; }
-</style>
+<link rel="stylesheet" href="home.css" />
 </head>
 <body>
-<main>
-  <h1>R<span>Soccer</span></h1>
-  <p class="lede" id="lede">Every match of five competitions, event by event: results and tables, expected goals,
-    shot and pass maps, club styles and player profiles. Pick a competition.</p>
-  <div class="grid" id="grid"></div>
-  <footer id="foot">Event data scraped from WhoScored and FotMob; xG from our own calibrated model.</footer>
+<nav class="rs-bar" id="rsBar" aria-label="Competitions"></nav>
+<main class="hub">
+  <section class="hero">
+    <div>
+      <h1 class="wordmark">R<span>Soccer</span></h1>
+      <p class="lede" id="lede">Football stats, match by match: tables, results and fixtures, expected goals, shot and pass maps, and a profile for every player.</p>
+    </div>
+    <dl class="kpis" id="kpis"></dl>
+  </section>
+
+  <section class="block" aria-labelledby="hLatest">
+    <div class="block-head"><h2 id="hLatest">Latest results</h2><div class="seg" id="latestSeg" role="tablist"></div></div>
+    <div class="strip" id="latest"></div>
+  </section>
+
+  <section class="block" aria-labelledby="hNext">
+    <div class="block-head"><h2 id="hNext">Upcoming fixtures</h2></div>
+    <div class="strip" id="next"></div>
+  </section>
+
+  <section class="block" aria-labelledby="hLeaders">
+    <div class="block-head"><h2 id="hLeaders">Leaders across the leagues</h2><div class="seg" id="leadSeg" role="tablist"></div></div>
+    <p class="note" id="leadNote"></p>
+    <div class="table-wrap"><table class="lead" id="leaders"></table></div>
+  </section>
+
+  <div id="comps"></div>
+
+  <footer class="foot" id="foot">Event data from WhoScored and FotMob. xG and xA from our own calibrated models. Updated <span id="gen"></span>.</footer>
 </main>
 <script src="leagues.js"></script>
-<script>
-(function () {
-  var he = document.documentElement.getAttribute("data-site-lang") === "he" || /[?&]lang=he/.test(location.search);
-  if (he) {
-    document.getElementById("lede").textContent = "כל משחק בחמש תחרויות, אירוע אחרי אירוע: תוצאות וטבלאות, שערים צפויים (xG), מפות בעיטות ומסירות, סגנון קבוצות ופרופילי שחקנים. בחרו תחרות.";
-    document.getElementById("foot").textContent = "נתוני האירועים נאספו מ־WhoScored ומ־FotMob; ה־xG מהמודל המכויל שלנו.";
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var html = (window.RS_LEAGUES || []).map(function (l) {
-    var fin = l.status === "finished";
-    var seasons = (l.seasons || []).map(function (s) {
-      return '<b class="' + (s.s === l.default ? "cur" : "") + '">' + esc(s.s.replace(/^20(\d\d)-(\d\d)$/, "$1/$2")) + "</b>";
-    }).join("");
-    var kind = he ? (l.format === "round_robin" ? "ליגה" : "גביע") + (l.country_he ? " · " + l.country_he : "")
-                  : (l.format === "round_robin" ? "League" : "Cup") + (l.country ? " · " + l.country : "");
-    return '<a class="card" href="' + esc(l.key) + '/index.html" style="--acc:' + esc(l.accent || "#d7ff3a") + '">' +
-      '<span class="k">' + esc(kind) + "</span>" +
-      '<span class="n">' + esc(he ? l.he : l.name) + "</span>" +
-      (fin ? '<span class="tag">' + (he ? "הסתיים" : "Finished") + "</span>" : "") +
-      '<span class="s">' + seasons + "</span></a>";
-  }).join("");
-  document.getElementById("grid").innerHTML = html;
-})();
-</script>
+<script src="hub.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
