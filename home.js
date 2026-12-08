@@ -55,14 +55,15 @@
 
   /* ---------- headline numbers ---------- */
   function kpis() {
-    var played = 0, xg = 0, clubs = 0;
-    L.forEach(function (l) {
+    // the current season only: the finished World Cup is not counted (it has its own panel)
+    var played = 0, xg = 0, clubs = {};
+    LIVE.forEach(function (l) {
       played += (l.counts && l.counts.played) || 0;
-      xg += l.key === "wc" ? (l.counts.played || 0) : ((l.counts && l.counts.xg) || 0);
-      clubs += l.table ? l.table.length : ((l.counts && l.counts.teams) || 0);
+      xg += (l.counts && l.counts.xg) || 0;
+      (l.table || []).forEach(function (r) { clubs[r.t] = 1; });   // a club in its league and the Champions League counts once
     });
-    var rows = [[T("Competitions", "תחרויות"), L.length], [T("Matches this season", "משחקים העונה"), played],
-                [T("With xG and event data", "עם xG ונתוני אירועים"), xg], [T("Clubs and nations", "קבוצות ונבחרות"), clubs]];
+    var rows = [[T("Competitions", "תחרויות"), LIVE.length], [T("Matches this season", "משחקים העונה"), played],
+                [T("With xG and event data", "עם xG ונתוני אירועים"), xg], [T("Clubs", "קבוצות"), Object.keys(clubs).length]];
     document.getElementById("kpis").innerHTML = rows.map(function (r) {
       return "<div><dt>" + esc(r[0]) + "</dt><dd>" + r[1].toLocaleString("en-US") + "</dd></div>";
     }).join("");
@@ -174,14 +175,26 @@
     }).join("") + "</div>";
     return h;
   }
+  /* top scorers: photo (club crest when there is none), club, and a bar of goals against xG on one scale,
+     so finishing above or below the chances shows at a glance */
   function scorers(l) {
     var top = (l.leaders.goals || []).slice(0, 6);
     if (!top.length || !top[0].g) return "<p class='empty'>" + T("Scorers appear once matches are scraped.", "מלכי השערים יופיעו כשהמשחקים ייסרקו.") + "</p>";
-    return "<table class='mini'><tbody>" + top.map(function (p, i) {
-      return "<tr><td class='rk l'>" + (i + 1) + "</td><td class='l'><a class='pl' style='--acc:" + esc(l.accent) + "' href='" + esc(playerUrl(l, p)) + "'>" +
-        esc(p.n) + "</a><div style='color:var(--dim);font-size:12px'>" + esc(p.t) + "</div></td><td class='hide-s' style='color:var(--muted)'>xG " +
-        (p.xg || 0).toFixed(1) + "</td><td class='pts'>" + p.g + "</td></tr>";
-    }).join("") + "</tbody></table>";
+    var max = Math.max.apply(null, top.map(function (p) { return Math.max(p.g || 0, p.xg || 0); })) || 1;
+    return "<ol class='scorers' style='--acc:" + esc(l.accent) + "'>" + top.map(function (p, i) {
+      var g = p.g || 0, x = p.xg || 0, d = g - x;
+      var face = p.ph
+        ? '<img class="face" src="' + esc(p.ph) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
+        : '<span class="face crest">' + crest(l, p.t, 26) + "</span>";
+      return "<li><span class='rk'>" + (i + 1) + "</span>" + face +
+        "<div class='who'><a class='pl' href='" + esc(playerUrl(l, p)) + "'>" + esc(p.n) + "</a>" +
+        "<span class='club'>" + (p.ph ? crest(l, p.t, 14) : "") + esc(p.t) + "</span>" +
+        "<div class='gx' title='" + esc(T("Goals " + g + " · xG " + x.toFixed(1), "שערים " + g + " · xG " + x.toFixed(1))) + "'>" +
+          "<i class='g' style='width:" + (g / max * 100).toFixed(1) + "%'></i><i class='x' style='--x:" + (x / max * 100).toFixed(1) + "%'></i></div>" +
+        "<span class='gxl'>xG " + x.toFixed(1) + " · <b class='" + (d >= 0 ? "pos" : "neg") + "'>" + (d >= 0 ? "+" : "") + d.toFixed(1) + "</b> " +
+          T("v xG", "מול xG") + "</span></div>" +
+        "<span class='goals'>" + g + "</span></li>";
+    }).join("") + "</ol><div class='gx-key' style='--acc:" + esc(l.accent) + "'><span><i class='g'></i>" + T("Goals", "שערים") + "</span><span><i class='x'></i>xG</span></div>";
   }
   function xgPanel(l) {
     var rows = (l.xgTable || []).filter(function (r) { return r.n >= 1; });

@@ -169,6 +169,22 @@ def main():
     print("  leagues.js:", "written" if home(all_l) else "unchanged")
     import subprocess
     subprocess.run(["node", os.path.join(HERE, "build_hub.js")], check=False)   # home page summary (hub.js)
+    print("  index.html:", "versioned" if version_home() else "unchanged")
+
+
+def version_home():
+    """Give the home page's own files a content-hash ?v= so a returning visitor never mixes old and new."""
+    p = os.path.join(ROOT, "index.html")
+    t = read(p)
+
+    def ver(m):
+        attr, path = m.group(1), m.group(2)
+        f = os.path.join(ROOT, path)
+        if "/" in path or not os.path.isfile(f):
+            return m.group(0)
+        with open(f, "rb") as fh:
+            return f'{attr}="{path}?v={hashlib.sha1(fh.read()).hexdigest()[:10]}"'
+    return write_if_changed(p, ASSET.sub(ver, t))
 
 
 if __name__ == "__main__":
