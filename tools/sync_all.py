@@ -1,17 +1,32 @@
 #!/usr/bin/env python3
-"""Bring RSoccer up to date and publish it: the one command a scheduled task runs.
+"""THE one update process for every competition on RSoccer: scrape, build, import, publish.
 
-    py tools/sync_all.py              # import every league, Serie A update, pages, commit + push
+    py tools/sync_all.py --auto       # what the scheduled task runs every 15 min (see below)
+    py tools/sync_all.py --check      # print what each competition has due, change nothing
+    py tools/sync_all.py              # update every competition now, then import + publish
+    py tools/sync_all.py --only epl   # one competition now
+    py tools/sync_all.py --no-scrape  # import + publish only (no league update)
     py tools/sync_all.py --no-push    # everything but the push
-    py tools/sync_all.py --no-scrape  # skip the Serie A WhoScored scrape (fixtures + rebuild only)
-    py tools/sync_all.py --match-days # only if a fixture kicked off in the last 30 h (scheduled task)
 
-1. import_league.py for each competition that has a "source" build folder (La Liga, EPL, UCL);
-   their own repos keep scraping and building on their existing schedules.
-2. Serie A, whose pipeline lives here (pipeline/): refresh the FotMob fixtures, scrape new played
-   matches from WhoScored, rebuild its dashboard data, import it.
-3. make_pages.py, then commit + push only if something changed (push through the gh login, so no
-   credential window ever opens). A log line goes to PROGRESS.md.
+One scheduled task, \\RSoccer\\RSoccer_Update (tools/register_update_task.ps1), replaces the
+per-site ones (LaLiga_AutoUpdate, LaLiga_WeeklyUpdate, UCL_AutoUpdate, EPL_WeeklyUpdate,
+RSoccer_Sync). Every tick:
+
+1. For each competition (leagues/*/league.json, in "order"), read its newest schedule and list the
+   matches that are over (finished, or kicked off 3 h+ ago) and have no raw scrape yet. That costs
+   a few file reads, so a quiet tick ends here.
+2. A competition with something due is updated with its own pipeline, ONE AT A TIME (WhoScored
+   scrapes share one Chrome driver path, so two at once crash each other):
+     La Liga / EPL / UCL  ->  <repo>/<pkg>/weekly_update.py --season <s>   (in XLALIGA / XEPL / XUCL:
+                              fixtures from FotMob, WhoScored scrape, build, commit + push that repo)
+     Serie A              ->  pipeline/seriea_update.py (here)
+   Nothing due for 3 days still runs it once, so moved kickoffs and postponements are picked up.
+   The same list of due matches after a run means it achieved nothing (WhoScored down, a match not
+   up yet): the next try waits 30 min, then 1 h, 2 h ... up to 24 h.
+3. If any competition ran (or an earlier publish is still pending), import_league.py for each,
+   make_pages.py, then commit + push RSoccer (never force; a rejected push merges and retries).
+
+State and the long log live outside the repo: %LOCALAPPDATA%\\RSoccer\\update_state.json, update.log.
 """
 import argparse
 import datetime
@@ -23,19 +38,53 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PY = sys.executable
+PY_CON = os.path.join(os.path.dirname(PY), "python.exe")      # the task runs pythonw; children need python
+if not os.path.exists(PY_CON):
+    PY_CON = PY
 GH = ["-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential"]
+STATE_DIR = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "RSoccer")
+STATE_FILE = os.path.join(STATE_DIR, "update_state.json")
+LOG_FILE = os.path.join(STATE_DIR, "update.log")
+LOCK_DIR = os.environ.get("TEMP") or os.environ.get("TMP") or STATE_DIR
+
+FINISH_MARGIN = datetime.timedelta(hours=3)     # kickoff + this = over (extra time and penalties fit)
+STALE_AFTER = datetime.timedelta(days=7)        # still not finished after this = postponed / placeholder
+REFRESH_EVERY = datetime.timedelta(days=3)      # run a quiet competition anyway, for fixture changes
+BACKOFF_FIRST = datetime.timedelta(minutes=30)
+BACKOFF_MAX = datetime.timedelta(hours=24)
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+def now_utc():
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
+def log(msg):
+    line = f"{datetime.datetime.now():%Y-%m-%d %H:%M} {msg}"
+    if sys.stdout is not None:
+        print(line, flush=True)
+    os.makedirs(STATE_DIR, exist_ok=True)
+    with open(LOG_FILE, "a", encoding="utf-8") as fh:
+        fh.write(line + "\n")
 
 
 def run(args, cwd=ROOT, check=False):
-    print("$", " ".join(args), flush=True)
+    log("$ " + " ".join(args))
     r = subprocess.run(args, cwd=cwd, text=True, encoding="utf-8", errors="replace",
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=NO_WINDOW)
     tail = "\n".join(r.stdout.strip().splitlines()[-6:])
     if tail:
-        print(tail, flush=True)
+        log(tail)
     if check and r.returncode:
         raise SystemExit(f"failed ({r.returncode}): {' '.join(args)}")
     return r.returncode, r.stdout
+
+
+def run_logged(args, cwd):
+    """A long pipeline run: everything it prints goes to update.log."""
+    log(f"$ {' '.join(args)}   (in {cwd})")
+    with open(LOG_FILE, "a", encoding="utf-8") as fh:
+        return subprocess.run(args, cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, creationflags=NO_WINDOW).returncode
 
 
 def leagues():
@@ -45,93 +94,202 @@ def leagues():
         if os.path.exists(p):
             with open(p, encoding="utf-8") as fh:
                 out.append(json.load(fh))
-    return out
+    return sorted(out, key=lambda l: (l.get("order", 99), l["key"]))
 
 
-def recent_matches(hours=30):
-    """Fixtures, in any competition, that kicked off in the last `hours`: the scheduled task
-    runs every 2 h but only does the work on match days (Fri-Mon, midweek rounds, Champions
-    League nights) and the morning after. Schedules are read from each league's own pipeline
-    (<source without _dashboard>/schedules), so this costs nothing on a quiet day."""
-    now = datetime.datetime.now(datetime.timezone.utc)
-    found = []
-    for lg in leagues():
-        src = lg.get("source")
-        if lg.get("static") or not src:
+def pipeline(lg):
+    """(repo folder, package folder) of a competition's scrape pipeline, from its "source"."""
+    src = os.path.normpath(os.path.join(ROOT, lg["source"]))      # e.g. ../XEPL/epl_dashboard
+    repo = os.path.dirname(src)
+    return repo, os.path.join(repo, lg.get("pkg") or lg["key"])
+
+
+def newest_season(pkg):
+    d = os.path.join(pkg, "schedules")
+    names = sorted(f[9:-5] for f in os.listdir(d) if f.startswith("SCHEDULE_") and f.endswith(".json")) if os.path.isdir(d) else []
+    return names[-1] if names else None
+
+
+def due_matches(lg, now):
+    """(season, [match ...]) over and not scraped yet, oldest first."""
+    repo, pkg = pipeline(lg)
+    season = newest_season(pkg)
+    if not season:
+        return None, []
+    with open(os.path.join(pkg, "schedules", f"SCHEDULE_{season}.json"), encoding="utf-8") as fh:
+        matches = json.load(fh).get("matches", [])
+    mdir = os.environ.get(f"{lg.get('env', lg['key']).upper()}_MATCH_DIR") or os.path.join(pkg, "matches")
+    due = []
+    for m in matches:
+        fid = m.get("fotmob_id")
+        if fid is None or str(fid).startswith("of-") or os.path.exists(os.path.join(mdir, season, f"{fid}.json")):
             continue
-        sched = os.path.join(ROOT, src.replace("_dashboard", ""), "schedules")
-        if not os.path.isdir(sched):
+        if m.get("finished"):
+            due.append(m)
             continue
-        for f in sorted(os.listdir(sched))[-1:]:          # the newest season only
-            try:
-                with open(os.path.join(sched, f), encoding="utf-8") as fh:
-                    ms = json.load(fh).get("matches", [])
-            except (OSError, ValueError):
-                continue
-            for m in ms:
-                k = m.get("kickoff_utc")
-                if not k:
-                    continue
-                try:
-                    t = datetime.datetime.fromisoformat(k.replace("Z", "+00:00"))
-                except ValueError:
-                    continue
-                if now - datetime.timedelta(hours=hours) <= t <= now:
-                    found.append(f"{lg['key']}: {m.get('home')} v {m.get('away')}")
-    return found
+        try:
+            age = now - datetime.datetime.fromisoformat(str(m["kickoff_utc"]).replace("Z", "+00:00"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if FINISH_MARGIN <= age <= STALE_AFTER:       # over, the local schedule just hasn't heard yet
+            due.append(m)
+    due.sort(key=lambda m: str(m.get("kickoff_utc") or ""))
+    return season, due
 
 
-def seriea(scrape):
-    from seriea_update import update   # pipeline/seriea_update.py
-    return update(scrape=scrape)
+def load_state():
+    try:
+        with open(STATE_FILE, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--no-push", action="store_true")
-    ap.add_argument("--no-scrape", action="store_true")
-    ap.add_argument("--match-days", action="store_true",
-                    help="do nothing unless some competition had a fixture in the last 30 h (the scheduled task uses this)")
-    a = ap.parse_args()
-    if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="replace")          # club names with accents on a cp1255 console
-    if a.match_days:
-        recent = recent_matches()
-        if not recent:
-            print("sync_all: no fixture in the last 30 h in any competition, nothing to do")
-            return
-        print(f"sync_all: {len(recent)} recent fixture(s), e.g. {recent[0]}")
-    notes = []
+def save_state(st):
+    os.makedirs(STATE_DIR, exist_ok=True)
+    with open(STATE_FILE, "w", encoding="utf-8") as fh:
+        json.dump(st, fh, indent=1)
+
+
+def decide(lg, st, now):
+    """('run' | 'wait' | 'idle', reason, season, due ids)."""
+    season, due = due_matches(lg, now)
+    if not season:
+        return "idle", "no schedule", None, []
+    ids = [m["fotmob_id"] for m in due]
+    s = st.get(lg["key"], {})
+    last = datetime.datetime.fromisoformat(s["last_run"]) if s.get("last_run") else None
+    if not ids:
+        if last is None or now - last >= REFRESH_EVERY:
+            return "run", "fixture refresh", season, ids
+        return "idle", "nothing due", season, ids
+    if s.get("ids") == ids and last:                # tried this exact list already: back off
+        wait = min(BACKOFF_FIRST * 2 ** max(s.get("attempts", 1) - 1, 0), BACKOFF_MAX)
+        if now < last + wait:
+            return "wait", f"{len(ids)} due, retry after {(last + wait).astimezone():%a %H:%M}", season, ids
+    return "run", f"{len(ids)} due (first: {due[0].get('home')} v {due[0].get('away')})", season, ids
+
+
+def lock_held(lg):
+    """Is that competition's own scrape lock (its _runlock.py) held by a run started by hand?"""
+    p = os.path.join(LOCK_DIR, f"{lg.get('pkg') or lg['key']}_scrape.lock")
+    if not os.path.exists(p):
+        return False
+    try:
+        fh = open(p, "a+")
+    except OSError:
+        return True
+    try:
+        import msvcrt
+        fh.seek(0)
+        msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        fh.seek(0)
+        msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+        return False
+    except (OSError, ImportError):
+        return os.name == "nt"
+    finally:
+        fh.close()
+
+
+def update_league(lg, season):
+    repo, pkg = pipeline(lg)
+    if lg["key"] == "seriea":
+        sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+        from seriea_update import update     # pipeline/seriea_update.py
+        try:
+            return 0, update(scrape=True)
+        except Exception as exc:              # one league failing must not stop the others
+            return 1, f"FAILED: {exc}"
+    script = os.path.join(os.path.basename(pkg), "weekly_update.py")
+    rc = run_logged([PY_CON, "-u", script, "--season", season], cwd=repo)
+    return rc, f"weekly_update rc={rc}"
+
+
+def publish(push, notes):
     for lg in leagues():
         if lg.get("static") or not lg.get("source"):
             continue
-        if lg["key"] == "seriea":
-            sys.path.insert(0, os.path.join(ROOT, "pipeline"))
-            try:
-                notes.append("seriea: " + seriea(not a.no_scrape))
-            except Exception as exc:          # one league failing must not stop the others
-                notes.append(f"seriea FAILED: {exc}")
-                continue
         rc, _ = run([PY, os.path.join(HERE, "import_league.py"), lg["key"]])
         if rc:
             notes.append(f"{lg['key']} import rc={rc}")
     run([PY, os.path.join(HERE, "make_pages.py")], check=True)
+    # pipeline/PROGRESS.md is the Serie A journal, written by its own scripts: committed with the rest
     run(["git", "add", "-A"])
     rc, _ = run(["git", "diff", "--cached", "--quiet"])
     if rc == 0:
-        print("sync_all: nothing changed")
-        return
+        log("publish: nothing changed")
+        return True
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     with open(os.path.join(ROOT, "PROGRESS.md"), "a", encoding="utf-8") as fh:
         fh.write(f"- {stamp} sync_all: {'; '.join(notes) or 'imported'}\n")
     run(["git", "add", "PROGRESS.md"])
-    run(["git", "commit", "-q", "-m", f"[RSoccer] sync {stamp}"], check=True)
-    if not a.no_push:
-        rc, out = run(["git", *GH, "push", "-q", "origin", "main"])
+    run(["git", "commit", "-q", "-m", f"[RSoccer] update {stamp}"], check=True)
+    if push:
+        rc, _ = run(["git", *GH, "push", "-q", "origin", "main"])
         if rc:   # rejected: merge (never force) and push again
             run(["git", *GH, "pull", "--no-rebase", "-q", "origin", "main"], check=True)
-            run(["git", *GH, "push", "-q", "origin", "main"], check=True)
-    print("sync_all: done")
+            rc, _ = run(["git", *GH, "push", "-q", "origin", "main"])
+        if rc:
+            return False
+    log("publish: done")
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--auto", action="store_true", help="the scheduled tick: update only what is due")
+    ap.add_argument("--check", action="store_true", help="print what is due, change nothing")
+    ap.add_argument("--only", nargs="*", help="competition keys to update (default: all)")
+    ap.add_argument("--no-scrape", action="store_true", help="no league update, import + publish only")
+    ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--match-days", action="store_true", help=argparse.SUPPRESS)   # old task flag = --auto
+    a = ap.parse_args()
+    if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")          # club names with accents on a cp1255 console
+    auto = a.auto or a.match_days
+    now = now_utc()
+    st = load_state()
+    notes, ran = [], False
+    busy = [lg["key"] for lg in leagues() if lg.get("source") and lock_held(lg)]
+    if busy and not a.check and not a.no_scrape:
+        # a scrape started by hand is running: two Chromes at once crash each other, so wait a tick
+        log(f"scrape lock held ({', '.join(busy)}): skipped this tick")
+        return
+
+    for lg in leagues():
+        if lg.get("static") or not lg.get("source") or (a.only and lg["key"] not in a.only):
+            continue
+        what, why, season, ids = decide(lg, st, now)
+        if a.check:
+            print(f"{lg['key']:8} {season or '-':8} {what:5} {why}")
+            continue
+        if a.no_scrape or (auto and what != "run"):
+            continue
+        s = st.get(lg["key"], {})
+        st[lg["key"]] = {"ids": ids, "attempts": (s.get("attempts", 0) + 1) if s.get("ids") == ids else 1,
+                         "last_run": now.isoformat()}
+        save_state(st)                        # before the run: a killed run still counts as an attempt
+        log(f"{lg['key']}: {why} -> updating {season}")
+        rc, note = update_league(lg, season)
+        notes.append(f"{lg['key']}: {note}")
+        log(f"{lg['key']}: {note}")
+        ran = True
+        st = load_state()
+        st[lg["key"]]["rc"] = rc
+        save_state(st)
+
+    if a.check:
+        print("publish pending" if st.get("_publish_pending") else "publish: up to date")
+        return
+    if auto and not ran and not st.get("_publish_pending"):
+        return
+    st["_publish_pending"] = True
+    save_state(st)
+    ok = publish(not a.no_push, notes)
+    st = load_state()
+    st["_publish_pending"] = not ok
+    save_state(st)
 
 
 if __name__ == "__main__":

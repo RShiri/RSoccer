@@ -28,6 +28,14 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * `py tools/make_pages.py` then writes every `<key>/` page from `site/`, translating names, brand and
   accent (tools/sync_core.py pairs) and versioning assets (`?v=` content hash).
 * `py tools/sync_all.py` does all of it, then commits and pushes through `gh` (no credential window).
+* **ONE scheduled process for every league: `\RSoccer\RSoccer_Update`** (every 15 min, `pythonw tools\sync_all.py --auto`,
+  registered by `tools/register_update_task.ps1`). Each tick lists, per competition, matches that are over and have no raw
+  scrape; a competition with something due runs its own pipeline (`<repo>/<pkg>/weekly_update.py` in XLALIGA/XEPL/XUCL,
+  `pipeline/seriea_update.py` here) one at a time, never two Chromes at once, then everything is imported and pushed.
+  Quiet competitions still run every 3 days (fixture changes); a run that leaves the same due list backs off 30 min → 24 h;
+  any held `<pkg>_scrape.lock` (a scrape started by hand) skips the tick. `--check` shows what is due. State + log:
+  `%LOCALAPPDATA%\RSoccer\update_state.json`, `update.log`. The per-site tasks (LaLiga_AutoUpdate, LaLiga_WeeklyUpdate,
+  UCL_AutoUpdate, EPL_WeeklyUpdate, RSoccer_Sync) are disabled; don't re-enable them, or two scrapes collide.
 
 ## Gotchas
 - **One player page: the Player Lab tab.** The old comparison page lives inside it: `player_compare.js` runs in an
