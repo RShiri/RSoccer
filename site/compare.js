@@ -604,7 +604,7 @@
     renderGrid(); renderStrip(); renderMap(); renderRace(); renderVs(); renderWins(); renderNets(); renderForm();
     renderState(); renderLosses(); renderSonar(); renderDepend(); renderSetPieces(); renderHomeAway();
     document.getElementById("cmpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
-    document.getElementById("cmpPlayers").href = "player_compare.html#" + encodeURIComponent(season);
+    document.getElementById("cmpPlayers").href = "index.html#" + encodeURIComponent(season) + "/playerlab";
     history.replaceState(null, "", "#" + season);
     document.getElementById("footNote").textContent = "Club comparison · season " + season + " · generated " + (IDX.generated || "");
   }

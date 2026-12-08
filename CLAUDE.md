@@ -31,6 +31,15 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * `py tools/sync_all.py` does all of it, then commits and pushes through `gh` (no credential window).
 
 ## Gotchas
+- **One player page: the Player Lab tab.** The old comparison page lives inside it: `player_compare.js` runs in an
+  embedded mode when `#view-playerlab` exists, loaded by `app.js pcShow()` the first time the tab renders and driven by
+  `window.LL_PC.show(season, mainKey, compareKey)`. Clicks inside it on another player come back through
+  `window.LL_PC_onSelect` → `app.js openPlayer`. Player links everywhere are `index.html#<season>/playerlab/<Team @@ Player>`
+  (a `hashchange` handler opens them); `player_compare.html` is only a redirect for old links. UCL has its own copies
+  (`leagues/ucl/site/`), changed the same way.
+- **No stored match images, no links to the old sites.** `import_league.py` sets `png`/`png_dark` to null; every Match
+  Centre, the World Cup's included, draws its image in the browser (`match_export.js`, which `make_pages.py` also copies
+  into the frozen `wc/`). The World Cup share pages carry no `og:image` (a link preview needs a hosted file).
 * **Edit the front-end in `site/` only.** `<key>/*.html|js|css` are regenerated (and stale ones removed).
   Write chart colours as La Liga's literals (`#d7ff3a` lime, etc.); make_pages swaps the accent per league.
 * **Packed match files** (`tools/pack.py`): a list of records becomes `{_k, _v}`, player names index `_n`,

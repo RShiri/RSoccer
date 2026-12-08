@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="team.css?v=2d0d06fa09" />
+<link rel="stylesheet" href="compare.css?v=2d0d06fa09" />
 <link rel="stylesheet" href="styles.css?v=18df523773" />
 <link rel="stylesheet" href="portfolio-theme.css?v=18df523773" />
 </head>
@@ -88,7 +90,7 @@
          xG and xA come from <b>our own shot model</b>, trained on 11,830 real shots — the xG Analysis tab
          explains how it's built.</p>
     </div>
-    <a class="cmp-cta" id="playerCompareLink" href="player_compare.html">
+    <a class="cmp-cta" id="playerCompareLink" href="index.html">
       <b data-he="השוואת שחקנים">Compare players</b>
       <span data-he="מפת שחקנים · פרופיל אחוזונים · שחקנים דומים · שחקן מול שחקן · המובילים בכל עמדה">Player map · percentile profile · similar players · player v player · best by position</span>
       <i aria-hidden="true">→</i></a>
@@ -489,10 +491,11 @@
   <section id="view-playerlab" class="view" role="tabpanel" aria-labelledby="tab-playerlab">
     <div class="section-head">
       <h2>Player Lab</h2>
-      <p data-he-html="לחצו על &lt;b&gt;סמלי המועדונים&lt;/b&gt; כדי לסנן, ואז בחרו &lt;b&gt;שחקן&lt;/b&gt;, ואם תרצו גם שחקן שני להשוואה. סיכומי עונה, רדאר אחוזונים מול הליגה, עמודות ראש בראש ומפות בעיטות, דריבלים ומסירות. ה-xG, ה-xA וה-xGI מגיעים מ&lt;b&gt;מודל הבעיטות שלנו&lt;/b&gt;; לשונית ניתוח xG מסבירה איך הוא בנוי.">Click the <b>club badges</b> to filter, then pick a <b>player</b> — and optionally a second player
-         to compare. Season totals, a percentile radar vs the league, head-to-head bars, and
-         shot / take-on / pass maps. xG, xA and xGI come from <b>our own shot model</b> — see the
-         xG Analysis tab for how it's built.</p>
+      <p data-he-html="כל מה שיש על שחקן, במקום אחד. לחצו על <b>סמלי הקבוצות</b> כדי לסנן, בחרו <b>שחקן</b>, ואם רוצים גם שחקן שני להשוואה. סיכום העונה, פרופיל אחוזונים מול שחקנים באותה עמדה, השחקנים הדומים לו, איפה הוא משחק, כושר משחק אחר משחק, מפות בעיטות, דריבלים ומסירות, עונה אחרי עונה וסיום מול xG. למטה: כל הליגה, במפת שחקנים ובמובילים בכל עמדה. ה־xG, xA ו־xGI מגיעים <b>מהמודל שלנו</b>.">
+         Everything about a player, in one place. Click the <b>club badges</b> to filter, pick a <b>player</b>, and optionally a second
+         player to compare. Season totals, a percentile profile against players in the same position, the most similar players, where
+         they play, form match by match, shot / take-on / pass maps, season by season and finishing v xG. Further down: the whole league,
+         on a player map and the best by position. xG, xA and xGI come from <b>our own shot model</b>.</p>
     </div>
     <div class="pl-badges-wrap">
       <span class="pl-badges-label">Teams</span>
@@ -506,23 +509,72 @@
     <div class="pl-selected-head" id="plSelectedHead"></div>
     <label class="pl-pctl-toggle"><input type="checkbox" id="plPctlToggle"> Show league percentile per stat (450+ min)</label>
     <div class="stats-strip pl-stats" id="plStats"></div>
-    <div class="pl-grid">
-      <div class="card">
-        <h3 class="pl-h">Percentile radar <span class="pl-sub">vs league players (450+ min)</span></h3>
-        <div id="plRadar"></div>
-        <div class="pl-legend" id="plRadarLegend"></div>
-      </div>
-      <div class="card" id="plBarsCard" style="display:none">
-        <h3 class="pl-h" id="plCompareTitle"></h3>
-        <div id="plCompareBody"></div>
+
+    <!-- the player comparison page, now part of this tab (player_compare.js, embedded mode) -->
+    <div class="tp pl-pc">
+      <h2 class="tp-h" data-he="פרופיל שחקן">Player profile</h2>
+      <p class="hint" data-he-html="כל פלח הוא מדד, והאורך שלו הוא האחוזון של השחקן מול שחקנים <b>באותה עמדה</b> (לפי העמדה שבה פתח הכי הרבה) שעברו את מינימום הדקות. 99 = הכי טוב בליגה בעמדה. מימין: השחקנים עם הפרופיל הכי דומה בליגה. לחיצה על שחקן פותחת אותו כאן.">
+        Each wedge is a metric; its length is the player's percentile against players in the <b>same position</b> (the one they
+        started in most) who pass the minutes filter. 99 = best in the league at that position. On the right: the players with the
+        most similar profile in the league. Click one to open them here.</p>
+      <div class="card cmp-card"><div id="pcProfile"></div></div>
+
+      <div id="pcVsWrap" style="display:none">
+        <h2 class="tp-h" data-he="שחקן מול שחקן">Player v player</h2>
+        <p class="hint" data-he-html="כל המדדים ל־90 דקות, והערך הטוב יותר מודגש. אורך הפס הוא אחוזון: מול השחקנים באותה עמדה, או, כשהשניים משחקים בעמדות שונות, מול כל שחקני השדה, כך שלפסים יש קנה מידה אחד.">
+          Every per-90 metric, the better value highlighted. Bar length is a percentile: against each player's own position group, or,
+          when the two play different positions, against every outfield player so the bars share one yardstick.</p>
+        <div class="card cmp-card"><div id="pcVs"></div></div>
       </div>
     </div>
+
+    <h2 class="tp-h pl-maps-h" data-he="מפות">Shots, take-ons and passes</h2>
     <div class="card">
       <div class="pl-maps-head">
         <span class="pl-name-a" id="plHeatNameA"></span>
         <span class="pl-name-b" id="plHeatNameB"></span>
       </div>
       <div class="pl-heat-grid" id="plHeatGrid"></div>
+    </div>
+
+    <div class="tp pl-pc">
+      <h2 class="tp-h" id="pcCareerH" data-he="עונה אחרי עונה">Season by season</h2>
+      <p class="hint" data-he-html="השחקן בכל עונה שיש לנו (מ־22/23), כל מדד כאחוזון מול אותה קבוצת עמדות באותה עונה: ירוק = מעל הממוצע, אדום = מתחת. למטה: מי השתפר והכי ירד מאז העונה הקודמת.">
+        The player in every season we have (from 22/23), each stat as a percentile against the same position group that season:
+        lime = above average, red = below. Below it: who improved and who dropped the most since last season.</p>
+      <div class="card cmp-card"><div id="pcCareer"></div></div>
+      <div class="pc-best pc-risers" id="pcRisers"></div>
+
+      <h2 class="tp-h" id="pcFinishH" data-he="סיום מול xG">Finishing v xG</h2>
+      <p class="hint" data-he-html="כל נקודה היא שחקן: שערים בלי פנדלים מול ה־xG בלי פנדלים. על הקו = מבקיע בדיוק כמו המצבים שלו. הרצועה היא הטווח שבו מסיים ממוצע נוחת ב־90% מהמקרים, ולכן נקודה מעליה היא עונת סיום יוצאת דופן, שבדרך כלל לא נשמרת לאורך זמן. משמאל: אותו שחקן בכל העונות.">
+        Every dot is a player: non-penalty goals against non-penalty xG. On the line = scoring exactly what the chances were worth.
+        The band is where an average finisher lands 90% of the time, so a dot above it is an unusual finishing season, which rarely
+        lasts. Beside it: the player across every season.</p>
+      <div class="card cmp-card"><div id="pcFinish"></div></div>
+
+      <h2 class="tp-h pl-league-h" data-he="על פני הליגה">Across the league</h2>
+      <div class="cmp-controls pc-filters">
+        <div class="seg" role="group" id="pcGroup"></div>
+        <label class="season-pick"><span data-he="מינימום דקות">Min. minutes</span> <select id="pcMins"></select></label>
+        <span class="pc-count" id="pcCount"></span>
+      </div>
+      <h3 class="tp-h4" data-he="מפת שחקנים">Player map</h3>
+      <p class="hint" data-he-html="כל נקודה היא שחקן, לפי שני מדדים ל־90 דקות. הקווים המקווקווים הם החציון של השחקנים בסינון, והבולטים מסומנים בשם. לחיצה על נקודה פותחת את השחקן למעלה.">
+        Every dot is a player, on two per-90 metrics. The dashed lines are the median of the filtered players, and the standouts are
+        named. Click a dot to open that player above.</p>
+      <div class="cmp-controls">
+        <div class="seg" role="group" id="pcPresets"></div>
+        <label class="season-pick"><span data-he="ציר X">X axis</span> <select id="pcX"></select></label>
+        <label class="season-pick"><span data-he="ציר Y">Y axis</span> <select id="pcY"></select></label>
+      </div>
+      <div class="card cmp-card"><div id="pcScatter"></div></div>
+      <h3 class="tp-h4" data-he="המובילים בכל עמדה">Best by position</h3>
+      <p class="hint" data-he-html="לכל עמדה, חמשת השחקנים עם האחוזון הממוצע הגבוה ביותר במדדים שהכי חשובים לעמדה. לחיצה על שחקן פותחת אותו למעלה.">
+        For each position, the five players with the highest average percentile across the metrics that matter most for that role.
+        Click a player to open them above.</p>
+      <div class="pc-best" id="pcBest"></div>
+      <!-- the standalone page's own pickers: Player Lab's selects drive these here -->
+      <div hidden><input id="pcFind" list="pcList" /><datalist id="pcList"></datalist><input id="pcA" /><input id="pcB" /><button id="pcCopy"></button></div>
     </div>
   </section>
 

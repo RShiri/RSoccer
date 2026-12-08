@@ -25,7 +25,7 @@
   }
   function teamUrl(l, t) { return l.key === "wc" ? null : l.key + "/team.html#" + encodeURIComponent(l.season) + "/" + encodeURIComponent(t); }
   function playerUrl(l, p) {
-    return l.key === "wc" ? "wc/index.html" : l.key + "/player_compare.html#" + encodeURIComponent(l.season) + "/" + encodeURIComponent(p.t + " @@ " + p.n);
+    return l.key === "wc" ? "wc/index.html" : l.key + "/index.html#" + encodeURIComponent(l.season) + "/playerlab/" + encodeURIComponent(p.t + " @@ " + p.n);
   }
   function teamCell(l, t) {
     var u = teamUrl(l, t), inner = crest(l, t) + "<span>" + esc(t) + "</span>";
@@ -202,7 +202,7 @@
       "<a href='" + k + "/index.html#" + s + "/matches'>" + T("Matches", "משחקים") + "</a>" +
       "<a href='" + k + "/index.html#" + s + "/teams'>" + T("Clubs", "קבוצות") + "</a>" +
       "<a href='" + k + "/compare.html#" + s + "'>" + T("Compare clubs", "השוואת קבוצות") + "</a>" +
-      "<a href='" + k + "/player_compare.html#" + s + "'>" + T("Players", "שחקנים") + "</a>" +
+      "<a href='" + k + "/index.html#" + s + "/playerlab'>" + T("Players", "שחקנים") + "</a>" +
       "<a href='" + k + "/index.html#" + s + "/xg'>xG</a></div>";
   }
   function liveComp(l) {

@@ -647,7 +647,7 @@
     D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season] || { league: {}, teams: {}, n: 0 };
     if (!D) { document.getElementById("cmpGrid").innerHTML = "<div class='empty'><b>Missing data for " + esc(season) + "</b></div>"; return; }
     document.getElementById("cmpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
-    document.getElementById("cmpPlayers").href = "player_compare.html#" + encodeURIComponent(season);
+    document.getElementById("cmpPlayers").href = "index.html#" + encodeURIComponent(season) + "/playerlab";
     history.replaceState(null, "", "#" + season);
     document.getElementById("footNote").textContent = "Club comparison · season " + season + " · generated " + (IDX.generated || "");
     // seasons without the deep-scraped layer (2022-23, 2023-24 so far): only the schedule-based

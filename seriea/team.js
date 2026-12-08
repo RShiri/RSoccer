@@ -11,7 +11,7 @@
   var tooltip = document.getElementById("tooltip");
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function profUrl(name) { return "player_compare.html#" + season + "/" + encodeURIComponent(team + " @@ " + name); }
+  function profUrl(name) { return "index.html#" + season + "/playerlab/" + encodeURIComponent(team + " @@ " + name); }
   function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
   function f2(x) { return (Math.round(x * 100) / 100).toFixed(2); }
   function bi(en, he, tag) { tag = tag || "span"; return "<" + tag + ' data-he="' + esc(he) + '">' + esc(en) + "</" + tag + ">"; }
