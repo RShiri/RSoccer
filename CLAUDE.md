@@ -28,7 +28,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **New competitions: `py tools/new_league.py <key>`** (presets bundesliga, ligue1) writes `leagues/<key>/league.json`
   as "planned" and a local repo `Desktop\X<KEY>` translated from XSERIEA (FotMob id / names / country code, WhoScored
   region + tournament + slug, paths, env prefix); `--github` creates the public repo. XBUNDESLIGA and XLIGUE1 exist
-  locally (no data, no GitHub repo yet). Going live: schedule, scrape_range, builders, then "status": "live".
+  (public repos RShiri/XBUNDESLIGA, RShiri/XLIGUE1; fixtures only, no WhoScored data yet). Going live: schedule, scrape_range, builders, then "status": "live".
 * `py tools/make_pages.py` then writes every `<key>/` page from `site/`, translating names, brand and
   accent (tools/sync_core.py pairs) and versioning assets (`?v=` content hash).
 * `py tools/sync_all.py` does all of it, then commits and pushes through `gh` (no credential window).
