@@ -12,19 +12,7 @@ body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.45 
 a { color: inherit; }
 .hub { max-width: 1280px; margin: 0 auto; padding: 18px 20px 64px; }
 
-/* ---- competition bar (shared look with rsoccer.js on the competition pages) ---- */
-.rs-bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: stretch; gap: 0; overflow-x: auto;
-  background: rgba(12,13,16,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); scrollbar-width: none; }
-.rs-bar::-webkit-scrollbar { display: none; }
-.rs-bar a { --acc: var(--lime); display: flex; align-items: center; gap: 8px; padding: 11px 16px; white-space: nowrap;
-  text-decoration: none; font: 700 14px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
-  border-bottom: 3px solid transparent; }
-.rs-bar a:hover, .rs-bar a:focus-visible { color: var(--ink); outline: none; background: rgba(255,255,255,.03); }
-.rs-bar a.on { color: var(--ink); border-bottom-color: var(--acc); }
-.rs-bar a .dot { width: 8px; height: 8px; background: var(--acc); transform: skewX(-12deg); }
-.rs-bar a.home { color: var(--ink); font-weight: 800; font-style: italic; letter-spacing: .02em; font-size: 17px; }
-.rs-bar a.home b { color: var(--lime); font-weight: 800; }
-.rs-bar .fin { font-size: 11px; color: var(--dim); letter-spacing: .1em; }
+/* the top bar is rsoccer.js, the same on every page of the site */
 
 /* ---- hero ---- */
 .hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: end; padding: 22px 0 8px; }

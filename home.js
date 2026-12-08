@@ -5,14 +5,14 @@
 (function () {
   var HUB = window.RS_HUB || { leagues: [] };
   var L = HUB.leagues;
-  var LIVE = L.filter(function (l) { return l.status !== "finished"; });
+  var LIVE = L;   // every competition on the site is a live league (the World Cup is a separate site)
   var state = { latest: "all", lead: "goals" };
 
   function he() { return document.documentElement.getAttribute("data-site-lang") === "he"; }
   function T(en, hb) { return he() ? hb : en; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function nm(l) { return he() ? l.he : l.name; }
-  function crestDir(l) { return l.key === "wc" ? "wc2026" : l.key; }
+  function crestDir(l) { return l.key; }
   function crest(l, team, size) {
     var src = (l.crests && l.crests[team]) || ("team_logos/" + crestDir(l) + "/" + encodeURIComponent(team) + ".png");
     return '<img src="' + esc(src) + '" alt="" width="' + (size || 20) +
@@ -20,12 +20,11 @@
   }
   function matchUrl(l, m) {
     if (!m.ev) return null;
-    return l.key === "wc" ? "wc/match.html?id=" + encodeURIComponent(m.id)
-      : l.key + "/match.html?season=" + encodeURIComponent(l.season) + "&id=" + encodeURIComponent(m.id);
+    return l.key + "/match.html?season=" + encodeURIComponent(l.season) + "&id=" + encodeURIComponent(m.id);
   }
-  function teamUrl(l, t) { return l.key === "wc" ? null : l.key + "/team.html#" + encodeURIComponent(l.season) + "/" + encodeURIComponent(t); }
+  function teamUrl(l, t) { return l.key + "/team.html#" + encodeURIComponent(l.season) + "/" + encodeURIComponent(t); }
   function playerUrl(l, p) {
-    return l.key === "wc" ? "wc/index.html" : l.key + "/index.html#" + encodeURIComponent(l.season) + "/playerlab/" + encodeURIComponent(p.t + " @@ " + p.n);
+    return l.key + "/index.html#" + encodeURIComponent(l.season) + "/playerlab/" + encodeURIComponent(p.t + " @@ " + p.n);
   }
   function teamCell(l, t) {
     var u = teamUrl(l, t), inner = crest(l, t) + "<span>" + esc(t) + "</span>";
@@ -43,19 +42,8 @@
   }
   function seasonLabel(s) { return String(s).replace(/^20(\d\d)-(\d\d)$/, "$1/$2"); }
 
-  /* ---------- competition bar ---------- */
-  function bar() {
-    var h = '<a class="home on" href="index.html">R<b>Soccer</b></a>';
-    L.forEach(function (l) {
-      h += '<a href="' + l.key + '/index.html" style="--acc:' + esc(l.accent) + '"><span class="dot"></span>' + esc(nm(l)) +
-        (l.status === "finished" ? ' <span class="fin">' + T("Final", "הסתיים") + "</span>" : "") + "</a>";
-    });
-    document.getElementById("rsBar").innerHTML = h;
-  }
-
   /* ---------- headline numbers ---------- */
   function kpis() {
-    // the current season only: the finished World Cup is not counted (it has its own panel)
     var played = 0, xg = 0, clubs = {};
     LIVE.forEach(function (l) {
       played += (l.counts && l.counts.played) || 0;
@@ -184,7 +172,7 @@
     return "<ol class='scorers' style='--acc:" + esc(l.accent) + "'>" + top.map(function (p, i) {
       var g = p.g || 0, x = p.xg || 0, d = g - x;
       var face = p.ph
-        ? '<img class="face" src="' + esc(p.ph) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
+        ? '<img class="face" width="44" height="44" src="' + esc(p.ph) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
         : '<span class="face crest">' + crest(l, p.t, 26) + "</span>";
       return "<li><span class='rk'>" + (i + 1) + "</span>" + face +
         "<div class='who'><a class='pl' href='" + esc(playerUrl(l, p)) + "'>" + esc(p.n) + "</a>" +
@@ -230,20 +218,10 @@
       "<div class='panel'><h3>" + T("Expected goals table ", "טבלת שערים צפויים ") + "<small>" + T("best and worst xG difference per game", "הפרש ה־xG למשחק, הטובות והחלשות") + "</small></h3>" + xgPanel(l) + "</div>" +
       "</div></div></section>";
   }
-  function finishedComp(l) {
-    var f = l.final;
-    var fin = f ? card(l, f, false) : "";
-    return "<section class='comp' id='" + l.key + "' style='--acc:" + esc(l.accent) + "'><div class='comp-head'><div><h2>" + esc(nm(l)) + "</h2><div class='sub'>" +
-      esc(T("Finished · ", "הסתיים · ") + (l.counts.played || 0) + T(" matches · ", " משחקים · ") + (l.counts.teams || 0) + T(" nations", " נבחרות")) + "</div></div>" +
-      "<div class='links'><a class='main' href='wc/index.html'>" + T("Tournament dashboard", "לדשבורד הטורניר") + "</a></div></div>" +
-      "<div class='comp-grid'><div class='panel'><div class='final'><div class='trophy'>" + crest(l, l.champion, 54) + T("Champions", "אלופת העולם") + "<b>" + esc(l.champion) + "</b></div>" +
-      "<div>" + fin + "</div></div></div><div class='panel'><h3>" + T("Top scorers", "מלכי השערים") + "</h3>" + scorers(l) + "</div></div></section>";
-  }
-
   function render() {
     document.documentElement.lang = he() ? "he" : "en";
-    bar(); kpis(); strips(); leaders();
-    document.getElementById("comps").innerHTML = L.map(function (l) { return l.status === "finished" ? finishedComp(l) : liveComp(l); }).join("");
+    kpis(); strips(); leaders();
+    document.getElementById("comps").innerHTML = L.map(liveComp).join("");
 
     var T2 = [["hLatest", "Latest results", "תוצאות אחרונות"], ["hNext", "Upcoming fixtures", "המשחקים הבאים"], ["hLeaders", "Leaders across the leagues", "המובילים בכל הליגות"]];
     T2.forEach(function (x) { document.getElementById(x[0]).textContent = T(x[1], x[2]); });

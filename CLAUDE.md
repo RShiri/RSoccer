@@ -14,7 +14,6 @@ leagues/<key>/site/            files of its own: portfolio-content.js, winprob_p
 <key>/                         GENERATED per competition: translated site files + data the pages load
   data/ matches_detail/ team_pages/ player_pages/ player_lab/ database/
 team_logos/<key>/              crests (pages use ../team_logos/<key>/)
-wc/                            World Cup 2026: frozen copy of XWORLDCUPTWIT origin/main wc2026_dashboard (finished)
 pipeline/                      Serie A's scrape + build (seriea/, seriea_dashboard/) and the shared xG models
 tools/                         make_pages, import_league, pack, sync_all, backup_raw, sync_core, compare_repos
 ```
@@ -38,8 +37,12 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   (a `hashchange` handler opens them); `player_compare.html` is only a redirect for old links. UCL has its own copies
   (`leagues/ucl/site/`), changed the same way.
 - **No stored match images, no links to the old sites.** `import_league.py` sets `png`/`png_dark` to null; every Match
-  Centre, the World Cup's included, draws its image in the browser (`match_export.js`, which `make_pages.py` also copies
-  into the frozen `wc/`). The World Cup share pages carry no `og:image` (a link preview needs a hosted file).
+  Centre draws its image in the browser (`match_export.js`, "Download image").
+- **The World Cup is not part of RSoccer** (the user's call, 2026-12-08): it stays its own site on XWORLDCUPTWIT. Only
+  the live leagues are here, and the home page's counts cover only them.
+- **One top bar on every page** (`site/rsoccer.js`, also written to the site root for the home page): it takes over
+  brand.js's portfolio bar (`.rs-bar`, which carries the language and design buttons), hides the portfolio links and
+  shows RSoccer + the competitions. Pinned on the home page only; the competition pages pin their own header.
 * **Edit the front-end in `site/` only.** `<key>/*.html|js|css` are regenerated (and stale ones removed).
   Write chart colours as La Liga's literals (`#d7ff3a` lime, etc.); make_pages swaps the accent per league.
 * **Packed match files** (`tools/pack.py`): a list of records becomes `{_k, _v}`, player names index `_n`,

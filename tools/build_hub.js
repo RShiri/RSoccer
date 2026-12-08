@@ -5,7 +5,7 @@
  *
  * For each live competition it loads <key>/data/index.js + the default season bundle exactly as the
  * site does, and keeps only what the home page shows: the table, the last results, the next
- * fixtures and the player leaders. The World Cup (finished, frozen site) contributes its final and
+ * fixtures and the player leaders.
  * its top scorers. About 60 KB instead of the ~8 MB of season bundles behind it.
  */
 "use strict";
@@ -101,27 +101,11 @@ function xgTable(D) {
     .sort((a, b) => b.xgd - a.xgd);
 }
 
-function worldCup(lg) {
-  const W = load([path.join(ROOT, "wc", "data.js"), path.join(ROOT, "wc", "players.js")]);
-  const D = W.WC_DATA;
-  const fin = D.matches.find(m => m.stage === "Final");
-  const third = D.matches.find(m => /third/i.test(m.stage || ""));
-  const winner = fin ? (fin.hs > fin.as || (fin.hpen || 0) > (fin.apen || 0) ? fin.home : fin.away) : null;
-  const players = W.WC_PLAYERS || [];
-  return {
-    key: lg.key, name: lg.name, he: lg.name_he, accent: lg.accent, format: "cup", status: "finished", season: "2026",
-    country: lg.country, country_he: lg.country_he, counts: { played: D.counts.played, total: D.counts.total, teams: D.counts.teams },
-    champion: winner, final: fin ? matchRow(fin) : null, third: third ? matchRow(third) : null,
-    leaders: leaders(players, 0),
-  };
-}
-
 function main() {
   const out = [];
   for (const lg of leagues()) {
     try {
-      if (lg.key === "wc") out.push(worldCup(lg));
-      else if (fs.existsSync(path.join(ROOT, lg.key, "data", "index.js"))) out.push(league(lg));
+      if (fs.existsSync(path.join(ROOT, lg.key, "data", "index.js"))) out.push(league(lg));
     } catch (e) {
       console.error("  hub: " + lg.key + " skipped: " + e.message);
     }

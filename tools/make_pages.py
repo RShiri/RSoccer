@@ -169,6 +169,9 @@ def main():
     print("  leagues.js:", "written" if home(all_l) else "unchanged")
     import subprocess
     subprocess.run(["node", os.path.join(HERE, "build_hub.js")], check=False)   # home page summary (hub.js)
+    # the home page's copy of the shared top bar (rsoccer.js, the same list of competitions)
+    bar = read(os.path.join(SITE, "rsoccer.js")).replace("/*LEAGUES*/[]", json.dumps(nav_list(all_l), ensure_ascii=False), 1)
+    print("  rsoccer.js (home):", "written" if write_if_changed(os.path.join(ROOT, "rsoccer.js"), bar) else "unchanged")
     print("  index.html:", "versioned" if version_home() else "unchanged")
 
 
