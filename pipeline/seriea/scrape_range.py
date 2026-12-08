@@ -12,6 +12,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
+def _kill_own_drivers(parent_pid):
+    """Kill chromedrivers (and their Chrome) left by THIS batch only. A blanket
+    `taskkill /IM chromedriver.exe` also killed the EPL/UCL scrapes running next to it."""
+    ps = ("Get-CimInstance Win32_Process -Filter \"Name='chromedriver.exe'\" | "
+          f"Where-Object {{ $_.ParentProcessId -eq {parent_pid} }} | ForEach-Object {{ $_.ProcessId }}")
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True)
+    for pid in r.stdout.split():
+        subprocess.run(["taskkill", "/PID", pid, "/T", "/F"], capture_output=True)
+
+
 def main():
     season, lo, hi = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     batch = int(sys.argv[sys.argv.index("--batch") + 1]) if "--batch" in sys.argv else 25
@@ -21,9 +31,11 @@ def main():
     print(f"{len(todo)} ids to try", flush=True)
     for k in range(0, len(todo), batch):
         chunk = todo[k:k + batch]
-        r = subprocess.run([sys.executable, "-u", str(HERE / "scrape_whoscored.py"), "--season", season, "--ids", ",".join(chunk)],
-                           cwd=str(HERE.parent), capture_output=True, text=True, encoding="utf-8", errors="replace")
-        out = r.stdout
+        p = subprocess.Popen([sys.executable, "-u", str(HERE / "scrape_whoscored.py"), "--season", season, "--ids", ",".join(chunk)],
+                             cwd=str(HERE.parent), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             text=True, encoding="utf-8", errors="replace")
+        out, _ = p.communicate()
+        _kill_own_drivers(p.pid)
         for line in out.splitlines():
             m = re.match(r"\[\d+/\d+\] (\d+): (.*)", line)
             if not m:
@@ -36,7 +48,6 @@ def main():
         state_p.write_text(json.dumps(st, indent=0))
         c = {v: sum(1 for x in st.values() if x == v) for v in set(st.values())}
         print(f"batch {k // batch + 1}: {chunk[0]}..{chunk[-1]} -> {c}", flush=True)
-        subprocess.run(["taskkill", "/IM", "chromedriver.exe", "/T", "/F"], capture_output=True)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@
     py tools/sync_all.py              # import every league, Serie A update, pages, commit + push
     py tools/sync_all.py --no-push    # everything but the push
     py tools/sync_all.py --no-scrape  # skip the Serie A WhoScored scrape (fixtures + rebuild only)
+    py tools/sync_all.py --match-days # only if a fixture kicked off in the last 30 h (scheduled task)
 
 1. import_league.py for each competition that has a "source" build folder (La Liga, EPL, UCL);
    their own repos keep scraping and building on their existing schedules.
@@ -47,6 +48,39 @@ def leagues():
     return out
 
 
+def recent_matches(hours=30):
+    """Fixtures, in any competition, that kicked off in the last `hours`: the scheduled task
+    runs every 2 h but only does the work on match days (Fri-Mon, midweek rounds, Champions
+    League nights) and the morning after. Schedules are read from each league's own pipeline
+    (<source without _dashboard>/schedules), so this costs nothing on a quiet day."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    found = []
+    for lg in leagues():
+        src = lg.get("source")
+        if lg.get("static") or not src:
+            continue
+        sched = os.path.join(ROOT, src.replace("_dashboard", ""), "schedules")
+        if not os.path.isdir(sched):
+            continue
+        for f in sorted(os.listdir(sched))[-1:]:          # the newest season only
+            try:
+                with open(os.path.join(sched, f), encoding="utf-8") as fh:
+                    ms = json.load(fh).get("matches", [])
+            except (OSError, ValueError):
+                continue
+            for m in ms:
+                k = m.get("kickoff_utc")
+                if not k:
+                    continue
+                try:
+                    t = datetime.datetime.fromisoformat(k.replace("Z", "+00:00"))
+                except ValueError:
+                    continue
+                if now - datetime.timedelta(hours=hours) <= t <= now:
+                    found.append(f"{lg['key']}: {m.get('home')} v {m.get('away')}")
+    return found
+
+
 def seriea(scrape):
     from seriea_update import update   # pipeline/seriea_update.py
     return update(scrape=scrape)
@@ -56,7 +90,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--no-scrape", action="store_true")
+    ap.add_argument("--match-days", action="store_true",
+                    help="do nothing unless some competition had a fixture in the last 30 h (the scheduled task uses this)")
     a = ap.parse_args()
+    if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")          # club names with accents on a cp1255 console
+    if a.match_days:
+        recent = recent_matches()
+        if not recent:
+            print("sync_all: no fixture in the last 30 h in any competition, nothing to do")
+            return
+        print(f"sync_all: {len(recent)} recent fixture(s), e.g. {recent[0]}")
     notes = []
     for lg in leagues():
         if lg.get("static") or not lg.get("source"):
