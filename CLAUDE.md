@@ -66,6 +66,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   RANGE: `py seriea/scrape_range.py` (in XSERIEA) ` 2026-27 <lo> <hi>`. It records each id in `ws_range_<season>.json`
   (saved / other / nodata) and uses a fresh Chrome per 25 ids, because Chrome dies every 20–40 loads.
   2026/27: season 11126, stage 25518; MD14 ≈ 1980951.
+* **WhoScored: one polite shared session** (`<pkg>/ws_session.py` in every league repo): one reused Chrome, persistent profile `~/.rsoccer/ws_chrome`, 20–45 s pauses, 15 match pages per run and 60 per day for ALL leagues, and a Cloudflare page pauses every league 2 h → 24 h (`~/.rsoccer/ws_block.json`). While it cools down matches are saved from FotMob alone. Ids: `<pkg>/whoscored_ids.json` cache or one competition-page load per run; no calendar paging.
 * **FotMob's JSON API is 401 without x-mas** since 30 Nov 2026: `seriea/fotmob_pages.py` (every pipeline has a copy) reads the
   public page's `__NEXT_DATA__` instead (season fixtures and match details).
 * Raw scrapes are git-ignored in each source repo (`<pkg>/matches/`). Backup: `py tools/backup_raw.py` writes one zip per

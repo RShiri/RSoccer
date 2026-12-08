@@ -47,7 +47,7 @@ PRESETS = {
 }
 
 # generated data and per-league state that must not be copied into a new league's repo
-SKIP = re.compile(r"^(PROGRESS\.md|league\.json|{k}/schedules/|{k}/ws_range_|{k}/team_stats/|team_logos/{k}/|"
+SKIP = re.compile(r"^(PROGRESS\.md|league\.json|{k}/schedules/|{k}/ws_range_|{k}/whoscored_ids\.json|{k}/team_stats/|team_logos/{k}/|"
                   r"{k}_dashboard/(data|matches_detail|player_lab|team_pages|player_pages|database)/|"
                   r"{k}_dashboard/[^/]+\.js$)".format(k=TEMPLATE_KEY))
 TEXT = (".py", ".ps1", ".md", ".json", ".js", ".txt", ".css", ".html", ".gitignore")
