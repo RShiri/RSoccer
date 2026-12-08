@@ -133,6 +133,23 @@ def home(all_leagues):
     return write_if_changed(os.path.join(ROOT, "leagues.js"), txt)
 
 
+def static(lg, all_leagues):
+    key = lg["key"]
+    js = read(os.path.join(SITE, "rsoccer.js")).replace("/*LEAGUES*/[]", json.dumps(nav_list(all_leagues), ensure_ascii=False), 1)
+    changed = write_if_changed(os.path.join(ROOT, key, "rsoccer.js"), js)
+    v = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
+    for f in os.listdir(os.path.join(ROOT, key)):
+        if not f.endswith(".html"):
+            continue
+        t = read(os.path.join(ROOT, key, f))
+        t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-league="[^"]*"', "", m.group(1)) +
+                   f' data-league="{key}">', t, count=1)
+        t = re.sub(r'<script src="rsoccer\.js[^"]*"></script>\n', "", t)
+        t = t.replace("</body>", f'<script src="rsoccer.js?v={v}"></script>\n</body>', 1)
+        changed += write_if_changed(os.path.join(ROOT, key, f), t)
+    return changed
+
+
 def main():
     only = set(sys.argv[1:])
     all_l = leagues()
@@ -140,7 +157,8 @@ def main():
     for lg in all_l:
         if only and lg["key"] not in only:
             continue
-        if lg.get("static"):          # a frozen site imported whole (the World Cup): nothing to translate
+        if lg.get("static"):          # a frozen site imported whole (the World Cup): only add the switcher
+            print(f"  {lg['key']}: {static(lg, all_l)} files written (frozen site)")
             continue
         print(f"  {lg['key']}: {render(lg, base, all_l)} files written")
     print("  leagues.js:", "written" if home(all_l) else "unchanged")
