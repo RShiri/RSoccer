@@ -1,141 +1,141 @@
 match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_estimated
-5749645,2026-08-22,,,Inter,Monza,4,1,,,0
-5749648,2026-08-22,,,Udinese,Como,1,1,,,0
-5749644,2026-08-22,,,Genoa,Napoli,0,2,,,0
-5749646,2026-08-22,,,Parma,Cagliari,0,1,,,0
-5749643,2026-08-23,,,Frosinone,Juventus,0,1,,,0
-5749649,2026-08-23,,,Venezia,Lecce,0,2,,,0
-5749641,2026-08-23,,,Atalanta,Sassuolo,2,1,,,0
-5749647,2026-08-23,,,Torino,Milan,1,2,,,0
-5749642,2026-08-24,,,Bologna,Lazio,0,1,,,0
-5749640,2026-08-24,,,Roma,Fiorentina,4,0,,,0
-5749650,2026-08-28,,,Milan,Venezia,2,0,,,0
-5749653,2026-08-29,,,Fiorentina,Frosinone,0,3,,,0
-5749657,2026-08-29,,,Monza,Udinese,2,3,,,0
-5749659,2026-08-29,,,Sassuolo,Torino,2,1,,,0
-5749654,2026-08-29,,,Juventus,Parma,2,0,,,0
-5749658,2026-08-30,,,Napoli,Como,1,2,,,0
-5749652,2026-08-30,,,Cagliari,Inter,0,1,,,0
-5749655,2026-08-30,,,Lazio,Genoa,1,0,,,0
-5749656,2026-08-31,,,Lecce,Roma,0,4,,,0
-5749651,2026-08-31,,,Atalanta,Bologna,1,0,,,0
-5749665,2026-09-04,,,Genoa,Como,1,4,,,0
-5749663,2026-09-05,,,Fiorentina,Torino,1,2,,,0
-5749666,2026-09-05,,,Inter,Napoli,3,2,,,0
-5749660,2026-09-05,,,Roma,Atalanta,2,1,,,0
-5749664,2026-09-06,,,Frosinone,Venezia,3,2,,,0
-5749668,2026-09-06,,,Parma,Monza,1,1,,,0
-5749661,2026-09-06,,,Bologna,Sassuolo,2,2,,,0
-5749667,2026-09-06,,,Juventus,Milan,1,1,,,0
-5749662,2026-09-07,,,Cagliari,Lecce,1,0,,,0
-5749669,2026-09-07,,,Udinese,Lazio,1,2,,,0
-5749679,2026-09-11,,,Venezia,Fiorentina,2,4,,,0
-5749672,2026-09-12,,,Genoa,Frosinone,1,1,,,0
-5749674,2026-09-12,,,Lazio,Milan,2,2,,,0
-5749670,2026-09-12,,,Atalanta,Cagliari,1,2,,,0
-5749675,2026-09-13,,,Lecce,Monza,3,2,,,0
-5749676,2026-09-13,,,Napoli,Bologna,1,0,,,0
-5749677,2026-09-13,,,Sassuolo,Juventus,3,2,,,0
-5749671,2026-09-14,,,Como,Parma,2,1,,,0
-5749678,2026-09-14,,,Torino,Roma,0,2,,,0
-5749673,2026-09-14,,,Inter,Udinese,5,3,,,0
-5749686,2026-09-18,,,Monza,Sassuolo,2,1,,,0
-5749682,2026-09-19,,,Bologna,Torino,1,1,,,0
-5749688,2026-09-19,,,Udinese,Cagliari,0,1,,,0
-5749681,2026-09-19,,,Roma,Inter,2,2,,,0
-5749689,2026-09-19,,,Venezia,Lazio,0,2,,,0
-5749683,2026-09-20,,,Fiorentina,Napoli,1,1,,,0
-5749684,2026-09-20,,,Frosinone,Como,2,0,,,0
-5749687,2026-09-20,,,Parma,Genoa,2,1,,,0
-5749685,2026-09-20,,,Juventus,Atalanta,2,0,,,0
-5749680,2026-09-20,,,Milan,Lecce,3,0,,,0
-5749693,2026-10-10,,,Genoa,Fiorentina,2,1,,,0
-5749694,2026-10-10,,,Inter,Parma,3,0,,,0
-5749697,2026-10-10,,,Napoli,Frosinone,3,0,,,0
-5749692,2026-10-11,,,Como,Roma,0,0,,,0
-5749695,2026-10-11,,,Lazio,Monza,3,1,,,0
-5749696,2026-10-11,,,Lecce,Bologna,1,2,,,0
-5749698,2026-10-11,,,Sassuolo,Milan,1,1,,,0
-5749691,2026-10-11,,,Cagliari,Juventus,1,1,,,0
-5749690,2026-10-12,,,Atalanta,Venezia,3,1,,,0
-5749699,2026-10-12,,,Torino,Udinese,2,1,,,0
-5749704,2026-10-16,,,Frosinone,Sassuolo,4,2,,,0
-5749709,2026-10-17,,,Venezia,Napoli,1,0,,,0
-5749702,2026-10-17,,,Bologna,Inter,1,3,,,0
-5749701,2026-10-17,,,Roma,Genoa,2,0,,,0
-5749708,2026-10-18,,,Udinese,Lecce,0,3,,,0
-5749703,2026-10-18,,,Fiorentina,Como,1,3,,,0
-5749700,2026-10-18,,,Milan,Atalanta,3,2,,,0
-5749705,2026-10-18,,,Juventus,Lazio,0,3,,,0
-5749706,2026-10-19,,,Monza,Cagliari,4,0,,,0
-5749707,2026-10-19,,,Parma,Torino,0,3,,,0
-5749718,2026-10-23,,,Torino,Monza,3,2,,,0
-5749711,2026-10-24,,,Cagliari,Bologna,0,2,,,0
-5749712,2026-10-24,,,Como,Sassuolo,2,0,,,0
-5749717,2026-10-24,,,Napoli,Roma,3,3,,,0
-5749715,2026-10-24,,,Lazio,Parma,2,1,,,0
-5749714,2026-10-25,,,Inter,Fiorentina,2,1,,,0
-5749710,2026-10-25,,,Atalanta,Frosinone,4,4,,,0
-5749713,2026-10-25,,,Genoa,Venezia,1,0,,,0
-5749716,2026-10-25,,,Lecce,Juventus,0,2,,,0
-5749719,2026-10-25,,,Udinese,Milan,0,2,,,0
-5749727,2026-10-27,,,Sassuolo,Lazio,2,6,,,0
-5749721,2026-10-27,,,Roma,Cagliari,4,2,,,0
-5749728,2026-10-27,,,Torino,Como,1,3,,,0
-5749720,2026-10-28,,,Milan,Bologna,2,4,,,0
-5749726,2026-10-28,,,Parma,Udinese,0,0,,,0
-5749729,2026-10-28,,,Venezia,Inter,0,2,,,0
-5749724,2026-10-28,,,Genoa,Juventus,2,0,,,0
-5749725,2026-10-28,,,Monza,Napoli,1,4,,,0
-5749723,2026-10-29,,,Frosinone,Lecce,5,1,,,0
-5749722,2026-10-29,,,Fiorentina,Atalanta,2,2,,,0
-5749732,2026-10-31,,,Bologna,Monza,2,1,,,0
-5749739,2026-10-31,,,Udinese,Roma,2,5,,,0
-5749730,2026-10-31,,,Milan,Inter,3,1,,,0
-5749733,2026-11-01,,,Como,Venezia,1,0,,,0
-5749734,2026-11-01,,,Frosinone,Torino,2,0,,,0
-5749736,2026-11-01,,,Lazio,Cagliari,2,1,,,0
-5749737,2026-11-01,,,Lecce,Genoa,1,2,,,0
-5749735,2026-11-01,,,Juventus,Napoli,2,0,,,0
-5749738,2026-11-02,,,Sassuolo,Fiorentina,2,4,,,0
-5749731,2026-11-02,,,Atalanta,Parma,0,3,,,0
-5749749,2026-11-06,,,Venezia,Udinese,2,1,,,0
-5749741,2026-11-07,,,Cagliari,Frosinone,1,0,,,0
-5749748,2026-11-07,,,Torino,Lecce,1,1,,,0
-5749747,2026-11-07,,,Parma,Bologna,1,2,,,0
-5749740,2026-11-07,,,Roma,Sassuolo,3,0,,,0
-5749746,2026-11-08,,,Napoli,Lazio,1,1,,,0
-5749743,2026-11-08,,,Genoa,Milan,1,2,,,0
-5749745,2026-11-08,,,Monza,Atalanta,0,1,,,0
-5749744,2026-11-08,,,Inter,Como,2,0,,,0
-5749742,2026-11-08,,,Fiorentina,Juventus,2,2,,,0
-5749753,2026-11-21,,,Como,Cagliari,2,0,,,0
-5749755,2026-11-21,,,Lazio,Lecce,3,0,,,0
-5749758,2026-11-21,,,Parma,Roma,1,5,,,0
-5749757,2026-11-21,,,Napoli,Torino,1,0,,,0
-5749754,2026-11-22,,,Juventus,Venezia,4,0,,,0
-5749752,2026-11-22,,,Bologna,Udinese,1,1,,,0
-5749759,2026-11-22,,,Sassuolo,Genoa,0,2,,,0
-5749750,2026-11-22,,,Milan,Frosinone,5,1,,,0
-5749751,2026-11-22,,,Atalanta,Inter,4,4,,,0
-5749756,2026-11-23,,,Monza,Fiorentina,3,0,,,0
-5749769,2026-11-27,,,Venezia,Bologna,0,0,,,0
-5749763,2026-11-28,,,Frosinone,Parma,3,0,,,0
-5749767,2026-11-28,,,Torino,Lazio,1,2,,,0
-5749764,2026-11-28,,,Inter,Genoa,4,0,,,0
-5749768,2026-11-29,,,Udinese,Fiorentina,1,0,,,0
-5749766,2026-11-29,,,Sassuolo,Napoli,0,0,,,0
-5749760,2026-11-29,,,Roma,Monza,4,0,,,0
-5749762,2026-11-29,,,Como,Juventus,3,0,,,0
-5749765,2026-11-30,,,Lecce,Atalanta,1,2,,,0
-5749761,2026-11-30,,,Cagliari,Milan,0,1,,,0
+5749645,2026-08-22,,Stadio Giuseppe Meazza,Inter,Monza,4,1,0.7,0.51,1
+5749648,2026-08-22,,Bluenergy Stadium,Udinese,Como,1,1,0.87,1.19,1
+5749644,2026-08-22,,Stadio Comunale Luigi Ferraris,Genoa,Napoli,0,2,0.57,0.65,1
+5749646,2026-08-22,,Stadio Ennio Tardini,Parma,Cagliari,0,1,0.63,0.76,1
+5749643,2026-08-23,,Stadio Benito Stirpe,Frosinone,Juventus,0,1,0.47,1.29,1
+5749649,2026-08-23,,Stadio Pier Luigi Penzo,Venezia,Lecce,0,2,1.22,0.82,1
+5749641,2026-08-23,,New Balance Arena,Atalanta,Sassuolo,2,1,0.6,1.29,1
+5749647,2026-08-23,,Stadio Olimpico Grande Torino,Torino,Milan,1,2,0.54,1.21,1
+5749642,2026-08-24,,Stadio Renato Dall'Ara,Bologna,Lazio,0,1,1.12,0.47,1
+5749640,2026-08-24,,Stadio Olimpico,Roma,Fiorentina,4,0,1.3,0.31,1
+5749650,2026-08-28,,Stadio Giuseppe Meazza,Milan,Venezia,2,0,1.2,0.53,1
+5749653,2026-08-29,,Stadio Artemio Franchi,Fiorentina,Frosinone,0,3,1.52,0.73,1
+5749657,2026-08-29,,U-Power Stadium,Monza,Udinese,2,3,0.84,0.81,1
+5749659,2026-08-29,,MAPEI Stadium - Città del Tricolore,Sassuolo,Torino,2,1,1.08,0.65,1
+5749654,2026-08-29,,Allianz Stadium,Juventus,Parma,2,0,1.33,0.27,1
+5749658,2026-08-30,,Stadio Diego Armando Maradona,Napoli,Como,1,2,0.76,1.0,1
+5749652,2026-08-30,,Unipol Domus,Cagliari,Inter,0,1,0.45,1.98,1
+5749655,2026-08-30,,Stadio Olimpico,Lazio,Genoa,1,0,0.79,0.45,1
+5749656,2026-08-31,,Stadio Ettore Giardiniero - Via del Mare,Lecce,Roma,0,4,0.39,1.22,1
+5749651,2026-08-31,,New Balance Arena,Atalanta,Bologna,1,0,0.2,0.74,1
+5749665,2026-09-04,,Stadio Comunale Luigi Ferraris,Genoa,Como,1,4,0.7,1.07,1
+5749663,2026-09-05,,Stadio Artemio Franchi,Fiorentina,Torino,1,2,0.79,0.42,1
+5749666,2026-09-05,,Stadio Giuseppe Meazza,Inter,Napoli,3,2,2.13,1.12,1
+5749660,2026-09-05,,Stadio Olimpico,Roma,Atalanta,2,1,2.3,0.45,1
+5749664,2026-09-06,,Stadio Benito Stirpe,Frosinone,Venezia,3,2,0.73,1.05,1
+5749668,2026-09-06,,Stadio Ennio Tardini,Parma,Monza,1,1,0.53,0.85,1
+5749661,2026-09-06,,Stadio Renato Dall'Ara,Bologna,Sassuolo,2,2,1.49,0.9,1
+5749667,2026-09-06,,Allianz Stadium,Juventus,Milan,1,1,0.79,0.11,1
+5749662,2026-09-07,,Unipol Domus,Cagliari,Lecce,1,0,0.95,0.52,1
+5749669,2026-09-07,,Bluenergy Stadium,Udinese,Lazio,1,2,0.5,1.14,1
+5749679,2026-09-11,,Stadio Pier Luigi Penzo,Venezia,Fiorentina,2,4,0.47,1.34,1
+5749672,2026-09-12,,Stadio Comunale Luigi Ferraris,Genoa,Frosinone,1,1,1.57,1.49,1
+5749674,2026-09-12,,Stadio Olimpico,Lazio,Milan,2,2,0.58,0.9,1
+5749670,2026-09-12,,New Balance Arena,Atalanta,Cagliari,1,2,1.07,0.99,1
+5749675,2026-09-13,,Stadio Ettore Giardiniero - Via del Mare,Lecce,Monza,3,2,0.53,1.27,1
+5749676,2026-09-13,,Stadio Diego Armando Maradona,Napoli,Bologna,1,0,0.87,0.22,1
+5749677,2026-09-13,,MAPEI Stadium - Città del Tricolore,Sassuolo,Juventus,3,2,0.6,0.99,1
+5749671,2026-09-14,,Stadio Giuseppe Sinigaglia,Como,Parma,2,1,1.83,0.63,1
+5749678,2026-09-14,,Stadio Olimpico Grande Torino,Torino,Roma,0,2,0.38,0.96,1
+5749673,2026-09-14,,Stadio Giuseppe Meazza,Inter,Udinese,5,3,1.62,0.34,1
+5749686,2026-09-18,,U-Power Stadium,Monza,Sassuolo,2,1,1.45,1.13,1
+5749682,2026-09-19,,Stadio Renato Dall'Ara,Bologna,Torino,1,1,0.73,0.68,1
+5749688,2026-09-19,,Bluenergy Stadium,Udinese,Cagliari,0,1,1.43,0.34,1
+5749681,2026-09-19,,Stadio Olimpico,Roma,Inter,2,2,1.07,1.23,1
+5749689,2026-09-19,,Stadio Pier Luigi Penzo,Venezia,Lazio,0,2,1.65,1.37,1
+5749683,2026-09-20,,Stadio Artemio Franchi,Fiorentina,Napoli,1,1,0.92,0.8,1
+5749684,2026-09-20,,Stadio Benito Stirpe,Frosinone,Como,2,0,1.23,1.53,1
+5749687,2026-09-20,,Stadio Ennio Tardini,Parma,Genoa,2,1,0.26,0.49,1
+5749685,2026-09-20,,Allianz Stadium,Juventus,Atalanta,2,0,0.8,0.53,1
+5749680,2026-09-20,,Stadio Giuseppe Meazza,Milan,Lecce,3,0,0.73,0.24,1
+5749693,2026-10-10,,Stadio Comunale Luigi Ferraris,Genoa,Fiorentina,2,1,0.66,0.75,1
+5749694,2026-10-10,,Stadio Giuseppe Meazza,Inter,Parma,3,0,1.86,0.39,1
+5749697,2026-10-10,,Stadio Diego Armando Maradona,Napoli,Frosinone,3,0,2.0,0.75,1
+5749692,2026-10-11,,Stadio Giuseppe Sinigaglia,Como,Roma,0,0,0.96,0.51,1
+5749695,2026-10-11,,Stadio Olimpico,Lazio,Monza,3,1,0.99,0.87,1
+5749696,2026-10-11,,Stadio Ettore Giardiniero - Via del Mare,Lecce,Bologna,1,2,0.95,0.74,1
+5749698,2026-10-11,,MAPEI Stadium - Città del Tricolore,Sassuolo,Milan,1,1,0.64,0.68,1
+5749691,2026-10-11,,Unipol Domus,Cagliari,Juventus,1,1,0.29,1.02,1
+5749690,2026-10-12,,New Balance Arena,Atalanta,Venezia,3,1,1.2,1.08,1
+5749699,2026-10-12,,Stadio Olimpico Grande Torino,Torino,Udinese,2,1,0.84,0.65,1
+5749704,2026-10-16,,Stadio Benito Stirpe,Frosinone,Sassuolo,4,2,1.18,0.96,1
+5749709,2026-10-17,,Stadio Pier Luigi Penzo,Venezia,Napoli,1,0,0.52,2.36,1
+5749702,2026-10-17,,Stadio Renato Dall'Ara,Bologna,Inter,1,3,0.55,1.29,1
+5749701,2026-10-17,,Stadio Olimpico,Roma,Genoa,2,0,0.88,0.51,1
+5749708,2026-10-18,,Bluenergy Stadium,Udinese,Lecce,0,3,0.44,1.16,1
+5749703,2026-10-18,,Stadio Artemio Franchi,Fiorentina,Como,1,3,1.19,1.07,1
+5749700,2026-10-18,,Stadio Giuseppe Meazza,Milan,Atalanta,3,2,2.21,0.66,1
+5749705,2026-10-18,,Allianz Stadium,Juventus,Lazio,0,3,0.61,0.36,1
+5749706,2026-10-19,,U-Power Stadium,Monza,Cagliari,4,0,0.91,1.1,1
+5749707,2026-10-19,,Stadio Ennio Tardini,Parma,Torino,0,3,1.19,0.58,1
+5749718,2026-10-23,,Stadio Olimpico Grande Torino,Torino,Monza,3,2,0.97,0.27,1
+5749711,2026-10-24,,Unipol Domus,Cagliari,Bologna,0,2,0.32,1.4,1
+5749712,2026-10-24,,Stadio Giuseppe Sinigaglia,Como,Sassuolo,2,0,1.08,0.34,1
+5749717,2026-10-24,,Stadio Diego Armando Maradona,Napoli,Roma,3,3,1.06,1.29,1
+5749715,2026-10-24,,Stadio Olimpico,Lazio,Parma,2,1,1.14,0.45,1
+5749714,2026-10-25,,Stadio Giuseppe Meazza,Inter,Fiorentina,2,1,2.73,0.32,1
+5749710,2026-10-25,,New Balance Arena,Atalanta,Frosinone,4,4,2.38,1.32,1
+5749713,2026-10-25,,Stadio Comunale Luigi Ferraris,Genoa,Venezia,1,0,0.25,0.99,1
+5749716,2026-10-25,,Stadio Ettore Giardiniero - Via del Mare,Lecce,Juventus,0,2,0.8,0.42,1
+5749719,2026-10-25,,Bluenergy Stadium,Udinese,Milan,0,2,0.45,1.45,1
+5749727,2026-10-27,,MAPEI Stadium - Città del Tricolore,Sassuolo,Lazio,2,6,0.54,2.44,1
+5749721,2026-10-27,,Stadio Olimpico,Roma,Cagliari,4,2,1.43,1.7,1
+5749728,2026-10-27,,Stadio Olimpico Grande Torino,Torino,Como,1,3,0.57,1.1,1
+5749720,2026-10-28,,Stadio Giuseppe Meazza,Milan,Bologna,2,4,0.54,0.6,1
+5749726,2026-10-28,,Stadio Ennio Tardini,Parma,Udinese,0,0,1.09,1.09,1
+5749729,2026-10-28,,Stadio Pier Luigi Penzo,Venezia,Inter,0,2,0.7,1.15,1
+5749724,2026-10-28,,Stadio Comunale Luigi Ferraris,Genoa,Juventus,2,0,0.76,0.97,1
+5749725,2026-10-28,,U-Power Stadium,Monza,Napoli,1,4,0.75,1.07,1
+5749723,2026-10-29,,Stadio Benito Stirpe,Frosinone,Lecce,5,1,2.24,0.89,1
+5749722,2026-10-29,,Stadio Artemio Franchi,Fiorentina,Atalanta,2,2,1.41,0.7,1
+5749732,2026-10-31,,Stadio Renato Dall'Ara,Bologna,Monza,2,1,1.54,1.8,1
+5749739,2026-10-31,,Bluenergy Stadium,Udinese,Roma,2,5,0.73,0.97,1
+5749730,2026-10-31,,Stadio Giuseppe Meazza,Milan,Inter,3,1,0.4,1.1,1
+5749733,2026-11-01,,Stadio Giuseppe Sinigaglia,Como,Venezia,1,0,1.67,0.24,1
+5749734,2026-11-01,,Stadio Benito Stirpe,Frosinone,Torino,2,0,1.31,0.65,1
+5749736,2026-11-01,,Stadio Olimpico,Lazio,Cagliari,2,1,0.67,0.55,1
+5749737,2026-11-01,,Stadio Ettore Giardiniero - Via del Mare,Lecce,Genoa,1,2,0.84,0.82,1
+5749735,2026-11-01,,Allianz Stadium,Juventus,Napoli,2,0,0.8,0.41,1
+5749738,2026-11-02,,MAPEI Stadium - Città del Tricolore,Sassuolo,Fiorentina,2,4,0.35,1.11,1
+5749731,2026-11-02,,New Balance Arena,Atalanta,Parma,0,3,1.28,0.26,1
+5749749,2026-11-06,,Stadio Pier Luigi Penzo,Venezia,Udinese,2,1,0.93,0.7,1
+5749741,2026-11-07,,Unipol Domus,Cagliari,Frosinone,1,0,0.8,1.57,1
+5749748,2026-11-07,,Stadio Olimpico Grande Torino,Torino,Lecce,1,1,0.5,0.25,1
+5749747,2026-11-07,,Stadio Ennio Tardini,Parma,Bologna,1,2,1.27,2.64,1
+5749740,2026-11-07,,Stadio Olimpico,Roma,Sassuolo,3,0,1.81,0.33,1
+5749746,2026-11-08,,Stadio Diego Armando Maradona,Napoli,Lazio,1,1,0.95,0.78,1
+5749743,2026-11-08,,Stadio Comunale Luigi Ferraris,Genoa,Milan,1,2,0.84,0.37,1
+5749745,2026-11-08,,U-Power Stadium,Monza,Atalanta,0,1,1.19,0.74,1
+5749744,2026-11-08,,Stadio Giuseppe Meazza,Inter,Como,2,0,0.82,0.23,1
+5749742,2026-11-08,,Stadio Artemio Franchi,Fiorentina,Juventus,2,2,1.36,1.22,1
+5749753,2026-11-21,,Stadio Giuseppe Sinigaglia,Como,Cagliari,2,0,0.56,0.4,1
+5749755,2026-11-21,,Stadio Olimpico,Lazio,Lecce,3,0,0.64,0.58,1
+5749758,2026-11-21,,Stadio Ennio Tardini,Parma,Roma,1,5,1.12,1.2,1
+5749757,2026-11-21,,Stadio Diego Armando Maradona,Napoli,Torino,1,0,1.31,0.55,1
+5749754,2026-11-22,,Allianz Stadium,Juventus,Venezia,4,0,1.41,0.7,1
+5749752,2026-11-22,,Stadio Renato Dall'Ara,Bologna,Udinese,1,1,1.21,0.72,1
+5749759,2026-11-22,,MAPEI Stadium - Città del Tricolore,Sassuolo,Genoa,0,2,1.13,0.93,1
+5749750,2026-11-22,,Stadio Giuseppe Meazza,Milan,Frosinone,5,1,0.88,0.84,1
+5749751,2026-11-22,,New Balance Arena,Atalanta,Inter,4,4,1.82,1.85,1
+5749756,2026-11-23,,U-Power Stadium,Monza,Fiorentina,3,0,1.53,0.87,1
+5749769,2026-11-27,,Stadio Pier Luigi Penzo,Venezia,Bologna,0,0,0.81,0.69,1
+5749763,2026-11-28,,Stadio Benito Stirpe,Frosinone,Parma,3,0,1.21,0.57,1
+5749767,2026-11-28,,Stadio Olimpico Grande Torino,Torino,Lazio,1,2,0.63,1.29,1
+5749764,2026-11-28,,Stadio Giuseppe Meazza,Inter,Genoa,4,0,1.84,0.59,1
+5749768,2026-11-29,,Bluenergy Stadium,Udinese,Fiorentina,1,0,0.61,0.27,1
+5749766,2026-11-29,,MAPEI Stadium - Città del Tricolore,Sassuolo,Napoli,0,0,0.54,1.27,1
+5749760,2026-11-29,,Stadio Olimpico,Roma,Monza,4,0,1.44,0.82,1
+5749762,2026-11-29,,Stadio Giuseppe Sinigaglia,Como,Juventus,3,0,0.99,0.32,1
+5749765,2026-11-30,,Stadio Ettore Giardiniero - Via del Mare,Lecce,Atalanta,1,2,1.15,1.41,1
+5749761,2026-11-30,,Unipol Domus,Cagliari,Milan,0,1,0.61,0.86,1
 5749771,2026-12-04,,,Bologna,Roma,1,0,0.97,2.76,1
 5749777,2026-12-05,,U-Power Stadium,Monza,Como,2,0,0.79,0.72,1
 5749773,2026-12-05,,Stadio Benito Stirpe,Frosinone,Inter,4,4,1.1,1.87,1
-5749778,2026-12-05,,,Napoli,Lecce,0,1,,,0
-5749774,2026-12-06,,,Genoa,Torino,2,2,,,0
-5749776,2026-12-06,,,Lazio,Atalanta,2,2,,,0
-5749775,2026-12-06,,,Juventus,Udinese,4,0,,,0
+5749778,2026-12-05,,Stadio Diego Armando Maradona,Napoli,Lecce,0,1,2.04,0.34,1
+5749774,2026-12-06,,Stadio Comunale Luigi Ferraris,Genoa,Torino,2,2,0.63,0.98,1
+5749776,2026-12-06,,Stadio Olimpico,Lazio,Atalanta,2,2,0.8,1.44,1
+5749775,2026-12-06,,Allianz Stadium,Juventus,Udinese,4,0,0.9,0.18,1
 5749770,2026-12-06,,,Milan,Parma,1,0,1.25,0.39,1
-5749779,2026-12-07,,,Venezia,Sassuolo,2,1,,,0
-5749772,2026-12-07,,,Fiorentina,Cagliari,3,1,,,0
+5749779,2026-12-07,,Stadio Pier Luigi Penzo,Venezia,Sassuolo,2,1,2.15,0.59,1
+5749772,2026-12-07,,Stadio Artemio Franchi,Fiorentina,Cagliari,3,1,1.5,0.23,1
