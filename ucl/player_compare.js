@@ -9,13 +9,6 @@
   window.LL_DATA = window.LL_DATA || { seasons: {} };
   window.LL_TEAMPAGE = window.LL_TEAMPAGE || {};
   var tooltip = document.getElementById("tooltip");
-  // Embedded in the dashboard's Player Lab tab (index.html): app.js owns the season, the URL and the player
-  // pickers and drives this file through window.LL_PC.show(season, mainKey, compareKey). Standalone
-  // (player_compare.html) is only a redirect into that tab now.
-  var EMBED = !!document.getElementById("view-playerlab"), want = null, wantB = null;
-  function setHash(p) { if (!EMBED && p) history.replaceState(null, "", "#" + season + "/" + encodeURIComponent(key(p))); }
-  function findKey(k) { return k ? POOL.filter(function (p) { return key(p) === k; })[0] || null : null; }
-  function findAll(k) { return k ? ALL.filter(function (p) { return key(p) === k; })[0] || null : null; }
   var season, D, TP, ALL = [], POOL = [], group = "all", minsSel = "auto", pcX = "npxg", pcY = "xa", cur = null, vsA = null, vsB = null, vsScale = "auto", simScope = "pos", boardK = null, boardScope = "pos";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -314,14 +307,7 @@
   }
   function renderProfile() {
     var host = document.getElementById("pcProfile");
-    if (!cur) {
-      var low = EMBED && findAll(want);
-      host.innerHTML = "<div class='empty'>" + (low
-        ? bi("Not enough minutes for a percentile profile yet: " + low.mins + " of the " + floor() + " needed (Min. minutes, under Across the league).",
-             "עדיין אין מספיק דקות לפרופיל אחוזונים: " + low.mins + " מתוך " + floor() + " הדרושות (מינימום דקות, תחת ״על פני הליגה״).")
-        : bi("Pick a player", "בחר שחקן")) + "</div>";
-      return;
-    }
+    if (!cur) { host.innerHTML = "<div class='empty'>" + bi("Pick a player", "בחר שחקן") + "</div>"; return; }
     var p = cur, gname = (GROUPS.filter(function (g) { return g[0] === p.grp; })[0] || ["", p.grp, p.grp]);
     var peers = POOL.filter(function (q) { return q.grp === p.grp; }).length;
     var head = "<div class='pc-head'>" + (p.photo ? "<img class='pc-photo' src='" + esc(p.photo) + "' alt='' width='64' height='64'>" : "") +
@@ -375,7 +361,7 @@
       "<div class='pc-xcard'><div class='tp-h4'>" + bi("Passing partners", "שותפי מסירה") + "</div>" + partners(r) + "</div></div>" +
       "<div class='pc-xcard'><div class='tp-h4'>" + bi("Form, match by match", "כושר, משחק אחר משחק") + "</div>" + formSvg(r.f) + "</div>";
     host.querySelectorAll(".pc-pp[data-k]").forEach(function (b) { b.addEventListener("click", function () { var q = find(b.getAttribute("data-k")); if (q) select(q); }); });
-    host.querySelectorAll(".pc-fm[data-id]").forEach(function (b) { b.addEventListener("click", function () { location.href = "match.html?season=" + encodeURIComponent(season) + "&id=" + encodeURIComponent(b.getAttribute("data-id")); }); });
+    host.querySelectorAll(".pc-fm[data-id]").forEach(function (b) { b.addEventListener("click", function () { location.href = "match.html#" + b.getAttribute("data-id"); }); });
   }
   function heatSvg(h) {
     var W = 420, H = 272, GX = 12, GY = 8, cw = W / GX, ch = H / GY, g = "";
@@ -600,12 +586,11 @@
   }
 
   /* ---------- wiring ---------- */
-  function select(p, fromApp) {
+  function select(p) {
     if (!p) return;
-    if (EMBED && !fromApp && window.LL_PC_onSelect) { window.LL_PC_onSelect(key(p)); return; }
     cur = p;
     document.getElementById("pcFind").value = p.name + " · " + p.team;
-    setHash(p);
+    history.replaceState(null, "", "#" + season + "/" + encodeURIComponent(key(p)));
     renderProfile(); renderScatter(); renderCareer(); renderFinish();
   }
   function fillSelect(sel, val) {
@@ -788,10 +773,8 @@
     D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season];
     if (!D) { document.getElementById("pcScatter").innerHTML = "<div class='empty'><b>Missing data for " + esc(season) + "</b></div>"; return; }
     build();
-    if (!EMBED) {
-      document.getElementById("pcBack").href = "index.html#" + encodeURIComponent(season) + "/players";
-      document.getElementById("pcClubs").href = "compare.html#" + encodeURIComponent(season);
-    }
+    document.getElementById("pcBack").href = "index.html#" + encodeURIComponent(season) + "/players";
+    document.getElementById("pcClubs").href = "compare.html#" + encodeURIComponent(season);
     if (!ALL.length) {
       // seasons without the deep-scraped layer (2022-23, 2023-24 so far) have no player stats at all
       var s2 = season.replace("-", "/");
@@ -801,8 +784,8 @@
       ["pcScatter", "pcProfile", "pcVs", "pcBest", "pcCareer", "pcRisers", "pcFinish"].forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = id === "pcRisers" ? "" : msg; });
       document.getElementById("pcGroup").innerHTML = ""; document.getElementById("pcPresets").innerHTML = "";
       cur = vsA = vsB = null;
-      if (!EMBED) history.replaceState(null, "", "#" + season);
-      if (!EMBED) document.getElementById("footNote").textContent = "Player comparison · season " + season + " · no player data · generated " + (IDX.generated || "");
+      history.replaceState(null, "", "#" + season);
+      document.getElementById("footNote").textContent = "Player comparison · season " + season + " · no player data · generated " + (IDX.generated || "");
       return;
     }
     document.getElementById("pcGroup").innerHTML = GROUPS.map(function (g) {
@@ -820,65 +803,19 @@
     // keep the chosen players across filter changes when they are still in the pool
     var h = location.hash.replace(/^#/, "").split("/"), hk = "";
     try { hk = decodeURIComponent(h.slice(1).join("/")); } catch (e) {}
-    if (EMBED) {
-      cur = findKey(want); vsA = cur; vsB = findKey(wantB);
-    } else {
-      cur = (fromHash && hk && find(hk)) || (cur && find(key(cur))) || POOL.slice().sort(function (a, b) { return (b.g + b.a) - (a.g + a.a); })[0] || null;
-      vsA = (vsA && find(key(vsA))) || cur;
-      vsB = (vsB && find(key(vsB))) || (cur ? similar(cur, 1).map(function (o) { return o.q; })[0] : null);
-    }
+    cur = (fromHash && hk && find(hk)) || (cur && find(key(cur))) || POOL.slice().sort(function (a, b) { return (b.g + b.a) - (a.g + a.a); })[0] || null;
+    vsA = (vsA && find(key(vsA))) || cur;
+    vsB = (vsB && find(key(vsB))) || (cur ? similar(cur, 1).map(function (o) { return o.q; })[0] : null);
     if (cur) document.getElementById("pcFind").value = cur.name + " · " + cur.team;
     if (vsA) document.getElementById("pcA").value = vsA.name + " · " + vsA.team;
     if (vsB) document.getElementById("pcB").value = vsB.name + " · " + vsB.team;
     renderScatter(); renderProfile(); renderVs(); renderBest(); renderCareer(); renderFinish();
-    showVs();
-    if (EMBED) return;
     document.getElementById("pcBack").href = "index.html#" + encodeURIComponent(season) + "/players";
     document.getElementById("pcClubs").href = "compare.html#" + encodeURIComponent(season);
-    setHash(cur);
+    if (cur) history.replaceState(null, "", "#" + season + "/" + encodeURIComponent(key(cur)));
     document.getElementById("footNote").textContent = "Player comparison · season " + season + " · " + POOL.length + " players · generated " + (IDX.generated || "");
   }
-  // head-to-head only shows when Player Lab has a second player picked
-  function showVs() {
-    var w = document.getElementById("pcVsWrap");
-    if (w) w.style.display = EMBED && !vsB ? "none" : "";
-  }
-  function startEmbedded() {
-    document.getElementById("pcMins").addEventListener("change", function (e) { minsSel = e.target.value; renderAll(); });
-    document.getElementById("pcX").addEventListener("change", function (e) { pcX = e.target.value; renderScatter(); });
-    document.getElementById("pcY").addEventListener("change", function (e) { pcY = e.target.value; renderScatter(); });
-    var shown = false;      // the shared #tooltip belongs to app.js too: only hide what this file showed
-    document.addEventListener("pointermove", function (e) {
-      var t = e.target && e.target.closest && e.target.closest("#view-playerlab [data-tip]");
-      if (t) { shown = true; tooltip.textContent = t.getAttribute("data-tip"); tooltip.style.opacity = "1"; tooltip.style.left = (e.clientX + 14) + "px"; tooltip.style.top = (e.clientY + 14) + "px"; }
-      else if (shown) { shown = false; tooltip.style.opacity = "0"; }
-    });
-    new MutationObserver(function () { if (D) renderAll(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
-    var lazyDone = false;
-    window.LL_PC = {
-      show: function (s, mainKey, cmpKey) {
-        want = mainKey || null; wantB = cmpKey || null;
-        if (s !== season || !D) {
-          season = s; cur = vsA = vsB = null;
-          loadSeason(season, function () { if (season === s) renderAll(); });
-        } else {
-          cur = findKey(want); vsA = cur; vsB = findKey(wantB);
-          if (cur) document.getElementById("pcFind").value = cur.name + " · " + cur.team;
-          renderProfile(); renderScatter(); renderVs(); showVs(); renderCareer(); renderFinish();
-        }
-        if (!lazyDone) {
-          lazyDone = true;
-          if ("IntersectionObserver" in window) {
-            var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadAllSeasons(); } }, { rootMargin: "600px 0px" });
-            ["pcCareerH", "pcFinishH"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
-          } else setTimeout(loadAllSeasons, 1500);
-        }
-      }
-    };
-    if (window.LL_PC_ready) window.LL_PC_ready();
-  }
   function start() {
-    if (EMBED) { startEmbedded(); return; }
     var h = location.hash.replace(/^#/, "").split("/");
     season = IDX.seasons[h[0]] ? h[0] : IDX.defaultSeason;
     var ss = document.getElementById("seasonSel");

@@ -331,7 +331,7 @@
         crests: { home: LOGO + logoFile(D.home.name) + ".png", away: LOGO + logoFile(D.away.name) + ".png" },
         source: "Data: WhoScored · xG: our own shot model"
       };
-      var slug = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
+      var slug = function (s) { return String(s).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
       var name = slug(D.home.name) + "-" + (D.home.score == null ? "" : D.home.score) + "-" + (D.away.score == null ? "" : D.away.score) + "-" + slug(D.away.name) + (D.date ? "-" + D.date : "") + ".png";
       window.LL_EXPORT.render(M).then(function (cv) { return window.LL_EXPORT.download(cv, name); })
         .catch(function (e) { alert("Could not render the image: " + (e && e.message ? e.message : e)); })

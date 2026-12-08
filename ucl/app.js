@@ -133,8 +133,7 @@
     });
   }
   // every player name links to their profile on the player comparison page
-  // a player's page is the Player Lab tab: #<season>/playerlab/<Team @@ Player> (the hashchange handler opens it)
-  function profUrl(p) { return "index.html#" + season + "/playerlab/" + encodeURIComponent(p.team + " @@ " + p.name); }
+  function profUrl(p) { return "player_compare.html#" + season + "/" + encodeURIComponent(p.team + " @@ " + p.name); }
   function pLink(p, inner) { return '<a class="plink" href="' + esc(profUrl(p)) + '" title="Open the player profile">' + (inner == null ? esc(p.name) : inner) + "</a>"; }
   // One empty-state shape everywhere: what is missing + what to do about it.
   function emptyHtml(title, action, heTitle, heAction) {
@@ -373,7 +372,7 @@
     var cmp = document.getElementById("compareLink");
     if (cmp) cmp.href = "compare.html#" + encodeURIComponent(season);
     var pcl = document.getElementById("playerCompareLink");
-    if (pcl) pcl.href = "index.html#" + encodeURIComponent(season) + "/playerlab";
+    if (pcl) pcl.href = "player_compare.html#" + encodeURIComponent(season);
     // groups seasons: D.standings is every group table flattened; sort by group then rank so the
     // grid reads A1..A4, B1..; league seasons keep the league-phase order.
     var rows = (D.standings || []).slice();
@@ -2326,8 +2325,7 @@
       return "<tr><td>" + (isFirst(m) ? (m.group ? m.group + " · " : "") + "MD" + m.matchday : (STAGE_SHORT[m.stage] || "") + (m.leg ? " L" + m.leg : "")) + "</td><td>" + fmtDate(m.date) + "</td>" +
         "<td class='team'>" + esc(m.home) + "</td><td class='sc'>" + m.hs + "–" + m.as + "</td><td class='team'>" + esc(m.away) + "</td>" +
         "<td>" + (m.xg_home != null ? m.xg_home.toFixed(2) : "–") + "</td><td>" + (m.xg_away != null ? m.xg_away.toFixed(2) : "–") + "</td>" +
-        "<td>" + (m.has_events ? '<a href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) +
-          '" title="Match Centre: maps, lineups and a downloadable image">Match &rarr;</a>' : "–") + "</td></tr>";
+        "<td>" + (m.png ? '<a href="' + esc(m.png) + '" target="_blank">PNG</a>' : "–") + "</td></tr>";
     }).join("");
     host.innerHTML = "<table><thead><tr><th>Round</th><th>Date</th><th>Home</th><th>Score</th><th>Away</th><th>xG H</th><th>xG A</th><th>Info</th></tr></thead><tbody>" + body + "</tbody></table>";
   }
@@ -2593,7 +2591,8 @@
     var pc = cmpName ? plFind(cmpTeam, cmpName) : null;
     document.getElementById("plSelectedHead").innerHTML =
       '<span class="pl-sel pl-sel-a">' + photoImg(main) + esc(main.name) + "</span>" +
-      (pc ? '<span class="pl-vs">vs</span><span class="pl-sel pl-sel-b">' + photoImg(pc) + esc(pc.name) + "</span>" : "");
+      (pc ? '<span class="pl-vs">vs</span><span class="pl-sel pl-sel-b">' + photoImg(pc) + esc(pc.name) + "</span>" : "") +
+      pLink(main, '<span data-he="פרופיל מלא ←">Full profile →</span>').replace('class="plink"', 'class="plink pl-prof"');
     function rtg(q) { return q.rating ? q.rating.toFixed(2) : "&ndash;"; }
     // Percentile pool matches the radar's: 450+ minutes so a two-game cameo doesn't skew the
     // scale, falling back to everyone if the season's too young for that floor to leave anyone.
@@ -2635,8 +2634,23 @@
     var activeTab = document.querySelector("nav.tabs button.active");
     if (activeTab && activeTab.dataset.view === "playerlab") writeUrlState("playerlab");
 
-    // profile, similar players, head-to-head, season by season, finishing, league views: player_compare.js
-    pcShow();
+    var players = [main]; if (pc) players.push(pc);
+    plRadar(document.getElementById("plRadar"), players, pool);
+
+    var barsCard = document.getElementById("plBarsCard");
+    if (pc) {
+      document.getElementById("plCompareTitle").innerHTML = esc(main.name) + " vs " + esc(pc.name);
+      var mets = [["g", "Goals"], ["a", "Assists"], ["shots", "Shots"], ["keyPasses", "Key passes"],
+                  ["dribbles", "Take-ons"], ["tackles", "Tackles"], ["interceptions", "Interceptions"], ["passes", "Passes"]];
+      document.getElementById("plCompareBody").innerHTML = mets.map(function (mt) {
+        var av = main[mt[0]] || 0, bv = pc[mt[0]] || 0, t = (av + bv) || 1, ap = Math.round(100 * av / t);
+        return '<div class="stat-cmp"><div class="sc-val' + (av >= bv ? " win" : "") + '">' + av + "</div>" +
+          '<div><div class="sc-label">' + mt[1] + '</div><div class="sc-bar">' +
+          '<div class="sc-fill h" style="width:' + ap + '%"></div><div class="sc-fill a" style="width:' + (100 - ap) + '%"></div></div></div>' +
+          '<div class="sc-val' + (bv > av ? " win" : "") + '">' + bv + "</div></div>";
+      }).join("");
+      barsCard.style.display = "";
+    } else barsCard.style.display = "none";
 
     document.getElementById("plHeatNameA").innerHTML = photoImg(main) + "<span>" + esc(main.name) + "</span>";
     document.getElementById("plHeatNameB").innerHTML = pc ? photoImg(pc) + "<span>" + esc(pc.name) + "</span>" : "";
@@ -2648,49 +2662,6 @@
     });
   }
   var _plRenderSeq = 0;
-
-  /* The player comparison page lives in this tab now: player_compare.js is loaded the first time the tab
-     renders and driven with the tab's own picks (window.LL_PC.show). A click inside it on another player
-     (similar players, the player map, best by position, passing partners) comes back through openPlayer. */
-  var _pcLoading = false, _pcArgs = null;
-  function pcShow() {
-    _pcArgs = [season, PL.main, PL.cmp];
-    if (window.LL_PC) { window.LL_PC.show.apply(null, _pcArgs); return; }
-    if (_pcLoading) return;
-    _pcLoading = true;
-    window.LL_PC_onSelect = openPlayer;
-    window.LL_PC_ready = function () { window.LL_PC.show.apply(null, _pcArgs); };
-    var me = document.querySelector('script[src*="app.js"]'), v = me && /[?&]v=([^&]+)/.exec(me.src);
-    var sc = document.createElement("script");
-    sc.src = "player_compare.js" + (v ? "?v=" + v[1] : "");
-    document.head.appendChild(sc);
-  }
-  var _selectTab = null;
-  function openPlayer(k, cmp) {
-    if (!k) return;
-    PL.teams = {};                       // a club filter must not hide the player asked for
-    PL.main = k;
-    if (cmp !== undefined) PL.cmp = cmp || null;
-    if (PL.cmp === k) PL.cmp = null;
-    if (_selectTab) _selectTab("playerlab", false);
-    plBuild(); plRender(); heavyDirty.playerlab = false;
-    var panel = document.getElementById("view-playerlab");
-    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  // links to a player (#<season>/playerlab/<Team @@ Player>) from anywhere on this page
-  window.addEventListener("hashchange", function () {
-    var u = readUrlState();
-    if (u.view !== "playerlab") {
-      if (u.view && document.getElementById("view-" + u.view) && _selectTab) _selectTab(u.view, true);
-      return;
-    }
-    var go = function () { if (u.player) openPlayer(u.player); else if (_selectTab) _selectTab("playerlab", true); };
-    if (u.season && u.season !== season && IDX.seasons[u.season]) {
-      season = u.season;
-      var sel = document.getElementById("seasonSel"); if (sel) sel.value = season;
-      loadSeason(season, function () { renderAll(); go(); });
-    } else go();
-  });
   function plTeamList() {
     var seen = {}, out = [];
     PLAYERS.forEach(function (p) { if (p.team && !seen[p.team]) { seen[p.team] = 1; out.push(p.team); } });
@@ -2852,7 +2823,6 @@
       });
     });
     wireScrollFade(document.querySelector("nav.tabs"));
-    _selectTab = selectTab;
     var startView = (urlState.view && document.getElementById("view-" + urlState.view)) ? urlState.view : "standings";
     selectTab(startView, false);
     // season switcher
