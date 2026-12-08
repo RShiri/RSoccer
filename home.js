@@ -5,8 +5,22 @@
 (function () {
   var HUB = window.RS_HUB || { leagues: [] };
   var L = HUB.leagues;
-  var LIVE = L;   // every competition on the site is a live league (the World Cup is a separate site)
-  var state = { latest: "all", lead: "goals" };
+  var LIVE = L;   // the competitions on show: all of them, or the one the visitor focuses on
+  var state = { latest: "all", lead: "goals", focus: "all" };
+  /* Focus: the whole page (numbers, results, fixtures, leaders, tables) for one competition only.
+     Kept in the address (#league=laliga) and remembered for the next visit. */
+  function readFocus() {
+    var h = (location.hash || "").replace(/^#(league=)?/, ""), saved = null;
+    try { saved = localStorage.getItem("rsFocus"); } catch (e) { /* private mode */ }
+    var k = h || saved || "all";
+    return k === "all" || L.some(function (l) { return l.key === k; }) ? k : "all";
+  }
+  function setFocus(k, push) {
+    state.focus = k; state.latest = "all";
+    LIVE = k === "all" ? L : L.filter(function (l) { return l.key === k; });
+    try { localStorage.setItem("rsFocus", k); } catch (e) { /* private mode */ }
+    if (push) history.replaceState(null, "", k === "all" ? location.pathname : "#league=" + k);
+  }
 
   function he() { return document.documentElement.getAttribute("data-site-lang") === "he"; }
   function T(en, hb) { return he() ? hb : en; }
@@ -75,7 +89,20 @@
     var tag = u ? "a" : "div";
     return "<" + tag + ' class="mcard" style="--acc:' + esc(l.accent) + '"' + (u ? ' href="' + esc(u) + '"' : "") + ">" + head + rows + "</" + tag + ">";
   }
+  function focusBar() {
+    var box = document.getElementById("focus");
+    box.innerHTML = '<span class="fl">' + esc(T("Show", "הצג")) + "</span>" +
+      [["all", T("All leagues", "כל הליגות"), "#d7ff3a"]].concat(L.map(function (l) { return [l.key, nm(l), l.accent]; })).map(function (o) {
+        return '<button role="tab" aria-selected="' + (o[0] === state.focus) + '" data-v="' + esc(o[0]) + '" style="--acc:' + esc(o[2]) + '">' +
+          (o[0] === "all" ? "" : '<span class="dot"></span>') + "<span>" + esc(o[1]) + "</span></button>";
+      }).join("");
+    box.onclick = function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      setFocus(b.getAttribute("data-v"), true); render();
+    };
+  }
   function strips() {
+    document.getElementById("latestSeg").style.display = LIVE.length < 2 ? "none" : "";
     var seg = [["all", T("All", "הכל")]].concat(LIVE.map(function (l) { return [l.key, nm(l)]; }));
     segment("latestSeg", seg, state.latest, function (v) { state.latest = v; strips(); });
     var lat = [], nxt = [];
@@ -113,8 +140,10 @@
     LIVE.forEach(function (l) { (l.leaders[state.lead] || []).forEach(function (p) { rows.push([l, p]); }); });
     rows.sort(function (a, b) { return S.f(b[1]) - S.f(a[1]) || a[1].min - b[1].min; });
     rows = rows.slice(0, 15);
-    document.getElementById("leadNote").textContent = T("Current season of each league, all competitions' players in one list. Per 90 = per 90 minutes played.",
-      "העונה הנוכחית בכל ליגה, כל השחקנים ברשימה אחת. ל־90 = לכל 90 דקות משחק.");
+    document.getElementById("leadNote").textContent = LIVE.length > 1 ?
+      T("Current season of each league, all competitions' players in one list. Per 90 = per 90 minutes played.",
+        "העונה הנוכחית בכל ליגה, כל השחקנים ברשימה אחת. ל־90 = לכל 90 דקות משחק.") :
+      T("Current season. Per 90 = per 90 minutes played.", "העונה הנוכחית. ל־90 = לכל 90 דקות משחק.");
     var h = "<thead><tr><th class='l'>#</th><th class='l'>" + T("Player", "שחקן") + "</th><th class='l hide-s'>" + T("Club", "קבוצה") +
       "</th><th class='l'>" + T("League", "ליגה") + "</th><th class='hide-s'>" + T("Apps", "הופעות") + "</th><th class='hide-s'>" +
       T("Mins", "דקות") + "</th><th>" + T("Per 90", "ל־90") + "</th><th>" + esc(T(S.en, S.he)) + "</th></tr></thead><tbody>";
@@ -220,16 +249,20 @@
   }
   function render() {
     document.documentElement.lang = he() ? "he" : "en";
-    kpis(); strips(); leaders();
-    document.getElementById("comps").innerHTML = L.map(liveComp).join("");
+    focusBar(); kpis(); strips(); leaders();
+    document.getElementById("comps").innerHTML = LIVE.map(liveComp).join("");
 
-    var T2 = [["hLatest", "Latest results", "תוצאות אחרונות"], ["hNext", "Upcoming fixtures", "המשחקים הבאים"], ["hLeaders", "Leaders across the leagues", "המובילים בכל הליגות"]];
+    var one = LIVE.length === 1 ? LIVE[0] : null;
+    var T2 = [["hLatest", "Latest results", "תוצאות אחרונות"], ["hNext", "Upcoming fixtures", "המשחקים הבאים"],
+              ["hLeaders", one ? "Leaders · " + one.name : "Leaders across the leagues", one ? "המובילים · " + one.he : "המובילים בכל הליגות"]];
     T2.forEach(function (x) { document.getElementById(x[0]).textContent = T(x[1], x[2]); });
     document.getElementById("lede").textContent = T("Football stats, match by match: tables, results and fixtures, expected goals, shot and pass maps, and a profile for every player.",
       "סטטיסטיקת כדורגל, משחק אחרי משחק: טבלאות, תוצאות ומשחקים קרובים, שערים צפויים (xG), מפות בעיטות ומסירות ופרופיל לכל שחקן.");
     document.getElementById("foot").textContent = T("Event data from WhoScored and FotMob. xG and xA from our own calibrated models. Updated ",
       "נתוני האירועים מ־WhoScored ומ־FotMob. ה־xG וה־xA מהמודלים המכוילים שלנו. עודכן ") + (HUB.generated || "") + ".";
   }
+  setFocus(readFocus(), false);
   render();
+  window.addEventListener("hashchange", function () { setFocus(readFocus(), false); render(); });
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
 })();
