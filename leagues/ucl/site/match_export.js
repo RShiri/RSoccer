@@ -375,7 +375,7 @@
 
       /* footer */
       ctx.fillStyle = C.line; ctx.fillRect(PAD, H - 34, W - PAD * 2, 1);
-      tracked(ctx, "rshiri.github.io/XUCL", PAD, H - 12, { size: 13, color: C.lime, tracking: 1.8 });
+      tracked(ctx, "rshiri.github.io/RSoccer", PAD, H - 12, { size: 13, color: C.lime, tracking: 1.8 });
       tracked(ctx, (M.source || "Data: WhoScored · xG: our own shot model") + (M.season ? "   ·   Champions League " + M.season.replace("-", "/") : ""), W - PAD, H - 12, { size: 12, color: C.muted2, align: "right", tracking: 1.2 });
       return cv;
     });

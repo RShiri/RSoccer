@@ -137,14 +137,19 @@ def static(lg, all_leagues):
     key = lg["key"]
     js = read(os.path.join(SITE, "rsoccer.js")).replace("/*LEAGUES*/[]", json.dumps(nav_list(all_leagues), ensure_ascii=False), 1)
     changed = write_if_changed(os.path.join(ROOT, key, "rsoccer.js"), js)
-    v = hashlib.sha1(js.encode("utf-8")).hexdigest()[:10]
+    # the in-browser match image (no stored PNGs anywhere): the shared renderer, as it is
+    exp = read(os.path.join(SITE, "match_export.js"))
+    changed += write_if_changed(os.path.join(ROOT, key, "match_export.js"), exp)
+    v = hashlib.sha1((js + exp).encode("utf-8")).hexdigest()[:10]
     for f in os.listdir(os.path.join(ROOT, key)):
         if not f.endswith(".html"):
             continue
         t = read(os.path.join(ROOT, key, f))
         t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-league="[^"]*"', "", m.group(1)) +
                    f' data-league="{key}">', t, count=1)
-        t = re.sub(r'<script src="rsoccer\.js[^"]*"></script>\n', "", t)
+        t = re.sub(r'<script src="(rsoccer|match_export)\.js[^"]*"></script>\n', "", t)
+        if f == "match.html":
+            t = t.replace("</body>", f'<script src="match_export.js?v={v}"></script>\n</body>', 1)
         t = t.replace("</body>", f'<script src="rsoccer.js?v={v}"></script>\n</body>', 1)
         changed += write_if_changed(os.path.join(ROOT, key, f), t)
     return changed

@@ -8,8 +8,9 @@ What it copies, from the source dashboard folder (the per-league repo's build ou
   data/*.js, team_pages/, player_pages/, player_lab/, database/   as they are
   matches_detail/*.js                                            packed (tools/pack.py, ~3x smaller)
   ../team_logos/<key>/                                           -> RSoccer/team_logos/<key>/
-Links to matplotlib PNGs ("../<key>_png/<id>.png") are pointed at the old site, which keeps hosting them,
-so RSoccer itself ships no PNGs. Files are written only when their bytes change, and files that are gone
+Links to the pipeline's matplotlib PNGs ("../<key>_png/<id>.png") are dropped ("png": null): RSoccer
+stores no images and links to no other site. Every Match Centre draws its own image in the browser
+(match_export.js, "Download image") instead. Files are written only when their bytes change, and files that are gone
 from the source are removed here, so the copy is always exact.
 Run tools/make_pages.py afterwards (it reads data/index.js for the cache version).
 """
@@ -20,6 +21,8 @@ import re
 import shutil
 import sys
 
+# a stored-PNG link, wherever it points (../laliga_png/, the old site, ...): the site keeps none
+PNG_LINK = re.compile(r'"(png|png_dark)":\s*"[^"]*\.png"')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -74,14 +77,11 @@ def main():
     lg = load_league(args.league)
     src = os.path.abspath(args.src or os.path.join(ROOT, lg["source"]))
     out = os.path.join(ROOT, lg["key"])
-    png_old = "../" + lg["png_dir"] + "/"
-    png_new = lg.get("png_base")
 
     def fix_png_text(sp, dp):
         with open(sp, encoding="utf-8") as fh:
             t = fh.read()
-        if png_new:
-            t = t.replace('"' + png_old, '"' + png_new)
+        t = PNG_LINK.sub(r'"":null', t)
         return pack.write_if_changed(dp, t)
 
     for d in PLAIN_DIRS:
@@ -93,8 +93,10 @@ def main():
         print(f"  {d}: {c} written, {r} removed")
 
     def fix_detail(obj):
-        if png_new and isinstance(obj, dict) and isinstance(obj.get("png"), str):
-            obj["png"] = obj["png"].replace(png_old, png_new)
+        if isinstance(obj, dict):
+            for k in ("png", "png_dark"):
+                if isinstance(obj.get(k), str):
+                    obj[k] = None
 
     def pk(sp, dp):
         if lg.get("pack", True):

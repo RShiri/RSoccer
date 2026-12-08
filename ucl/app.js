@@ -2325,7 +2325,8 @@
       return "<tr><td>" + (isFirst(m) ? (m.group ? m.group + " · " : "") + "MD" + m.matchday : (STAGE_SHORT[m.stage] || "") + (m.leg ? " L" + m.leg : "")) + "</td><td>" + fmtDate(m.date) + "</td>" +
         "<td class='team'>" + esc(m.home) + "</td><td class='sc'>" + m.hs + "–" + m.as + "</td><td class='team'>" + esc(m.away) + "</td>" +
         "<td>" + (m.xg_home != null ? m.xg_home.toFixed(2) : "–") + "</td><td>" + (m.xg_away != null ? m.xg_away.toFixed(2) : "–") + "</td>" +
-        "<td>" + (m.png ? '<a href="' + esc(m.png) + '" target="_blank">PNG</a>' : "–") + "</td></tr>";
+        "<td>" + (m.has_events ? '<a href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) +
+          '" title="Match Centre: maps, lineups and a downloadable image">Match &rarr;</a>' : "–") + "</td></tr>";
     }).join("");
     host.innerHTML = "<table><thead><tr><th>Round</th><th>Date</th><th>Home</th><th>Score</th><th>Away</th><th>xG H</th><th>xG A</th><th>Info</th></tr></thead><tbody>" + body + "</tbody></table>";
   }

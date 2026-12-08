@@ -11,7 +11,8 @@
    M = { home:{name,color,score}, away:{name,color,score}, matchday, date, venue, season,
          goals:[...], stats:[{label,h,a,hBetter,aBetter,hpct,isXg,pct}],
          shots:[{team,x,y,xg,goal,onTarget}], passes:[{team,x,y,ex,ey,ok,player,recv}],
-         lineups:{home:{starters:[...],subs:[...]}, away:{...}}, crests:{home,away}, source } */
+         lineups:{home:{starters:[...],subs:[...]}, away:{...}}, crests:{home,away}, source,
+         tab (optional: replaces "Premier League · Matchday N"), footer (optional: replaces the season tag) } */
 (function () {
   "use strict";
 
@@ -175,7 +176,7 @@
 
       /* ---------- header ---------- */
       var mid = W / 2;
-      var tab = "Premier League" + (M.matchday ? " · Matchday " + M.matchday : "");
+      var tab = M.tab || ("Premier League" + (M.matchday ? " · Matchday " + M.matchday : ""));
       ctx.font = font(700, 15, false, DISP);
       var tabW = 44; for (var ti = 0; ti < tab.length; ti++) tabW += ctx.measureText(tab[ti].toUpperCase()).width + 1.8;
       ctx.fillStyle = C.lime; ctx.beginPath(); ctx.moveTo(mid - tabW / 2, 0); ctx.lineTo(mid + tabW / 2, 0); ctx.lineTo(mid + tabW / 2 - 10, 28); ctx.lineTo(mid - tabW / 2 + 10, 28); ctx.closePath(); ctx.fill();
@@ -376,7 +377,7 @@
       /* footer */
       ctx.fillStyle = C.line; ctx.fillRect(PAD, H - 34, W - PAD * 2, 1);
       tracked(ctx, "rshiri.github.io/RSoccer", PAD, H - 12, { size: 13, color: C.lime, tracking: 1.8 });
-      tracked(ctx, (M.source || "Data: WhoScored · xG: our own shot model") + (M.season ? "   ·   Premier League " + M.season.replace("-", "/") : ""), W - PAD, H - 12, { size: 12, color: C.muted2, align: "right", tracking: 1.2 });
+      tracked(ctx, (M.source || "Data: WhoScored · xG: our own shot model") + (M.footer != null ? M.footer : M.season ? "   ·   Premier League " + M.season.replace("-", "/") : ""), W - PAD, H - 12, { size: 12, color: C.muted2, align: "right", tracking: 1.2 });
       return cv;
     });
   }

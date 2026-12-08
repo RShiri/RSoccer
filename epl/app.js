@@ -2353,7 +2353,8 @@
         "<td>" + xgPair(m.xg_home, m.xg_away) + "</td>" +
         "<td>" + xgPair(m.xg_home_fotmob, m.xg_away_fotmob) + "</td>" +
         "<td>" + xgPair(m.xg_home_understat, m.xg_away_understat) + "</td>" +
-        "<td>" + (m.png ? '<a href="' + esc(m.png) + '" target="_blank">PNG</a>' : "–") + "</td></tr>";
+        "<td>" + (m.has_events ? '<a href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) +
+          '" title="Match Centre: maps, lineups and a downloadable image">Match &rarr;</a>' : "–") + "</td></tr>";
     }).join("");
     host.innerHTML = "<table><thead><tr><th>MD</th><th>Date</th><th>Home</th><th>Score</th><th>Away</th>" +
       "<th title='Our own shot model (v3), H–A'>xG (ours)</th>" +

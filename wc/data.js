@@ -634,8 +634,8 @@ window.WC_DATA = {
    "model_xg_away": 0.08,
    "fot_xg_home": 1.37,
    "fot_xg_away": 0.07,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_11_Mexico_vs_South_Africa.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_11_Mexico_vs_South_Africa_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.48,
@@ -713,8 +713,8 @@ window.WC_DATA = {
    "model_xg_away": 1.16,
    "fot_xg_home": 1.66,
    "fot_xg_away": 1.0,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_12_Canada_vs_Bosnia_and_Herzegovina.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_12_Canada_vs_Bosnia_and_Herzegovina_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.52,
@@ -792,8 +792,8 @@ window.WC_DATA = {
    "model_xg_away": 0.71,
    "fot_xg_home": 2.62,
    "fot_xg_away": 1.08,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_12_South_Korea_vs_Czechia.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_12_South_Korea_vs_Czechia_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.5,
@@ -871,8 +871,8 @@ window.WC_DATA = {
    "model_xg_away": 1.17,
    "fot_xg_home": 1.41,
    "fot_xg_away": 1.29,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_13_Brazil_vs_Morocco.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_13_Brazil_vs_Morocco_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.23,
@@ -950,8 +950,8 @@ window.WC_DATA = {
    "model_xg_away": 3.56,
    "fot_xg_home": 0.65,
    "fot_xg_away": 4.25,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_13_Qatar_vs_Switzerland.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_13_Qatar_vs_Switzerland_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.62,
@@ -1029,8 +1029,8 @@ window.WC_DATA = {
    "model_xg_away": 0.76,
    "fot_xg_home": 2.45,
    "fot_xg_away": 0.76,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_13_USA_vs_Paraguay.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_13_USA_vs_Paraguay_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.35,
@@ -1108,8 +1108,8 @@ window.WC_DATA = {
    "model_xg_away": 1.99,
    "fot_xg_home": 0.81,
    "fot_xg_away": 2.24,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Australia_vs_Turkiye.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Australia_vs_Turkiye_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.85,
@@ -1187,8 +1187,8 @@ window.WC_DATA = {
    "model_xg_away": 0.37,
    "fot_xg_home": 4.45,
    "fot_xg_away": 0.27,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Germany_vs_Curacao.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Germany_vs_Curacao_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      4.46,
@@ -1266,8 +1266,8 @@ window.WC_DATA = {
    "model_xg_away": 1.32,
    "fot_xg_home": 1.17,
    "fot_xg_away": 1.45,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Haiti_vs_Scotland.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Haiti_vs_Scotland_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.18,
@@ -1345,8 +1345,8 @@ window.WC_DATA = {
    "model_xg_away": 0.45,
    "fot_xg_home": 0.83,
    "fot_xg_away": 0.45,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Netherlands_vs_Japan.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Netherlands_vs_Japan_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.7,
@@ -1424,8 +1424,8 @@ window.WC_DATA = {
    "model_xg_away": 0.24,
    "fot_xg_home": 1.96,
    "fot_xg_away": 0.2,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Sweden_vs_Tunisia.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_14_Sweden_vs_Tunisia_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.02,
@@ -1503,8 +1503,8 @@ window.WC_DATA = {
    "model_xg_away": 1.28,
    "fot_xg_home": 1.46,
    "fot_xg_away": 1.41,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_15_Belgium_vs_Egypt.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_15_Belgium_vs_Egypt_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.46,
@@ -1582,8 +1582,8 @@ window.WC_DATA = {
    "model_xg_away": 0.95,
    "fot_xg_home": 2.06,
    "fot_xg_away": 1.09,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_15_Ivory_Coast_vs_Ecuador.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_15_Ivory_Coast_vs_Ecuador_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.89,
@@ -1661,8 +1661,8 @@ window.WC_DATA = {
    "model_xg_away": 0.45,
    "fot_xg_home": 2.37,
    "fot_xg_away": 0.42,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_15_Spain_vs_Cape_Verde.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_15_Spain_vs_Cape_Verde_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.25,
@@ -1740,8 +1740,8 @@ window.WC_DATA = {
    "model_xg_away": 1.02,
    "fot_xg_home": 1.89,
    "fot_xg_away": 1.09,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_16_France_vs_Senegal.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_16_France_vs_Senegal_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.92,
@@ -1819,8 +1819,8 @@ window.WC_DATA = {
    "model_xg_away": 1.43,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_16_Iran_vs_New_Zealand.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_16_Iran_vs_New_Zealand_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.64,
@@ -1898,8 +1898,8 @@ window.WC_DATA = {
    "model_xg_away": 3.26,
    "fot_xg_home": 1.75,
    "fot_xg_away": 3.35,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_16_Iraq_vs_Norway.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_16_Iraq_vs_Norway_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.28,
@@ -1977,8 +1977,8 @@ window.WC_DATA = {
    "model_xg_away": 1.66,
    "fot_xg_home": 0.92,
    "fot_xg_away": 2.07,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_16_Saudi_Arabia_vs_Uruguay.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_16_Saudi_Arabia_vs_Uruguay_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.93,
@@ -2056,8 +2056,8 @@ window.WC_DATA = {
    "model_xg_away": 0.35,
    "fot_xg_home": 1.09,
    "fot_xg_away": 0.22,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_17_Argentina_vs_Algeria.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_17_Argentina_vs_Algeria_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.01,
@@ -2135,8 +2135,8 @@ window.WC_DATA = {
    "model_xg_away": 0.64,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_17_Austria_vs_Jordan.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_17_Austria_vs_Jordan_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.05,
@@ -2214,8 +2214,8 @@ window.WC_DATA = {
    "model_xg_away": 0.96,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_17_England_vs_Croatia.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_17_England_vs_Croatia_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      4.12,
@@ -2293,8 +2293,8 @@ window.WC_DATA = {
    "model_xg_away": 0.78,
    "fot_xg_home": 0.65,
    "fot_xg_away": 0.87,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_17_Portugal_vs_DR_Congo.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_17_Portugal_vs_DR_Congo_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.56,
@@ -2473,8 +2473,8 @@ window.WC_DATA = {
    "model_xg_away": 1.45,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_18_Czechia_vs_South_Africa.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_18_Czechia_vs_South_Africa_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.35,
@@ -2552,8 +2552,8 @@ window.WC_DATA = {
    "model_xg_away": 1.15,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_18_Ghana_vs_Panama.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_18_Ghana_vs_Panama_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.2,
@@ -2631,8 +2631,8 @@ window.WC_DATA = {
    "model_xg_away": 2.06,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_18_Uzbekistan_vs_Colombia.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_18_Uzbekistan_vs_Colombia_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.11,
@@ -2710,8 +2710,8 @@ window.WC_DATA = {
    "model_xg_away": 0.08,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_19_Canada_vs_Qatar.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_19_Canada_vs_Qatar_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      4.15,
@@ -2789,8 +2789,8 @@ window.WC_DATA = {
    "model_xg_away": 0.97,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_19_Mexico_vs_South_Korea.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_19_Mexico_vs_South_Korea_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.8,
@@ -2868,8 +2868,8 @@ window.WC_DATA = {
    "model_xg_away": 0.29,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_19_Switzerland_vs_Bosnia_and_Herzegovina.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_19_Switzerland_vs_Bosnia_and_Herzegovina_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.18,
@@ -2947,8 +2947,8 @@ window.WC_DATA = {
    "model_xg_away": 0.34,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_19_USA_vs_Australia.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_19_USA_vs_Australia_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.16,
@@ -3026,8 +3026,8 @@ window.WC_DATA = {
    "model_xg_away": 0.27,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Brazil_vs_Haiti.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Brazil_vs_Haiti_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.88,
@@ -3105,8 +3105,8 @@ window.WC_DATA = {
    "model_xg_away": 1.41,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Germany_vs_Ivory_Coast.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Germany_vs_Ivory_Coast_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.46,
@@ -3184,8 +3184,8 @@ window.WC_DATA = {
    "model_xg_away": 1.2,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Netherlands_vs_Sweden.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Netherlands_vs_Sweden_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.42,
@@ -3263,8 +3263,8 @@ window.WC_DATA = {
    "model_xg_away": 1.07,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Scotland_vs_Morocco.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Scotland_vs_Morocco_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.51,
@@ -3342,8 +3342,8 @@ window.WC_DATA = {
    "model_xg_away": 0.33,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Turkiye_vs_Paraguay.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_20_Turkiye_vs_Paraguay_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.84,
@@ -3421,8 +3421,8 @@ window.WC_DATA = {
    "model_xg_away": 0.47,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_21_Belgium_vs_Iran.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_21_Belgium_vs_Iran_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.84,
@@ -3500,8 +3500,8 @@ window.WC_DATA = {
    "model_xg_away": 0.56,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_21_Ecuador_vs_Curacao.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_21_Ecuador_vs_Curacao_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      3.39,
@@ -3579,8 +3579,8 @@ window.WC_DATA = {
    "model_xg_away": 0.08,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_21_Spain_vs_Saudi_Arabia.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_21_Spain_vs_Saudi_Arabia_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.62,
@@ -3658,8 +3658,8 @@ window.WC_DATA = {
    "model_xg_away": 2.03,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_21_Tunisia_vs_Japan.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_21_Tunisia_vs_Japan_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.05,
@@ -3737,8 +3737,8 @@ window.WC_DATA = {
    "model_xg_away": 0.59,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_22_Argentina_vs_Austria.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_22_Argentina_vs_Austria_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.58,
@@ -3816,8 +3816,8 @@ window.WC_DATA = {
    "model_xg_away": 0.62,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_22_France_vs_Iraq.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_22_France_vs_Iraq_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.57,
@@ -3895,8 +3895,8 @@ window.WC_DATA = {
    "model_xg_away": 2.63,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_22_New_Zealand_vs_Egypt.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_22_New_Zealand_vs_Egypt_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.53,
@@ -3974,8 +3974,8 @@ window.WC_DATA = {
    "model_xg_away": 0.64,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_22_Uruguay_vs_Cape_Verde.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_22_Uruguay_vs_Cape_Verde_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.09,
@@ -4053,8 +4053,8 @@ window.WC_DATA = {
    "model_xg_away": 0.38,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_23_England_vs_Ghana.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_23_England_vs_Ghana_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.54,
@@ -4132,8 +4132,8 @@ window.WC_DATA = {
    "model_xg_away": 1.9,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_23_Jordan_vs_Algeria.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_23_Jordan_vs_Algeria_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.67,
@@ -4211,8 +4211,8 @@ window.WC_DATA = {
    "model_xg_away": 2.38,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_23_Norway_vs_Senegal.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_23_Norway_vs_Senegal_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.59,
@@ -4290,8 +4290,8 @@ window.WC_DATA = {
    "model_xg_away": 0.37,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_23_Portugal_vs_Uzbekistan.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_23_Portugal_vs_Uzbekistan_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      3.33,
@@ -4369,8 +4369,8 @@ window.WC_DATA = {
    "model_xg_away": 1.13,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_24_Bosnia_and_Herzegovina_vs_Qatar.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_24_Bosnia_and_Herzegovina_vs_Qatar_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.03,
@@ -4448,8 +4448,8 @@ window.WC_DATA = {
    "model_xg_away": 0.34,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_24_Colombia_vs_DR_Congo.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_24_Colombia_vs_DR_Congo_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.41,
@@ -4527,8 +4527,8 @@ window.WC_DATA = {
    "model_xg_away": 1.4,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_24_Panama_vs_Croatia.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_24_Panama_vs_Croatia_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.6,
@@ -4606,8 +4606,8 @@ window.WC_DATA = {
    "model_xg_away": 1.37,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_24_Switzerland_vs_Canada.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_24_Switzerland_vs_Canada_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.33,
@@ -4685,8 +4685,8 @@ window.WC_DATA = {
    "model_xg_away": 1.49,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Curacao_vs_Ivory_Coast.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Curacao_vs_Ivory_Coast_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.55,
@@ -4764,8 +4764,8 @@ window.WC_DATA = {
    "model_xg_away": 2.37,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Czechia_vs_Mexico.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Czechia_vs_Mexico_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.57,
@@ -4843,8 +4843,8 @@ window.WC_DATA = {
    "model_xg_away": 1.31,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Ecuador_vs_Germany.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Ecuador_vs_Germany_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.73,
@@ -4922,8 +4922,8 @@ window.WC_DATA = {
    "model_xg_away": 0.9,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Morocco_vs_Haiti.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Morocco_vs_Haiti_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      3.6,
@@ -5001,8 +5001,8 @@ window.WC_DATA = {
    "model_xg_away": 3.77,
    "fot_xg_home": 1.04,
    "fot_xg_away": 4.33,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Scotland_vs_Brazil.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_Scotland_vs_Brazil_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.12,
@@ -5181,8 +5181,8 @@ window.WC_DATA = {
    "model_xg_away": 0.78,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_South_Africa_vs_South_Korea.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_25_South_Africa_vs_South_Korea_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.03,
@@ -5260,8 +5260,8 @@ window.WC_DATA = {
    "model_xg_away": 0.82,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Japan_vs_Sweden.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Japan_vs_Sweden_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.09,
@@ -5339,8 +5339,8 @@ window.WC_DATA = {
    "model_xg_away": 1.31,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Norway_vs_France.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Norway_vs_France_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.14,
@@ -5418,8 +5418,8 @@ window.WC_DATA = {
    "model_xg_away": 0.55,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Paraguay_vs_Australia.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Paraguay_vs_Australia_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.34,
@@ -5497,8 +5497,8 @@ window.WC_DATA = {
    "model_xg_away": 0.25,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Senegal_vs_Iraq.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Senegal_vs_Iraq_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      3.73,
@@ -5576,8 +5576,8 @@ window.WC_DATA = {
    "model_xg_away": 1.63,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Tunisia_vs_Netherlands.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Tunisia_vs_Netherlands_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.14,
@@ -5655,8 +5655,8 @@ window.WC_DATA = {
    "model_xg_away": 2.18,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Turkiye_vs_USA.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_26_Turkiye_vs_USA_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.37,
@@ -5734,8 +5734,8 @@ window.WC_DATA = {
    "model_xg_away": 0.49,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Cape_Verde_vs_Saudi_Arabia.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Cape_Verde_vs_Saudi_Arabia_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.22,
@@ -5813,8 +5813,8 @@ window.WC_DATA = {
    "model_xg_away": 0.6,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Croatia_vs_Ghana.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Croatia_vs_Ghana_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.38,
@@ -5892,8 +5892,8 @@ window.WC_DATA = {
    "model_xg_away": 2.46,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Egypt_vs_Iran.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Egypt_vs_Iran_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.82,
@@ -5971,8 +5971,8 @@ window.WC_DATA = {
    "model_xg_away": 4.0,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_New_Zealand_vs_Belgium.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_New_Zealand_vs_Belgium_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.3,
@@ -6050,8 +6050,8 @@ window.WC_DATA = {
    "model_xg_away": 2.15,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Panama_vs_England.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Panama_vs_England_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.64,
@@ -6129,8 +6129,8 @@ window.WC_DATA = {
    "model_xg_away": 0.68,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Uruguay_vs_Spain.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_27_Uruguay_vs_Spain_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.17,
@@ -6208,8 +6208,8 @@ window.WC_DATA = {
    "model_xg_away": 1.87,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_2A_vs_2B.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_2A_vs_2B_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.2,
@@ -6287,8 +6287,8 @@ window.WC_DATA = {
    "model_xg_away": 1.37,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_Algeria_vs_Austria.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_Algeria_vs_Austria_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.53,
@@ -6366,8 +6366,8 @@ window.WC_DATA = {
    "model_xg_away": 0.91,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_Colombia_vs_Portugal.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_Colombia_vs_Portugal_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.89,
@@ -6445,8 +6445,8 @@ window.WC_DATA = {
    "model_xg_away": 0.18,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_DR_Congo_vs_Uzbekistan.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_DR_Congo_vs_Uzbekistan_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.47,
@@ -6524,8 +6524,8 @@ window.WC_DATA = {
    "model_xg_away": 2.41,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_Jordan_vs_Argentina.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_28_Jordan_vs_Argentina_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.56,
@@ -6603,8 +6603,8 @@ window.WC_DATA = {
    "model_xg_away": 0.27,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_29_1C_vs_2F.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_29_1C_vs_2F_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.63,
@@ -6682,8 +6682,8 @@ window.WC_DATA = {
    "model_xg_away": 0.83,
    "fot_xg_home": null,
    "fot_xg_away": null,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_29_1E_vs_3ABCDF.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_29_1E_vs_3ABCDF_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.6,
@@ -6760,8 +6760,8 @@ window.WC_DATA = {
    "model_xg_away": 1.58,
    "fot_xg_home": 0.23,
    "fot_xg_away": 1.4,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_30_1F_vs_2C.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_30_1F_vs_2C_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.45,
@@ -6940,8 +6940,8 @@ window.WC_DATA = {
    "model_xg_away": 2.28,
    "fot_xg_home": 1.36,
    "fot_xg_away": 2.02,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_30_2E_vs_2I.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_06_30_2E_vs_2I_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.46,
@@ -7120,8 +7120,8 @@ window.WC_DATA = {
    "model_xg_away": 0.7,
    "fot_xg_home": 1.0,
    "fot_xg_away": 0.73,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_01_1A_vs_3CEFHI.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_01_1A_vs_3CEFHI_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.1,
@@ -7300,8 +7300,8 @@ window.WC_DATA = {
    "model_xg_away": 3.57,
    "fot_xg_home": 1.74,
    "fot_xg_away": 3.58,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_01_1G_vs_3AEHIJ.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_01_1G_vs_3AEHIJ_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.96,
@@ -7480,8 +7480,8 @@ window.WC_DATA = {
    "model_xg_away": 0.47,
    "fot_xg_home": 3.17,
    "fot_xg_away": 0.66,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_01_1I_vs_3CDFGH.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_01_1I_vs_3CDFGH_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      3.25,
@@ -7660,8 +7660,8 @@ window.WC_DATA = {
    "model_xg_away": 0.76,
    "fot_xg_home": 2.04,
    "fot_xg_away": 0.8,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_01_1L_vs_3EHIJK.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_01_1L_vs_3EHIJK_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.32,
@@ -7840,8 +7840,8 @@ window.WC_DATA = {
    "model_xg_away": 0.37,
    "fot_xg_home": 0.92,
    "fot_xg_away": 0.25,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_02_1D_vs_3BEFIJ.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_02_1D_vs_3BEFIJ_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.93,
@@ -8020,8 +8020,8 @@ window.WC_DATA = {
    "model_xg_away": 0.57,
    "fot_xg_home": 2.84,
    "fot_xg_away": 0.32,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_02_1H_vs_2J.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_02_1H_vs_2J_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.77,
@@ -8200,8 +8200,8 @@ window.WC_DATA = {
    "model_xg_away": 0.79,
    "fot_xg_home": 2.52,
    "fot_xg_away": 0.74,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_03_1B_vs_3EFGIJ.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_03_1B_vs_3EFGIJ_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.21,
@@ -8380,8 +8380,8 @@ window.WC_DATA = {
    "model_xg_away": 1.27,
    "fot_xg_home": 0.87,
    "fot_xg_away": 1.36,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_03_2D_vs_2G.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_03_2D_vs_2G_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.82,
@@ -8560,8 +8560,8 @@ window.WC_DATA = {
    "model_xg_away": 1.73,
    "fot_xg_home": 2.18,
    "fot_xg_away": 1.34,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_03_2K_vs_2L.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_03_2K_vs_2L_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.46,
@@ -8740,8 +8740,8 @@ window.WC_DATA = {
    "model_xg_away": 0.61,
    "fot_xg_home": 2.26,
    "fot_xg_away": 0.47,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_04_1J_vs_2H.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_04_1J_vs_2H_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.31,
@@ -8920,8 +8920,8 @@ window.WC_DATA = {
    "model_xg_away": 0.39,
    "fot_xg_home": 2.04,
    "fot_xg_away": 0.27,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_04_1K_vs_3DEIJL.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_04_1K_vs_3DEIJL_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.29,
@@ -9100,8 +9100,8 @@ window.WC_DATA = {
    "model_xg_away": 1.08,
    "fot_xg_home": 0.86,
    "fot_xg_away": 0.78,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_04_2A2B_vs_1F2C.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_04_2A2B_vs_1F2C_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.89,
@@ -9280,8 +9280,8 @@ window.WC_DATA = {
    "model_xg_away": 1.84,
    "fot_xg_home": 0.13,
    "fot_xg_away": 1.45,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_05_1E3ABCDF_vs_1I3CDFGH.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_05_1E3ABCDF_vs_1I3CDFGH_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.15,
@@ -9460,8 +9460,8 @@ window.WC_DATA = {
    "model_xg_away": 1.9,
    "fot_xg_home": 1.88,
    "fot_xg_away": 1.61,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_06_1A3CEFHI_vs_1L3EHIJK.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_06_1A3CEFHI_vs_1L3EHIJK_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      1.91,
@@ -9640,8 +9640,8 @@ window.WC_DATA = {
    "model_xg_away": 1.21,
    "fot_xg_home": 2.75,
    "fot_xg_away": 0.84,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_06_1C2F_vs_2E2I.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_06_1C2F_vs_2E2I_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.73,
@@ -9820,8 +9820,8 @@ window.WC_DATA = {
    "model_xg_away": 1.76,
    "fot_xg_home": 0.6,
    "fot_xg_away": 1.77,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_06_2K2L_vs_1H2J.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_06_2K2L_vs_1H2J_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.65,
@@ -10000,8 +10000,8 @@ window.WC_DATA = {
    "model_xg_away": 1.28,
    "fot_xg_home": 0.35,
    "fot_xg_away": 1.03,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_07_1B3EFGIJ_vs_1K3DEIJL.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_07_1B3EFGIJ_vs_1K3DEIJL_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.33,
@@ -10180,8 +10180,8 @@ window.WC_DATA = {
    "model_xg_away": 2.69,
    "fot_xg_home": 0.67,
    "fot_xg_away": 2.15,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_07_1D3BEFIJ_vs_1G3AEHIJ.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_07_1D3BEFIJ_vs_1G3AEHIJ_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      0.6,
@@ -10360,8 +10360,8 @@ window.WC_DATA = {
    "model_xg_away": 1.05,
    "fot_xg_home": 2.8,
    "fot_xg_away": 0.98,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_07_1J2H_vs_2D2G.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_07_1J2H_vs_2D2G_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      3.06,
@@ -10540,7 +10540,7 @@ window.WC_DATA = {
    "model_xg_away": 0.18,
    "fot_xg_home": 3.05,
    "fot_xg_away": 0.14,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_09_Winner_EF_1_vs_Winner_EF_2.png",
+   "png":null,
    "png_dark": null,
    "stats": {
     "xg": [
@@ -10720,7 +10720,7 @@ window.WC_DATA = {
    "model_xg_away": 0.53,
    "fot_xg_home": 1.96,
    "fot_xg_away": 0.34,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_10_Winner_EF_3_vs_Winner_EF_4.png",
+   "png":null,
    "png_dark": null,
    "stats": {
     "xg": [
@@ -10900,7 +10900,7 @@ window.WC_DATA = {
    "model_xg_away": 1.41,
    "fot_xg_home": 0.77,
    "fot_xg_away": 0.96,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_12_Winner_EF_5_vs_Winner_EF_6.png",
+   "png":null,
    "png_dark": null,
    "stats": {
     "xg": [
@@ -11080,7 +11080,7 @@ window.WC_DATA = {
    "model_xg_away": 0.64,
    "fot_xg_home": 1.94,
    "fot_xg_away": 0.47,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_12_Winner_EF_7_vs_Winner_EF_8.png",
+   "png":null,
    "png_dark": null,
    "stats": {
     "xg": [
@@ -11260,7 +11260,7 @@ window.WC_DATA = {
    "model_xg_away": 1.97,
    "fot_xg_home": 0.31,
    "fot_xg_away": 1.63,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_14_Winner_QF_1_vs_Winner_QF_2.png",
+   "png":null,
    "png_dark": null,
    "stats": {
     "xg": [
@@ -11440,7 +11440,7 @@ window.WC_DATA = {
    "model_xg_away": 1.75,
    "fot_xg_home": 0.53,
    "fot_xg_away": 1.84,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_15_Winner_QF_3_vs_Winner_QF_4.png",
+   "png":null,
    "png_dark": null,
    "stats": {
     "xg": [
@@ -11620,8 +11620,8 @@ window.WC_DATA = {
    "model_xg_away": 3.92,
    "fot_xg_home": 2.8,
    "fot_xg_away": 2.89,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_19_Loser_SF_1_vs_Loser_SF_2.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_19_Loser_SF_1_vs_Loser_SF_2_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      3.16,
@@ -11800,8 +11800,8 @@ window.WC_DATA = {
    "model_xg_away": 0.14,
    "fot_xg_home": 1.94,
    "fot_xg_away": 0.22,
-   "png": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_19_Winner_SF_1_vs_Winner_SF_2.png",
-   "png_dark": "https://rshiri.github.io/XWORLDCUPTWIT/WorldCup2026/2026_07_19_Winner_SF_1_vs_Winner_SF_2_dark.png",
+   "png":null,
+   "png_dark":null,
    "stats": {
     "xg": [
      2.04,

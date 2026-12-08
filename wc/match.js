@@ -175,6 +175,7 @@
     // Share button → copy the crawler-friendly OG shim URL (share/<id>.html), which
     // unfurls with the infographic and redirects to this page. Falls back to showing the
     // URL for manual copy where the async clipboard API is unavailable (http/file://).
+    wireExport(D, rec);
     var shareBtn = root.querySelector(".share-btn");
     if (shareBtn) shareBtn.addEventListener("click", function () {
       // historical shims live one level deeper: share/<edition>/<id>.html
@@ -656,15 +657,9 @@
     // The infographic matches the dark dashboard: the primary button opens the DARK render
     // when one exists (older matches without a _dark.png fall back to the light file), and the
     // light version is offered as a secondary option.
-    var pngPrimary = D.png_dark || D.png;
-    var pngBtn = pngPrimary
-      ? '<a class="png-btn" href="' + esc(pngPrimary) + '" target="_blank" rel="noopener" download>' +
-        '🖼️ Infographic PNG</a>'
-      : "";
-    var pngLightBtn = (D.png_dark && D.png)
-      ? '<a class="png-btn png-btn-alt" href="' + esc(D.png) + '" target="_blank" rel="noopener" download>' +
-        '☀️ Light PNG</a>'
-      : "";
+    // Drawn in the browser (match_export.js): no stored image files, nothing on another site.
+    var pngBtn = '<button class="png-btn" type="button" id="exportPng">🖼️ Download image</button>';
+    var pngLightBtn = "";
 
     var shareBtn = '<button class="png-btn share-btn" type="button">🔗 Share</button>';
     return '<div class="match-top">' + pngBtn + pngLightBtn + shareBtn + "</div>" +
@@ -721,6 +716,59 @@
       };
     }
     return { home: compute("home"), away: compute("away") };
+  }
+
+  /* the stat rows the image export draws: same numbers as the bars on the page */
+  function exportStatRows(rec, D) {
+    var s = (rec && rec.stats) || {};
+    var es = eventStats(D);
+    return STAT_DEFS.map(function (def) {
+      var key = def[0];
+      var pair = s[key] || [null, null];
+      if (key === "xg" && D.shots.length) pair = [es.home.xg, es.away.xg];
+      if (pair[0] == null && pair[1] == null && es.home[key] != null) pair = [es.home[key], es.away[key]];
+      var h = pair[0], a = pair[1];
+      if (h == null && a == null) return null;
+      var hv = h == null ? 0 : h, av = a == null ? 0 : a, total = hv + av;
+      return { label: def[1], h: h, a: a, hpct: total > 0 ? (hv / total) * 100 : 50,
+               hBetter: def[3] ? hv > av : hv < av, aBetter: def[3] ? av > hv : av < hv,
+               isXg: key === "xg", pct: !!def[2] };
+    }).filter(Boolean);
+  }
+
+  function wireExport(D, rec) {
+    var btn = document.getElementById("exportPng");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      if (!window.LL_EXPORT) return;            // match_export.js still loading
+      var oldText = btn.textContent;
+      btn.disabled = true; btn.textContent = "Rendering…";
+      var sum = function (side) { return D.shots.filter(function (s) { return s.team === side; }).reduce(function (t, s) { return t + (s.xg || 0); }, 0); };
+      var dt = D.date ? new Date(D.date + "T00:00:00") : null;
+      var M = {
+        home: { name: D.home.name, color: D.home.color, score: D.home.score },
+        away: { name: D.away.name, color: D.away.color, score: D.away.score },
+        tab: "World Cup " + ED + (D.stage ? " · " + D.stage : ""),
+        footer: "   ·   World Cup " + ED,
+        date: dt && !isNaN(dt) ? dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
+        venue: D.venue || "",
+        xg: D.shots && D.shots.length ? [sum("home"), sum("away")] : null,
+        xgNote: D.shots && D.shots.length ? "model-estimated from " + D.shots.length + " shots" : "",
+        goals: D.goals || [],
+        stats: exportStatRows(rec, D),
+        shots: D.shots || [],
+        passes: D.passes || [],
+        lineups: D.lineups || null,
+        crests: { home: LOGO + encodeURIComponent(D.home.name) + ".png", away: LOGO + encodeURIComponent(D.away.name) + ".png" },
+        source: "Data: WhoScored · xG: our own shot model"
+      };
+      var slug = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
+      var name = slug(D.home.name) + "-" + (D.home.score == null ? "" : D.home.score) + "-" + (D.away.score == null ? "" : D.away.score) +
+        "-" + slug(D.away.name) + (D.date ? "-" + D.date : "") + ".png";
+      window.LL_EXPORT.render(M).then(function (cv) { return window.LL_EXPORT.download(cv, name); })
+        .catch(function (e) { alert("Could not render the image: " + (e && e.message ? e.message : e)); })
+        .then(function () { btn.disabled = false; btn.textContent = oldText; });
+    });
   }
 
   function buildMatchStats(rec, D) {
