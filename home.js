@@ -133,17 +133,28 @@
     ga: { en: "Goals + assists", he: "שערים + בישולים", f: function (p) { return p.g + p.a; } },
     xg: { en: "Expected goals", he: "שערים צפויים (xG)", f: function (p) { return p.xg || 0; }, dec: true },
   };
+  /* a competition whose matches are mostly not scraped yet has player numbers from a handful of games:
+     leave it out of the leader lists and say how far the scrape is instead of showing a misleading top 6 */
+  function thin(l) { var c = l.counts || {}; return (c.played || 0) > 0 && (c.xg || 0) < c.played * 0.5; }
+  function thinNote(l) {
+    var c = l.counts || {};
+    return "<p class='empty'>" + esc(T("Player stats are still being collected: " + (c.xg || 0) + " of " + c.played + " played matches scraped so far.",
+      "נתוני השחקנים עדיין נאספים: " + (c.xg || 0) + " מתוך " + c.played + " משחקים נסרקו עד עכשיו.")) + "</p>";
+  }
   function leaders() {
     segment("leadSeg", Object.keys(STAT).map(function (k) { return [k, T(STAT[k].en, STAT[k].he)]; }), state.lead,
       function (v) { state.lead = v; leaders(); });
     var S = STAT[state.lead], rows = [];
-    LIVE.forEach(function (l) { (l.leaders[state.lead] || []).forEach(function (p) { rows.push([l, p]); }); });
+    LIVE.forEach(function (l) { if (!thin(l)) (l.leaders[state.lead] || []).forEach(function (p) { rows.push([l, p]); }); });
+    var left = LIVE.filter(thin);
     rows.sort(function (a, b) { return S.f(b[1]) - S.f(a[1]) || a[1].min - b[1].min; });
     rows = rows.slice(0, 15);
     document.getElementById("leadNote").textContent = LIVE.length > 1 ?
       T("Current season of each league, all competitions' players in one list. Per 90 = per 90 minutes played.",
         "העונה הנוכחית בכל ליגה, כל השחקנים ברשימה אחת. ל־90 = לכל 90 דקות משחק.") :
       T("Current season. Per 90 = per 90 minutes played.", "העונה הנוכחית. ל־90 = לכל 90 דקות משחק.");
+    if (left.length) document.getElementById("leadNote").textContent += " " + T("Not yet included (still being scraped): ", "עדיין לא כלולות (בסריקה): ") +
+      left.map(function (l) { var c = l.counts || {}; return nm(l) + " " + (c.xg || 0) + "/" + c.played; }).join(", ") + ".";
     var h = "<thead><tr><th class='l'>#</th><th class='l'>" + T("Player", "שחקן") + "</th><th class='l hide-s'>" + T("Club", "קבוצה") +
       "</th><th class='l'>" + T("League", "ליגה") + "</th><th class='hide-s'>" + T("Apps", "הופעות") + "</th><th class='hide-s'>" +
       T("Mins", "דקות") + "</th><th>" + T("Per 90", "ל־90") + "</th><th>" + esc(T(S.en, S.he)) + "</th></tr></thead><tbody>";
@@ -156,6 +167,7 @@
         "<td class='hide-s'>" + p.mp + "</td><td class='hide-s'>" + p.min.toLocaleString("en-US") + "</td><td>" + p90.toFixed(2) +
         "</td><td class='v'>" + (S.dec ? v.toFixed(2) : v) + "</td></tr>";
     });
+    if (!rows.length) h += "<tr><td colspan='8' class='l'>" + thinNote(LIVE[0]) + "</td></tr>";
     document.getElementById("leaders").innerHTML = h + "</tbody>";
   }
 
@@ -195,6 +207,7 @@
   /* top scorers: photo (club crest when there is none), club, and a bar of goals against xG on one scale,
      so finishing above or below the chances shows at a glance */
   function scorers(l) {
+    if (thin(l)) return thinNote(l);
     var top = (l.leaders.goals || []).slice(0, 6);
     if (!top.length || !top[0].g) return "<p class='empty'>" + T("Scorers appear once matches are scraped.", "מלכי השערים יופיעו כשהמשחקים ייסרקו.") + "</p>";
     var max = Math.max.apply(null, top.map(function (p) { return Math.max(p.g || 0, p.xg || 0); })) || 1;
@@ -214,6 +227,7 @@
     }).join("") + "</ol><div class='gx-key' style='--acc:" + esc(l.accent) + "'><span><i class='g'></i>" + T("Goals", "שערים") + "</span><span><i class='x'></i>xG</span></div>";
   }
   function xgPanel(l) {
+    if (thin(l)) return thinNote(l);
     var rows = (l.xgTable || []).filter(function (r) { return r.n >= 1; });
     if (rows.length < 4) return "<p class='empty'>" + T("The xG table fills in as matches are scraped.", "טבלת ה־xG תתמלא כשהמשחקים ייסרקו.") + "</p>";
     var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.xgd / r.n); })) || 1;

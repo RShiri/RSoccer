@@ -1,1 +1,1 @@
-window.LL_PLAYERLAB_TEAMS = {"2026-27":{"Milan":{"slug":"Milan","players":16},"Parma":{"slug":"Parma","players":16}}};
+window.LL_PLAYERLAB_TEAMS = {"2026-27":{"Milan":{"slug":"Milan","players":16},"Parma":{"slug":"Parma","players":16},"Bologna":{"slug":"Bologna","players":16},"Roma":{"slug":"Roma","players":16},"Inter":{"slug":"Inter","players":13},"Frosinone":{"slug":"Frosinone","players":7},"Monza":{"slug":"Monza","players":4},"Como":{"slug":"Como","players":8}}};

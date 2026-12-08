@@ -1,3 +1,9 @@
 match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass_acc,big_chances,big_missed,saves,fouls,duels_won,xg
+5749771,2026-12-04,Bologna,Roma,home,1,0,35,13,11,355,67,2,2,8,14,47,0.97
+5749771,2026-12-04,Roma,Bologna,away,0,1,65,21,7,660,82,5,5,10,19,53,2.76
+5749777,2026-12-05,Monza,Como,home,2,0,33,11,4,323,71,2,0,3,13,50,0.79
+5749777,2026-12-05,Como,Monza,away,0,2,67,14,3,673,88,2,2,2,9,50,0.72
+5749773,2026-12-05,Frosinone,Inter,home,4,4,30,19,9,247,67,3,1,7,20,34,1.1
+5749773,2026-12-05,Inter,Frosinone,away,4,4,70,30,11,558,85,5,3,5,11,66,1.87
 5749770,2026-12-06,Milan,Parma,home,1,0,64,19,9,685,85,1,1,1,9,52,1.25
 5749770,2026-12-06,Parma,Milan,away,0,1,36,4,1,379,78,1,1,9,11,48,0.39
