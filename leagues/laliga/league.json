@@ -1,0 +1,37 @@
+{
+  "_doc": "Per-competition identity for RSoccer. tools/make_pages.py translates the shared site/ code into <key>/ with these names and colours; tools/import_league.py reads 'source'.",
+  "key": "laliga",
+  "pkg": "laliga",
+  "dash": "laliga_dashboard",
+  "png_dir": "laliga_png",
+  "crests": "team_logos/laliga",
+  "env": "LALIGA",
+  "name": "La Liga",
+  "name_he": "לה ליגה",
+  "brand": [
+    "La",
+    "Liga"
+  ],
+  "short": "LALIGA",
+  "xg_league": "LaLiga",
+  "fotmob_id": 87,
+  "format": "round_robin",
+  "accent": "#d7ff3a",
+  "palette": {
+    "accent": "#d7ff3a",
+    "accent_dim": "#96b328"
+  },
+  "aliases": [
+    "LaLiga"
+  ],
+  "source": "../XLALIGA/laliga_dashboard",
+  "png_base": "https://rshiri.github.io/XLALIGA/laliga_png/",
+  "own_files": [
+    "portfolio-content.js",
+    "winprob_params.js"
+  ],
+  "status": "live",
+  "country": "Spain",
+  "order": 1,
+  "old_site": "https://rshiri.github.io/XLALIGA/"
+}
