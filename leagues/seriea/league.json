@@ -27,7 +27,7 @@
   "country_he": "איטליה",
   "order": 4,
   "status": "live",
-  "source": "pipeline/seriea_dashboard",
+  "source": "../XSERIEA/seriea_dashboard",
   "own_files": [
     "portfolio-content.js"
   ],
@@ -35,5 +35,6 @@
   "seasons_wanted": [
     "2026-27"
   ],
-  "_doc": "Serie A: current season only (2026/27). Pipeline lives in RSoccer/pipeline (seriea/ + seriea_dashboard/)."
+  "_doc": "Serie A: current season only (2026/27). Pipeline lives in its own repo XSERIEA (seriea/ + seriea_dashboard/).",
+  "repo": "https://github.com/RShiri/XSERIEA"
 }

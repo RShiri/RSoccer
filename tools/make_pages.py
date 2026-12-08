@@ -30,10 +30,13 @@ BASE = "laliga"   # the league site/ is written for
 
 
 def leagues():
+    """Every competition on the site; a "planned" one (tools/new_league.py) stays out until it goes live."""
     out = []
     for p in glob.glob(os.path.join(ROOT, "leagues", "*", "league.json")):
         with open(p, encoding="utf-8") as fh:
-            out.append(json.load(fh))
+            lg = json.load(fh)
+        if lg.get("status") != "planned":
+            out.append(lg)
     return sorted(out, key=lambda l: (l.get("order", 99), l["key"]))
 
 

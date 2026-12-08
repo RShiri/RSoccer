@@ -1,0 +1,46 @@
+{
+  "key": "ligue1",
+  "pkg": "ligue1",
+  "dash": "ligue1_dashboard",
+  "png_dir": "ligue1_png",
+  "crests": "team_logos/ligue1",
+  "env": "LIGUE1",
+  "name": "Ligue 1",
+  "name_he": "ליגה 1",
+  "brand": [
+    "Ligue",
+    "1"
+  ],
+  "short": "LIGUE1",
+  "xg_league": "Ligue1",
+  "fotmob_id": 53,
+  "format": "round_robin",
+  "accent": "#1e9bff",
+  "palette": {
+    "accent": "#1e9bff",
+    "accent_dim": "#156fb7"
+  },
+  "aliases": [],
+  "country": "France",
+  "country_he": "צרפת",
+  "order": 6,
+  "status": "planned",
+  "source": "../XLIGUE1/ligue1_dashboard",
+  "own_files": [
+    "portfolio-content.js"
+  ],
+  "ws_url": "https://www.whoscored.com/Regions/74/Tournaments/22/France-Ligue-1",
+  "seasons_wanted": [
+    "2026-27"
+  ],
+  "_doc": "Ligue 1: planned. Pipeline in its own repo XLIGUE1 (made by tools/new_league.py from XSERIEA).",
+  "repo": "https://github.com/RShiri/XLIGUE1",
+  "teams": 18,
+  "ccode": "FRA",
+  "fotmob_names": [
+    "ligue 1",
+    "ligue1",
+    "ligue 1 mcdonald's",
+    "ligue 1 uber eats"
+  ]
+}

@@ -17,9 +17,8 @@ RSoccer_Sync). Every tick:
    a few file reads, so a quiet tick ends here.
 2. A competition with something due is updated with its own pipeline, ONE AT A TIME (WhoScored
    scrapes share one Chrome driver path, so two at once crash each other):
-     La Liga / EPL / UCL  ->  <repo>/<pkg>/weekly_update.py --season <s>   (in XLALIGA / XEPL / XUCL:
+     every competition    ->  <repo>/<pkg>/weekly_update.py --season <s>   (XLALIGA / XEPL / XUCL / XSERIEA:
                               fixtures from FotMob, WhoScored scrape, build, commit + push that repo)
-     Serie A              ->  pipeline/seriea_update.py (here)
    Nothing due for 3 days still runs it once, so moved kickoffs and postponements are picked up.
    The same list of due matches after a run means it achieved nothing (WhoScored down, a match not
    up yet): the next try waits 30 min, then 1 h, 2 h ... up to 24 h.
@@ -93,7 +92,9 @@ def leagues():
         p = os.path.join(ROOT, "leagues", k, "league.json")
         if os.path.exists(p):
             with open(p, encoding="utf-8") as fh:
-                out.append(json.load(fh))
+                lg = json.load(fh)
+            if lg.get("status") != "planned":           # tools/new_league.py: not live yet
+                out.append(lg)
     return sorted(out, key=lambda l: (l.get("order", 99), l["key"]))
 
 
@@ -194,13 +195,6 @@ def lock_held(lg):
 
 def update_league(lg, season):
     repo, pkg = pipeline(lg)
-    if lg["key"] == "seriea":
-        sys.path.insert(0, os.path.join(ROOT, "pipeline"))
-        from seriea_update import update     # pipeline/seriea_update.py
-        try:
-            return 0, update(scrape=True)
-        except Exception as exc:              # one league failing must not stop the others
-            return 1, f"FAILED: {exc}"
     script = os.path.join(os.path.basename(pkg), "weekly_update.py")
     rc = run_logged([PY_CON, "-u", script, "--season", season], cwd=repo)
     return rc, f"weekly_update rc={rc}"
@@ -208,13 +202,12 @@ def update_league(lg, season):
 
 def publish(push, notes):
     for lg in leagues():
-        if lg.get("static") or not lg.get("source"):
+        if lg.get("static") or not lg.get("source") or not os.path.isdir(os.path.join(ROOT, lg["source"])):
             continue
         rc, _ = run([PY, os.path.join(HERE, "import_league.py"), lg["key"]])
         if rc:
             notes.append(f"{lg['key']} import rc={rc}")
     run([PY, os.path.join(HERE, "make_pages.py")], check=True)
-    # pipeline/PROGRESS.md is the Serie A journal, written by its own scripts: committed with the rest
     run(["git", "add", "-A"])
     rc, _ = run(["git", "diff", "--cached", "--quiet"])
     if rc == 0:
@@ -251,7 +244,7 @@ def main():
     now = now_utc()
     st = load_state()
     notes, ran = [], False
-    busy = [lg["key"] for lg in leagues() if lg.get("source") and lock_held(lg)]
+    busy = [lg["key"] for lg in leagues() if lg.get("source") and os.path.isdir(pipeline(lg)[1]) and lock_held(lg)]
     if busy and not a.check and not a.no_scrape:
         # a scrape started by hand is running: two Chromes at once crash each other, so wait a tick
         log(f"scrape lock held ({', '.join(busy)}): skipped this tick")
@@ -259,6 +252,8 @@ def main():
 
     for lg in leagues():
         if lg.get("static") or not lg.get("source") or (a.only and lg["key"] not in a.only):
+            continue
+        if not os.path.isdir(pipeline(lg)[1]):        # a planned competition whose repo isn't there yet
             continue
         what, why, season, ids = decide(lg, st, now)
         if a.check:

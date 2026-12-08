@@ -4,8 +4,8 @@
   --ground: #0c0d10; --plate: #131519; --plate-2: #181b20; --line: #242830; --ink: #eceef1;
   --muted: #8b929d; --dim: #5d636d; --lime: #d7ff3a; --neg: #ff2a4d; --info: #9fd0ff;
   --cut: 12px; --cond: "Barlow Condensed", "Arial Narrow", sans-serif; --body: Barlow, system-ui, sans-serif;
-  --on-acc: #0c0d10; --hair: var(--hair); --win: var(--win); --draw: #8b929d; --line-2: #2c313a;
-  --bar-bg: rgba(12,13,16,.94); --tint: var(--tint); --track: var(--track); --skew: -8deg;
+  --on-acc: #0c0d10; --hair: rgba(255,255,255,.045); --win: #34d17a; --draw: #8b929d; --line-2: #2c313a;
+  --bar-bg: rgba(12,13,16,.94); --tint: rgba(255,255,255,.02); --track: rgba(255,255,255,.06); --skew: -8deg;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

@@ -14,24 +14,27 @@ leagues/<key>/site/            files of its own: portfolio-content.js, winprob_p
 <key>/                         GENERATED per competition: translated site files + data the pages load
   data/ matches_detail/ team_pages/ player_pages/ player_lab/ database/
 team_logos/<key>/              crests (pages use ../team_logos/<key>/)
-pipeline/                      Serie A's scrape + build (seriea/, seriea_dashboard/) and the shared xG models
-tools/                         make_pages, import_league, pack, sync_all, backup_raw, sync_core, compare_repos
+leagues/<key>/league.json      one per competition; "status": "planned" keeps it off the site and out of the updater
+tools/                         make_pages, import_league, pack, sync_all, backup_raw, sync_core, compare_repos, new_league
 ```
 
 ## How data gets here
-* **La Liga, Premier League, Champions League** are still scraped and built in their own repos
-  (XLALIGA, XEPL, XUCL, with their own scheduled tasks). `py tools/import_league.py <key>` copies the
+* **Every competition is scraped and built in its own repo** (XLALIGA, XEPL, XUCL, XSERIEA; RSoccer has no
+  pipeline of its own since 2026-12-08, when `pipeline/` moved out to RShiri/XSERIEA). `py tools/import_league.py <key>` copies the
   build output from `leagues/<key>/league.json "source"` into `<key>/`. It packs the match files and points
   the matplotlib PNG links at the old site (`png_base`), so RSoccer ships no PNGs.
-* **Serie A (2026/27 only)** is built here: `py pipeline/seriea_update.py` refreshes FotMob fixtures, scrapes
-  new WhoScored ids (`seriea/scrape_range.py`) and runs the builders. Then `import_league.py seriea`.
+* **Serie A (2026/27 only)** is built in XSERIEA: `py seriea_update.py` refreshes FotMob fixtures, scrapes
+  new WhoScored ids (`seriea/scrape_range.py`) and runs the builders; `seriea/weekly_update.py` adds commit + push.
+* **New competitions: `py tools/new_league.py <key>`** (presets bundesliga, ligue1) writes `leagues/<key>/league.json`
+  as "planned" and a local repo `Desktop\X<KEY>` translated from XSERIEA (FotMob id / names / country code, WhoScored
+  region + tournament + slug, paths, env prefix); `--github` creates the public repo. XBUNDESLIGA and XLIGUE1 exist
+  locally (no data, no GitHub repo yet). Going live: schedule, scrape_range, builders, then "status": "live".
 * `py tools/make_pages.py` then writes every `<key>/` page from `site/`, translating names, brand and
   accent (tools/sync_core.py pairs) and versioning assets (`?v=` content hash).
 * `py tools/sync_all.py` does all of it, then commits and pushes through `gh` (no credential window).
 * **ONE scheduled process for every league: `\RSoccer\RSoccer_Update`** (every 15 min, `pythonw tools\sync_all.py --auto`,
   registered by `tools/register_update_task.ps1`). Each tick lists, per competition, matches that are over and have no raw
-  scrape; a competition with something due runs its own pipeline (`<repo>/<pkg>/weekly_update.py` in XLALIGA/XEPL/XUCL,
-  `pipeline/seriea_update.py` here) one at a time, never two Chromes at once, then everything is imported and pushed.
+  scrape; a competition with something due runs its own pipeline (`<repo>/<pkg>/weekly_update.py` in XLALIGA/XEPL/XUCL/XSERIEA) one at a time, never two Chromes at once, then everything is imported and pushed.
   Quiet competitions still run every 3 days (fixture changes); a run that leaves the same due list backs off 30 min → 24 h;
   any held `<pkg>_scrape.lock` (a scrape started by hand) skips the tick. `--check` shows what is due. State + log:
   `%LOCALAPPDATA%\RSoccer\update_state.json`, `update.log`. The per-site tasks (LaLiga_AutoUpdate, LaLiga_WeeklyUpdate,
@@ -60,12 +63,12 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   the cup views (league phase, bracket) are merged into `site/` with a `format` switch.
 * **WhoScored's fixtures calendar is 403 to headless Chrome** (Dec 2026). Season match ids come in one
   block, about 2.2 ids per match in matchday order (other competitions interleave), so Serie A scrapes an id
-  RANGE: `py pipeline/seriea/scrape_range.py 2026-27 <lo> <hi>`. It records each id in `ws_range_<season>.json`
+  RANGE: `py seriea/scrape_range.py` (in XSERIEA) ` 2026-27 <lo> <hi>`. It records each id in `ws_range_<season>.json`
   (saved / other / nodata) and uses a fresh Chrome per 25 ids, because Chrome dies every 20–40 loads.
   2026/27: season 11126, stage 25518; MD14 ≈ 1980951.
-* **FotMob's JSON API is 401 without x-mas** since 30 Nov 2026: `pipeline/seriea/fotmob_pages.py` reads the
+* **FotMob's JSON API is 401 without x-mas** since 30 Nov 2026: `seriea/fotmob_pages.py` (every pipeline has a copy) reads the
   public page's `__NEXT_DATA__` instead (season fixtures and match details).
-* Raw scrapes are git-ignored (`pipeline/*/matches/`). Backup: `py tools/backup_raw.py` writes one zip per
+* Raw scrapes are git-ignored in each source repo (`<pkg>/matches/`). Backup: `py tools/backup_raw.py` writes one zip per
   competition-season to `C:\Users\<you>\RSoccer_backup` (outside OneDrive) with SHA256SUMS; `--verify` checks them.
 * Pushes: never force. If rejected: `git pull --no-rebase`, resolve, push. Commit trailer per the user's rules.
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.

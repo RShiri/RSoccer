@@ -1,0 +1,44 @@
+{
+  "key": "bundesliga",
+  "pkg": "bundesliga",
+  "dash": "bundesliga_dashboard",
+  "png_dir": "bundesliga_png",
+  "crests": "team_logos/bundesliga",
+  "env": "BUNDESLIGA",
+  "name": "Bundesliga",
+  "name_he": "בונדסליגה",
+  "brand": [
+    "Bundesliga",
+    ""
+  ],
+  "short": "BUNDESLIGA",
+  "xg_league": "Bundesliga",
+  "fotmob_id": 54,
+  "format": "round_robin",
+  "accent": "#e2231a",
+  "palette": {
+    "accent": "#e2231a",
+    "accent_dim": "#a21912"
+  },
+  "aliases": [],
+  "country": "Germany",
+  "country_he": "גרמניה",
+  "order": 5,
+  "status": "planned",
+  "source": "../XBUNDESLIGA/bundesliga_dashboard",
+  "own_files": [
+    "portfolio-content.js"
+  ],
+  "ws_url": "https://www.whoscored.com/Regions/81/Tournaments/3/Germany-Bundesliga",
+  "seasons_wanted": [
+    "2026-27"
+  ],
+  "_doc": "Bundesliga: planned. Pipeline in its own repo XBUNDESLIGA (made by tools/new_league.py from XSERIEA).",
+  "repo": "https://github.com/RShiri/XBUNDESLIGA",
+  "teams": 18,
+  "ccode": "GER",
+  "fotmob_names": [
+    "bundesliga",
+    "1. bundesliga"
+  ]
+}
