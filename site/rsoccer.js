@@ -18,18 +18,18 @@
   var CSS =
     // pinned on the home page only: the competition pages pin their own header (and section bars) to the top
     ".rs-bar.rsc{position:" + (here === "home" ? "sticky" : "relative") + ";top:0;z-index:60;display:flex;align-items:stretch;gap:0;padding:0 8px;min-height:0;" +
-    "overflow-x:auto;background:rgba(12,13,16,.96);backdrop-filter:blur(6px);border-bottom:1px solid #242830;scrollbar-width:none}" +
+    "overflow-x:auto;background:var(--rs-bg,#0c0d10);backdrop-filter:blur(6px);border-bottom:1px solid var(--rs-line,#242830);scrollbar-width:none}" +
     ".rs-bar.rsc::-webkit-scrollbar{display:none}" +
     ".rs-bar.rsc .rs-bar__brand,.rs-bar.rsc .rs-bar__back,.rs-bar.rsc .rs-bar__about{display:none!important}" +
     ".rsc-nav{display:flex;align-items:stretch;flex:0 0 auto}" +
-    ".rs-bar.rsc .rsc-nav a{--acc:#d7ff3a;display:flex;align-items:center;gap:8px;padding:11px 16px;white-space:nowrap;" +
-    "text-decoration:none;font:700 14px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;" +
-    "text-transform:uppercase;color:#8b929d;border-bottom:3px solid transparent}" +
-    ".rs-bar.rsc .rsc-nav a:hover,.rs-bar.rsc .rsc-nav a:focus-visible{color:#eceef1;outline:none;background:rgba(255,255,255,.03)}" +
-    ".rs-bar.rsc .rsc-nav a.on{color:#eceef1;border-bottom-color:var(--acc)}" +
-    ".rsc-nav .dot{width:8px;height:8px;background:var(--acc);transform:skewX(-12deg)}" +
-    ".rs-bar.rsc .rsc-nav a.rsc-home{color:#eceef1;font-weight:800;font-style:italic;letter-spacing:.02em;font-size:17px}" +
-    ".rs-bar.rsc .rsc-nav a.rsc-home b{color:#d7ff3a;font-weight:800}" +
+    ".rs-bar.rsc .rsc-nav a{--acc:var(--rs-accent,#d7ff3a);display:flex;align-items:center;gap:8px;padding:11px 16px;white-space:nowrap;" +
+    "text-decoration:none;font:700 14px/1 var(--rs-display,'Barlow Condensed','Arial Narrow',sans-serif);letter-spacing:.08em;" +
+    "text-transform:uppercase;color:var(--rs-muted,#8b929d);border-bottom:3px solid transparent}" +
+    ".rs-bar.rsc .rsc-nav a:hover,.rs-bar.rsc .rsc-nav a:focus-visible{color:var(--rs-ink,#eceef1);outline:none;background:var(--rs-accent-soft,rgba(255,255,255,.03))}" +
+    ".rs-bar.rsc .rsc-nav a.on{color:var(--rs-ink,#eceef1);border-bottom-color:var(--acc)}" +
+    ".rsc-nav .dot{width:8px;height:8px;background:var(--acc);transform:skewX(-12deg)}html[data-site-style=c] .rsc-nav .dot{transform:none}" +
+    ".rs-bar.rsc .rsc-nav a.rsc-home{color:var(--rs-ink,#eceef1);font-weight:800;font-style:italic;letter-spacing:.02em;font-size:17px}html[data-site-style=c] .rs-bar.rsc .rsc-nav a.rsc-home{font-style:normal;font-weight:700;letter-spacing:.08em;font-size:15px}" +
+    ".rs-bar.rsc .rsc-nav a.rsc-home b{color:var(--rs-accent,#d7ff3a);font-weight:inherit}" +
     ".rs-bar.rsc .rs-bar__end{margin-inline-start:auto;padding-inline:8px;flex:0 0 auto}" +
     ".rs-nav{display:none!important}";       // the old header picker, if a cached page still has it
 

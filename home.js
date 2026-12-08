@@ -92,7 +92,7 @@
   function focusBar() {
     var box = document.getElementById("focus");
     box.innerHTML = '<span class="fl">' + esc(T("Show", "הצג")) + "</span>" +
-      [["all", T("All leagues", "כל הליגות"), "#d7ff3a"]].concat(L.map(function (l) { return [l.key, nm(l), l.accent]; })).map(function (o) {
+      [["all", T("All leagues", "כל הליגות"), "var(--lime)"]].concat(L.map(function (l) { return [l.key, nm(l), l.accent]; })).map(function (o) {
         return '<button role="tab" aria-selected="' + (o[0] === state.focus) + '" data-v="' + esc(o[0]) + '" style="--acc:' + esc(o[2]) + '">' +
           (o[0] === "all" ? "" : '<span class="dot"></span>') + "<span>" + esc(o[1]) + "</span></button>";
       }).join("");
