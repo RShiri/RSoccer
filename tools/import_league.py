@@ -97,7 +97,9 @@ def main():
             obj["png"] = obj["png"].replace(png_old, png_new)
 
     def pk(sp, dp):
-        return pack.pack_file(sp, dp, fix_detail)
+        if lg.get("pack", True):
+            return pack.pack_file(sp, dp, fix_detail)
+        return fix_png_text(sp, dp)   # a competition with its own match.js that can't unpack yet
 
     c, r = sync_tree(os.path.join(src, "matches_detail"), os.path.join(out, "matches_detail"), pk,
                      only=lambda f: re.fullmatch(r"\d+\.js", f) is not None)

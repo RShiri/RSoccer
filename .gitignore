@@ -3,3 +3,14 @@ raw/
 __pycache__/
 *.pyc
 /out/
+# Serie A pipeline build outputs (the site copy lives in seriea/)
+pipeline/*/matches/
+pipeline/*/output/
+pipeline/*_png/
+pipeline/*_dashboard/matches_detail/
+pipeline/*_dashboard/player_lab/
+pipeline/*_dashboard/data/
+pipeline/*_dashboard/team_pages/
+pipeline/*_dashboard/player_pages/
+pipeline/*_dashboard/database/
+pipeline/*_dashboard/*.js

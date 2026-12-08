@@ -3,7 +3,7 @@
    (index / team / compare / player_compare), and keeps the season when that competition has it.
    tools/make_pages.py fills the list below. */
 (function () {
-  var LEAGUES = [{"key": "laliga", "name": "La Liga", "he": "לה ליגה", "status": "live", "accent": "#d7ff3a"}, {"key": "wc", "name": "World Cup 2026", "he": "מונדיאל 2026", "status": "finished", "accent": "#f5c542"}];
+  var LEAGUES = [{"key": "laliga", "name": "La Liga", "he": "לה ליגה", "status": "live", "accent": "#d7ff3a"}, {"key": "epl", "name": "Premier League", "he": "פרמייר ליג", "status": "live", "accent": "#a855f7"}, {"key": "ucl", "name": "Champions League", "he": "ליגת האלופות", "status": "live", "accent": "#3b82f6"}, {"key": "wc", "name": "World Cup 2026", "he": "מונדיאל 2026", "status": "finished", "accent": "#f5c542"}];
   var here = document.documentElement.getAttribute("data-league");
   function he() { return document.documentElement.getAttribute("data-site-lang") === "he"; }
   var page = location.pathname.split("/").pop() || "index.html";

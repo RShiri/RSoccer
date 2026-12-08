@@ -1,0 +1,35 @@
+{
+  "key": "epl",
+  "pkg": "epl",
+  "dash": "epl_dashboard",
+  "png_dir": "epl_png",
+  "crests": "team_logos/epl",
+  "env": "EPL",
+  "name": "Premier League",
+  "name_he": "פרמייר ליג",
+  "brand": [
+    "Premier",
+    "League"
+  ],
+  "short": "EPL",
+  "xg_league": "EPL",
+  "fotmob_id": 47,
+  "format": "round_robin",
+  "accent": "#a855f7",
+  "palette": {
+    "accent": "#a855f7",
+    "accent_dim": "#7c3aed"
+  },
+  "aliases": [],
+  "country": "England",
+  "country_he": "אנגליה",
+  "order": 2,
+  "status": "live",
+  "source": "../XEPL/epl_dashboard",
+  "png_base": "https://rshiri.github.io/XEPL/epl_png/",
+  "own_files": [
+    "portfolio-content.js",
+    "winprob_params.js"
+  ],
+  "old_site": "https://rshiri.github.io/XEPL/"
+}

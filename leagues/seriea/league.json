@@ -1,0 +1,39 @@
+{
+  "key": "seriea",
+  "pkg": "seriea",
+  "dash": "seriea_dashboard",
+  "png_dir": "seriea_png",
+  "crests": "team_logos/seriea",
+  "env": "SERIEA",
+  "name": "Serie A",
+  "name_he": "סרייה A",
+  "brand": [
+    "Serie",
+    "A"
+  ],
+  "short": "SERIEA",
+  "xg_league": "SerieA",
+  "fotmob_id": 55,
+  "format": "round_robin",
+  "accent": "#3fa9f5",
+  "palette": {
+    "accent": "#3fa9f5",
+    "accent_dim": "#2c77ad"
+  },
+  "aliases": [
+    "SerieA"
+  ],
+  "country": "Italy",
+  "country_he": "איטליה",
+  "order": 4,
+  "status": "live",
+  "source": "pipeline/seriea_dashboard",
+  "own_files": [
+    "portfolio-content.js"
+  ],
+  "ws_url": "https://www.whoscored.com/Regions/108/Tournaments/5/Italy-Serie-A",
+  "seasons_wanted": [
+    "2026-27"
+  ],
+  "_doc": "Serie A: current season only (2026/27). Pipeline lives in RSoccer/pipeline (seriea/ + seriea_dashboard/)."
+}

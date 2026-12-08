@@ -1,0 +1,52 @@
+{
+  "key": "ucl",
+  "pkg": "ucl",
+  "dash": "ucl_dashboard",
+  "png_dir": "ucl_png",
+  "crests": "team_logos/ucl",
+  "env": "UCL",
+  "name": "Champions League",
+  "name_he": "ליגת האלופות",
+  "brand": [
+    "Champions",
+    "League"
+  ],
+  "short": "UCL",
+  "xg_league": "UCL",
+  "fotmob_id": 42,
+  "format": "cup",
+  "accent": "#3b82f6",
+  "palette": {
+    "accent": "#3b82f6"
+  },
+  "aliases": [],
+  "country": "Europe",
+  "country_he": "אירופה",
+  "order": 3,
+  "status": "live",
+  "source": "../XUCL/ucl_dashboard",
+  "png_base": "https://rshiri.github.io/XUCL/ucl_png/",
+  "own_files": [
+    "portfolio-content.js",
+    "winprob_params.js",
+    "app.js",
+    "index.html",
+    "match.js",
+    "match.html",
+    "match_export.js",
+    "styles.css",
+    "match.css",
+    "team.js",
+    "team.html",
+    "team.css",
+    "compare.js",
+    "compare.html",
+    "compare.css",
+    "player_compare.js",
+    "player_compare.html",
+    "portfolio-theme.css"
+  ],
+  "_doc_own": "Cup format: until the stage/knockout views are merged into site/, UCL keeps its own copy of the front-end (copied from XUCL by import_league.py).",
+  "old_site": "https://rshiri.github.io/XUCL/",
+  "pack": false
+}
