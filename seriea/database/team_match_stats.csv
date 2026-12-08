@@ -1,0 +1,3 @@
+match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass_acc,big_chances,big_missed,saves,fouls,duels_won,xg
+5749770,2026-12-06,Milan,Parma,home,1,0,64,19,9,685,85,1,1,1,9,52,1.25
+5749770,2026-12-06,Parma,Milan,away,0,1,36,4,1,379,78,1,1,9,11,48,0.39
