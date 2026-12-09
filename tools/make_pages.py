@@ -108,8 +108,8 @@ def render(lg, base, all_leagues):
 
 def nav_list(all_leagues):
     return [{"key": l["key"], "name": l["name"], "he": l["name_he"], "status": l.get("status", "live"),
-             "accent": l.get("accent")} for l in all_leagues if os.path.isdir(os.path.join(ROOT, l["key"], "data"))
-            or l.get("status") == "finished"]
+             "accent": l.get("accent")} for l in all_leagues if not l.get("hidden") and (os.path.isdir(os.path.join(ROOT, l["key"], "data"))
+            or l.get("status") == "finished")]
 
 
 def home(all_leagues):

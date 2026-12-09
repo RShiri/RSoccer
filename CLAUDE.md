@@ -21,6 +21,8 @@ leagues/<key>/site/            files of its own: portfolio-content.js, winprob_p
   data/ matches_detail/ team_pages/ player_pages/ player_lab/ database/
 team_logos/<key>/              crests (pages use ../team_logos/<key>/)
 leagues/<key>/league.json      one per competition; "status": "planned" keeps it off the site and out of the updater
+                               "hidden": true keeps a live one out of the switcher and home page (still scraped and built);
+                               Serie A is hidden since 2026-12-09 until its 2026-27 WhoScored data is in (Ram's call)
 tools/                         make_pages, import_league, pack, sync_all, backup_raw, sync_core, compare_repos, new_league
 ```
 
