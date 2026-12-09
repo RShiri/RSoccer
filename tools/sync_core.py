@@ -53,7 +53,9 @@ def pairs(src, dst):
     # names and paths (longest first so "team_logos/laliga" goes before "laliga/")
     sb, db = src.get("brand"), dst.get("brand")
     if sb and db:
-        out.append((sb[0] + "<span>" + sb[1] + "</span>", db[0] + "<span>" + db[1] + "</span>"))
+        # "Serie A", "Premier League": keep the space the name has ("LaLiga" is written as one word on purpose)
+        sep = " " if db[1] and dst.get("name") == db[0] + " " + db[1] else ""
+        out.append((sb[0] + "<span>" + sb[1] + "</span>", db[0] + sep + "<span>" + db[1] + "</span>"))
     for k in ("crests", "dash", "png_dir"):
         if src.get(k) != dst.get(k):
             out.append((src[k], dst[k]))

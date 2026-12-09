@@ -372,7 +372,7 @@
 
   /* ================= BOOT ================= */
   function boot(D) {
-    document.title = D.home.name + " " + D.home.score + "-" + D.away.score + " " + D.away.name + " · EPL";
+    document.title = D.home.name + " " + D.home.score + "-" + D.away.score + " " + D.away.name + " · Premier League";   // the display name (make_pages renames it per league)
     var cols = teamColours(D);
     D.home.color = cols.home; D.away.color = cols.away;   // every downstream mark reads these
     document.documentElement.style.setProperty("--c-home", cols.home);
@@ -389,6 +389,10 @@
       return '<section class="mv-block"><h2 class="mv-title">' + title + '</h2><div id="' + id + '"></div></section>';
     }
     var hasDribbles = !!(D.dribbles && D.dribbles.length);
+    // A match saved from FotMob alone has shots but no pass stream: the pass, network, position and heat-map
+    // views would be empty pitches, so they wait (with one note) until WhoScored fills the match in.
+    var hasPasses = !!(D.passes && D.passes.length);
+    var NOPASS = "Pass maps, the pass network, average positions and heat maps appear once this match is fully scraped.";
     var hasGoals = !!(D.goals && D.goals.length);
     var hasShootout = !!(D.shootout && D.shootout.length);
     // Win probability needs the calibrated params, a played match and shot events.
@@ -403,11 +407,12 @@
       block("Shot map", "mv-shots") +
       // On-target shot map sits directly under the xG shot map.
       block("On-target shots", "mv-shots-ot") +
-      block("Pass explorer", "mv-passes") +
+      (hasPasses ? block("Pass explorer", "mv-passes") : "") +
       (hasDribbles ? block("Dribbles", "mv-dribbles") : "") +
-      block("Pass network", "mv-network") +
-      block("Average position", "mv-avgpos") +
-      (D.heat ? block("Player heatmaps", "mv-heatmap") : "") +
+      (hasPasses ? block("Pass network", "mv-network") : "") +
+      (hasPasses ? block("Average position", "mv-avgpos") : "") +
+      (hasPasses && D.heat ? block("Player heatmaps", "mv-heatmap") : "") +
+      (hasPasses ? "" : '<p class="mv-nopass">' + NOPASS + "</p>") +
       block("Line-ups", "mv-lineups") +
       // All Goals Map sits below every stats section.
       (hasGoals ? block("All goals map", "mv-goals") : "") +
@@ -423,11 +428,9 @@
     if (hasWinProb) buildWinProb(D);
     buildShots(D);
     buildOnTargetShots(D);
-    buildPasses(D);
+    if (hasPasses) buildPasses(D);
     if (hasDribbles) buildDribbles(D);
-    buildNetwork(D);
-    buildAvgPos(D);
-    buildHeatmap(D);
+    if (hasPasses) { buildNetwork(D); buildAvgPos(D); buildHeatmap(D); }
     buildLineups(D);
     if (hasGoals) buildAllGoals(D);
     if (hasGoals) buildGoalReplays(D);

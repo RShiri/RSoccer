@@ -74,9 +74,9 @@ function league(lg) {
   const c = D.counts || {};
   const maxMins = Math.max(0, ...players.map(p => p.mins || 0));
   return {
-    key: lg.key, name: lg.name, he: lg.name_he, accent: lg.accent, format: lg.format, country: lg.country || "",
+    key: lg.key, name: lg.name, he: lg.name_he, short: lg.short || lg.name, accent: lg.accent, format: lg.format, country: lg.country || "",
     country_he: lg.country_he || "", season: s, status: D.status || "", stageNow: D.stageNow || null,
-    counts: { played: c.played, total: c.total, xg: c.with_xg, md: Math.max(0, ...(D.standings || []).map(r => r.P || 0)), mds: c.matchdays },
+    counts: { played: c.played, total: c.total, xg: c.with_xg, full: played.filter(m => !m.sources || m.sources.includes("whoscored")).length, md: Math.max(0, ...(D.standings || []).map(r => r.P || 0)), mds: c.matchdays },
     champion: D.champion || null, overdue,
     crests: Object.fromEntries(Object.entries(D.crests || {}).map(([t, u]) => [t, String(u).replace(/^\.\.\//, "")])),
     table: (D.standings || []).map(r => ({ r: r.rank, t: r.team, p: r.P, w: r.W, d: r.D, l: r.L, gf: r.GF, ga: r.GA,

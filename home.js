@@ -58,14 +58,14 @@
 
   /* ---------- headline numbers ---------- */
   function kpis() {
-    var played = 0, xg = 0, clubs = {};
+    var played = 0, full = 0, clubs = {};
     LIVE.forEach(function (l) {
       played += (l.counts && l.counts.played) || 0;
-      xg += (l.counts && l.counts.xg) || 0;
+      full += full_(l);
       (l.table || []).forEach(function (r) { clubs[r.t] = 1; });   // a club in its league and the Champions League counts once
     });
     var rows = [[T("Competitions", "תחרויות"), LIVE.length], [T("Matches this season", "משחקים העונה"), played],
-                [T("With xG and event data", "עם xG ונתוני אירועים"), xg], [T("Clubs", "קבוצות"), Object.keys(clubs).length]];
+                [T("Fully scraped", "נסרקו במלואם"), full], [T("Clubs", "קבוצות"), Object.keys(clubs).length]];
     document.getElementById("kpis").innerHTML = rows.map(function (r) {
       return "<div><dt>" + esc(r[0]) + "</dt><dd>" + r[1].toLocaleString("en-US") + "</dd></div>";
     }).join("");
@@ -74,8 +74,8 @@
   /* ---------- result / fixture cards ---------- */
   function card(l, m, upcoming) {
     var u = matchUrl(l, m);
-    var head = '<div class="meta"><span class="lg">' + esc(nm(l)) + "</span><span>" +
-      esc(m.md ? T("MD ", "מחזור ") + m.md : (m.st || "")) + " · " + esc(fmtDate(m.d, true)) + "</span></div>";
+    var head = '<div class="meta"><span class="lg" title="' + esc(nm(l)) + '">' + esc(nm(l).length > 13 ? l.short : nm(l)) + "</span><span>" +
+      esc(m.md ? T("MD ", "מחזור ") + m.md : (m.st || "")) + " · " + esc(fmtDate(m.d, upcoming)) + "</span></div>";   // the weekday matters for what is coming, less for results
     var rows;
     if (upcoming) {
       rows = '<div class="row">' + crest(l, m.h, 22) + '<span class="nm">' + esc(m.h) + '</span><span class="ko">' + esc(fmtTime(m.k)) + "</span></div>" +
@@ -135,11 +135,14 @@
   };
   /* a competition whose matches are mostly not scraped yet has player numbers from a handful of games:
      leave it out of the leader lists and say how far the scrape is instead of showing a misleading top 6 */
-  function thin(l) { var c = l.counts || {}; return (c.played || 0) > 0 && (c.xg || 0) < c.played * 0.5; }
+  /* "fully scraped" = the match has WhoScored's event stream (player stats, passes); a FotMob-only match has the
+     result, shots and team xG but no player numbers */
+  function full_(l) { var c = l.counts || {}; return c.full != null ? c.full : (c.xg || 0); }
+  function thin(l) { var c = l.counts || {}; return (c.played || 0) > 0 && full_(l) < c.played * 0.5; }
   function thinNote(l) {
     var c = l.counts || {};
-    return "<p class='empty'>" + esc(T("Player stats are still being collected: " + (c.xg || 0) + " of " + c.played + " played matches scraped so far.",
-      "נתוני השחקנים עדיין נאספים: " + (c.xg || 0) + " מתוך " + c.played + " משחקים נסרקו עד עכשיו.")) + "</p>";
+    return "<p class='empty'>" + esc(T("Player stats are still being collected: " + full_(l) + " of " + c.played + " played matches fully scraped so far.",
+      "נתוני השחקנים עדיין נאספים: " + full_(l) + " מתוך " + c.played + " משחקים נסרקו במלואם עד עכשיו.")) + "</p>";
   }
   function leaders() {
     segment("leadSeg", Object.keys(STAT).map(function (k) { return [k, T(STAT[k].en, STAT[k].he)]; }), state.lead,
@@ -154,16 +157,16 @@
         "העונה הנוכחית בכל ליגה, כל השחקנים ברשימה אחת. ל־90 = לכל 90 דקות משחק.") :
       T("Current season. Per 90 = per 90 minutes played.", "העונה הנוכחית. ל־90 = לכל 90 דקות משחק.");
     if (left.length) document.getElementById("leadNote").textContent += " " + T("Not yet included (still being scraped): ", "עדיין לא כלולות (בסריקה): ") +
-      left.map(function (l) { var c = l.counts || {}; return nm(l) + " " + (c.xg || 0) + "/" + c.played; }).join(", ") + ".";
+      left.map(function (l) { var c = l.counts || {}; return nm(l) + " " + full_(l) + "/" + c.played; }).join(", ") + ".";
     var h = "<thead><tr><th class='l'>#</th><th class='l'>" + T("Player", "שחקן") + "</th><th class='l hide-s'>" + T("Club", "קבוצה") +
       "</th><th class='l'>" + T("League", "ליגה") + "</th><th class='hide-s'>" + T("Apps", "הופעות") + "</th><th class='hide-s'>" +
       T("Mins", "דקות") + "</th><th>" + T("Per 90", "ל־90") + "</th><th>" + esc(T(S.en, S.he)) + "</th></tr></thead><tbody>";
     rows.forEach(function (x, i) {
       var l = x[0], p = x[1], v = S.f(p), p90 = p.min ? v * 90 / p.min : 0;
       h += "<tr><td class='rk l'>" + (i + 1) + "</td><td class='l'>" +
-        (p.ph ? '<img class="ph" src="' + esc(p.ph) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<img class="ph" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">') +
+        (p.ph ? '<img class="ph" src="' + esc(p.ph) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<img class="ph crest" alt="" src="' + esc((l.crests && l.crests[p.t]) || ("team_logos/" + crestDir(l) + "/" + encodeURIComponent(p.t) + ".png")) + '" onerror="this.style.visibility=\'hidden\'">') +
         '<a class="pl" style="--acc:' + esc(l.accent) + '" href="' + esc(playerUrl(l, p)) + '">' + esc(p.n) + "</a></td>" +
-        "<td class='l hide-s'>" + teamCell(l, p.t) + "</td><td class='l'><span class='tag' style='--acc:" + esc(l.accent) + "'>" + esc(nm(l)) + "</span></td>" +
+        "<td class='l hide-s'>" + teamCell(l, p.t) + "</td><td class='l'><span class='tag' style='--acc:" + esc(l.accent) + "' title='" + esc(nm(l)) + "'><span class='full'>" + esc(nm(l)) + "</span><span class='abbr'>" + esc(l.short || nm(l)) + "</span></span></td>" +
         "<td class='hide-s'>" + p.mp + "</td><td class='hide-s'>" + p.min.toLocaleString("en-US") + "</td><td>" + p90.toFixed(2) +
         "</td><td class='v'>" + (S.dec ? v.toFixed(2) : v) + "</td></tr>";
     });
@@ -252,7 +255,7 @@
   function liveComp(l) {
     var c = l.counts || {}, pct = c.total ? Math.round(100 * c.played / c.total) : 0;
     var sub = seasonLabel(l.season) + " · " + (l.format === "cup" ? T("League phase", "שלב הליגה") : T("Matchday ", "מחזור ") + (c.md || 0) + T(" of ", " מתוך ") + (c.mds || 38)) +
-      " · " + c.played + "/" + c.total + T(" played", " שוחקו") + (c.xg < c.played ? " · " + c.xg + T(" with xG so far", " עם xG עד עכשיו") : "") +
+      " · " + c.played + "/" + c.total + T(" played", " שוחקו") + (full_(l) < c.played ? " · " + full_(l) + T(" fully scraped", " נסרקו במלואם") : "") +
       (l.overdue ? " · " + l.overdue + T(" awaiting results", " ממתינים לתוצאה") : "");
     return "<section class='comp' id='" + l.key + "' style='--acc:" + esc(l.accent) + "'><div class='comp-head'><div><h2>" + esc(nm(l)) + "</h2><div class='sub'>" +
       esc(sub) + "</div><div class='prog'><i style='width:" + pct + "%'></i></div></div>" + links(l) + "</div>" +

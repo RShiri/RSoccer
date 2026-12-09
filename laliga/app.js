@@ -301,15 +301,41 @@
         "ל־" + T(unlucky.team) + " חסרות " + f1(du) + " נקודות לעומת מה שההזדמנויות שלה הצדיקו.", true);
     }
     var top = (PLAYERS || []).slice().sort(function (x, y) { return (y.g || 0) - (x.g || 0) || (x.xg || 0) - (y.xg || 0); })[0];
-    if (top && top.g > 0) {
+    if (top && top.g > 0 && !playersThin()) {   // no "top scorer" from a handful of scraped matches
       tile("Top scorer", "מלך השערים", top.team,
-        T(top.name) + " (" + esc(top.team) + ")" + (done ? " finished top scorer with " : " leads the scoring with ") + top.g + " goals from " + f1(top.xg || 0) + " xG.",
-        T(top.name) + " (" + esc(top.team) + ")" + (done ? " סיים כמלך השערים עם " : " מוביל בכיבושים עם ") + top.g + " שערים מתוך " + f1(top.xg || 0) + " xG.");
+        T(top.name) + " (" + esc(top.team) + ")" + (done ? " finished top scorer with " : " leads the scoring with ") + top.g + (top.g === 1 ? " goal" : " goals") + " from " + f1(top.xg || 0) + " xG.",
+        T(top.name) + " (" + esc(top.team) + ")" + (done ? " סיים כמלך השערים עם " : " מוביל בכיבושים עם ") + (top.g === 1 ? "שער אחד" : top.g + " שערים") + " מתוך " + f1(top.xg || 0) + " xG.");
     }
     host.hidden = tiles.length < 2;
     host.innerHTML = '<div class="ins-head"><h3 data-he="סיפור העונה">Season story</h3>' +
       '<span data-he="נכתב אוטומטית מהנתונים">Written automatically from the data</span></div>' +
       '<div class="ins-grid">' + tiles.join("") + "</div>";
+  }
+
+  /* Player numbers come from fully scraped matches only (WhoScored). When most played matches were saved from
+     FotMob alone, the player lists would rank a handful of games: views say so instead of crowning anyone. */
+  function playersThin() {
+    var ms = (D.matches || []).filter(function (m) { return m.played && m.hs != null; });
+    if (!ms.length) return false;
+    var full = ms.filter(function (m) { return !m.sources || m.sources.indexOf("whoscored") >= 0; }).length;
+    return full < ms.length * 0.5;
+  }
+
+  /* a note on the player views while most played matches have no player numbers yet */
+  function renderThinNotes() {
+    var ms = (D.matches || []).filter(function (m) { return m.played && m.hs != null; });
+    var full = ms.filter(function (m) { return !m.sources || m.sources.indexOf("whoscored") >= 0; }).length;
+    ["view-players", "view-standouts", "view-playerlab"].forEach(function (id) {
+      var sec = document.getElementById(id), head = sec && sec.querySelector(".section-head");
+      if (!head) return;
+      var el = sec.querySelector(".thin-note");
+      if (!playersThin()) { if (el) el.remove(); return; }
+      if (!el) { el = document.createElement("div"); el.className = "insight thin-note"; head.insertAdjacentElement("afterend", el); }
+      el.innerHTML = "Player numbers are still being collected: <b>" + full + " of " + ms.length + "</b> played matches are fully scraped " +
+        "so far, so these lists cover only those games. Results, tables, shots and team xG already cover every match.";
+      el.setAttribute("data-he-html", "נתוני השחקנים עדיין נאספים: <b>" + full + " מתוך " + ms.length + "</b> המשחקים ששוחקו נסרקו במלואם " +
+        "עד עכשיו, ולכן הרשימות כאן מכסות רק אותם. התוצאות, הטבלאות, הבעיטות וה־xG של הקבוצות כבר מכסים כל משחק.");
+    });
   }
 
   /* ---- Standings ---- */
@@ -344,6 +370,7 @@
     var rows = D.standings || [];
     if (!rows.length) { host.innerHTML = emptyHtml("No results yet this season", "Standings appear after the first matchday."); return; }
     var total = rows.length;
+    var showPpda = rows.filter(function (r) { return r.ppda != null; }).length >= total / 2;   // PPDA needs event data
     var body = rows.map(function (r) {
       return '<tr class="' + zoneOf(r.rank, total) + '">' +
         '<td class="pos">' + r.rank + "</td>" +
@@ -351,13 +378,13 @@
         "<td>" + r.P + "</td><td>" + r.W + "</td><td>" + r.D + "</td><td>" + r.L + "</td>" +
         "<td>" + r.GF + "</td><td>" + r.GA + "</td><td>" + (r.GD > 0 ? "+" + r.GD : r.GD) + "</td>" +
         '<td class="pts">' + r.Pts + "</td>" +
-        "<td>" + (r.ppda != null ? r.ppda.toFixed(1) : "–") + "</td>" +
+        (showPpda ? "<td>" + (r.ppda != null ? r.ppda.toFixed(1) : "–") + "</td>" : "") +
         '<td class="form-cell">' + formDots(r.form) + "</td></tr>";
     }).join("");
     host.innerHTML =
       "<table class='standings'><thead><tr><th>#</th><th class='team'>Team</th>" +
       "<th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th>" +
-      "<th title='Passes allowed per defensive action in your defensive two-thirds — season average, lower = more intense pressing'>PPDA</th>" +
+      (showPpda ? "<th title='Passes allowed per defensive action in your defensive two-thirds — season average, lower = more intense pressing'>PPDA</th>" : "") +
       "<th class='form-cell'>Form</th>" +
       "</tr></thead><tbody>" + body + "</tbody></table>" +
       "<div class='zone-legend'>" +
@@ -2386,6 +2413,7 @@
     renderPlayers();
     renderXgLab();
     renderInsights();
+    renderThinNotes();
     renderProjection();
     renderData();
     renderDownloads();

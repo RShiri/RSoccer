@@ -48,7 +48,10 @@ h2::before { content: "// "; color: var(--lime); }
 a.mcard:hover, a.mcard:focus-visible { background: var(--plate-2); outline: none; }
 .mcard .meta { display: flex; justify-content: space-between; gap: 8px; font: 600 11px/1.2 var(--cond);
   text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin-bottom: 8px; }
-.mcard .meta .lg { color: var(--acc); }
+.mcard .meta .lg { color: var(--acc); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mcard .meta > span { white-space: nowrap; }
+.mcard .meta > span:last-child { flex: none; }
+table.lead .ph.crest { object-fit: contain; padding: 3px; box-sizing: border-box; }
 .mcard .row { display: grid; grid-template-columns: 22px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 2px 0; }
 .mcard .row img { width: 22px; height: 22px; object-fit: contain; }
 .mcard .row .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
@@ -131,7 +134,11 @@ table.lead .ph { width: 26px; height: 26px; object-fit: cover; background: var(-
   .team { max-width: 140px; }
   .comp-head h2 { font-size: 24px; }
   .final { grid-template-columns: minmax(0,1fr); }
+  /* one swipeable row instead of three wrapped rows pinned over the page */
+  .tag .full { display: none; }
+  .tag .abbr { display: inline; }
 }
+.tag .abbr { display: none; }
 html[dir="rtl"] .kpis div { border-left: 0; border-right: 2px solid var(--line); padding: 0 12px 0 0; }
 html[dir="rtl"] th, html[dir="rtl"] td { text-align: left; }
 html[dir="rtl"] th.l, html[dir="rtl"] td.l { text-align: right; }
@@ -195,3 +202,12 @@ html[data-site-style="c"] h2::before { content: "> "; }
 html[data-site-style="c"] .kpis dd, html[data-site-style="c"] .scorers .goals { font-weight: 700; }
 html[data-site-style="c"] .panel, html[data-site-style="c"] .mcard { clip-path: none; }
 html[data-site-style="c"] .focus { box-shadow: inset 0 0 0 1px rgba(77,240,255,.06); }
+/* phones: the league picker and segment tabs are one swipeable row (after the .focus rules so it wins) */
+@media (max-width: 560px) {
+  .focus, .seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .focus::-webkit-scrollbar, .seg::-webkit-scrollbar { display: none; }
+  .focus { padding: 8px 10px; margin-bottom: 16px; }
+  .focus .fl { display: none; }
+  .focus button, .seg button { flex: none; }
+  .focus button { padding: 8px 11px; font-size: 13px; }
+}

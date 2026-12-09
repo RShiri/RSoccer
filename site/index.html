@@ -85,8 +85,8 @@
     <div class="section-head">
       <h2>Player Statistics</h2>
       <p>Goals, assists, xG and ratings aggregated across every deep-scraped match. Pick a leaderboard.
-         xG and xA come from <b>our own shot model</b>, trained on 77,600+ real shots across La Liga, the
-         Premier League and the World Cup — the xG Analysis tab explains how it's built.</p>
+         xG and xA come from <b>our own shot model</b>, trained on 77,600+ real shots from La&nbsp;Liga, the
+         Premier&nbsp;League and the World Cup — the xG Analysis tab explains how it's built.</p>
     </div>
     <a class="cmp-cta" id="playerCompareLink" href="index.html">
       <b data-he="השוואת שחקנים">Compare players</b>
@@ -353,15 +353,15 @@
       <p data-he-html="<b>xG (שערים צפויים)</b> מדרג כל בעיטה לפי הסיכוי שהיא תיכנס, מ־0 עד 1. בעיטה מקו השער יכולה להיות 0.7 xG, ובעיטת ייאוש מ־30 מטר 0.03. סכמו את הבעיטות של קבוצה ותקבלו כמה שערים מסיים <i>ממוצע</i> היה כובש מההזדמנויות האלה, מדד טוב יותר מהתוצאה לבדה לשאלה &quot;למי זה הגיע&quot;."><b>Expected goals (xG)</b> rates every shot by how likely it was to be scored, from 0 to 1. A tap-in might be
          0.7 xG; a hopeful 30-metre strike 0.03. Sum a team's shots and you get how many goals an <i>average</i>
          finisher would score from those chances — a better "who deserved it" number than the scoreline alone.</p>
-      <p data-he-html="<b>מאיפה מגיע ה־xG עצמו? בנינו את המודל בעצמנו.</b> כל בעיטה מקבלת ציון ממודל משולב של רגרסיה לוגיסטית ו־Gradient Boosting, שאומן על <b>יותר מ־77,600 בעיטות אמיתיות</b> (ארבע עונות מלאות של לה ליגה, ארבע של הפרמייר ליג ומונדיאל 2026) מול מה שקרה להן בפועל. מלבד <b>המרחק</b>, <b>הזווית אל השער</b>, האם זו הייתה <b>נגיחה</b>, <b>הזדמנות גדולה</b> לפי Opta ו<b>המצב</b> (משחק פתוח, בעיטה חופשית, קרן, מצב נייח או מתפרצת), הוא קורא גם את <b>המסירה שקדמה לבעיטה</b>: הגבהה, כדור עומק, החזרה לאחור, נגיעה ראשונה או אחד על אחד, כי אלה משנים את הסיכוי לשער גם באותו מרחק ובאותה זווית. כיול גימור לכל ליגה שומר שסכום ה־xG יתאים לשערים שנכבשו בפועל, ופנדל מקובע על 0.79. אותו מודל רץ בלוחות של לה ליגה, המונדיאל וברצלונה, כך שהמספרים ניתנים להשוואה בכל מקום. במשחקי העונה הזו הוא עקב אחרי השערים בפועל מקרוב יותר מה־xG שמפרסמים FotMob ו־Understat; בלשונית הנתונים יש השוואה לכל משחק."><b>Where does the xG itself come from? We built the model ourselves.</b> Every shot is scored by a
+      <p data-he-html="<b>מאיפה מגיע ה־xG עצמו? בנינו את המודל בעצמנו.</b> כל בעיטה מקבלת ציון ממודל משולב של רגרסיה לוגיסטית ו־Gradient Boosting, שאומן על <b>יותר מ־77,600 בעיטות אמיתיות</b> (ארבע עונות מלאות של לה&nbsp;ליגה, ארבע של הפרמייר&nbsp;ליג ומונדיאל 2026) מול מה שקרה להן בפועל. מלבד <b>המרחק</b>, <b>הזווית אל השער</b>, האם זו הייתה <b>נגיחה</b>, <b>הזדמנות גדולה</b> לפי Opta ו<b>המצב</b> (משחק פתוח, בעיטה חופשית, קרן, מצב נייח או מתפרצת), הוא קורא גם את <b>המסירה שקדמה לבעיטה</b>: הגבהה, כדור עומק, החזרה לאחור, נגיעה ראשונה או אחד על אחד, כי אלה משנים את הסיכוי לשער גם באותו מרחק ובאותה זווית. כיול גימור לכל ליגה שומר שסכום ה־xG יתאים לשערים שנכבשו בפועל, ופנדל מקובע על 0.79. אותו מודל רץ בכל התחרויות ב־RSoccer ובלוחות של המונדיאל וברצלונה, כך שהמספרים ניתנים להשוואה בכל מקום. במשחקי העונה הזו הוא עקב אחרי השערים בפועל מקרוב יותר מה־xG שמפרסמים FotMob ו־Understat; בלשונית הנתונים יש השוואה לכל משחק."><b>Where does the xG itself come from? We built the model ourselves.</b> Every shot is scored by a
          blended logistic-regression + gradient-boosted model trained on <b>77,600+ real shots</b> — four full
-         La Liga seasons, four Premier League seasons and the 2026 World Cup — against what actually happened to
+         La&nbsp;Liga seasons, four Premier&nbsp;League seasons and the 2026 World Cup — against what actually happened to
          them. Besides the shot's <b>distance</b>, the <b>angle the goal mouth opens up</b>, whether it was a
          <b>header</b>, an Opta <b>big chance</b> and the <b>situation</b> (open play, free kick, corner, set piece
          or fast break), it also reads the <b>assisting pass</b> — was it a cross, a through ball, a cutback, a
          first-time touch, a one-on-one — since those change how likely the shot is to go in even at the same
          distance and angle. A per-league finishing calibration then keeps summed xG in line with goals actually
-         scored — penalties are fixed at 0.79. The same model runs across our La Liga, World Cup and FC Barcelona
+         scored — penalties are fixed at 0.79. The same model runs across every competition on RSoccer and our World Cup and FC Barcelona
          dashboards, so the numbers compare cleanly everywhere. On this season's matches it has tracked actual
          goals more closely than either FotMob's or Understat's own published xG — see each match's row in the
          Data tab for a side-by-side.</p>
