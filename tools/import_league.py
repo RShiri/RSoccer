@@ -81,7 +81,7 @@ def main():
     def fix_png_text(sp, dp):
         with open(sp, encoding="utf-8") as fh:
             t = fh.read()
-        t = PNG_LINK.sub(r'"":null', t)
+        t = PNG_LINK.sub(r'"\1":null', t)
         return pack.write_if_changed(dp, t)
 
     for d in PLAIN_DIRS:
