@@ -7,7 +7,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795363,2026-08-21,Arsenal,Coventry City,332325,Declan Rice,DMC,1,67,0,0,0,0,6.8,0.06,0.03,2,0,75,71,0,85,1,1,0,0,2,2,0,0
 5795363,2026-08-21,Arsenal,Coventry City,467918,Myles Lewis-Skelly,DMC,1,94,0,0,0,0,7.0,0.04,0.09,1,0,81,77,1,94,1,0,1,0,1,0,0,0
 5795363,2026-08-21,Arsenal,Coventry City,367185,Bukayo Saka,AMR,1,67,1,0,0,0,7.8,0.63,0.05,3,1,34,30,2,50,2,0,0,1,0,2,0,0
-5795363,2026-08-21,Arsenal,Coventry City,247454,Martin degaard,AMC,1,75,1,0,0,0,8.2,0.19,0.07,3,1,56,52,3,72,3,0,0,0,0,1,0,0
+5795363,2026-08-21,Arsenal,Coventry City,247454,Martin Odegaard,AMC,1,75,1,0,0,0,8.2,0.19,0.07,3,1,56,52,3,72,3,0,0,0,0,1,0,0
 5795363,2026-08-21,Arsenal,Coventry City,399296,Christos Tzolis,AML,1,75,0,0,0,0,7.4,0.27,0.16,4,2,36,30,3,52,2,0,1,0,0,2,0,0
 5795363,2026-08-21,Arsenal,Coventry City,326413,Kai Havertz,FW,1,94,1,0,0,0,8.0,0.08,0.02,1,1,25,20,1,38,0,1,3,0,2,1,0,0
 5795363,2026-08-21,Arsenal,Coventry City,404832,Piero Hincapie,Sub,0,14,0,0,0,0,6.0,0.0,0.0,0,0,5,5,0,10,0,0,0,0,0,0,0,0
@@ -91,7 +91,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795365,2026-08-22,Crystal Palace,Everton,382587,Evann Guessand,Sub,0,35,0,0,0,0,6.1,0.06,0.01,1,1,13,12,0,21,1,0,0,0,2,0,2,0
 5795365,2026-08-22,Crystal Palace,Everton,444136,Anan Khalaili,Sub,0,43,0,0,0,0,7.1,0.0,0.19,0,0,23,21,2,43,4,1,0,1,1,3,0,0
 5795365,2026-08-22,Crystal Palace,Everton,377283,Takehiro Tomiyasu,Sub,0,25,0,0,0,0,6.2,0.0,0.0,0,0,25,20,0,29,0,1,1,0,1,0,0,0
-5795365,2026-08-22,Crystal Palace,Everton,333048,Jrgen Strand Larsen,Sub,0,35,0,0,0,0,6.1,0.06,0.0,1,1,4,3,0,5,0,0,0,0,2,0,0,0
+5795365,2026-08-22,Crystal Palace,Everton,333048,Jorgen Strand Larsen,Sub,0,35,0,0,0,0,6.1,0.06,0.0,1,1,4,3,0,5,0,0,0,0,2,0,0,0
 5795365,2026-08-22,Crystal Palace,Everton,403865,Yeremy Pino,Sub,0,42,0,0,0,0,6.1,0.06,0.01,2,0,19,17,0,29,2,0,0,0,1,0,1,0
 5795366,2026-08-22,Ipswich Town,Sunderland,361867,Kjell Scherpen,GK,1,94,0,0,0,0,6.5,0.0,0.0,0,0,26,13,0,39,0,0,0,0,0,1,0,2
 5795366,2026-08-22,Ipswich Town,Sunderland,362826,Dara O'Shea,DR,1,94,0,0,0,0,7.8,0.0,0.08,0,0,36,24,2,70,2,2,4,0,0,12,1,0
@@ -190,7 +190,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795369,2026-08-23,Brighton & Hove Albion,Aston Villa,533010,Luka Vuskovic,DC,1,95,0,0,0,0,7.2,0.22,0.0,2,0,103,98,0,112,0,0,4,0,1,4,0,0
 5795369,2026-08-23,Brighton & Hove Albion,Aston Villa,86441,Lewis Dunk,DC,1,95,0,0,0,0,7.2,0.0,0.01,0,0,114,109,0,118,1,1,2,0,2,0,0,0
 5795369,2026-08-23,Brighton & Hove Albion,Aston Villa,260809,Olivier Boscagli,DL,1,95,0,0,0,0,7.4,0.0,0.01,0,0,66,65,0,84,2,2,1,0,0,3,0,0
-5795369,2026-08-23,Brighton & Hove Albion,Aston Villa,71824,Pascal Gro,DMC,1,95,0,0,1,0,7.4,0.0,0.19,0,0,77,72,4,96,5,0,1,0,1,0,0,0
+5795369,2026-08-23,Brighton & Hove Albion,Aston Villa,71824,Pascal Gross,DMC,1,95,0,0,1,0,7.4,0.0,0.19,0,0,77,72,4,96,5,0,1,0,1,0,0,0
 5795369,2026-08-23,Brighton & Hove Albion,Aston Villa,470690,Yasin Ayari,DMC,1,63,0,0,1,0,6.3,0.09,0.01,2,0,40,36,1,47,1,0,0,0,2,1,1,0
 5795369,2026-08-23,Brighton & Hove Albion,Aston Villa,446133,Diego Gomez,AMR,1,85,0,1,0,0,8.0,0.16,0.61,3,2,33,27,2,51,4,1,2,0,0,1,2,0
 5795369,2026-08-23,Brighton & Hove Albion,Aston Villa,469629,Jack Hinshelwood,AMC,1,63,2,0,0,0,8.9,1.27,0.01,3,2,14,13,1,25,2,0,1,1,0,0,0,0
@@ -363,7 +363,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795426,2026-08-31,Arsenal,Aston Villa,467918,Myles Lewis-Skelly,DMC,1,70,0,0,0,0,6.7,0.06,0.0,1,0,50,47,0,57,0,1,0,0,0,2,0,0
 5795426,2026-08-31,Arsenal,Aston Villa,332325,Declan Rice,DMC,1,84,0,0,0,0,7.2,0.0,0.05,0,0,77,71,2,88,4,1,1,0,0,0,0,0
 5795426,2026-08-31,Arsenal,Aston Villa,367185,Bukayo Saka,AMR,1,99,1,0,0,0,8.1,0.91,0.01,2,1,47,38,0,77,2,2,2,2,0,1,2,0
-5795426,2026-08-31,Arsenal,Aston Villa,247454,Martin degaard,AMC,1,70,0,0,0,0,6.6,0.07,0.02,1,0,44,41,0,55,3,0,0,0,0,2,0,0
+5795426,2026-08-31,Arsenal,Aston Villa,247454,Martin Odegaard,AMC,1,70,0,0,0,0,6.6,0.07,0.02,1,0,44,41,0,55,3,0,0,0,0,2,0,0
 5795426,2026-08-31,Arsenal,Aston Villa,399296,Christos Tzolis,AML,1,45,0,0,1,0,6.0,0.0,0.0,0,0,10,9,1,25,1,0,0,0,1,1,1,0
 5795426,2026-08-31,Arsenal,Aston Villa,326413,Kai Havertz,FW,1,99,0,0,0,0,6.3,0.03,0.03,1,1,15,11,0,26,0,0,1,0,1,0,1,0
 5795426,2026-08-31,Arsenal,Aston Villa,338780,Bruno Guimaraes,Sub,0,29,0,0,0,0,6.0,0.0,0.01,0,0,15,13,0,22,0,0,0,0,0,0,1,0
@@ -393,7 +393,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795427,2026-08-30,Brighton & Hove Albion,Chelsea,86441,Lewis Dunk,DC,1,95,0,0,1,0,5.3,0.0,0.0,0,0,99,91,0,112,2,0,0,0,1,1,0,0
 5795427,2026-08-30,Brighton & Hove Albion,Chelsea,321958,Ferdi Kadioglu,DL,1,95,0,0,0,0,5.5,0.03,0.0,1,0,61,57,1,70,0,0,0,0,0,0,0,0
 5795427,2026-08-30,Brighton & Hove Albion,Chelsea,260809,Olivier Boscagli,DMC,1,95,0,0,1,0,6.5,0.05,0.05,1,1,82,67,1,92,1,1,1,0,4,1,0,0
-5795427,2026-08-30,Brighton & Hove Albion,Chelsea,71824,Pascal Gro,DMC,1,95,1,0,0,0,7.3,0.03,0.11,1,1,63,55,2,78,2,0,0,0,2,1,0,0
+5795427,2026-08-30,Brighton & Hove Albion,Chelsea,71824,Pascal Gross,DMC,1,95,1,0,0,0,7.3,0.03,0.11,1,1,63,55,2,78,2,0,0,0,2,1,0,0
 5795427,2026-08-30,Brighton & Hove Albion,Chelsea,446133,Diego Gomez,AMR,1,95,0,0,0,0,6.7,0.42,0.17,5,1,29,24,1,50,2,1,4,1,2,0,4,0
 5795427,2026-08-30,Brighton & Hove Albion,Chelsea,533015,Malick Yalcouye,AMC,1,73,1,0,0,0,8.0,0.67,0.13,2,2,30,25,1,47,4,0,0,4,0,2,0,0
 5795427,2026-08-30,Brighton & Hove Albion,Chelsea,392647,Maxim De Cuyper,AML,1,95,0,0,0,0,6.4,0.03,0.02,1,0,46,39,1,70,0,1,0,0,0,1,1,0
@@ -443,7 +443,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795429,2026-08-28,Crystal Palace,Manchester City,430774,Adam Wharton,MC,1,95,0,0,0,0,6.6,0.0,0.05,0,0,26,20,2,36,4,0,1,0,0,0,1,0
 5795429,2026-08-28,Crystal Palace,Manchester City,403865,Yeremy Pino,AMC,1,67,0,0,0,0,6.9,0.05,0.03,1,0,24,16,2,45,2,1,0,0,2,1,0,0
 5795429,2026-08-28,Crystal Palace,Manchester City,345845,Eddie Nketiah,AMC,1,67,0,0,0,0,6.1,0.36,0.0,2,0,8,7,1,22,4,1,0,1,1,0,2,0
-5795429,2026-08-28,Crystal Palace,Manchester City,333048,Jrgen Strand Larsen,FW,1,62,0,0,0,0,6.5,0.2,0.0,1,0,9,6,0,18,1,0,1,0,1,1,2,0
+5795429,2026-08-28,Crystal Palace,Manchester City,333048,Jorgen Strand Larsen,FW,1,62,0,0,0,0,6.5,0.2,0.0,1,0,9,6,0,18,1,0,1,0,1,1,2,0
 5795429,2026-08-28,Crystal Palace,Manchester City,382587,Evann Guessand,Sub,0,33,0,0,0,0,5.8,0.0,0.01,0,0,2,2,0,6,1,0,0,0,0,1,0,0
 5795429,2026-08-28,Crystal Palace,Manchester City,300426,Axel Disasi,Sub,0,22,0,0,0,0,6.2,0.0,0.0,0,0,7,5,0,8,1,0,0,0,1,0,0,0
 5795429,2026-08-28,Crystal Palace,Manchester City,397469,Oscar Mingueza,Sub,0,21,0,0,0,0,6.0,0.0,0.0,0,0,2,1,0,7,2,0,0,0,0,0,0,0
@@ -629,7 +629,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795435,2026-09-06,Arsenal,Chelsea,332325,Declan Rice,DMC,1,94,0,0,0,0,7.0,0.04,0.03,1,0,68,63,1,81,0,1,2,0,1,3,0,0
 5795435,2026-09-06,Arsenal,Chelsea,467918,Myles Lewis-Skelly,DMC,1,66,0,0,0,0,5.8,0.06,0.09,1,0,32,28,1,38,0,0,1,0,5,0,1,0
 5795435,2026-09-06,Arsenal,Chelsea,367185,Bukayo Saka,AMR,1,89,0,0,0,0,6.8,0.32,0.15,4,3,28,24,1,50,1,1,0,1,1,0,1,0
-5795435,2026-09-06,Arsenal,Chelsea,247454,Martin degaard,AMC,1,76,1,0,0,0,7.8,0.51,0.55,2,1,55,49,4,66,0,0,0,0,0,0,1,0
+5795435,2026-09-06,Arsenal,Chelsea,247454,Martin Odegaard,AMC,1,76,1,0,0,0,7.8,0.51,0.55,2,1,55,49,4,66,0,0,0,0,0,0,1,0
 5795435,2026-09-06,Arsenal,Chelsea,399296,Christos Tzolis,AML,1,94,0,1,1,0,7.7,0.0,0.29,0,0,44,38,4,57,1,1,1,1,0,1,1,0
 5795435,2026-09-06,Arsenal,Chelsea,326413,Kai Havertz,FW,1,77,1,0,0,0,8.2,0.2,0.17,3,2,26,19,3,39,0,1,4,0,0,0,1,0
 5795435,2026-09-06,Arsenal,Chelsea,404832,Piero Hincapie,Sub,0,28,0,0,0,0,6.2,0.0,0.0,0,0,11,10,0,17,1,0,0,0,0,2,0,0
@@ -687,7 +687,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795437,2026-09-05,Brighton & Hove Albion,Leeds United,533010,Luka Vuskovic,DC,1,94,1,0,0,0,7.7,0.24,0.0,2,1,63,56,0,84,3,1,1,1,1,6,0,0
 5795437,2026-09-05,Brighton & Hove Albion,Leeds United,86441,Lewis Dunk,DC,1,94,0,0,0,0,7.8,0.0,0.0,0,0,83,71,0,99,1,0,7,1,1,11,0,0
 5795437,2026-09-05,Brighton & Hove Albion,Leeds United,260809,Olivier Boscagli,DL,1,92,0,0,0,0,7.1,0.0,0.29,0,0,64,51,5,90,1,0,3,0,1,4,0,0
-5795437,2026-09-05,Brighton & Hove Albion,Leeds United,71824,Pascal Gro,DMC,1,94,0,0,1,0,5.9,0.65,0.02,5,0,54,45,1,79,1,2,1,0,2,0,2,0
+5795437,2026-09-05,Brighton & Hove Albion,Leeds United,71824,Pascal Gross,DMC,1,94,0,0,1,0,5.9,0.65,0.02,5,0,54,45,1,79,1,2,1,0,2,0,2,0
 5795437,2026-09-05,Brighton & Hove Albion,Leeds United,470690,Yasin Ayari,DMC,1,94,0,0,0,0,6.8,0.09,0.03,2,1,58,53,1,75,0,0,0,3,0,1,0,0
 5795437,2026-09-05,Brighton & Hove Albion,Leeds United,446133,Diego Gomez,AMR,1,94,0,0,0,0,7.0,0.1,0.03,4,1,31,20,2,57,3,1,4,0,2,1,1,0
 5795437,2026-09-05,Brighton & Hove Albion,Leeds United,533015,Malick Yalcouye,AMC,1,94,0,0,0,0,6.6,0.05,0.11,1,0,34,29,2,55,0,0,2,1,0,2,0,0
@@ -769,7 +769,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795439,2026-09-05,Crystal Palace,Fulham,403865,Yeremy Pino,AMC,1,88,0,0,0,0,6.8,0.37,0.28,1,0,38,31,3,52,1,0,1,0,1,1,0,0
 5795439,2026-09-05,Crystal Palace,Fulham,345845,Eddie Nketiah,FW,1,45,0,0,0,0,6.7,0.35,0.0,1,1,8,5,1,15,1,0,1,1,1,0,0,0
 5795439,2026-09-05,Crystal Palace,Fulham,445248,Dario Osorio,Sub,0,6,0,0,0,0,6.1,0.0,0.0,0,0,2,1,0,4,1,0,0,0,0,0,0,0
-5795439,2026-09-05,Crystal Palace,Fulham,333048,Jrgen Strand Larsen,Sub,0,49,0,0,0,0,6.7,0.0,0.0,0,0,9,5,0,21,0,0,5,1,1,1,2,0
+5795439,2026-09-05,Crystal Palace,Fulham,333048,Jorgen Strand Larsen,Sub,0,49,0,0,0,0,6.7,0.0,0.0,0,0,9,5,0,21,0,0,5,1,1,1,2,0
 5795439,2026-09-05,Crystal Palace,Fulham,397469,Oscar Mingueza,Sub,0,6,0,0,0,0,6.1,0.0,0.0,0,0,3,2,0,7,1,0,0,0,1,0,0,0
 5795439,2026-09-05,Crystal Palace,Fulham,108638,Will Hughes,Sub,0,21,0,0,0,0,6.2,0.0,0.0,0,0,4,3,0,7,0,0,0,0,0,2,0,0
 5795439,2026-09-05,Crystal Palace,Fulham,299272,Ben Chilwell,Sub,0,21,1,0,0,0,6.9,0.23,0.0,1,1,5,5,0,7,0,0,0,0,0,0,0,0
@@ -787,7 +787,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795440,2026-09-05,Hull City,Aston Villa,399014,Mohamed-Ali Cho,Sub,0,12,0,0,0,0,6.2,0.05,0.0,1,1,1,0,0,2,0,0,0,0,0,0,0,0
 5795440,2026-09-05,Hull City,Aston Villa,431573,Brooke Norton-Cuffy,Sub,0,30,0,0,0,0,6.1,0.0,0.0,0,0,3,3,0,9,0,0,0,0,0,1,0,0
 5795440,2026-09-05,Hull City,Aston Villa,366114,Sorba Thomas,Sub,0,31,0,0,0,0,6.2,0.0,0.03,0,0,7,6,1,13,0,0,0,1,0,0,1,0
-5795440,2026-09-05,Hull City,Aston Villa,462243,Jens Hjert-Dahl,Sub,0,12,0,0,0,0,6.0,0.0,0.0,0,0,2,1,0,3,1,0,0,0,0,0,0,0
+5795440,2026-09-05,Hull City,Aston Villa,462243,Jens Hjerto-Dahl,Sub,0,12,0,0,0,0,6.0,0.0,0.0,0,0,2,1,0,3,1,0,0,0,0,0,0,0
 5795440,2026-09-05,Hull City,Aston Villa,606532,Lucas Herrington,Sub,0,23,0,0,0,0,6.2,0.0,0.0,0,0,5,5,0,8,1,0,0,0,1,0,0,0
 5795440,2026-09-05,Aston Villa,Hull City,447570,Zion Suzuki,GK,1,93,0,0,0,0,7.5,0.0,0.0,0,0,38,36,0,55,0,0,1,0,0,1,0,4
 5795440,2026-09-05,Aston Villa,Hull City,322043,Matty Cash,DR,1,84,0,0,0,0,6.4,0.0,0.01,0,0,66,57,1,85,2,0,1,0,1,1,0,0
@@ -1042,7 +1042,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795448,2026-09-13,Brighton & Hove Albion,Coventry City,533010,Luka Vuskovic,DC,1,77,0,0,0,0,7.4,0.1,0.01,2,0,62,55,0,78,1,1,4,0,0,7,1,0
 5795448,2026-09-13,Brighton & Hove Albion,Coventry City,86441,Lewis Dunk,DC,1,96,1,0,0,0,8.4,0.03,0.01,1,1,94,89,0,103,1,0,4,0,0,4,0,0
 5795448,2026-09-13,Brighton & Hove Albion,Coventry City,260809,Olivier Boscagli,DL,1,77,0,0,0,0,7.3,0.0,0.01,1,0,53,46,1,73,1,1,2,0,3,7,0,0
-5795448,2026-09-13,Brighton & Hove Albion,Coventry City,71824,Pascal Gro,DMC,1,96,1,2,0,0,9.5,0.83,0.1,2,1,93,87,6,113,2,0,2,0,2,2,0,0
+5795448,2026-09-13,Brighton & Hove Albion,Coventry City,71824,Pascal Gross,DMC,1,96,1,2,0,0,9.5,0.83,0.1,2,1,93,87,6,113,2,0,2,0,2,2,0,0
 5795448,2026-09-13,Brighton & Hove Albion,Coventry City,470690,Yasin Ayari,DMC,1,96,1,0,0,0,8.0,0.22,0.02,4,2,48,44,0,58,2,0,0,0,0,0,0,0
 5795448,2026-09-13,Brighton & Hove Albion,Coventry City,446133,Diego Gomez,AMR,1,83,0,0,0,0,7.0,0.09,0.08,2,0,27,26,0,38,0,0,3,0,0,1,1,0
 5795448,2026-09-13,Brighton & Hove Albion,Coventry City,533015,Malick Yalcouye,AMC,1,64,1,0,0,0,7.8,0.55,0.0,3,2,19,16,1,32,2,0,0,1,3,1,1,0
@@ -1063,7 +1063,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795449,2026-09-12,Crystal Palace,Ipswich Town,430774,Adam Wharton,MC,1,76,0,0,0,0,6.1,0.02,0.02,1,0,32,25,1,45,2,0,0,0,0,1,0,0
 5795449,2026-09-12,Crystal Palace,Ipswich Town,344166,Daichi Kamada,AMC,1,83,0,0,0,0,6.7,0.0,0.03,0,0,15,14,2,25,2,0,0,0,0,0,1,0
 5795449,2026-09-12,Crystal Palace,Ipswich Town,403865,Yeremy Pino,AMC,1,36,0,0,0,0,6.0,0.0,0.0,0,0,16,12,0,21,1,0,0,0,0,0,1,0
-5795449,2026-09-12,Crystal Palace,Ipswich Town,333048,Jrgen Strand Larsen,FW,1,83,1,0,0,0,7.6,0.14,0.01,3,2,15,12,1,31,1,0,1,1,0,0,2,0
+5795449,2026-09-12,Crystal Palace,Ipswich Town,333048,Jorgen Strand Larsen,FW,1,83,1,0,0,0,7.6,0.14,0.01,3,2,15,12,1,31,1,0,1,1,0,0,2,0
 5795449,2026-09-12,Crystal Palace,Ipswich Town,133464,Jefferson Lerma,Sub,0,12,0,0,0,0,6.0,0.0,0.0,0,0,2,1,0,6,0,0,1,0,0,1,0,0
 5795449,2026-09-12,Crystal Palace,Ipswich Town,377283,Takehiro Tomiyasu,Sub,0,59,0,0,0,0,6.5,0.0,0.0,0,0,35,32,0,48,1,1,2,0,0,3,0,0
 5795449,2026-09-12,Crystal Palace,Ipswich Town,505602,Zavier Gozo,Sub,0,12,0,0,0,0,5.8,0.0,0.0,0,0,1,1,0,5,1,0,0,0,0,0,0,0
@@ -1197,7 +1197,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795453,2026-09-12,Arsenal,Sunderland,332325,Declan Rice,DMC,1,80,0,0,0,0,7.6,0.0,0.25,0,0,68,59,3,78,2,0,1,0,0,5,0,0
 5795453,2026-09-12,Arsenal,Sunderland,467918,Myles Lewis-Skelly,DMC,1,45,0,0,0,0,6.2,0.0,0.0,0,0,29,27,0,37,0,0,0,0,2,0,2,0
 5795453,2026-09-12,Arsenal,Sunderland,367185,Bukayo Saka,AMR,1,98,1,0,0,0,7.7,1.28,0.07,4,3,27,21,1,47,2,0,0,0,1,2,0,0
-5795453,2026-09-12,Arsenal,Sunderland,247454,Martin degaard,AMC,1,84,0,0,0,0,7.5,0.0,0.29,0,0,42,37,5,55,1,1,0,2,0,0,0,0
+5795453,2026-09-12,Arsenal,Sunderland,247454,Martin Odegaard,AMC,1,84,0,0,0,0,7.5,0.0,0.29,0,0,42,37,5,55,1,1,0,2,0,0,0,0
 5795453,2026-09-12,Arsenal,Sunderland,399296,Christos Tzolis,AML,1,80,0,0,0,0,6.4,0.0,0.09,0,0,22,17,0,38,1,1,1,0,1,0,1,0
 5795453,2026-09-12,Arsenal,Sunderland,326413,Kai Havertz,FW,1,98,0,0,1,0,6.6,0.39,0.0,3,1,20,15,1,32,0,0,4,0,2,1,0,0
 5795453,2026-09-12,Arsenal,Sunderland,338780,Bruno Guimaraes,Sub,0,53,1,0,0,0,7.7,0.09,0.13,2,1,13,12,0,21,2,1,1,0,0,0,1,0
@@ -1302,7 +1302,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795457,2026-09-19,Brighton & Hove Albion,Arsenal,533010,Luka Vuskovic,DC,1,96,0,0,0,0,7.5,0.0,0.0,0,0,35,28,0,53,2,1,2,0,4,8,0,0
 5795457,2026-09-19,Brighton & Hove Albion,Arsenal,355609,Pascal Struijk,DC,1,85,0,0,1,0,7.2,0.06,0.0,1,0,50,44,0,59,2,0,3,0,0,2,0,0
 5795457,2026-09-19,Brighton & Hove Albion,Arsenal,260809,Olivier Boscagli,DL,1,96,0,0,0,0,7.4,0.01,0.01,1,0,25,17,0,47,4,3,2,0,1,2,0,0
-5795457,2026-09-19,Brighton & Hove Albion,Arsenal,71824,Pascal Gro,DMC,1,96,1,1,0,0,8.6,0.1,0.25,2,1,32,25,2,45,3,2,0,0,1,1,0,0
+5795457,2026-09-19,Brighton & Hove Albion,Arsenal,71824,Pascal Gross,DMC,1,96,1,1,0,0,8.6,0.1,0.25,2,1,32,25,2,45,3,2,0,0,1,1,0,0
 5795457,2026-09-19,Brighton & Hove Albion,Arsenal,539663,Chema Andres,DMC,1,84,1,0,0,0,8.0,0.43,0.07,2,1,34,27,0,43,0,2,5,0,2,0,0,0
 5795457,2026-09-19,Brighton & Hove Albion,Arsenal,446133,Diego Gomez,AMR,1,85,0,0,0,0,7.6,0.0,0.02,0,0,31,21,2,47,6,1,4,0,2,0,1,0
 5795457,2026-09-19,Brighton & Hove Albion,Arsenal,470690,Yasin Ayari,AMC,1,96,0,0,0,0,6.9,0.11,0.07,2,0,21,19,1,32,1,2,1,0,0,0,1,0
@@ -1321,7 +1321,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795457,2026-09-19,Arsenal,Brighton & Hove Albion,338780,Bruno Guimaraes,DMC,1,59,0,0,0,0,5.7,0.0,0.0,0,0,39,33,0,50,0,1,0,1,0,0,0,0
 5795457,2026-09-19,Arsenal,Brighton & Hove Albion,332325,Declan Rice,DMC,1,96,0,0,1,0,6.5,0.02,0.02,1,0,60,53,1,75,2,2,0,2,1,0,1,0
 5795457,2026-09-19,Arsenal,Brighton & Hove Albion,367185,Bukayo Saka,AMR,1,80,0,0,0,0,6.8,0.46,0.53,2,1,21,16,3,39,2,0,0,3,0,0,0,0
-5795457,2026-09-19,Arsenal,Brighton & Hove Albion,247454,Martin degaard,AMC,1,72,0,0,0,0,5.7,0.06,0.0,1,0,44,40,0,51,0,0,0,0,2,1,0,0
+5795457,2026-09-19,Arsenal,Brighton & Hove Albion,247454,Martin Odegaard,AMC,1,72,0,0,0,0,5.7,0.06,0.0,1,0,44,40,0,51,0,0,0,0,2,1,0,0
 5795457,2026-09-19,Arsenal,Brighton & Hove Albion,399296,Christos Tzolis,AML,1,72,0,0,0,0,5.9,0.0,0.05,0,0,22,19,0,34,2,0,2,0,0,1,0,0
 5795457,2026-09-19,Arsenal,Brighton & Hove Albion,326413,Kai Havertz,FW,1,96,0,0,0,0,6.2,0.5,0.0,2,1,27,23,0,42,0,1,2,1,1,1,1,0
 5795457,2026-09-19,Arsenal,Brighton & Hove Albion,238916,Mikel Merino,Sub,0,37,0,0,0,0,6.1,0.0,0.05,0,0,22,17,0,28,1,0,1,1,1,1,1,0
@@ -1415,7 +1415,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795460,2026-09-20,Crystal Palace,Leeds United,430774,Adam Wharton,MC,1,93,0,0,1,0,7.0,0.09,0.2,3,1,58,44,2,79,2,2,0,0,1,2,0,0
 5795460,2026-09-20,Crystal Palace,Leeds United,344166,Daichi Kamada,AMC,1,93,0,0,0,0,6.0,0.28,0.01,3,1,46,39,0,57,3,0,0,0,0,0,1,0
 5795460,2026-09-20,Crystal Palace,Leeds United,403865,Yeremy Pino,AMC,1,81,0,0,1,0,6.5,0.13,0.1,2,1,35,27,0,55,0,0,1,2,1,1,0,0
-5795460,2026-09-20,Crystal Palace,Leeds United,333048,Jrgen Strand Larsen,FW,1,81,0,0,0,0,6.5,0.05,0.2,1,1,15,12,1,28,0,0,3,0,0,2,3,0
+5795460,2026-09-20,Crystal Palace,Leeds United,333048,Jorgen Strand Larsen,FW,1,81,0,0,0,0,6.5,0.05,0.2,1,1,15,12,1,28,0,0,3,0,0,2,3,0
 5795460,2026-09-20,Crystal Palace,Leeds United,133464,Jefferson Lerma,Sub,0,48,0,0,1,0,6.9,0.42,0.0,1,0,18,16,0,31,3,1,4,1,2,4,0,0
 5795460,2026-09-20,Crystal Palace,Leeds United,322670,Ismaila Sarr,Sub,0,12,0,0,0,0,6.0,0.0,0.0,0,0,2,2,0,2,0,0,0,0,0,0,0,0
 5795460,2026-09-20,Crystal Palace,Leeds United,345845,Eddie Nketiah,Sub,0,12,0,0,0,0,6.0,0.0,0.02,0,0,5,3,0,5,0,0,0,0,1,0,0,0
@@ -1545,7 +1545,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795465,2026-10-10,Arsenal,Leeds United,467918,Myles Lewis-Skelly,DMC,1,62,0,0,0,0,6.5,0.05,0.19,1,0,51,48,0,61,0,2,1,0,1,0,0,0
 5795465,2026-10-10,Arsenal,Leeds United,332325,Declan Rice,DMC,1,95,0,1,0,0,7.4,0.0,0.09,0,0,72,63,1,89,2,1,3,2,1,4,1,0
 5795465,2026-10-10,Arsenal,Leeds United,367185,Bukayo Saka,AMR,1,95,0,0,0,0,6.6,0.38,0.08,2,1,34,27,2,57,1,0,0,0,2,2,0,0
-5795465,2026-10-10,Arsenal,Leeds United,247454,Martin degaard,AMC,1,89,0,0,1,0,6.4,0.69,0.06,2,2,60,54,0,75,0,1,0,0,0,0,1,0
+5795465,2026-10-10,Arsenal,Leeds United,247454,Martin Odegaard,AMC,1,89,0,0,1,0,6.4,0.69,0.06,2,2,60,54,0,75,0,1,0,0,0,0,1,0
 5795465,2026-10-10,Arsenal,Leeds United,389935,Noni Madueke,AML,1,95,0,0,0,0,7.3,0.16,0.51,3,0,39,33,3,59,1,1,1,2,1,0,1,0
 5795465,2026-10-10,Arsenal,Leeds United,326413,Kai Havertz,FW,1,62,0,0,0,0,6.3,0.24,0.01,2,1,18,16,0,23,0,0,2,0,0,0,0,0
 5795465,2026-10-10,Arsenal,Leeds United,338780,Bruno Guimaraes,Sub,0,33,1,0,0,0,7.4,0.06,0.04,1,1,21,20,0,31,0,0,2,0,1,1,0,0
@@ -1674,7 +1674,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795469,2026-10-11,Crystal Palace,Nottingham Forest,430774,Adam Wharton,MC,1,94,0,1,0,0,7.7,0.0,0.37,0,0,52,42,3,66,3,0,1,0,0,1,0,0
 5795469,2026-10-11,Crystal Palace,Nottingham Forest,344166,Daichi Kamada,AMC,1,89,1,0,0,0,7.4,0.52,0.05,1,1,25,20,1,37,2,1,0,0,1,1,2,0
 5795469,2026-10-11,Crystal Palace,Nottingham Forest,403865,Yeremy Pino,AMC,1,82,1,0,1,0,7.5,0.33,0.14,1,1,29,25,3,48,4,0,0,0,1,1,1,0
-5795469,2026-10-11,Crystal Palace,Nottingham Forest,333048,Jrgen Strand Larsen,FW,1,82,0,0,0,0,7.2,0.55,0.27,3,2,15,11,0,33,1,0,1,0,0,2,1,0
+5795469,2026-10-11,Crystal Palace,Nottingham Forest,333048,Jorgen Strand Larsen,FW,1,82,0,0,0,0,7.2,0.55,0.27,3,2,15,11,0,33,1,0,1,0,0,2,1,0
 5795469,2026-10-11,Crystal Palace,Nottingham Forest,535735,Honest Ahanor,Sub,0,23,0,0,0,0,6.3,0.0,0.0,0,0,5,5,0,9,0,0,1,0,0,4,0,0
 5795469,2026-10-11,Crystal Palace,Nottingham Forest,322670,Ismaila Sarr,Sub,0,12,0,0,0,0,6.0,0.0,0.0,0,0,4,2,0,5,0,0,0,0,0,0,0,0
 5795469,2026-10-11,Crystal Palace,Nottingham Forest,345845,Eddie Nketiah,Sub,0,12,0,0,0,0,6.0,0.0,0.0,0,0,1,1,0,2,0,0,0,0,1,0,0,0
@@ -1841,7 +1841,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795474,2026-10-10,Brighton & Hove Albion,Sunderland,533010,Luka Vuskovic,DC,1,97,0,0,0,0,7.5,0.36,0.0,2,0,24,16,0,45,2,0,5,0,0,12,0,0
 5795474,2026-10-10,Brighton & Hove Albion,Sunderland,355609,Pascal Struijk,DC,1,97,0,0,0,1,5.9,0.2,0.0,1,0,30,27,0,38,1,0,1,0,2,2,1,0
 5795474,2026-10-10,Brighton & Hove Albion,Sunderland,260809,Olivier Boscagli,DL,1,67,0,0,1,0,6.8,0.0,0.03,0,0,26,19,1,44,0,1,1,0,1,3,0,0
-5795474,2026-10-10,Brighton & Hove Albion,Sunderland,71824,Pascal Gro,DMC,1,97,0,1,0,0,7.9,0.0,0.14,1,0,35,22,3,54,7,0,1,0,4,3,0,0
+5795474,2026-10-10,Brighton & Hove Albion,Sunderland,71824,Pascal Gross,DMC,1,97,0,1,0,0,7.9,0.0,0.14,1,0,35,22,3,54,7,0,1,0,4,3,0,0
 5795474,2026-10-10,Brighton & Hove Albion,Sunderland,539663,Chema Andres,DMC,1,97,0,0,0,0,6.7,0.0,0.0,0,0,36,26,0,47,2,1,0,0,2,0,0,0
 5795474,2026-10-10,Brighton & Hove Albion,Sunderland,446133,Diego Gomez,AMR,1,87,0,0,0,0,7.7,0.33,0.0,4,2,31,16,1,57,9,1,6,1,0,4,1,0
 5795474,2026-10-10,Brighton & Hove Albion,Sunderland,470690,Yasin Ayari,AMC,1,87,0,0,0,0,6.1,0.08,0.02,2,0,13,6,0,25,0,0,1,0,0,1,0,0
@@ -1919,7 +1919,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,533010,Luka Vuskovic,DC,1,94,0,0,0,0,8.4,0.29,0.08,3,1,79,73,1,103,3,3,10,0,3,7,1,0
 5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,86441,Lewis Dunk,DC,1,89,0,0,0,0,7.8,0.0,0.01,0,0,84,77,1,97,1,3,2,0,0,5,0,0
 5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,260809,Olivier Boscagli,DL,1,80,0,0,0,0,7.4,0.0,0.19,0,0,71,62,3,84,1,1,0,0,0,5,0,0
-5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,71824,Pascal Gro,DMC,1,70,0,0,1,0,6.7,0.12,0.11,2,0,33,27,1,52,1,0,0,0,1,1,1,0
+5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,71824,Pascal Gross,DMC,1,70,0,0,1,0,6.7,0.12,0.11,2,0,33,27,1,52,1,0,0,0,1,1,1,0
 5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,539663,Chema Andres,DMC,1,94,0,0,1,0,7.1,0.0,0.01,0,0,46,38,0,53,7,0,1,0,2,0,0,0
 5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,446133,Diego Gomez,AMR,1,94,1,0,0,0,8.2,0.0,0.03,1,1,36,26,0,55,1,0,0,3,1,2,1,0
 5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,470690,Yasin Ayari,AMC,1,80,1,0,0,0,7.8,0.26,0.0,4,2,16,13,0,28,1,0,0,0,1,0,1,0
@@ -1940,7 +1940,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,430774,Adam Wharton,MC,1,94,0,0,0,0,5.7,0.0,0.13,0,0,35,22,1,51,1,1,3,0,0,2,0,0
 5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,344166,Daichi Kamada,AMC,1,80,0,0,1,0,5.9,0.0,0.0,0,0,23,19,0,37,0,0,0,2,1,1,0,0
 5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,403865,Yeremy Pino,AMC,1,60,0,0,0,0,5.6,0.04,0.0,1,0,17,13,0,22,0,0,0,0,0,0,0,0
-5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,333048,Jrgen Strand Larsen,FW,1,60,0,0,0,0,5.7,0.0,0.0,0,0,12,10,0,18,1,0,1,0,2,0,1,0
+5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,333048,Jorgen Strand Larsen,FW,1,60,0,0,0,0,5.7,0.0,0.0,0,0,12,10,0,18,1,0,1,0,2,0,1,0
 5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,133464,Jefferson Lerma,Sub,0,42,0,0,0,0,6.5,0.06,0.0,1,0,17,15,0,25,2,0,0,0,1,3,1,0
 5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,328096,Jean-Philippe Mateta,Sub,0,34,0,0,0,0,6.5,0.43,0.0,1,0,2,2,0,11,0,0,1,2,0,1,2,0
 5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,345845,Eddie Nketiah,Sub,0,34,0,0,0,0,5.9,0.0,0.02,0,0,9,9,0,14,0,0,0,0,1,1,0,0
@@ -1957,7 +1957,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795478,2026-10-17,Everton,Chelsea,391256,Kiernan Dewsbury-Hall,AMC,1,103,0,0,0,0,6.3,0.0,0.08,0,0,35,29,2,48,1,0,0,0,1,1,2,0
 5795478,2026-10-17,Everton,Chelsea,113069,Jack Grealish,AML,1,84,0,0,0,0,6.3,0.04,0.12,1,1,30,23,1,42,1,1,0,0,0,1,0,0
 5795478,2026-10-17,Everton,Chelsea,537713,Thierno Barry,FW,1,103,0,0,0,0,6.4,0.35,0.0,3,3,6,3,0,21,0,0,4,0,0,0,1,0
-5795478,2026-10-17,Everton,Chelsea,101856,Christian Nrgaard,Sub,0,19,0,0,1,0,5.7,0.0,0.0,0,0,10,8,0,13,1,0,0,0,1,0,0,0
+5795478,2026-10-17,Everton,Chelsea,101856,Christian Norgaard,Sub,0,19,0,0,1,0,5.7,0.0,0.0,0,0,10,8,0,13,1,0,0,0,1,0,0,0
 5795478,2026-10-17,Everton,Chelsea,523597,Tyrique George,Sub,0,49,0,0,0,0,6.0,0.0,0.0,0,0,25,24,0,35,1,0,0,1,0,0,1,0
 5795478,2026-10-17,Everton,Chelsea,379688,Brennan Johnson,Sub,0,19,0,0,0,0,5.8,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 5795478,2026-10-17,Chelsea,Everton,102248,Emiliano Martinez,GK,1,74,0,0,0,0,7.9,0.0,0.0,0,0,23,14,0,34,0,0,1,0,0,1,0,4
@@ -2118,7 +2118,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795483,2026-10-18,Arsenal,Nottingham Forest,338780,Bruno Guimaraes,DMC,1,65,0,0,0,0,7.5,0.0,0.01,0,0,56,51,0,67,2,0,4,4,0,1,2,0
 5795483,2026-10-18,Arsenal,Nottingham Forest,332325,Declan Rice,DMC,1,93,0,0,0,0,7.3,0.08,0.3,1,0,99,93,3,114,2,1,0,0,1,1,2,0
 5795483,2026-10-18,Arsenal,Nottingham Forest,367185,Bukayo Saka,AMR,1,93,0,0,0,0,7.1,0.0,0.13,0,0,35,26,1,66,5,1,1,1,1,0,4,0
-5795483,2026-10-18,Arsenal,Nottingham Forest,247454,Martin degaard,AMC,1,93,0,0,0,0,6.5,0.0,0.13,0,0,75,69,1,89,0,0,0,1,1,0,2,0
+5795483,2026-10-18,Arsenal,Nottingham Forest,247454,Martin Odegaard,AMC,1,93,0,0,0,0,6.5,0.0,0.13,0,0,75,69,1,89,0,0,0,1,1,0,2,0
 5795483,2026-10-18,Arsenal,Nottingham Forest,332403,Eberechi Eze,AML,1,45,0,0,0,0,6.2,0.0,0.01,0,0,13,9,0,22,0,0,1,1,1,0,2,0
 5795483,2026-10-18,Arsenal,Nottingham Forest,326413,Kai Havertz,FW,1,65,0,0,0,0,6.3,0.11,0.02,2,0,16,13,0,24,0,0,3,0,2,1,0,0
 5795483,2026-10-18,Arsenal,Nottingham Forest,388650,Jurrien Timber,Sub,0,28,0,0,0,0,6.4,0.0,0.1,0,0,16,14,1,23,0,1,0,0,0,1,0,0
@@ -2165,7 +2165,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795485,2026-10-24,Arsenal,Everton,238916,Mikel Merino,DMC,1,67,0,0,0,0,6.5,0.45,0.08,5,0,25,19,0,41,0,0,1,0,0,0,3,0
 5795485,2026-10-24,Arsenal,Everton,332325,Declan Rice,DMC,1,79,0,0,0,0,7.5,0.04,0.35,1,0,55,52,4,70,2,1,0,0,0,1,0,0
 5795485,2026-10-24,Arsenal,Everton,389935,Noni Madueke,AMR,1,98,0,0,0,0,6.5,0.15,0.06,3,0,26,24,2,49,2,0,0,3,3,0,3,0
-5795485,2026-10-24,Arsenal,Everton,247454,Martin degaard,AMC,1,98,0,0,0,0,7.0,0.23,0.31,5,1,99,88,2,116,3,0,0,1,0,0,1,0
+5795485,2026-10-24,Arsenal,Everton,247454,Martin Odegaard,AMC,1,98,0,0,0,0,7.0,0.23,0.31,5,1,99,88,2,116,3,0,0,1,0,0,1,0
 5795485,2026-10-24,Arsenal,Everton,332403,Eberechi Eze,AML,1,79,0,0,0,0,6.5,0.07,0.19,2,0,33,25,1,48,1,0,0,1,1,1,2,0
 5795485,2026-10-24,Arsenal,Everton,362815,Viktor Gyokeres,FW,1,67,0,0,0,0,6.9,0.0,0.06,0,0,13,10,3,17,0,0,0,0,1,0,1,0
 5795485,2026-10-24,Arsenal,Everton,338780,Bruno Guimaraes,Sub,0,31,0,0,0,0,6.4,0.0,0.0,0,0,27,25,1,32,2,0,0,0,1,0,0,0
@@ -2389,7 +2389,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795492,2026-10-25,Brighton & Hove Albion,Liverpool,533010,Luka Vuskovic,DC,1,94,0,0,0,0,6.3,0.11,0.01,2,0,68,62,0,83,1,1,1,1,1,4,0,0
 5795492,2026-10-25,Brighton & Hove Albion,Liverpool,86441,Lewis Dunk,DC,1,94,0,0,0,0,6.4,0.0,0.0,0,0,71,60,0,84,4,1,2,0,0,4,1,0
 5795492,2026-10-25,Brighton & Hove Albion,Liverpool,260809,Olivier Boscagli,DL,1,45,0,0,1,0,4.5,0.04,0.01,1,0,24,19,0,36,1,1,0,0,1,2,0,0
-5795492,2026-10-25,Brighton & Hove Albion,Liverpool,71824,Pascal Gro,DMC,1,94,0,0,0,0,5.0,0.0,0.35,0,0,86,78,4,105,2,0,0,0,0,1,0,0
+5795492,2026-10-25,Brighton & Hove Albion,Liverpool,71824,Pascal Gross,DMC,1,94,0,0,0,0,5.0,0.0,0.35,0,0,86,78,4,105,2,0,0,0,0,1,0,0
 5795492,2026-10-25,Brighton & Hove Albion,Liverpool,539663,Chema Andres,DMC,1,53,0,0,0,0,6.4,0.02,0.0,1,0,38,36,0,53,4,1,0,1,2,1,1,0
 5795492,2026-10-25,Brighton & Hove Albion,Liverpool,446133,Diego Gomez,AMR,1,94,0,0,0,0,6.5,0.09,0.23,2,0,48,37,3,70,1,2,3,0,1,1,0,0
 5795492,2026-10-25,Brighton & Hove Albion,Liverpool,470690,Yasin Ayari,AMC,1,74,0,0,0,0,6.2,0.41,0.02,3,0,32,28,0,47,2,0,0,0,0,0,1,0
@@ -2670,7 +2670,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795501,2026-11-01,Arsenal,Liverpool,338780,Bruno Guimaraes,DMC,1,61,0,0,0,0,6.7,0.06,0.0,2,0,18,15,0,30,2,0,1,0,0,2,1,0
 5795501,2026-11-01,Arsenal,Liverpool,332325,Declan Rice,DMC,1,96,0,1,0,0,8.0,0.11,0.41,3,1,44,38,2,63,4,1,1,1,1,2,0,0
 5795501,2026-11-01,Arsenal,Liverpool,389935,Noni Madueke,AMR,1,96,0,0,1,0,7.1,0.03,0.38,1,0,24,18,4,47,2,0,1,2,1,2,2,0
-5795501,2026-11-01,Arsenal,Liverpool,247454,Martin degaard,AMC,1,87,0,0,0,0,6.9,0.0,0.11,0,0,42,33,2,55,2,1,0,0,0,0,0,0
+5795501,2026-11-01,Arsenal,Liverpool,247454,Martin Odegaard,AMC,1,87,0,0,0,0,6.9,0.0,0.11,0,0,42,33,2,55,2,1,0,0,0,0,0,0
 5795501,2026-11-01,Arsenal,Liverpool,399296,Christos Tzolis,AML,1,83,0,0,0,0,6.8,0.04,0.17,1,1,24,14,1,47,1,0,3,0,1,1,1,0
 5795501,2026-11-01,Arsenal,Liverpool,326413,Kai Havertz,FW,1,83,1,0,0,0,7.6,0.43,0.0,1,1,17,13,0,35,1,1,2,1,3,4,2,0
 5795501,2026-11-01,Arsenal,Liverpool,404832,Piero Hincapie,Sub,0,13,0,0,0,0,6.3,0.0,0.0,0,0,4,1,0,7,0,0,2,0,1,3,0,0
@@ -2697,7 +2697,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795502,2026-10-31,Brighton & Hove Albion,Manchester City,533010,Luka Vuskovic,DC,1,94,0,0,0,0,7.2,0.0,0.0,0,0,43,36,0,54,0,4,0,0,0,3,0,0
 5795502,2026-10-31,Brighton & Hove Albion,Manchester City,86441,Lewis Dunk,DC,1,94,0,0,0,0,6.7,0.0,0.0,0,0,55,50,0,65,0,0,0,0,0,4,0,0
 5795502,2026-10-31,Brighton & Hove Albion,Manchester City,260809,Olivier Boscagli,DL,1,63,0,0,0,0,6.7,0.0,0.0,0,0,28,20,0,41,1,3,0,0,0,2,0,0
-5795502,2026-10-31,Brighton & Hove Albion,Manchester City,71824,Pascal Gro,DMC,1,94,0,0,1,0,6.7,0.0,0.04,0,0,26,23,1,42,2,0,1,0,1,6,2,0
+5795502,2026-10-31,Brighton & Hove Albion,Manchester City,71824,Pascal Gross,DMC,1,94,0,0,1,0,6.7,0.0,0.04,0,0,26,23,1,42,2,0,1,0,1,6,2,0
 5795502,2026-10-31,Brighton & Hove Albion,Manchester City,539663,Chema Andres,DMC,1,63,0,0,1,0,6.9,0.0,0.0,0,0,30,24,0,38,5,0,0,0,1,3,0,0
 5795502,2026-10-31,Brighton & Hove Albion,Manchester City,446133,Diego Gomez,AMR,1,83,0,0,0,0,6.8,0.21,0.06,2,1,29,18,0,52,6,0,6,2,2,2,2,0
 5795502,2026-10-31,Brighton & Hove Albion,Manchester City,470690,Yasin Ayari,AMC,1,94,1,0,0,0,7.8,0.35,0.11,1,1,23,16,1,42,3,3,1,0,0,0,0,0
@@ -2778,7 +2778,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795505,2026-11-07,Arsenal,Hull City,338780,Bruno Guimaraes,DMC,1,88,0,0,0,0,7.1,0.07,0.06,2,0,95,86,2,111,3,0,1,0,1,2,1,0
 5795505,2026-11-07,Arsenal,Hull City,332325,Declan Rice,DMC,1,62,0,0,0,0,7.2,0.1,0.01,3,2,50,39,0,59,0,0,3,2,0,0,0,0
 5795505,2026-11-07,Arsenal,Hull City,389935,Noni Madueke,AMR,1,94,0,0,0,0,8.1,0.18,0.35,4,2,47,40,4,72,0,1,0,6,0,0,1,0
-5795505,2026-11-07,Arsenal,Hull City,247454,Martin degaard,AMC,1,94,1,0,0,0,7.7,0.44,0.25,2,1,82,67,5,99,2,0,0,0,0,0,0,0
+5795505,2026-11-07,Arsenal,Hull City,247454,Martin Odegaard,AMC,1,94,1,0,0,0,7.7,0.44,0.25,2,1,82,67,5,99,2,0,0,0,0,0,0,0
 5795505,2026-11-07,Arsenal,Hull City,399296,Christos Tzolis,AML,1,68,0,0,0,0,6.7,0.19,0.06,4,2,19,15,1,36,0,0,2,0,0,0,1,0
 5795505,2026-11-07,Arsenal,Hull City,326413,Kai Havertz,FW,1,62,0,0,0,0,6.0,0.0,0.01,0,0,15,12,0,20,0,0,1,0,0,0,0,0
 5795505,2026-11-07,Arsenal,Hull City,404832,Piero Hincapie,Sub,0,26,0,0,0,0,6.5,0.0,0.0,0,0,11,8,1,18,1,2,0,0,0,1,0,0
@@ -2807,7 +2807,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795506,2026-11-08,Brighton & Hove Albion,Brentford,533010,Luka Vuskovic,DC,1,95,0,0,0,0,8.0,0.02,0.02,1,0,79,69,0,92,2,0,8,0,1,5,0,0
 5795506,2026-11-08,Brighton & Hove Albion,Brentford,86441,Lewis Dunk,DC,1,95,0,0,1,0,7.3,0.0,0.02,0,0,75,70,0,83,2,2,2,0,1,2,0,0
 5795506,2026-11-08,Brighton & Hove Albion,Brentford,260809,Olivier Boscagli,DL,1,95,0,0,1,0,7.6,0.0,0.17,0,0,85,71,4,115,2,0,1,0,1,5,0,0
-5795506,2026-11-08,Brighton & Hove Albion,Brentford,71824,Pascal Gro,DMC,1,95,1,0,0,0,8.0,0.88,0.47,2,1,92,80,5,109,1,0,0,0,2,0,0,0
+5795506,2026-11-08,Brighton & Hove Albion,Brentford,71824,Pascal Gross,DMC,1,95,1,0,0,0,8.0,0.88,0.47,2,1,92,80,5,109,1,0,0,0,2,0,0,0
 5795506,2026-11-08,Brighton & Hove Albion,Brentford,539663,Chema Andres,DMC,1,45,0,0,1,0,6.7,0.0,0.12,0,0,40,37,2,43,1,0,0,0,2,0,0,0
 5795506,2026-11-08,Brighton & Hove Albion,Brentford,446133,Diego Gomez,AMR,1,92,1,0,0,0,7.7,0.11,0.02,3,1,42,37,0,61,2,2,3,0,1,0,1,0
 5795506,2026-11-08,Brighton & Hove Albion,Brentford,470690,Yasin Ayari,AMC,1,77,0,0,0,0,7.2,0.2,0.02,4,2,33,31,0,41,1,0,0,1,1,1,0,0
@@ -2844,7 +2844,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795507,2026-11-08,Crystal Palace,Liverpool,430774,Adam Wharton,MC,1,94,0,0,0,0,6.5,0.33,0.08,1,1,40,33,1,49,3,1,1,0,1,1,0,0
 5795507,2026-11-08,Crystal Palace,Liverpool,344166,Daichi Kamada,AMC,1,94,0,0,0,0,6.0,0.31,0.04,2,1,47,44,2,55,2,0,0,0,0,1,1,0
 5795507,2026-11-08,Crystal Palace,Liverpool,403865,Yeremy Pino,AMC,1,86,0,0,1,0,6.6,0.62,0.18,6,2,49,34,3,75,0,0,3,0,1,0,1,0
-5795507,2026-11-08,Crystal Palace,Liverpool,333048,Jrgen Strand Larsen,FW,1,71,0,0,0,0,6.0,0.06,0.0,1,0,13,11,0,22,2,0,1,0,0,0,0,0
+5795507,2026-11-08,Crystal Palace,Liverpool,333048,Jorgen Strand Larsen,FW,1,71,0,0,0,0,6.0,0.06,0.0,1,0,13,11,0,22,2,0,1,0,0,0,0,0
 5795507,2026-11-08,Crystal Palace,Liverpool,445248,Dario Osorio,Sub,0,35,0,0,0,0,6.8,0.04,0.21,1,0,15,12,2,24,0,0,2,0,1,0,0,0
 5795507,2026-11-08,Crystal Palace,Liverpool,444136,Anan Khalaili,Sub,0,8,0,0,0,0,6.2,0.0,0.0,0,0,2,1,1,3,0,1,0,0,0,0,0,0
 5795507,2026-11-08,Crystal Palace,Liverpool,345845,Eddie Nketiah,Sub,0,23,1,0,0,0,6.4,1.08,0.0,2,1,5,4,0,9,1,0,0,0,0,0,0,0
@@ -3169,7 +3169,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795517,2026-11-23,Everton,Brentford,391256,Kiernan Dewsbury-Hall,AMC,1,68,0,0,0,0,5.7,0.02,0.0,1,0,40,27,0,54,2,1,0,1,0,4,0,0
 5795517,2026-11-23,Everton,Brentford,523597,Tyrique George,AML,1,45,0,0,0,0,6.0,0.0,0.0,0,0,12,9,1,16,0,1,0,0,0,1,0,0
 5795517,2026-11-23,Everton,Brentford,537713,Thierno Barry,FW,1,68,0,0,0,0,6.3,0.3,0.0,1,1,13,7,0,26,2,0,5,0,3,2,0,0
-5795517,2026-11-23,Everton,Brentford,101856,Christian Nrgaard,Sub,0,10,0,0,0,0,5.9,0.0,0.0,0,0,2,1,0,4,0,0,0,0,0,0,0,0
+5795517,2026-11-23,Everton,Brentford,101856,Christian Norgaard,Sub,0,10,0,0,0,0,5.9,0.0,0.0,0,0,2,1,0,4,0,0,0,0,0,0,0,0
 5795517,2026-11-23,Everton,Brentford,107941,Michael Keane,Sub,0,26,0,0,0,0,6.5,0.0,0.0,0,0,10,8,0,17,1,1,2,0,0,2,0,0
 5795517,2026-11-23,Everton,Brentford,113069,Jack Grealish,Sub,0,49,0,0,0,0,6.2,0.0,0.0,0,0,9,7,1,18,0,1,0,1,0,0,1,0
 5795517,2026-11-23,Everton,Brentford,388651,Hayden Hackney,Sub,0,26,0,0,0,0,5.9,0.0,0.0,0,0,11,8,0,12,0,0,0,0,0,0,0,0
@@ -3231,7 +3231,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795519,2026-11-21,Crystal Palace,Coventry City,357427,Dwight McNeil,AMR,1,88,0,0,0,0,6.0,0.04,0.1,1,0,31,27,3,49,3,0,0,0,1,2,2,0
 5795519,2026-11-21,Crystal Palace,Coventry City,344166,Daichi Kamada,AMC,1,94,0,0,0,0,6.5,0.41,0.08,2,1,29,22,1,53,1,1,0,1,0,2,0,0
 5795519,2026-11-21,Crystal Palace,Coventry City,403865,Yeremy Pino,AML,1,78,1,1,1,0,8.2,0.76,0.19,2,2,35,25,1,58,4,1,1,2,3,2,3,0
-5795519,2026-11-21,Crystal Palace,Coventry City,333048,Jrgen Strand Larsen,FW,1,78,1,0,0,0,7.1,1.14,0.0,4,2,15,12,1,24,1,0,0,0,2,0,1,0
+5795519,2026-11-21,Crystal Palace,Coventry City,333048,Jorgen Strand Larsen,FW,1,78,1,0,0,0,7.1,1.14,0.0,4,2,15,12,1,24,1,0,0,0,2,0,1,0
 5795519,2026-11-21,Crystal Palace,Coventry City,445248,Dario Osorio,Sub,0,6,0,0,0,0,6.0,0.0,0.0,0,0,1,0,0,1,0,0,0,0,0,0,0,0
 5795519,2026-11-21,Crystal Palace,Coventry City,133464,Jefferson Lerma,Sub,0,22,0,0,0,0,5.9,0.03,0.0,1,0,14,11,0,16,0,0,0,0,1,0,0,0
 5795519,2026-11-21,Crystal Palace,Coventry City,382587,Evann Guessand,Sub,0,16,0,0,0,0,6.0,0.08,0.09,1,0,2,2,0,7,0,0,0,1,0,0,0,0
@@ -3252,13 +3252,13 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795520,2026-11-22,Hull City,Brighton & Hove Albion,362831,Ryan Giles,Sub,0,28,0,0,0,0,6.5,0.0,0.0,0,0,11,5,0,19,1,2,0,0,0,0,0,0
 5795520,2026-11-22,Hull City,Brighton & Hove Albion,431573,Brooke Norton-Cuffy,Sub,0,12,0,0,0,0,6.4,0.0,0.0,0,0,1,1,0,5,1,0,0,0,0,1,0,0
 5795520,2026-11-22,Hull City,Brighton & Hove Albion,366114,Sorba Thomas,Sub,0,50,0,0,0,0,6.4,0.0,0.0,0,0,3,2,0,15,0,0,0,1,0,0,0,0
-5795520,2026-11-22,Hull City,Brighton & Hove Albion,462243,Jens Hjert-Dahl,Sub,0,28,0,0,0,0,6.3,0.08,0.0,1,0,4,3,1,6,0,0,0,0,1,0,0,0
+5795520,2026-11-22,Hull City,Brighton & Hove Albion,462243,Jens Hjerto-Dahl,Sub,0,28,0,0,0,0,6.3,0.08,0.0,1,0,4,3,1,6,0,0,0,0,1,0,0,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,400138,Bart Verbruggen,GK,1,95,0,0,0,0,7.0,0.0,0.0,0,0,61,52,0,71,0,0,1,0,0,1,0,3
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,395954,Costinha,DR,1,95,0,0,2,1,5.8,0.43,0.0,2,0,41,34,0,74,3,3,3,1,2,2,2,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,533010,Luka Vuskovic,DC,1,95,0,0,1,0,6.2,0.0,0.01,0,0,79,69,0,91,1,3,1,0,5,3,1,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,86441,Lewis Dunk,DC,1,95,0,0,0,0,6.7,0.02,0.05,1,1,85,80,1,95,1,2,3,0,2,3,1,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,260809,Olivier Boscagli,DL,1,66,0,0,0,0,6.8,0.0,0.26,0,0,45,38,0,61,2,2,1,0,0,3,0,0
-5795520,2026-11-22,Brighton & Hove Albion,Hull City,71824,Pascal Gro,DMC,1,95,0,0,0,0,6.8,0.04,0.28,1,1,73,63,2,93,2,0,0,1,2,4,0,0
+5795520,2026-11-22,Brighton & Hove Albion,Hull City,71824,Pascal Gross,DMC,1,95,0,0,0,0,6.8,0.04,0.28,1,1,73,63,2,93,2,0,0,1,2,4,0,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,539663,Chema Andres,DMC,1,93,0,0,1,0,6.5,0.0,0.0,0,0,62,58,0,68,2,0,1,1,3,0,0,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,446133,Diego Gomez,AMR,1,79,0,0,0,0,7.3,1.11,0.22,4,2,26,21,4,50,2,0,1,2,1,3,1,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,470690,Yasin Ayari,AMC,1,66,0,0,0,0,6.8,0.19,0.2,2,1,28,21,3,36,0,0,0,0,0,1,0,0
@@ -3267,7 +3267,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,484175,Yankuba Minteh,Sub,0,29,0,0,0,0,5.7,0.0,0.0,0,0,6,3,0,12,0,0,0,0,1,1,0,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,519755,Ibrahim Osman,Sub,0,2,0,0,0,0,5.9,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,533923,Charalampos Kostoulas,Sub,0,29,0,0,0,0,5.9,0.3,0.0,1,1,12,8,0,14,0,0,1,0,0,0,0,0
-5795520,2026-11-22,Brighton & Hove Albion,Hull City,321958,Ferdi Kadoglu,Sub,0,16,0,0,0,0,5.8,0.0,0.0,0,0,13,9,0,14,0,0,0,0,0,0,0,0
+5795520,2026-11-22,Brighton & Hove Albion,Hull City,321958,Ferdi Kadioglu,Sub,0,16,0,0,0,0,5.8,0.0,0.0,0,0,13,9,0,14,0,0,0,0,0,0,0,0
 5795520,2026-11-22,Brighton & Hove Albion,Hull City,469629,Jack Hinshelwood,Sub,0,29,0,0,0,0,5.9,0.0,0.0,0,0,12,9,0,15,1,0,0,0,1,1,1,0
 5795521,2026-11-22,Liverpool,Manchester United,114147,Alisson Becker,GK,1,92,0,0,0,0,7.6,0.0,0.0,0,0,9,7,0,22,0,0,0,0,0,1,0,4
 5795521,2026-11-22,Liverpool,Manchester United,384711,Ronald Araujo,DR,1,84,0,0,0,0,7.6,0.0,0.19,0,0,44,37,0,61,0,3,2,1,1,2,0,0
@@ -3356,7 +3356,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795523,2026-11-21,Arsenal,Newcastle United,338780,Bruno Guimaraes,DMC,1,69,0,0,0,0,5.9,0.43,0.0,1,0,24,21,0,35,2,0,0,0,1,2,0,0
 5795523,2026-11-21,Arsenal,Newcastle United,332325,Declan Rice,DMC,1,99,0,0,1,0,6.4,0.02,0.36,1,0,65,57,1,73,1,1,1,0,2,0,0,0
 5795523,2026-11-21,Arsenal,Newcastle United,389935,Noni Madueke,AMR,1,99,1,0,1,0,8.3,0.92,0.05,6,2,33,28,1,60,2,0,0,5,1,1,2,0
-5795523,2026-11-21,Arsenal,Newcastle United,247454,Martin degaard,AMC,1,93,0,0,0,0,5.9,0.0,0.46,0,0,52,48,2,67,1,0,0,0,0,1,2,0
+5795523,2026-11-21,Arsenal,Newcastle United,247454,Martin Odegaard,AMC,1,93,0,0,0,0,5.9,0.0,0.46,0,0,52,48,2,67,1,0,0,0,0,1,2,0
 5795523,2026-11-21,Arsenal,Newcastle United,332403,Eberechi Eze,AML,1,69,1,0,0,0,7.7,0.38,0.0,2,2,22,19,3,38,1,1,1,2,1,0,1,0
 5795523,2026-11-21,Arsenal,Newcastle United,326413,Kai Havertz,FW,1,93,0,1,0,0,7.1,0.06,0.28,1,0,24,19,1,35,2,0,0,0,0,2,0,0
 5795523,2026-11-21,Arsenal,Newcastle United,399296,Christos Tzolis,Sub,0,30,0,0,0,0,6.4,0.0,0.01,0,0,16,12,0,19,1,1,1,0,0,0,0,0
@@ -3404,7 +3404,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795525,2026-11-29,Arsenal,Manchester City,338780,Bruno Guimaraes,DMC,1,97,0,0,1,0,6.8,0.04,0.11,1,1,56,49,2,79,3,2,0,0,2,3,1,0
 5795525,2026-11-29,Arsenal,Manchester City,238916,Mikel Merino,DMC,1,57,0,1,1,0,6.8,0.0,0.25,0,0,27,23,1,33,2,1,1,0,3,0,0,0
 5795525,2026-11-29,Arsenal,Manchester City,389935,Noni Madueke,AMR,1,79,0,0,0,0,6.2,0.12,0.28,3,1,32,24,2,52,1,0,1,2,2,1,2,0
-5795525,2026-11-29,Arsenal,Manchester City,247454,Martin degaard,AMC,1,57,0,0,0,0,6.4,0.0,0.02,0,0,29,25,0,40,3,0,0,1,1,1,0,0
+5795525,2026-11-29,Arsenal,Manchester City,247454,Martin Odegaard,AMC,1,57,0,0,0,0,6.4,0.0,0.02,0,0,29,25,0,40,3,0,0,1,1,1,0,0
 5795525,2026-11-29,Arsenal,Manchester City,399296,Christos Tzolis,AML,1,57,0,0,0,0,6.4,0.0,0.12,0,0,22,18,2,29,2,1,0,0,1,0,0,0
 5795525,2026-11-29,Arsenal,Manchester City,326413,Kai Havertz,FW,1,97,1,0,0,0,7.2,0.54,0.0,3,1,24,18,0,40,1,0,3,0,2,2,2,0
 5795525,2026-11-29,Arsenal,Manchester City,404832,Piero Hincapie,Sub,0,52,0,0,0,0,6.3,0.04,0.01,1,0,20,16,0,35,5,0,0,0,0,0,0,0
@@ -3427,11 +3427,11 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795525,2026-11-29,Manchester City,Arsenal,468847,Nico O'Reilly,Sub,0,31,0,0,0,0,5.9,0.0,0.0,0,0,9,9,0,17,0,0,0,0,1,0,0,0
 5795525,2026-11-29,Manchester City,Arsenal,331254,Phil Foden,Sub,0,31,0,0,0,0,6.4,0.0,0.07,0,0,10,7,2,13,0,0,2,0,0,0,0,0
 5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,400138,Bart Verbruggen,GK,1,95,0,0,0,0,6.2,0.0,0.02,0,0,58,39,0,64,0,0,1,0,0,2,0,1
-5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,321958,Ferdi Kadoglu,DR,1,66,0,0,0,0,6.5,0.0,0.01,0,0,31,25,2,51,2,0,1,0,0,3,0,0
+5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,321958,Ferdi Kadioglu,DR,1,66,0,0,0,0,6.5,0.0,0.01,0,0,31,25,2,51,2,0,1,0,0,3,0,0
 5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,423518,Michael Svoboda,DC,1,95,0,0,0,0,6.3,0.02,0.02,1,0,67,60,0,78,1,0,2,0,2,3,0,0
 5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,533010,Luka Vuskovic,DC,1,43,0,0,0,0,5.9,0.09,0.0,2,0,29,24,0,36,0,0,5,0,1,2,0,0
 5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,260809,Olivier Boscagli,DL,1,45,0,0,1,0,5.8,0.0,0.0,0,0,16,15,0,25,0,0,1,0,1,2,2,0
-5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,71824,Pascal Gro,DMC,1,95,0,0,0,0,6.1,0.58,0.13,4,1,61,46,3,81,1,0,0,0,1,1,1,0
+5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,71824,Pascal Gross,DMC,1,95,0,0,0,0,6.1,0.58,0.13,4,1,61,46,3,81,1,0,0,0,1,1,1,0
 5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,539663,Chema Andres,DMC,1,95,0,0,0,0,7.2,0.0,0.02,0,0,52,38,0,72,7,1,9,0,3,0,1,0
 5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,446133,Diego Gomez,AMR,1,66,0,0,0,0,6.9,0.27,0.07,5,1,31,24,3,54,4,1,2,0,2,2,1,0
 5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,470690,Yasin Ayari,AMC,1,95,0,0,0,0,6.6,0.12,0.11,2,1,21,17,4,40,0,0,0,2,2,0,2,0
@@ -3467,7 +3467,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795527,2026-11-29,Crystal Palace,Hull City,357427,Dwight McNeil,AMR,1,71,0,0,0,0,6.4,0.14,0.0,2,0,21,18,0,35,2,0,0,0,1,2,0,0
 5795527,2026-11-29,Crystal Palace,Hull City,344166,Daichi Kamada,AMC,1,71,0,0,0,0,6.3,0.0,0.08,0,0,30,26,1,44,1,1,0,0,0,0,0,0
 5795527,2026-11-29,Crystal Palace,Hull City,382587,Evann Guessand,AML,1,81,0,0,0,0,6.0,0.01,0.05,1,0,38,27,1,63,2,0,2,0,2,0,1,0
-5795527,2026-11-29,Crystal Palace,Hull City,333048,Jrgen Strand Larsen,FW,1,96,1,0,0,0,7.2,0.11,0.06,2,1,18,16,0,32,1,0,4,0,1,2,0,0
+5795527,2026-11-29,Crystal Palace,Hull City,333048,Jorgen Strand Larsen,FW,1,96,1,0,0,0,7.2,0.11,0.06,2,1,18,16,0,32,1,0,4,0,1,2,0,0
 5795527,2026-11-29,Crystal Palace,Hull City,445248,Dario Osorio,Sub,0,25,0,0,0,0,6.2,0.03,0.0,1,1,10,8,0,17,0,0,0,0,1,0,0,0
 5795527,2026-11-29,Crystal Palace,Hull City,444136,Anan Khalaili,Sub,0,26,0,0,1,0,6.2,0.0,0.0,0,0,14,12,0,25,2,0,1,0,2,0,0,0
 5795527,2026-11-29,Crystal Palace,Hull City,411078,Quinten Timber,Sub,0,51,0,0,0,0,7.2,0.0,0.08,0,0,13,8,2,21,3,0,0,2,0,1,0,0
@@ -3726,8 +3726,8 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,395954,Costinha,DR,1,93,0,0,0,0,7.5,0.03,0.0,1,1,29,19,0,48,6,1,4,0,1,4,0,0
 5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,533010,Luka Vuskovic,DC,1,93,0,0,1,0,6.9,0.43,0.13,2,0,42,25,0,60,3,3,4,0,1,3,0,0
 5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,355609,Pascal Struijk,DC,1,93,0,0,0,0,7.3,0.0,0.0,0,0,60,47,0,73,4,1,4,0,0,4,0,0
-5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,321958,Ferdi Kadoglu,DL,1,93,0,0,0,0,7.6,0.04,0.09,1,0,49,36,2,77,2,2,2,0,0,5,1,0
-5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,71824,Pascal Gro,DMC,1,93,0,0,0,0,7.5,0.06,0.3,1,1,69,55,2,99,6,0,1,0,2,1,2,0
+5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,321958,Ferdi Kadioglu,DL,1,93,0,0,0,0,7.6,0.04,0.09,1,0,49,36,2,77,2,2,2,0,0,5,1,0
+5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,71824,Pascal Gross,DMC,1,93,0,0,0,0,7.5,0.06,0.3,1,1,69,55,2,99,6,0,1,0,2,1,2,0
 5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,539663,Chema Andres,DMC,1,93,0,0,0,0,7.1,0.04,0.07,1,0,36,22,1,52,4,2,3,0,3,5,0,0
 5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,446133,Diego Gomez,AMR,1,79,0,0,0,0,7.3,0.07,0.14,3,0,23,14,3,44,5,1,8,0,5,3,1,0
 5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,469629,Jack Hinshelwood,AMC,1,79,0,0,0,0,6.8,0.11,0.01,2,0,16,13,2,30,2,0,1,1,1,1,0,0
@@ -3792,7 +3792,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795537,2026-12-02,Arsenal,Brentford,338780,Bruno Guimaraes,DMC,1,60,0,0,1,0,6.7,0.07,0.06,1,0,41,37,2,51,4,0,0,1,2,0,1,0
 5795537,2026-12-02,Arsenal,Brentford,238916,Mikel Merino,DMC,1,78,0,0,0,0,6.8,0.56,0.02,2,2,36,32,0,48,3,0,1,0,2,1,0,0
 5795537,2026-12-02,Arsenal,Brentford,389935,Noni Madueke,AMR,1,78,0,0,0,0,6.8,0.1,0.1,1,1,26,21,1,48,2,1,0,2,1,0,3,0
-5795537,2026-12-02,Arsenal,Brentford,247454,Martin degaard,AMC,1,94,0,0,0,0,7.2,0.16,0.31,3,0,56,51,4,68,0,0,0,1,0,2,0,0
+5795537,2026-12-02,Arsenal,Brentford,247454,Martin Odegaard,AMC,1,94,0,0,0,0,7.2,0.16,0.31,3,0,56,51,4,68,0,0,0,1,0,2,0,0
 5795537,2026-12-02,Arsenal,Brentford,332403,Eberechi Eze,AML,1,94,1,0,0,0,7.8,1.02,0.07,5,2,25,21,0,45,3,0,2,1,0,3,0,0
 5795537,2026-12-02,Arsenal,Brentford,362815,Viktor Gyokeres,FW,1,84,0,0,0,0,7.3,0.13,0.56,2,1,18,15,3,30,0,0,0,1,1,3,0,0
 5795537,2026-12-02,Arsenal,Brentford,326413,Kai Havertz,Sub,0,10,0,0,0,0,5.8,0.0,0.0,0,0,3,3,0,8,0,0,0,0,0,0,1,0
@@ -3827,7 +3827,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795538,2026-12-02,Crystal Palace,Chelsea,357427,Dwight McNeil,AMC,1,85,0,0,0,0,6.2,0.26,0.01,2,0,14,12,0,28,0,2,0,0,2,0,0,0
 5795538,2026-12-02,Crystal Palace,Chelsea,328096,Jean-Philippe Mateta,FW,1,68,1,0,0,0,6.9,0.54,0.0,2,1,4,3,0,12,1,0,1,0,1,0,2,0
 5795538,2026-12-02,Crystal Palace,Chelsea,411078,Quinten Timber,Sub,0,29,0,0,0,0,6.2,0.0,0.0,0,0,5,4,1,14,3,0,0,0,0,1,0,0
-5795538,2026-12-02,Crystal Palace,Chelsea,333048,Jrgen Strand Larsen,Sub,0,29,0,0,1,0,6.1,0.07,0.0,2,0,5,2,0,13,0,0,1,1,2,1,1,0
+5795538,2026-12-02,Crystal Palace,Chelsea,333048,Jorgen Strand Larsen,Sub,0,29,0,0,1,0,6.1,0.07,0.0,2,0,5,2,0,13,0,0,1,1,2,1,1,0
 5795538,2026-12-02,Crystal Palace,Chelsea,108638,Will Hughes,Sub,0,12,0,0,0,0,5.9,0.0,0.0,0,0,4,3,1,4,0,0,0,0,0,0,0,0
 5795538,2026-12-02,Crystal Palace,Chelsea,299272,Ben Chilwell,Sub,0,48,0,0,1,0,6.3,0.0,0.0,0,0,5,5,0,16,2,1,0,0,1,5,0,0
 5795539,2026-12-01,Coventry City,Ipswich Town,421944,Carl Rushworth,GK,1,93,0,0,0,0,7.1,0.0,0.0,0,0,48,24,1,60,0,0,0,0,0,2,0,2
@@ -4044,7 +4044,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795545,2026-12-05,Hull City,AFC Bournemouth,494147,Ilyas Ansah,Sub,0,26,0,0,0,0,5.9,0.0,0.0,0,0,5,2,0,11,0,0,1,1,2,2,1,0
 5795545,2026-12-05,Hull City,AFC Bournemouth,301415,Lewie Coyle,Sub,0,26,0,0,0,0,6.6,0.0,0.0,0,0,0,0,0,9,0,2,1,0,0,2,0,0
 5795545,2026-12-05,Hull City,AFC Bournemouth,244565,Paddy McNair,Sub,0,8,0,0,0,0,6.0,0.0,0.0,0,0,0,0,0,3,0,0,0,0,0,1,0,0
-5795545,2026-12-05,Hull City,AFC Bournemouth,462243,Jens Hjert-Dahl,Sub,0,33,0,0,0,0,6.2,0.0,0.0,0,0,3,1,0,6,2,0,0,0,0,0,0,0
+5795545,2026-12-05,Hull City,AFC Bournemouth,462243,Jens Hjerto-Dahl,Sub,0,33,0,0,0,0,6.2,0.0,0.0,0,0,3,1,0,6,2,0,0,0,0,0,0,0
 5795546,2026-12-05,Aston Villa,Crystal Palace,447570,Zion Suzuki,GK,1,96,0,0,0,0,5.6,0.0,0.0,0,0,22,19,0,28,0,0,0,0,0,0,0,1
 5795546,2026-12-05,Aston Villa,Crystal Palace,322043,Matty Cash,DR,1,45,0,0,0,0,6.3,0.0,0.37,0,0,30,24,2,40,3,0,0,0,0,1,1,0
 5795546,2026-12-05,Aston Villa,Crystal Palace,344259,Pau Torres,DC,1,96,0,0,0,0,6.1,0.35,0.01,1,1,96,90,0,103,0,1,0,1,0,0,0,0
@@ -4075,7 +4075,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795546,2026-12-05,Crystal Palace,Aston Villa,133464,Jefferson Lerma,Sub,0,9,0,0,0,0,6.1,0.0,0.0,0,0,1,0,0,2,0,1,0,0,0,0,0,0
 5795546,2026-12-05,Crystal Palace,Aston Villa,444136,Anan Khalaili,Sub,0,20,0,0,1,0,5.8,0.0,0.0,0,0,1,0,0,8,4,0,0,0,1,2,0,0
 5795546,2026-12-05,Crystal Palace,Aston Villa,411078,Quinten Timber,Sub,0,20,0,0,0,0,5.7,0.0,0.0,0,0,1,0,0,6,0,0,0,0,0,0,0,0
-5795546,2026-12-05,Crystal Palace,Aston Villa,333048,Jrgen Strand Larsen,Sub,0,19,0,0,0,0,5.8,0.0,0.0,0,0,2,0,0,7,0,0,2,0,1,1,0,0
+5795546,2026-12-05,Crystal Palace,Aston Villa,333048,Jorgen Strand Larsen,Sub,0,19,0,0,0,0,5.8,0.0,0.0,0,0,2,0,0,7,0,0,2,0,1,1,0,0
 5795546,2026-12-05,Crystal Palace,Aston Villa,357427,Dwight McNeil,Sub,0,28,0,0,0,0,5.9,0.0,0.17,0,0,5,4,1,7,0,0,0,0,0,0,0,0
 5795547,2026-12-05,Brentford,Manchester City,322176,Caoimhin Kelleher,GK,1,96,0,0,0,0,7.8,0.0,0.02,0,0,35,29,0,50,0,0,0,0,0,1,0,6
 5795547,2026-12-05,Brentford,Manchester City,470031,Michael Kayode,DR,1,96,0,0,0,0,6.1,0.0,0.01,0,0,42,37,0,73,2,0,0,1,4,2,2,0
@@ -4280,8 +4280,8 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,395954,Costinha,DR,1,93,0,0,0,0,7.0,0.0,0.01,0,0,43,33,0,70,2,2,3,0,0,2,1,0
 5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,533010,Luka Vuskovic,DC,1,93,0,0,0,0,8.2,0.0,0.04,0,0,119,103,1,141,3,0,12,1,2,4,0,0
 5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,355609,Pascal Struijk,DC,1,93,0,0,0,0,7.2,0.3,0.0,1,0,104,91,0,117,2,2,8,0,0,3,0,0
-5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,321958,Ferdi Kadoglu,DL,1,67,0,0,0,0,6.7,0.02,0.05,1,0,45,38,2,62,0,2,0,0,0,1,1,0
-5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,71824,Pascal Gro,DMC,1,93,0,0,0,0,6.8,0.07,0.26,2,0,86,78,4,103,2,1,0,0,3,0,2,0
+5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,321958,Ferdi Kadioglu,DL,1,67,0,0,0,0,6.7,0.02,0.05,1,0,45,38,2,62,0,2,0,0,0,1,1,0
+5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,71824,Pascal Gross,DMC,1,93,0,0,0,0,6.8,0.07,0.26,2,0,86,78,4,103,2,1,0,0,3,0,2,0
 5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,539663,Chema Andres,DMC,1,93,0,0,1,0,7.0,0.06,0.0,1,0,61,49,0,71,5,1,2,0,1,1,0,0
 5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,446133,Diego Gomez,AMR,1,78,0,0,0,0,6.9,0.39,0.08,2,0,38,27,2,58,7,0,5,0,1,0,0,0
 5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,470690,Yasin Ayari,AMC,1,93,0,0,0,0,6.8,0.14,0.09,4,1,32,27,2,49,1,1,1,1,0,0,2,0
@@ -4314,7 +4314,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795554,2026-12-06,Arsenal,Tottenham Hotspur,338780,Bruno Guimaraes,DMC,1,80,0,0,0,0,6.3,0.2,0.05,1,0,51,48,1,61,1,1,0,0,4,1,0,0
 5795554,2026-12-06,Arsenal,Tottenham Hotspur,332325,Declan Rice,DMC,1,93,0,1,0,0,7.4,0.06,0.13,1,0,72,68,2,85,1,0,1,0,0,4,0,0
 5795554,2026-12-06,Arsenal,Tottenham Hotspur,389935,Noni Madueke,AMR,1,69,0,0,0,0,6.1,0.04,0.07,1,0,24,20,1,42,4,0,0,1,0,0,1,0
-5795554,2026-12-06,Arsenal,Tottenham Hotspur,247454,Martin degaard,AMC,1,61,0,0,0,0,6.1,0.08,0.0,2,1,42,41,1,51,1,0,1,0,2,0,1,0
+5795554,2026-12-06,Arsenal,Tottenham Hotspur,247454,Martin Odegaard,AMC,1,61,0,0,0,0,6.1,0.08,0.0,2,1,42,41,1,51,1,0,1,0,2,0,1,0
 5795554,2026-12-06,Arsenal,Tottenham Hotspur,332403,Eberechi Eze,AML,1,93,0,0,0,0,7.3,0.08,0.22,1,0,33,26,2,55,1,2,2,2,0,0,1,0
 5795554,2026-12-06,Arsenal,Tottenham Hotspur,326413,Kai Havertz,FW,1,60,0,0,0,0,6.0,0.0,0.01,0,0,14,13,0,26,0,0,1,1,0,0,0,0
 5795554,2026-12-06,Arsenal,Tottenham Hotspur,404832,Piero Hincapie,Sub,0,33,0,0,0,0,6.8,0.0,0.0,0,0,7,3,0,24,3,1,3,0,0,1,0,0

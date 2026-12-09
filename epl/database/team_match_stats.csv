@@ -91,191 +91,191 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795462,2026-09-19,Hull City,Newcastle United,away,1,2,44,22,15,450,75,1,1,5,10,53,1.19
 5795463,2026-09-19,Nottingham Forest,Coventry City,home,0,1,62,24,15,570,82,1,1,3,12,53,1.28
 5795463,2026-09-19,Coventry City,Nottingham Forest,away,1,0,38,10,4,343,73,1,0,14,10,47,0.57
-5795455,2026-09-20,AFC Bournemouth,Liverpool,home,0,1,46,9,4,448,78,1,1,8,11,44,0.79
-5795455,2026-09-20,Liverpool,AFC Bournemouth,away,1,0,54,12,9,511,82,1,0,4,13,56,1.65
-5795460,2026-09-20,Leeds United,Crystal Palace,home,0,0,51,13,8,468,80,1,1,8,10,56,1.31
-5795460,2026-09-20,Crystal Palace,Leeds United,away,0,0,49,12,7,455,80,2,2,7,12,44,1.06
-5795461,2026-09-20,Manchester City,Sunderland,home,5,3,55,16,11,519,85,3,2,8,14,41,2.82
-5795461,2026-09-20,Sunderland,Manchester City,away,3,5,45,17,12,419,81,8,5,6,14,59,3.57
-5795459,2026-09-20,Fulham,Manchester United,home,1,1,42,12,7,481,88,3,3,19,9,49,1.62
-5795459,2026-09-20,Manchester United,Fulham,away,1,1,58,30,20,659,90,2,2,7,5,51,1.6
-5795465,2026-10-10,Arsenal,Leeds United,home,2,1,58,13,9,552,85,4,3,6,12,55,2.33
-5795465,2026-10-10,Leeds United,Arsenal,away,1,2,42,11,8,403,79,2,1,7,20,45,0.62
-5795466,2026-10-10,Aston Villa,Brentford,home,2,2,52,20,14,428,80,3,2,6,7,54,2.28
-5795466,2026-10-10,Brentford,Aston Villa,away,2,2,48,14,7,410,79,3,2,12,24,46,1.06
-5795467,2026-10-10,Chelsea,AFC Bournemouth,home,5,1,50,10,8,517,84,2,1,4,7,55,1.1
-5795467,2026-10-10,AFC Bournemouth,Chelsea,away,1,5,50,9,6,520,84,3,2,3,15,45,1.38
-5795471,2026-10-10,Ipswich Town,Fulham,home,2,1,48,11,6,494,86,2,1,6,8,51,1.15
-5795471,2026-10-10,Fulham,Ipswich Town,away,1,2,52,13,7,543,83,3,3,4,10,49,1.81
-5795474,2026-10-10,Sunderland,Brighton & Hove Albion,home,0,2,62,12,10,565,77,1,1,4,8,50,0.72
-5795474,2026-10-10,Brighton & Hove Albion,Sunderland,away,2,0,38,13,6,346,67,5,3,10,12,50,1.41
-5795473,2026-10-10,Manchester United,Tottenham Hotspur,home,1,1,50,12,7,495,83,1,1,8,13,55,0.8
-5795473,2026-10-10,Tottenham Hotspur,Manchester United,away,1,1,50,12,9,504,84,4,3,6,16,45,1.62
-5795469,2026-10-11,Crystal Palace,Nottingham Forest,home,3,1,43,13,9,416,75,5,2,12,11,51,2.41
-5795469,2026-10-11,Nottingham Forest,Crystal Palace,away,1,3,57,24,14,547,82,8,7,6,10,49,3.34
-5795470,2026-10-11,Hull City,Everton,home,2,2,35,9,7,345,73,2,1,9,15,39,1.33
-5795470,2026-10-11,Everton,Hull City,away,2,2,65,15,10,642,87,8,6,5,4,61,1.68
-5795472,2026-10-11,Liverpool,Manchester City,home,0,3,35,13,10,329,80,0,0,5,19,46,0.94
-5795472,2026-10-11,Manchester City,Liverpool,away,3,0,65,15,8,604,88,3,2,9,14,54,1.28
-5795468,2026-10-12,Coventry City,Newcastle United,home,4,1,33,9,9,288,70,2,1,11,3,46,1.47
-5795468,2026-10-12,Newcastle United,Coventry City,away,1,4,67,19,12,592,86,3,3,4,10,54,1.84
-5795478,2026-10-17,Everton,Chelsea,home,0,2,47,6,5,452,81,2,2,10,8,43,0.43
-5795478,2026-10-17,Chelsea,Everton,away,2,0,53,18,12,503,84,3,2,5,15,57,1.47
-5795476,2026-10-17,Brentford,Liverpool,home,1,2,40,10,6,362,74,2,1,7,7,46,0.88
-5795476,2026-10-17,Liverpool,Brentford,away,2,1,60,21,9,547,83,1,1,4,13,54,1.64
-5795479,2026-10-17,Fulham,Hull City,home,1,0,76,18,12,809,91,4,4,1,13,55,1.38
-5795479,2026-10-17,Hull City,Fulham,away,0,1,24,5,1,254,64,0,0,11,11,45,0.16
-5795481,2026-10-17,Manchester City,Ipswich Town,home,3,2,70,19,12,792,90,6,3,1,8,48,3.35
-5795481,2026-10-17,Ipswich Town,Manchester City,away,2,3,30,8,3,345,81,3,1,10,16,52,1.86
-5795482,2026-10-17,Newcastle United,Aston Villa,home,0,1,50,16,10,460,83,0,0,9,14,50,0.99
-5795482,2026-10-17,Aston Villa,Newcastle United,away,1,0,50,15,11,456,81,3,2,10,11,50,1.57
-5795475,2026-10-18,AFC Bournemouth,Sunderland,home,2,0,65,29,14,619,83,6,4,0,16,50,4.23
-5795475,2026-10-18,Sunderland,AFC Bournemouth,away,0,2,35,3,0,346,63,0,0,11,7,50,0.07
-5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,home,5,0,57,17,13,549,85,3,1,2,13,51,2.0
-5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,away,0,5,43,6,3,419,79,1,1,9,11,49,0.77
-5795480,2026-10-18,Leeds United,Manchester United,home,1,1,61,12,6,590,84,2,1,6,16,45,1.41
-5795480,2026-10-18,Manchester United,Leeds United,away,1,1,39,13,9,381,75,2,1,5,5,55,0.92
-5795483,2026-10-18,Nottingham Forest,Arsenal,home,0,1,26,14,8,252,71,0,0,2,14,51,0.9
-5795483,2026-10-18,Arsenal,Nottingham Forest,away,1,0,74,9,4,687,90,1,1,9,8,49,1.14
-5795484,2026-10-19,Tottenham Hotspur,Coventry City,home,3,1,65,16,9,609,89,0,0,5,15,50,0.86
-5795484,2026-10-19,Coventry City,Tottenham Hotspur,away,1,3,35,12,5,326,78,1,0,6,14,50,0.77
-5795491,2026-10-23,Ipswich Town,Nottingham Forest,home,1,1,49,7,3,511,79,1,0,5,9,48,0.46
-5795491,2026-10-23,Nottingham Forest,Ipswich Town,away,1,1,51,17,6,522,80,4,3,2,11,52,2.29
-5795486,2026-10-24,Aston Villa,Manchester City,home,2,1,36,8,5,339,81,2,0,10,21,50,0.61
-5795486,2026-10-24,Manchester City,Aston Villa,away,1,2,64,15,11,582,90,4,3,3,17,50,1.56
-5795485,2026-10-24,Arsenal,Everton,home,2,0,58,20,14,569,87,3,1,5,11,46,1.96
-5795485,2026-10-24,Everton,Arsenal,away,0,2,42,8,5,401,85,2,2,12,13,54,0.63
-5795488,2026-10-24,Coventry City,Fulham,home,0,1,36,13,5,403,80,0,0,6,9,46,0.51
-5795488,2026-10-24,Fulham,Coventry City,away,1,0,64,12,7,693,90,0,0,5,11,54,0.55
-5795487,2026-10-24,Chelsea,Tottenham Hotspur,home,0,2,31,8,7,318,75,0,0,10,14,42,0.47
-5795487,2026-10-24,Tottenham Hotspur,Chelsea,away,2,0,69,15,11,691,87,1,1,6,14,58,0.74
-5795489,2026-10-25,Crystal Palace,Newcastle United,home,0,2,53,17,9,433,69,2,2,4,12,49,1.59
-5795489,2026-10-25,Newcastle United,Crystal Palace,away,2,0,47,10,6,385,70,2,0,9,10,51,0.95
-5795490,2026-10-25,Hull City,Brentford,home,1,1,42,12,4,365,70,2,1,9,10,55,1.57
-5795490,2026-10-25,Brentford,Hull City,away,1,1,58,14,11,513,82,2,1,3,9,45,1.74
-5795492,2026-10-25,Liverpool,Brighton & Hove Albion,home,2,0,36,13,7,358,69,1,0,8,13,56,1.2
-5795492,2026-10-25,Brighton & Hove Albion,Liverpool,away,0,2,64,18,9,624,84,1,1,6,9,44,1.32
-5795493,2026-10-25,Manchester United,AFC Bournemouth,home,0,3,63,17,10,693,83,0,0,2,13,52,1.17
-5795493,2026-10-25,AFC Bournemouth,Manchester United,away,3,0,37,10,5,408,72,6,3,10,17,48,2.15
-5795494,2026-10-25,Sunderland,Leeds United,home,0,0,50,15,11,429,75,1,1,5,10,47,0.83
-5795494,2026-10-25,Leeds United,Sunderland,away,0,0,50,11,7,424,73,2,2,11,14,53,0.76
-5795498,2026-10-31,Chelsea,Manchester United,home,2,0,58,19,13,594,88,4,2,9,8,59,3.01
-5795498,2026-10-31,Manchester United,Chelsea,away,0,2,42,12,8,425,78,4,4,10,20,41,1.24
-5795495,2026-10-31,AFC Bournemouth,Leeds United,home,2,0,44,11,8,447,77,2,0,3,12,47,1.29
-5795495,2026-10-31,Leeds United,AFC Bournemouth,away,0,2,56,10,3,574,81,1,1,7,15,53,0.71
-5795497,2026-10-31,Brentford,Nottingham Forest,home,2,0,42,7,2,370,71,1,0,7,6,59,0.46
-5795497,2026-10-31,Nottingham Forest,Brentford,away,0,2,58,16,8,530,77,1,1,1,17,41,0.86
-5795499,2026-10-31,Coventry City,Sunderland,home,3,1,43,12,8,377,75,1,0,9,16,43,0.69
-5795499,2026-10-31,Sunderland,Coventry City,away,1,3,57,17,10,499,81,1,0,6,9,57,1.82
-5795500,2026-10-31,Hull City,Ipswich Town,home,2,2,39,9,4,385,73,1,0,7,13,55,0.78
-5795500,2026-10-31,Ipswich Town,Hull City,away,2,2,61,15,9,599,87,4,3,2,12,45,1.06
-5795502,2026-10-31,Manchester City,Brighton & Hove Albion,home,0,1,62,21,14,655,85,5,5,3,9,56,1.64
-5795502,2026-10-31,Brighton & Hove Albion,Manchester City,away,1,0,38,7,4,400,76,4,3,13,13,44,1.0
-5795504,2026-10-31,Tottenham Hotspur,Crystal Palace,home,2,0,79,34,22,879,93,6,4,2,8,50,3.47
+5795455,2026-09-20,AFC Bournemouth,Liverpool,home,0,1,46,9,4,448,78,1,1,8,11,44,0.82
+5795455,2026-09-20,Liverpool,AFC Bournemouth,away,1,0,54,12,9,511,82,1,0,4,13,56,1.14
+5795460,2026-09-20,Leeds United,Crystal Palace,home,0,0,51,13,8,468,80,1,1,8,10,56,0.97
+5795460,2026-09-20,Crystal Palace,Leeds United,away,0,0,49,12,7,455,80,2,2,7,12,44,1.07
+5795461,2026-09-20,Manchester City,Sunderland,home,5,3,55,16,11,519,85,3,2,8,14,41,2.2
+5795461,2026-09-20,Sunderland,Manchester City,away,3,5,45,17,12,419,81,8,5,6,14,59,3.53
+5795459,2026-09-20,Fulham,Manchester United,home,1,1,42,12,7,481,88,3,3,19,9,49,1.5
+5795459,2026-09-20,Manchester United,Fulham,away,1,1,58,30,20,659,90,2,2,7,5,51,1.95
+5795465,2026-10-10,Arsenal,Leeds United,home,2,1,58,13,9,552,85,4,3,6,12,55,2.14
+5795465,2026-10-10,Leeds United,Arsenal,away,1,2,42,11,8,403,79,2,1,7,20,45,0.66
+5795466,2026-10-10,Aston Villa,Brentford,home,2,2,52,20,14,428,80,3,2,6,7,54,1.99
+5795466,2026-10-10,Brentford,Aston Villa,away,2,2,48,14,7,410,79,3,2,12,24,46,1.09
+5795467,2026-10-10,Chelsea,AFC Bournemouth,home,5,1,50,10,8,517,84,2,1,4,7,55,1.19
+5795467,2026-10-10,AFC Bournemouth,Chelsea,away,1,5,50,9,6,520,84,3,2,3,15,45,2.01
+5795471,2026-10-10,Ipswich Town,Fulham,home,2,1,48,11,6,494,86,2,1,6,8,51,1.0
+5795471,2026-10-10,Fulham,Ipswich Town,away,1,2,52,13,7,543,83,3,3,4,10,49,1.48
+5795474,2026-10-10,Sunderland,Brighton & Hove Albion,home,0,2,62,12,10,565,77,1,1,4,8,50,0.76
+5795474,2026-10-10,Brighton & Hove Albion,Sunderland,away,2,0,38,13,6,346,67,5,3,10,12,50,1.57
+5795473,2026-10-10,Manchester United,Tottenham Hotspur,home,1,1,50,12,7,495,83,1,1,8,13,55,0.71
+5795473,2026-10-10,Tottenham Hotspur,Manchester United,away,1,1,50,12,9,504,84,4,3,6,16,45,1.99
+5795469,2026-10-11,Crystal Palace,Nottingham Forest,home,3,1,43,13,9,416,75,5,2,12,11,51,2.24
+5795469,2026-10-11,Nottingham Forest,Crystal Palace,away,1,3,57,24,14,547,82,8,7,6,10,49,3.46
+5795470,2026-10-11,Hull City,Everton,home,2,2,35,9,7,345,73,2,1,9,15,39,1.16
+5795470,2026-10-11,Everton,Hull City,away,2,2,65,15,10,642,87,8,6,5,4,61,2.47
+5795472,2026-10-11,Liverpool,Manchester City,home,0,3,35,13,10,329,80,0,0,5,19,46,0.7
+5795472,2026-10-11,Manchester City,Liverpool,away,3,0,65,15,8,604,88,3,2,9,14,54,1.24
+5795468,2026-10-12,Coventry City,Newcastle United,home,4,1,33,9,9,288,70,2,1,11,3,46,1.49
+5795468,2026-10-12,Newcastle United,Coventry City,away,1,4,67,19,12,592,86,3,3,4,10,54,1.66
+5795478,2026-10-17,Everton,Chelsea,home,0,2,47,6,5,452,81,2,2,10,8,43,0.48
+5795478,2026-10-17,Chelsea,Everton,away,2,0,53,18,12,503,84,3,2,5,15,57,1.8
+5795476,2026-10-17,Brentford,Liverpool,home,1,2,40,10,6,362,74,2,1,7,7,46,1.12
+5795476,2026-10-17,Liverpool,Brentford,away,2,1,60,21,9,547,83,1,1,4,13,54,1.43
+5795479,2026-10-17,Fulham,Hull City,home,1,0,76,18,12,809,91,4,4,1,13,55,2.07
+5795479,2026-10-17,Hull City,Fulham,away,0,1,24,5,1,254,64,0,0,11,11,45,0.17
+5795481,2026-10-17,Manchester City,Ipswich Town,home,3,2,70,19,12,792,90,6,3,1,8,48,3.21
+5795481,2026-10-17,Ipswich Town,Manchester City,away,2,3,30,8,3,345,81,3,1,10,16,52,1.38
+5795482,2026-10-17,Newcastle United,Aston Villa,home,0,1,50,16,10,460,83,0,0,9,14,50,0.75
+5795482,2026-10-17,Aston Villa,Newcastle United,away,1,0,50,15,11,456,81,3,2,10,11,50,1.62
+5795475,2026-10-18,AFC Bournemouth,Sunderland,home,2,0,65,29,14,619,83,6,4,0,16,50,3.18
+5795475,2026-10-18,Sunderland,AFC Bournemouth,away,0,2,35,3,0,346,63,0,0,11,7,50,0.08
+5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,home,5,0,57,17,13,549,85,3,1,2,13,51,2.02
+5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,away,0,5,43,6,3,419,79,1,1,9,11,49,0.58
+5795480,2026-10-18,Leeds United,Manchester United,home,1,1,61,12,6,590,84,2,1,6,16,45,1.06
+5795480,2026-10-18,Manchester United,Leeds United,away,1,1,39,13,9,381,75,2,1,5,5,55,1.02
+5795483,2026-10-18,Nottingham Forest,Arsenal,home,0,1,26,14,8,252,71,0,0,2,14,51,0.75
+5795483,2026-10-18,Arsenal,Nottingham Forest,away,1,0,74,9,4,687,90,1,1,9,8,49,0.83
+5795484,2026-10-19,Tottenham Hotspur,Coventry City,home,3,1,65,16,9,609,89,0,0,5,15,50,0.8
+5795484,2026-10-19,Coventry City,Tottenham Hotspur,away,1,3,35,12,5,326,78,1,0,6,14,50,0.73
+5795491,2026-10-23,Ipswich Town,Nottingham Forest,home,1,1,49,7,3,511,79,1,0,5,9,48,0.7
+5795491,2026-10-23,Nottingham Forest,Ipswich Town,away,1,1,51,17,6,522,80,4,3,2,11,52,2.26
+5795486,2026-10-24,Aston Villa,Manchester City,home,2,1,36,8,5,339,81,2,0,10,21,50,0.98
+5795486,2026-10-24,Manchester City,Aston Villa,away,1,2,64,15,11,582,90,4,3,3,17,50,1.99
+5795485,2026-10-24,Arsenal,Everton,home,2,0,58,20,14,569,87,3,1,5,11,46,1.92
+5795485,2026-10-24,Everton,Arsenal,away,0,2,42,8,5,401,85,2,2,12,13,54,0.62
+5795488,2026-10-24,Coventry City,Fulham,home,0,1,36,13,5,403,80,0,0,6,9,46,0.44
+5795488,2026-10-24,Fulham,Coventry City,away,1,0,64,12,7,693,90,0,0,5,11,54,0.51
+5795487,2026-10-24,Chelsea,Tottenham Hotspur,home,0,2,31,8,7,318,75,0,0,10,14,42,0.35
+5795487,2026-10-24,Tottenham Hotspur,Chelsea,away,2,0,69,15,11,691,87,1,1,6,14,58,0.84
+5795489,2026-10-25,Crystal Palace,Newcastle United,home,0,2,53,17,9,433,69,2,2,4,12,49,1.7
+5795489,2026-10-25,Newcastle United,Crystal Palace,away,2,0,47,10,6,385,70,2,0,9,10,51,1.11
+5795490,2026-10-25,Hull City,Brentford,home,1,1,42,12,4,365,70,2,1,9,10,55,1.69
+5795490,2026-10-25,Brentford,Hull City,away,1,1,58,14,11,513,82,2,1,3,9,45,1.47
+5795492,2026-10-25,Liverpool,Brighton & Hove Albion,home,2,0,36,13,7,358,69,1,0,8,13,56,1.1
+5795492,2026-10-25,Brighton & Hove Albion,Liverpool,away,0,2,64,18,9,624,84,1,1,6,9,44,1.11
+5795493,2026-10-25,Manchester United,AFC Bournemouth,home,0,3,63,17,10,693,83,0,0,2,13,52,0.85
+5795493,2026-10-25,AFC Bournemouth,Manchester United,away,3,0,37,10,5,408,72,6,3,10,17,48,1.96
+5795494,2026-10-25,Sunderland,Leeds United,home,0,0,50,15,11,429,75,1,1,5,10,47,0.9
+5795494,2026-10-25,Leeds United,Sunderland,away,0,0,50,11,7,424,73,2,2,11,14,53,1.13
+5795498,2026-10-31,Chelsea,Manchester United,home,2,0,58,19,13,594,88,4,2,9,8,59,2.53
+5795498,2026-10-31,Manchester United,Chelsea,away,0,2,42,12,8,425,78,4,4,10,20,41,1.5
+5795495,2026-10-31,AFC Bournemouth,Leeds United,home,2,0,44,11,8,447,77,2,0,3,12,47,1.37
+5795495,2026-10-31,Leeds United,AFC Bournemouth,away,0,2,56,10,3,574,81,1,1,7,15,53,0.87
+5795497,2026-10-31,Brentford,Nottingham Forest,home,2,0,42,7,2,370,71,1,0,7,6,59,0.65
+5795497,2026-10-31,Nottingham Forest,Brentford,away,0,2,58,16,8,530,77,1,1,1,17,41,0.97
+5795499,2026-10-31,Coventry City,Sunderland,home,3,1,43,12,8,377,75,1,0,9,16,43,0.91
+5795499,2026-10-31,Sunderland,Coventry City,away,1,3,57,17,10,499,81,1,0,6,9,57,1.57
+5795500,2026-10-31,Hull City,Ipswich Town,home,2,2,39,9,4,385,73,1,0,7,13,55,0.66
+5795500,2026-10-31,Ipswich Town,Hull City,away,2,2,61,15,9,599,87,4,3,2,12,45,1.41
+5795502,2026-10-31,Manchester City,Brighton & Hove Albion,home,0,1,62,21,14,655,85,5,5,3,9,56,2.11
+5795502,2026-10-31,Brighton & Hove Albion,Manchester City,away,1,0,38,7,4,400,76,4,3,13,13,44,1.26
+5795504,2026-10-31,Tottenham Hotspur,Crystal Palace,home,2,0,79,34,22,879,93,6,4,2,8,50,3.25
 5795504,2026-10-31,Crystal Palace,Tottenham Hotspur,away,0,2,21,2,2,236,68,0,0,20,10,50,0.14
-5795496,2026-10-31,Aston Villa,Fulham,home,1,1,45,17,10,469,86,4,3,7,7,53,1.83
-5795496,2026-10-31,Fulham,Aston Villa,away,1,1,55,14,8,570,89,4,4,7,12,47,2.24
-5795501,2026-11-01,Liverpool,Arsenal,home,0,1,56,17,9,526,82,1,1,4,18,46,1.05
-5795501,2026-11-01,Arsenal,Liverpool,away,1,0,44,10,6,405,73,2,1,9,10,54,0.98
-5795503,2026-11-02,Newcastle United,Everton,home,0,1,52,17,8,473,80,2,2,5,13,36,1.29
-5795503,2026-11-02,Everton,Newcastle United,away,1,0,48,16,6,434,80,4,3,8,9,64,2.34
-5795508,2026-11-06,Everton,Coventry City,home,3,1,50,15,10,478,81,5,3,6,10,56,1.43
-5795508,2026-11-06,Coventry City,Everton,away,1,3,50,15,7,490,80,3,2,7,6,44,1.21
-5795511,2026-11-07,Leeds United,Tottenham Hotspur,home,1,0,38,16,8,370,79,4,3,4,11,60,1.96
-5795511,2026-11-07,Tottenham Hotspur,Leeds United,away,0,1,62,7,4,593,84,1,1,7,16,40,0.72
-5795505,2026-11-07,Arsenal,Hull City,home,1,0,67,21,16,632,86,2,1,4,6,62,1.26
-5795505,2026-11-07,Hull City,Arsenal,away,0,1,33,7,4,312,70,0,0,14,15,38,0.36
-5795509,2026-11-07,Fulham,Newcastle United,home,1,1,58,11,6,561,81,0,0,5,9,48,0.7
-5795509,2026-11-07,Newcastle United,Fulham,away,1,1,42,9,6,414,78,3,3,6,13,52,1.14
-5795513,2026-11-07,Nottingham Forest,Manchester City,home,3,1,22,11,8,234,66,1,0,7,13,45,1.06
-5795513,2026-11-07,Manchester City,Nottingham Forest,away,1,3,78,12,8,821,88,3,3,5,7,55,1.76
-5795506,2026-11-08,Brighton & Hove Albion,Brentford,home,2,0,75,20,11,715,90,2,1,2,11,52,2.11
-5795506,2026-11-08,Brentford,Brighton & Hove Albion,away,0,2,25,5,2,249,68,0,0,9,7,48,0.59
-5795507,2026-11-08,Crystal Palace,Liverpool,home,1,3,54,19,12,467,80,5,4,10,10,51,2.6
-5795507,2026-11-08,Liverpool,Crystal Palace,away,3,1,46,20,12,401,77,5,3,11,18,49,2.65
-5795510,2026-11-08,Ipswich Town,AFC Bournemouth,home,1,2,56,11,6,559,78,2,1,8,6,58,1.26
-5795510,2026-11-08,AFC Bournemouth,Ipswich Town,away,2,1,44,15,9,436,75,4,3,5,20,42,2.23
-5795514,2026-11-08,Sunderland,Chelsea,home,1,0,31,9,3,327,69,4,3,5,17,49,2.38
-5795514,2026-11-08,Chelsea,Sunderland,away,0,1,69,10,5,700,89,1,1,2,8,51,0.66
-5795512,2026-11-08,Manchester United,Aston Villa,home,4,4,56,26,16,551,87,6,3,5,18,51,3.55
-5795512,2026-11-08,Aston Villa,Manchester United,away,4,4,44,12,8,432,85,5,2,11,9,49,2.88
-5795522,2026-11-21,Manchester City,Fulham,home,1,1,58,15,11,639,88,2,2,4,8,46,1.87
-5795522,2026-11-21,Fulham,Manchester City,away,1,1,42,5,5,453,82,1,1,10,11,54,0.74
-5795515,2026-11-21,AFC Bournemouth,Nottingham Forest,home,2,0,51,19,12,492,80,5,3,9,13,50,2.89
-5795515,2026-11-21,Nottingham Forest,AFC Bournemouth,away,0,2,49,18,9,479,75,2,2,10,15,50,1.99
-5795516,2026-11-21,Aston Villa,Sunderland,home,0,0,73,19,9,737,89,1,1,5,15,51,1.03
-5795516,2026-11-21,Sunderland,Aston Villa,away,0,0,27,7,5,282,75,0,0,10,20,49,0.25
-5795518,2026-11-21,Chelsea,Leeds United,home,1,4,57,14,8,593,87,0,0,7,6,56,0.64
-5795518,2026-11-21,Leeds United,Chelsea,away,4,1,43,21,12,441,82,7,4,7,16,44,2.77
-5795519,2026-11-21,Coventry City,Crystal Palace,home,3,2,42,11,10,375,80,4,3,6,12,45,2.06
-5795519,2026-11-21,Crystal Palace,Coventry City,away,2,3,58,15,10,508,81,7,5,8,14,55,1.73
-5795524,2026-11-21,Tottenham Hotspur,Ipswich Town,home,2,0,62,17,11,624,89,3,1,11,17,50,2.65
-5795524,2026-11-21,Ipswich Town,Tottenham Hotspur,away,0,2,38,11,11,383,82,0,0,11,17,50,0.47
-5795523,2026-11-21,Newcastle United,Arsenal,home,2,2,34,12,7,294,73,3,1,3,20,47,1.71
-5795523,2026-11-21,Arsenal,Newcastle United,away,2,2,66,13,5,566,86,4,3,3,7,53,1.49
-5795520,2026-11-22,Hull City,Brighton & Hove Albion,home,2,0,30,11,7,282,56,3,1,11,7,57,1.83
-5795520,2026-11-22,Brighton & Hove Albion,Hull City,away,0,2,70,15,11,645,85,7,7,6,17,43,2.23
-5795521,2026-11-22,Liverpool,Manchester United,home,4,0,63,28,21,625,88,9,6,6,15,49,4.35
-5795521,2026-11-22,Manchester United,Liverpool,away,0,4,37,10,5,369,77,0,0,18,7,51,0.65
-5795517,2026-11-23,Brentford,Everton,home,4,0,72,21,17,824,90,3,2,3,8,42,2.57
-5795517,2026-11-23,Everton,Brentford,away,0,4,28,4,3,322,69,1,1,13,9,58,0.23
-5795533,2026-11-27,Nottingham Forest,Chelsea,home,3,2,35,10,9,347,77,2,0,4,15,49,1.36
-5795533,2026-11-27,Chelsea,Nottingham Forest,away,2,3,65,9,6,640,87,2,0,6,11,51,1.19
-5795531,2026-11-28,Leeds United,Coventry City,home,3,0,54,22,12,505,83,6,4,6,12,53,2.82
-5795531,2026-11-28,Coventry City,Leeds United,away,0,3,46,8,7,438,77,1,1,9,11,47,0.58
-5795532,2026-11-28,Manchester United,Brentford,home,0,4,59,25,16,560,83,2,2,4,9,60,2.39
-5795532,2026-11-28,Brentford,Manchester United,away,4,0,41,12,8,390,73,4,1,15,17,40,2.43
-5795530,2026-11-28,Ipswich Town,Aston Villa,home,2,2,34,14,8,322,80,1,0,12,16,40,0.83
-5795530,2026-11-28,Aston Villa,Ipswich Town,away,2,2,66,21,15,608,87,5,3,6,11,60,2.21
-5795528,2026-11-29,Everton,Liverpool,home,1,1,36,14,9,362,81,1,1,8,13,49,0.71
-5795528,2026-11-29,Liverpool,Everton,away,1,1,64,22,11,635,90,1,1,7,8,51,1.59
-5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,home,0,1,65,26,15,561,77,2,2,2,16,49,1.73
-5795526,2026-11-29,Newcastle United,Brighton & Hove Albion,away,1,0,35,6,3,306,59,1,0,15,12,51,1.0
-5795527,2026-11-29,Crystal Palace,Hull City,home,2,3,67,9,5,614,81,2,2,5,9,54,1.14
-5795527,2026-11-29,Hull City,Crystal Palace,away,3,2,33,11,8,306,64,2,2,3,11,46,1.28
-5795529,2026-11-29,Fulham,AFC Bournemouth,home,1,2,52,8,6,539,83,1,0,6,15,49,1.6
-5795529,2026-11-29,AFC Bournemouth,Fulham,away,2,1,48,11,8,497,80,3,1,5,13,51,1.85
-5795534,2026-11-29,Sunderland,Tottenham Hotspur,home,0,2,24,7,4,245,72,1,1,2,10,52,0.71
-5795534,2026-11-29,Tottenham Hotspur,Sunderland,away,2,0,76,10,4,757,93,2,1,4,13,48,1.4
-5795525,2026-11-29,Arsenal,Manchester City,home,2,2,56,13,8,499,85,6,4,10,18,45,1.95
-5795525,2026-11-29,Manchester City,Arsenal,away,2,2,44,15,11,394,83,1,0,7,14,55,1.04
-5795539,2026-12-01,Coventry City,Ipswich Town,home,2,0,46,21,11,393,79,6,4,6,8,53,2.12
-5795539,2026-12-01,Ipswich Town,Coventry City,away,0,2,54,13,6,481,80,1,1,9,13,47,1.09
-5795538,2026-12-02,Chelsea,Crystal Palace,home,2,1,73,24,17,779,86,5,4,4,4,60,1.83
-5795538,2026-12-02,Crystal Palace,Chelsea,away,1,2,27,9,5,298,70,2,1,15,12,40,1.18
-5795540,2026-12-02,Hull City,Nottingham Forest,home,1,1,38,17,10,378,66,3,2,4,11,52,1.96
-5795540,2026-12-02,Nottingham Forest,Hull City,away,1,1,62,12,5,618,78,2,2,9,13,48,1.09
-5795541,2026-12-02,Liverpool,Sunderland,home,2,1,69,27,16,639,85,5,3,4,6,55,2.68
-5795541,2026-12-02,Sunderland,Liverpool,away,1,2,31,10,5,293,63,1,0,14,8,45,0.72
-5795542,2026-12-02,Manchester City,Leeds United,home,2,0,51,11,7,547,83,2,0,4,9,48,1.03
-5795542,2026-12-02,Leeds United,Manchester City,away,0,2,49,9,4,515,80,1,1,5,13,52,0.5
-5795535,2026-12-02,AFC Bournemouth,Brighton & Hove Albion,home,0,0,46,13,5,420,70,4,4,8,13,44,1.46
-5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,away,0,0,54,15,9,483,69,2,2,6,19,56,1.2
-5795536,2026-12-02,Aston Villa,Everton,home,2,1,56,14,9,515,84,2,1,6,9,55,1.66
-5795536,2026-12-02,Everton,Aston Villa,away,1,2,44,14,7,405,82,4,3,7,9,45,2.06
-5795537,2026-12-02,Brentford,Arsenal,home,1,1,50,13,6,486,79,2,2,10,8,51,1.41
-5795537,2026-12-02,Arsenal,Brentford,away,1,1,50,17,12,465,82,4,4,5,11,49,2.9
-5795543,2026-12-02,Newcastle United,Manchester United,home,2,1,40,12,7,375,70,4,2,7,15,42,1.97
-5795543,2026-12-02,Manchester United,Newcastle United,away,1,2,60,13,7,556,77,2,1,5,11,58,1.4
-5795544,2026-12-03,Tottenham Hotspur,Fulham,home,1,1,57,12,9,600,88,0,0,3,15,50,0.49
-5795544,2026-12-03,Fulham,Tottenham Hotspur,away,1,1,43,9,4,462,85,3,2,7,8,50,0.85
-5795548,2026-12-05,Chelsea,Liverpool,home,3,0,54,23,16,529,84,4,3,6,13,46,2.76
-5795548,2026-12-05,Liverpool,Chelsea,away,0,3,46,9,6,456,81,1,1,14,13,54,0.65
-5795545,2026-12-05,AFC Bournemouth,Hull City,home,0,2,72,24,16,684,86,2,2,2,10,46,1.46
-5795545,2026-12-05,Hull City,AFC Bournemouth,away,2,0,28,6,4,265,63,2,1,16,9,54,0.82
-5795546,2026-12-05,Aston Villa,Crystal Palace,home,3,3,68,22,13,677,88,2,1,1,9,51,1.96
-5795546,2026-12-05,Crystal Palace,Aston Villa,away,3,3,32,5,4,329,75,2,1,10,12,49,0.62
-5795550,2026-12-05,Leeds United,Ipswich Town,home,2,1,58,10,6,607,82,4,2,1,14,52,1.14
-5795550,2026-12-05,Ipswich Town,Leeds United,away,1,2,42,6,2,444,76,2,1,4,12,48,0.44
-5795551,2026-12-05,Manchester United,Coventry City,home,3,1,57,25,14,574,83,5,2,10,14,53,2.21
-5795551,2026-12-05,Coventry City,Manchester United,away,1,3,43,10,10,434,80,1,0,12,10,47,1.18
-5795553,2026-12-05,Nottingham Forest,Brighton & Hove Albion,home,0,0,36,14,7,395,71,3,3,9,9,52,1.66
-5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,away,0,0,64,16,9,683,83,4,4,7,10,48,1.56
-5795547,2026-12-05,Brentford,Manchester City,home,1,1,54,14,6,514,86,1,0,14,19,46,2.22
-5795547,2026-12-05,Manchester City,Brentford,away,1,1,46,17,15,434,84,2,1,4,15,54,2.37
-5795549,2026-12-06,Everton,Fulham,home,2,2,49,20,16,510,84,4,2,9,5,47,2.57
-5795549,2026-12-06,Fulham,Everton,away,2,2,51,15,11,515,86,2,0,14,12,53,1.63
-5795552,2026-12-06,Newcastle United,Sunderland,home,0,1,69,20,12,575,78,3,3,2,13,55,1.28
-5795552,2026-12-06,Sunderland,Newcastle United,away,1,0,31,5,3,258,59,1,0,12,16,45,1.02
-5795554,2026-12-06,Tottenham Hotspur,Arsenal,home,1,1,40,13,8,388,82,3,2,5,16,44,1.51
-5795554,2026-12-06,Arsenal,Tottenham Hotspur,away,1,1,60,10,6,575,91,2,2,8,12,56,0.92
+5795496,2026-10-31,Aston Villa,Fulham,home,1,1,45,17,10,469,86,4,3,7,7,53,2.24
+5795496,2026-10-31,Fulham,Aston Villa,away,1,1,55,14,8,570,89,4,4,7,12,47,2.57
+5795501,2026-11-01,Liverpool,Arsenal,home,0,1,56,17,9,526,82,1,1,4,18,46,1.06
+5795501,2026-11-01,Arsenal,Liverpool,away,1,0,44,10,6,405,73,2,1,9,10,54,0.72
+5795503,2026-11-02,Newcastle United,Everton,home,0,1,52,17,8,473,80,2,2,5,13,36,1.44
+5795503,2026-11-02,Everton,Newcastle United,away,1,0,48,16,6,434,80,4,3,8,9,64,2.08
+5795508,2026-11-06,Everton,Coventry City,home,3,1,50,15,10,478,81,5,3,6,10,56,2.29
+5795508,2026-11-06,Coventry City,Everton,away,1,3,50,15,7,490,80,3,2,7,6,44,1.48
+5795511,2026-11-07,Leeds United,Tottenham Hotspur,home,1,0,38,16,8,370,79,4,3,4,11,60,2.28
+5795511,2026-11-07,Tottenham Hotspur,Leeds United,away,0,1,62,7,4,593,84,1,1,7,16,40,0.53
+5795505,2026-11-07,Arsenal,Hull City,home,1,0,67,21,16,632,86,2,1,4,6,62,1.27
+5795505,2026-11-07,Hull City,Arsenal,away,0,1,33,7,4,312,70,0,0,14,15,38,0.27
+5795509,2026-11-07,Fulham,Newcastle United,home,1,1,58,11,6,561,81,0,0,5,9,48,0.44
+5795509,2026-11-07,Newcastle United,Fulham,away,1,1,42,9,6,414,78,3,3,6,13,52,1.23
+5795513,2026-11-07,Nottingham Forest,Manchester City,home,3,1,22,11,8,234,66,1,0,7,13,45,1.01
+5795513,2026-11-07,Manchester City,Nottingham Forest,away,1,3,78,12,8,821,88,3,3,5,7,55,1.44
+5795506,2026-11-08,Brighton & Hove Albion,Brentford,home,2,0,75,20,11,715,90,2,1,2,11,52,1.87
+5795506,2026-11-08,Brentford,Brighton & Hove Albion,away,0,2,25,5,2,249,68,0,0,9,7,48,0.25
+5795507,2026-11-08,Crystal Palace,Liverpool,home,1,3,54,19,12,467,80,5,4,10,10,51,2.64
+5795507,2026-11-08,Liverpool,Crystal Palace,away,3,1,46,20,12,401,77,5,3,11,18,49,2.68
+5795510,2026-11-08,Ipswich Town,AFC Bournemouth,home,1,2,56,11,6,559,78,2,1,8,6,58,1.33
+5795510,2026-11-08,AFC Bournemouth,Ipswich Town,away,2,1,44,15,9,436,75,4,3,5,20,42,1.69
+5795514,2026-11-08,Sunderland,Chelsea,home,1,0,31,9,3,327,69,4,3,5,17,49,2.15
+5795514,2026-11-08,Chelsea,Sunderland,away,0,1,69,10,5,700,89,1,1,2,8,51,0.6
+5795512,2026-11-08,Manchester United,Aston Villa,home,4,4,56,26,16,551,87,6,3,5,18,51,3.56
+5795512,2026-11-08,Aston Villa,Manchester United,away,4,4,44,12,8,432,85,5,2,11,9,49,3.27
+5795522,2026-11-21,Manchester City,Fulham,home,1,1,58,15,11,639,88,2,2,4,8,46,1.69
+5795522,2026-11-21,Fulham,Manchester City,away,1,1,42,5,5,453,82,1,1,10,11,54,0.51
+5795515,2026-11-21,AFC Bournemouth,Nottingham Forest,home,2,0,51,19,12,492,80,5,3,9,13,50,2.75
+5795515,2026-11-21,Nottingham Forest,AFC Bournemouth,away,0,2,49,18,9,479,75,2,2,10,15,50,1.54
+5795516,2026-11-21,Aston Villa,Sunderland,home,0,0,73,19,9,737,89,1,1,5,15,51,1.13
+5795516,2026-11-21,Sunderland,Aston Villa,away,0,0,27,7,5,282,75,0,0,10,20,49,0.26
+5795518,2026-11-21,Chelsea,Leeds United,home,1,4,57,14,8,593,87,0,0,7,6,56,0.54
+5795518,2026-11-21,Leeds United,Chelsea,away,4,1,43,21,12,441,82,7,4,7,16,44,3.2
+5795519,2026-11-21,Coventry City,Crystal Palace,home,3,2,42,11,10,375,80,4,3,6,12,45,1.95
+5795519,2026-11-21,Crystal Palace,Coventry City,away,2,3,58,15,10,508,81,7,5,8,14,55,2.56
+5795524,2026-11-21,Tottenham Hotspur,Ipswich Town,home,2,0,62,17,11,624,89,3,1,11,17,50,2.36
+5795524,2026-11-21,Ipswich Town,Tottenham Hotspur,away,0,2,38,11,11,383,82,0,0,11,17,50,0.38
+5795523,2026-11-21,Newcastle United,Arsenal,home,2,2,34,12,7,294,73,3,1,3,20,47,2.34
+5795523,2026-11-21,Arsenal,Newcastle United,away,2,2,66,13,5,566,86,4,3,3,7,53,1.91
+5795520,2026-11-22,Hull City,Brighton & Hove Albion,home,2,0,30,11,7,282,56,3,1,11,7,57,1.88
+5795520,2026-11-22,Brighton & Hove Albion,Hull City,away,0,2,70,15,11,645,85,7,7,6,17,43,2.55
+5795521,2026-11-22,Liverpool,Manchester United,home,4,0,63,28,21,625,88,9,6,6,15,49,4.61
+5795521,2026-11-22,Manchester United,Liverpool,away,0,4,37,10,5,369,77,0,0,18,7,51,0.37
+5795517,2026-11-23,Brentford,Everton,home,4,0,72,21,17,824,90,3,2,3,8,42,2.49
+5795517,2026-11-23,Everton,Brentford,away,0,4,28,4,3,322,69,1,1,13,9,58,0.43
+5795533,2026-11-27,Nottingham Forest,Chelsea,home,3,2,35,10,9,347,77,2,0,4,15,49,1.54
+5795533,2026-11-27,Chelsea,Nottingham Forest,away,2,3,65,9,6,640,87,2,0,6,11,51,1.08
+5795531,2026-11-28,Leeds United,Coventry City,home,3,0,54,22,12,505,83,6,4,6,12,53,2.55
+5795531,2026-11-28,Coventry City,Leeds United,away,0,3,46,8,7,438,77,1,1,9,11,47,0.43
+5795532,2026-11-28,Manchester United,Brentford,home,0,4,59,25,16,560,83,2,2,4,9,60,1.75
+5795532,2026-11-28,Brentford,Manchester United,away,4,0,41,12,8,390,73,4,1,15,17,40,1.97
+5795530,2026-11-28,Ipswich Town,Aston Villa,home,2,2,34,14,8,322,80,1,0,12,16,40,0.86
+5795530,2026-11-28,Aston Villa,Ipswich Town,away,2,2,66,21,15,608,87,5,3,6,11,60,2.62
+5795528,2026-11-29,Everton,Liverpool,home,1,1,36,14,9,362,81,1,1,8,13,49,0.8
+5795528,2026-11-29,Liverpool,Everton,away,1,1,64,22,11,635,90,1,1,7,8,51,1.27
+5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,home,0,1,65,26,15,561,77,2,2,2,16,49,1.81
+5795526,2026-11-29,Newcastle United,Brighton & Hove Albion,away,1,0,35,6,3,306,59,1,0,15,12,51,0.96
+5795527,2026-11-29,Crystal Palace,Hull City,home,2,3,67,9,5,614,81,2,2,5,9,54,0.85
+5795527,2026-11-29,Hull City,Crystal Palace,away,3,2,33,11,8,306,64,2,2,3,11,46,1.11
+5795529,2026-11-29,Fulham,AFC Bournemouth,home,1,2,52,8,6,539,83,1,0,6,15,49,1.16
+5795529,2026-11-29,AFC Bournemouth,Fulham,away,2,1,48,11,8,497,80,3,1,5,13,51,1.67
+5795534,2026-11-29,Sunderland,Tottenham Hotspur,home,0,2,24,7,4,245,72,1,1,2,10,52,0.64
+5795534,2026-11-29,Tottenham Hotspur,Sunderland,away,2,0,76,10,4,757,93,2,1,4,13,48,1.15
+5795525,2026-11-29,Arsenal,Manchester City,home,2,2,56,13,8,499,85,6,4,10,18,45,2.17
+5795525,2026-11-29,Manchester City,Arsenal,away,2,2,44,15,11,394,83,1,0,7,14,55,0.94
+5795539,2026-12-01,Coventry City,Ipswich Town,home,2,0,46,21,11,393,79,6,4,6,8,53,2.33
+5795539,2026-12-01,Ipswich Town,Coventry City,away,0,2,54,13,6,481,80,1,1,9,13,47,0.91
+5795538,2026-12-02,Chelsea,Crystal Palace,home,2,1,73,24,17,779,86,5,4,4,4,60,2.41
+5795538,2026-12-02,Crystal Palace,Chelsea,away,1,2,27,9,5,298,70,2,1,15,12,40,1.03
+5795540,2026-12-02,Hull City,Nottingham Forest,home,1,1,38,17,10,378,66,3,2,4,11,52,2.02
+5795540,2026-12-02,Nottingham Forest,Hull City,away,1,1,62,12,5,618,78,2,2,9,13,48,1.08
+5795541,2026-12-02,Liverpool,Sunderland,home,2,1,69,27,16,639,85,5,3,4,6,55,2.52
+5795541,2026-12-02,Sunderland,Liverpool,away,1,2,31,10,5,293,63,1,0,14,8,45,0.76
+5795542,2026-12-02,Manchester City,Leeds United,home,2,0,51,11,7,547,83,2,0,4,9,48,1.21
+5795542,2026-12-02,Leeds United,Manchester City,away,0,2,49,9,4,515,80,1,1,5,13,52,0.55
+5795535,2026-12-02,AFC Bournemouth,Brighton & Hove Albion,home,0,0,46,13,5,420,70,4,4,8,13,44,1.87
+5795535,2026-12-02,Brighton & Hove Albion,AFC Bournemouth,away,0,0,54,15,9,483,69,2,2,6,19,56,1.42
+5795536,2026-12-02,Aston Villa,Everton,home,2,1,56,14,9,515,84,2,1,6,9,55,1.88
+5795536,2026-12-02,Everton,Aston Villa,away,1,2,44,14,7,405,82,4,3,7,9,45,2.3
+5795537,2026-12-02,Brentford,Arsenal,home,1,1,50,13,6,486,79,2,2,10,8,51,1.34
+5795537,2026-12-02,Arsenal,Brentford,away,1,1,50,17,12,465,82,4,4,5,11,49,2.99
+5795543,2026-12-02,Newcastle United,Manchester United,home,2,1,40,12,7,375,70,4,2,7,15,42,1.93
+5795543,2026-12-02,Manchester United,Newcastle United,away,1,2,60,13,7,556,77,2,1,5,11,58,1.44
+5795544,2026-12-03,Tottenham Hotspur,Fulham,home,1,1,57,12,9,600,88,0,0,3,15,50,0.43
+5795544,2026-12-03,Fulham,Tottenham Hotspur,away,1,1,43,9,4,462,85,3,2,7,8,50,1.24
+5795548,2026-12-05,Chelsea,Liverpool,home,3,0,54,23,16,529,84,4,3,6,13,46,2.88
+5795548,2026-12-05,Liverpool,Chelsea,away,0,3,46,9,6,456,81,1,1,14,13,54,0.93
+5795545,2026-12-05,AFC Bournemouth,Hull City,home,0,2,72,24,16,684,86,2,2,2,10,46,1.64
+5795545,2026-12-05,Hull City,AFC Bournemouth,away,2,0,28,6,4,265,63,2,1,16,9,54,0.9
+5795546,2026-12-05,Aston Villa,Crystal Palace,home,3,3,68,22,13,677,88,2,1,1,9,51,1.65
+5795546,2026-12-05,Crystal Palace,Aston Villa,away,3,3,32,5,4,329,75,2,1,10,12,49,0.94
+5795550,2026-12-05,Leeds United,Ipswich Town,home,2,1,58,10,6,607,82,4,2,1,14,52,1.63
+5795550,2026-12-05,Ipswich Town,Leeds United,away,1,2,42,6,2,444,76,2,1,4,12,48,0.64
+5795551,2026-12-05,Manchester United,Coventry City,home,3,1,57,25,14,574,83,5,2,10,14,53,2.64
+5795551,2026-12-05,Coventry City,Manchester United,away,1,3,43,10,10,434,80,1,0,12,10,47,1.17
+5795553,2026-12-05,Nottingham Forest,Brighton & Hove Albion,home,0,0,36,14,7,395,71,3,3,9,9,52,1.59
+5795553,2026-12-05,Brighton & Hove Albion,Nottingham Forest,away,0,0,64,16,9,683,83,4,4,7,10,48,1.74
+5795547,2026-12-05,Brentford,Manchester City,home,1,1,54,14,6,514,86,1,0,14,19,46,1.6
+5795547,2026-12-05,Manchester City,Brentford,away,1,1,46,17,15,434,84,2,1,4,15,54,2.14
+5795549,2026-12-06,Everton,Fulham,home,2,2,49,20,16,510,84,4,2,9,5,47,2.65
+5795549,2026-12-06,Fulham,Everton,away,2,2,51,15,11,515,86,2,0,14,12,53,1.7
+5795552,2026-12-06,Newcastle United,Sunderland,home,0,1,69,20,12,575,78,3,3,2,13,55,1.56
+5795552,2026-12-06,Sunderland,Newcastle United,away,1,0,31,5,3,258,59,1,0,12,16,45,1.03
+5795554,2026-12-06,Tottenham Hotspur,Arsenal,home,1,1,40,13,8,388,82,3,2,5,16,44,1.7
+5795554,2026-12-06,Arsenal,Tottenham Hotspur,away,1,1,60,10,6,575,91,2,2,8,12,56,0.86
