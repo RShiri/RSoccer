@@ -27,7 +27,6 @@
   "country_he": "איטליה",
   "order": 4,
   "status": "live",
-  "hidden": true,
   "source": "../XSERIEA/seriea_dashboard",
   "own_files": [
     "portfolio-content.js"
