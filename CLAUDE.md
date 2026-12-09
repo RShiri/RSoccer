@@ -3,12 +3,11 @@
 One public site for every competition: https://rshiri.github.io/RSoccer/ (GitHub `RShiri/RSoccer`,
 Pages serves `main` root, `.nojekyll`). Plan and reasoning: PLAN.md (Hebrew).
 
-## ⚠ OPEN TASK — do this first in the next session (added 2026-12-09)
+## ⚠ OPEN TASK — do this first in the next session (updated 2026-12-09)
 
-**The UCL data on the site still under-counts xG in the 34 FotMob-only 2026-27 matches** (70.6 xG for 106 goals).
-The fix is in XUCL (see the OPEN TASK in XUCL's CLAUDE.md): ask Ram before fetching, then re-fetch those matches from FotMob
-(`py ucl/backfill.py --season 2026-27 --redo-partial --fotmob-only`), rebuild XUCL, then here
-`py tools/import_league.py ucl && py tools/make_pages.py`, commit and push. Then delete this section here and in XUCL.
+**34 UCL 2026-27 matches (matchdays 3-6) have no WhoScored data yet** (no pass maps, lineups, heatmaps; xG is fine).
+The fix is in XUCL (see the OPEN TASK in XUCL's CLAUDE.md): a WhoScored re-scrape once the cool-down ends, with Ram's OK,
+then here `py tools/import_league.py ucl && py tools/make_pages.py`, commit and push. Then delete this section here and in XUCL.
 
 ## Layout
 ```
