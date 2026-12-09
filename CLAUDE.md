@@ -5,9 +5,9 @@ Pages serves `main` root, `.nojekyll`). Plan and reasoning: PLAN.md (Hebrew).
 
 ## ⚠ OPEN TASK — do this first in the next session (updated 2026-12-09)
 
-**34 UCL 2026-27 matches (matchdays 3-6) have no WhoScored data yet** (no pass maps, lineups, heatmaps; xG is fine).
-The fix is in XUCL (see the OPEN TASK in XUCL's CLAUDE.md): a WhoScored re-scrape once the cool-down ends, with Ram's OK,
-then here `py tools/import_league.py ucl && py tools/make_pages.py`, commit and push. Then delete this section here and in XUCL.
+**One UCL 2026-27 match has no WhoScored data yet: MD3 Fenerbahçe v Slavia Prague** (FotMob's xG, no pass maps,
+lineups or heatmaps). The fix is in XUCL (see its OPEN TASK); then here `py tools/import_league.py ucl && py tools/make_pages.py`,
+commit and push. Then delete this section here and in XUCL.
 
 ## Layout
 ```
