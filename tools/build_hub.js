@@ -27,7 +27,7 @@ function leagues() {
     .map(k => path.join(ROOT, "leagues", k, "league.json"))
     .filter(p => fs.existsSync(p))
     .map(p => JSON.parse(fs.readFileSync(p, "utf8")))
-    .filter(l => l.status !== "planned")
+    .filter(l => l.status !== "planned" && !l.hidden)
     .sort((a, b) => (a.order || 99) - (b.order || 99));
 }
 
