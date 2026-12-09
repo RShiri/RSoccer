@@ -3,9 +3,9 @@
 One public site for every competition: https://rshiri.github.io/RSoccer/ (GitHub `RShiri/RSoccer`,
 Pages serves `main` root, `.nojekyll`). Plan and reasoning: PLAN.md (Hebrew).
 
-## ⚠ OPEN TASK — do this first in the next session (updated 2026-12-09)
+## ⚠ OPEN TASK — do this first in the next session (updated 2026-12-10)
 
-**One UCL 2026-27 match has no WhoScored data yet: MD3 Fenerbahçe v Slavia Prague** (FotMob's xG, no pass maps,
+**9 UCL 2026-27 matchday-6 matches (played 2026-12-09) have no WhoScored data yet** (FotMob's xG, no pass maps,
 lineups or heatmaps). The fix is in XUCL (see its OPEN TASK); then here `py tools/import_league.py ucl && py tools/make_pages.py`,
 commit and push. Then delete this section here and in XUCL.
 
@@ -22,7 +22,7 @@ leagues/<key>/site/            files of its own: portfolio-content.js, winprob_p
 team_logos/<key>/              crests (pages use ../team_logos/<key>/)
 leagues/<key>/league.json      one per competition; "status": "planned" keeps it off the site and out of the updater
                                "hidden": true keeps a live one out of the switcher and home page (still scraped and built);
-                               Serie A is hidden since 2026-12-09 until its 2026-27 WhoScored data is in (Ram's call)
+                               Serie A was hidden 2026-12-09 and shown again 2026-12-10 once all 2026-27 matches had WhoScored data
 tools/                         make_pages, import_league, pack, sync_all, backup_raw, sync_core, compare_repos, new_league
 ```
 
