@@ -139,3 +139,6 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 5795549,2026-12-06,,Hill Dickinson Stadium,Everton,Fulham,2,2,2.65,1.7,1
 5795552,2026-12-06,,St. James' Park,Newcastle United,Sunderland,0,1,1.56,1.03,1
 5795554,2026-12-06,,Tottenham Hotspur Stadium,Tottenham Hotspur,Arsenal,1,1,1.7,0.86,1
+5795559,2026-12-12,,Craven Cottage,Fulham,Brentford,0,2,2.16,1.85,1
+5795561,2026-12-12,,Portman Road,Ipswich Town,Newcastle United,0,3,0.98,1.1,1
+5795562,2026-12-12,,Anfield,Liverpool,Leeds United,0,0,2.45,1.1,1

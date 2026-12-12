@@ -279,3 +279,9 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795552,2026-12-06,Sunderland,Newcastle United,away,1,0,31,5,3,258,59,1,0,12,16,45,1.03
 5795554,2026-12-06,Tottenham Hotspur,Arsenal,home,1,1,40,13,8,388,82,3,2,5,16,44,1.7
 5795554,2026-12-06,Arsenal,Tottenham Hotspur,away,1,1,60,10,6,575,91,2,2,8,12,56,0.86
+5795559,2026-12-12,Fulham,Brentford,home,0,2,52,23,7,456,82,2,2,2,12,49,2.16
+5795559,2026-12-12,Brentford,Fulham,away,2,0,48,13,4,419,78,5,3,7,9,51,1.85
+5795561,2026-12-12,Ipswich Town,Newcastle United,home,0,3,49,15,3,415,73,0,0,2,12,50,0.98
+5795561,2026-12-12,Newcastle United,Ipswich Town,away,3,0,51,12,3,420,79,2,0,2,11,50,1.1
+5795562,2026-12-12,Liverpool,Leeds United,home,0,0,51,18,7,439,78,4,4,1,17,47,2.45
+5795562,2026-12-12,Leeds United,Liverpool,away,0,0,49,12,1,416,78,2,2,6,8,53,1.1
