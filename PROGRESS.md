@@ -8,3 +8,4 @@
 - 2026-12-12 18:25 sync_all: laliga: weekly_update rc=0
 - 2026-12-12 19:11 sync_all: seriea: weekly_update rc=0
 - 2026-12-12 20:28 sync_all: epl: weekly_update rc=0
+- 2026-12-12 20:56 sync_all: laliga: weekly_update rc=0
