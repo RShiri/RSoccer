@@ -281,3 +281,5 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5749772,2026-12-07,Cagliari,Fiorentina,away,1,3,43,5,4,473,83,0,0,13,11,39,0.19
 5749789,2026-12-11,Udinese,Frosinone,home,2,3,53,19,5,409,73,3,2,8,11,47,1.17
 5749789,2026-12-11,Frosinone,Udinese,away,3,2,47,19,11,368,73,4,2,3,18,53,2.05
+5749781,2026-12-12,Cagliari,Venezia,home,0,0,54,16,4,549,88,0,0,1,13,50,1.18
+5749781,2026-12-12,Venezia,Cagliari,away,0,0,46,11,1,466,84,0,0,3,10,50,0.44

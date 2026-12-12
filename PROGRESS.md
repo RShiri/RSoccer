@@ -6,3 +6,4 @@
 - 2026-12-10 01:16 sync_all: ucl: weekly_update rc=0
 - 2026-12-12 11:50 sync_all: seriea: weekly_update rc=0; laliga import rc=1
 - 2026-12-12 18:25 sync_all: laliga: weekly_update rc=0
+- 2026-12-12 19:11 sync_all: seriea: weekly_update rc=0
