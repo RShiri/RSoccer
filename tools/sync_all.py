@@ -200,7 +200,25 @@ def update_league(lg, season):
     return rc, f"weekly_update rc={rc}"
 
 
+def on_main():
+    """Publish only from main. A session that left this folder on a feature branch made every
+    update commit there and every push of `main` fail (10-13 Dec 2026: the site froze for 2 days)."""
+    _, out = run(["git", "branch", "--show-current"])
+    branch = (out or "").strip()
+    if branch == "main":
+        return True
+    _, dirty = run(["git", "status", "--porcelain"])
+    if (dirty or "").strip():
+        log(f"publish: folder is on branch '{branch}' with uncommitted changes -- not publishing")
+        return False
+    log(f"publish: folder was left on branch '{branch}' -- switching back to main")
+    rc, _ = run(["git", "checkout", "-q", "main"])
+    return rc == 0
+
+
 def publish(push, notes):
+    if not on_main():
+        return False
     for lg in leagues():
         if lg.get("static") or not lg.get("source") or not os.path.isdir(os.path.join(ROOT, lg["source"])):
             continue
