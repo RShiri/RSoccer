@@ -142,4 +142,5 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 5749789,2026-12-11,,Bluenergy Stadium,Udinese,Frosinone,2,3,1.17,2.05,1
 5749781,2026-12-12,,Unipol Domus,Cagliari,Venezia,0,0,1.15,0.44,1
 5749786,2026-12-12,,Stadio Ettore Giardiniero - Via del Mare,Lecce,Sassuolo,0,1,0.79,1.23,1
-5749782,2026-12-12,,Stadio Giuseppe Sinigaglia,Como,Bologna,2,1,1.45,1.6,1
+5749782,2026-12-12,,Stadio Giuseppe Sinigaglia,Como,Bologna,2,1,1.33,1.61,1
+5749785,2026-12-13,,Stadio Olimpico,Lazio,Roma,2,1,2.14,1.74,1
