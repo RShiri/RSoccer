@@ -20,6 +20,7 @@ if another fixtures run is still going. Log: %LOCALAPPDATA%\\RSoccer\\update.log
 """
 import argparse
 import hashlib
+import json
 import os
 import sys
 
@@ -28,11 +29,23 @@ sys.path.insert(0, HERE)
 import sync_all as S  # noqa: E402  (log, run, leagues, pipeline, newest_season, lock_held, publish)
 
 
-def file_hash(p):
+def read_bytes(p):
     if not os.path.exists(p):
         return None
     with open(p, "rb") as fh:
-        return hashlib.sha1(fh.read()).hexdigest()
+        return fh.read()
+
+
+def content_hash(raw):
+    """The schedule without its "generated_utc" stamp, which changes on every fetch."""
+    if raw is None:
+        return None
+    try:
+        d = json.loads(raw.decode("utf-8"))
+        d.pop("generated_utc", None)
+        return hashlib.sha1(json.dumps(d, sort_keys=True).encode("utf-8")).hexdigest()
+    except ValueError:
+        return hashlib.sha1(raw).hexdigest()
 
 
 def git_push(repo, paths, msg, push):
@@ -64,12 +77,15 @@ def update(lg, push):
         S.log(f"fixtures: {lg['key']}: scrape lock held, skipped")
         return False
     sched = os.path.join(pkg, "schedules", f"SCHEDULE_{season}.json")
-    before = file_hash(sched)
+    old = read_bytes(sched)
     rc, _ = S.run([S.PY_CON, "-u", os.path.join(name, "build_schedule.py"), "--season", season], cwd=repo)
     if rc:
         S.log(f"fixtures: {lg['key']}: build_schedule rc={rc}, schedule kept as it was")
         return False
-    if file_hash(sched) == before:
+    if content_hash(read_bytes(sched)) == content_hash(old):
+        if old is not None:   # only the fetch stamp moved: put the file back, so git sees no change
+            with open(sched, "wb") as fh:
+                fh.write(old)
         S.log(f"fixtures: {lg['key']} {season}: no change")
         return False
     dash = name + "_dashboard"

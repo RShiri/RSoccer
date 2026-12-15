@@ -41,6 +41,10 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   any held `<pkg>_scrape.lock` (a scrape started by hand) skips the tick. `--check` shows what is due. State + log:
   `%LOCALAPPDATA%\RSoccer\update_state.json`, `update.log`. The per-site tasks (LaLiga_AutoUpdate, LaLiga_WeeklyUpdate,
   UCL_AutoUpdate, EPL_WeeklyUpdate, RSoccer_Sync) are disabled; don't re-enable them, or two scrapes collide.
+* **FotMob-only fixtures: `\RSoccer\RSoccer_Fixtures`** (every 3 h, `pythonw tools\fixtures_update.py`, registered by
+  `tools/register_fixtures_task.ps1`, 2026-12-15 with the user's OK). Per competition: `build_schedule.py` (no browser), and only
+  if the schedule changed (ignoring `generated_utc`) `build_site.py`, commit + push in the source repo, then `sync_all.publish()`.
+  RSoccer_Update (the scraping updater) is disabled by the user's choice since 2026-12-13: ask before enabling it.
 
 ## Gotchas
 - **One player page: the Player Lab tab.** The old comparison page lives inside it: `player_compare.js` runs in an
