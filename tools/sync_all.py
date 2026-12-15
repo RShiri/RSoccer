@@ -225,6 +225,10 @@ def publish(push, notes):
         rc, _ = run([PY, os.path.join(HERE, "import_league.py"), lg["key"]])
         if rc:
             notes.append(f"{lg['key']} import rc={rc}")
+    # possession value per player (pv/), from the match files just imported; a failure keeps the old files
+    rc, _ = run([PY, os.path.join(HERE, "possession_value.py")])
+    if rc:
+        notes.append(f"possession_value rc={rc}")
     run([PY, os.path.join(HERE, "make_pages.py")], check=True)
     run(["git", "add", "-A"])
     rc, _ = run(["git", "diff", "--cached", "--quiet"])

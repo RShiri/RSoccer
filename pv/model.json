@@ -1,0 +1,194 @@
+{
+ "train_seasons": [
+  "2022-23",
+  "2023-24",
+  "2024-25"
+ ],
+ "test_season": "2025-26",
+ "horizon_actions": 10,
+ "train_actions": 2571603,
+ "test_actions": 975911,
+ "test_matches": 949,
+ "score": {
+  "rate": 0.02119,
+  "model": {
+   "auc": 0.7258,
+   "brier": 0.017722,
+   "log_loss": 0.08652
+  },
+  "zone": {
+   "auc": 0.6928,
+   "brier": 0.020066,
+   "log_loss": 0.09512
+  },
+  "distance": {
+   "auc": 0.694,
+   "brier": 0.020057,
+   "log_loss": 0.09514
+  },
+  "constant": {
+   "auc": 0.5,
+   "brier": 0.020745,
+   "log_loss": 0.10265
+  },
+  "calibration": [
+   {
+    "predicted": 0.0059,
+    "observed": 0.0069,
+    "n": 97592
+   },
+   {
+    "predicted": 0.0083,
+    "observed": 0.0089,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0097,
+    "observed": 0.0097,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0111,
+    "observed": 0.0112,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0127,
+    "observed": 0.0124,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0144,
+    "observed": 0.0147,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0168,
+    "observed": 0.0165,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0203,
+    "observed": 0.0205,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0267,
+    "observed": 0.0282,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0831,
+    "observed": 0.0828,
+    "n": 97591
+   }
+  ]
+ },
+ "concede": {
+  "rate": 0.00573,
+  "model": {
+   "auc": 0.6054,
+   "brier": 0.005685,
+   "log_loss": 0.03483
+  },
+  "zone": {
+   "auc": 0.5523,
+   "brier": 0.005692,
+   "log_loss": 0.0352
+  },
+  "distance": {
+   "auc": 0.5601,
+   "brier": 0.005692,
+   "log_loss": 0.03516
+  },
+  "constant": {
+   "auc": 0.5,
+   "brier": 0.005693,
+   "log_loss": 0.03527
+  },
+  "calibration": [
+   {
+    "predicted": 0.0025,
+    "observed": 0.0035,
+    "n": 97592
+   },
+   {
+    "predicted": 0.0031,
+    "observed": 0.0035,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0035,
+    "observed": 0.0041,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0039,
+    "observed": 0.0044,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0043,
+    "observed": 0.0051,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0048,
+    "observed": 0.0052,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0055,
+    "observed": 0.0059,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0063,
+    "observed": 0.0061,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0077,
+    "observed": 0.0076,
+    "n": 97591
+   },
+   {
+    "predicted": 0.0137,
+    "observed": 0.0117,
+    "n": 97591
+   }
+  ]
+ },
+ "repeatability": {
+  "2023-24->2024-25": {
+   "pv_moves": {
+    "players": 415,
+    "r": 0.752
+   },
+   "pv_all": {
+    "players": 415,
+    "r": 0.656
+   }
+  },
+  "2024-25->2025-26": {
+   "pv_moves": {
+    "players": 456,
+    "r": 0.734
+   },
+   "pv_all": {
+    "players": 456,
+    "r": 0.558
+   }
+  }
+ },
+ "top_features_score": [
+  "ok",
+  "dist1",
+  "type_shot",
+  "dist0",
+  "ex",
+  "dx",
+  "ang1",
+  "prev_ex"
+ ]
+}
