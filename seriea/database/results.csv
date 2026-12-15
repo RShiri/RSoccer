@@ -139,8 +139,13 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 5749770,2026-12-06,,,Milan,Parma,1,0,1.25,0.39,1
 5749779,2026-12-07,,,Venezia,Sassuolo,2,1,3.63,0.72,1
 5749772,2026-12-07,,,Fiorentina,Cagliari,3,1,2.97,0.19,1
-5749789,2026-12-11,,Bluenergy Stadium,Udinese,Frosinone,2,3,1.17,2.05,1
-5749781,2026-12-12,,Unipol Domus,Cagliari,Venezia,0,0,1.15,0.44,1
-5749786,2026-12-12,,Stadio Ettore Giardiniero - Via del Mare,Lecce,Sassuolo,0,1,0.79,1.23,1
-5749782,2026-12-12,,Stadio Giuseppe Sinigaglia,Como,Bologna,2,1,1.33,1.61,1
-5749785,2026-12-13,,Stadio Olimpico,Lazio,Roma,2,1,2.14,1.74,1
+5749789,2026-12-11,,,Udinese,Frosinone,2,3,1.4,1.76,1
+5749781,2026-12-12,,,Cagliari,Venezia,0,0,1.06,0.36,1
+5749786,2026-12-12,,,Lecce,Sassuolo,0,1,0.75,0.97,1
+5749782,2026-12-12,,,Como,Bologna,2,1,1.58,1.3,1
+5749785,2026-12-13,,,Lazio,Roma,2,1,1.72,2.06,1
+5749783,2026-12-13,,,Inter,Torino,3,3,2.68,0.85,1
+5749788,2026-12-13,,,Parma,Fiorentina,1,0,0.63,2.21,1
+5749787,2026-12-13,,,Napoli,Milan,1,1,1.52,1.04,1
+5749780,2026-12-14,,,Atalanta,Genoa,3,0,2.35,1.19,1
+5749784,2026-12-14,,,Juventus,Monza,1,2,1.17,0.15,1
