@@ -3,12 +3,6 @@
 One public site for every competition: https://rshiri.github.io/RSoccer/ (GitHub `RShiri/RSoccer`,
 Pages serves `main` root, `.nojekyll`). Plan and reasoning: PLAN.md (Hebrew).
 
-## ⚠ OPEN TASK — do this first in the next session (updated 2026-12-10)
-
-**9 UCL 2026-27 matchday-6 matches (played 2026-12-09) have no WhoScored data yet** (FotMob's xG, no pass maps,
-lineups or heatmaps). The fix is in XUCL (see its OPEN TASK); then here `py tools/import_league.py ucl && py tools/make_pages.py`,
-commit and push. Then delete this section here and in XUCL.
-
 ## Layout
 ```
 index.html leagues.js          home page (competition cards); leagues.js written by make_pages.py
