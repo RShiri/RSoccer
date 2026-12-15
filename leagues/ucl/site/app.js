@@ -479,7 +479,7 @@
         var legs = t.legs.map(function (id) {
           var m = byId[id]; if (!m) return "";
           var txt = m.played ? esc(m.home) + " " + m.hs + "-" + m.as + " " + esc(m.away) : esc(m.home) + " v " + esc(m.away) + " · " + esc(fmtDate(m.date));
-          return m.has_events ? '<a href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) + '">' + txt + "</a>" : txt;
+          return (m.has_events || !m.played) ? '<a href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) + '">' + txt + "</a>" : txt;
         }).join("<br>");
         var extra = [];
         if (t.aet) extra.push("aet");
@@ -505,7 +505,7 @@
     return bits.length ? bits.join(" · ") + " · " : "";
   }
   function matchRow(m) {
-    var link = m.has_events ? ("match.html?season=" + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id)) : null;
+    var link = (m.has_events || !m.played) ? ("match.html?season=" + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id)) : null;
     var inner =
       '<div class="mc-side home"><span class="nm">' + esc(m.home) + "</span>" + logoImg(m.home) + "</div>" +
       '<div class="mc-score">' + scoreCell(m) + "</div>" +
@@ -2388,20 +2388,6 @@
   ];
   function plN2(x) { return (Math.round((x || 0) * 100) / 100).toFixed(2); }
   function plN3(x) { return (Math.round((x || 0) * 1000) / 1000).toFixed(3); }
-  function plSgn3(x) { return (x > 0 ? "+" : "") + plN3(x); }
-  /* possession value files: ../pv/<league key>_<season>.js -> LL_PV[key][season]["Team @@ Player"] = [mins, pv_moves, pv_all, n] */
-  var PV_KEY = location.pathname.split("/").slice(-2)[0], _pvLoading = {};
-  function pvTable() { return ((window.LL_PV || {})[PV_KEY] || {})[season] || null; }
-  function pvOf(t, q) { var r = t[q.team + " @@ " + q.name]; return r && r[0] >= 90 ? r[1] / r[0] * 90 : null; }
-  function pvLoad(cb) {
-    var k = PV_KEY + "_" + season;
-    if (_pvLoading[k]) return;
-    _pvLoading[k] = true;
-    var sc = document.createElement("script");
-    sc.src = "../pv/" + encodeURIComponent(k) + ".js?v=" + encodeURIComponent(IDX.v || "");
-    sc.onload = function () { if (pvTable()) cb(); };
-    document.head.appendChild(sc);
-  }
   function plPassPct(x) { return (x == null ? 0 : x) + "%"; }
   function plSgn(x) { x = Math.round((x || 0) * 100) / 100; return (x > 0 ? "+" : "") + x.toFixed(2); }
   function plSlug(t) { return t.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, ""); }
@@ -2644,19 +2630,6 @@
       "Expected Threat added per 90 minutes from progressive passes and carries — how much a player's ball progression raises the team's chance of scoring.",
       pctOf(main, "xt_added_p90"), pc && pctOf(pc, "xt_added_p90"));
     s += plCard(rtg(main), pc ? rtg(pc) : null, "Avg Rating", "accent", null, pctOf(main, "rating"), pc && pctOf(pc, "rating"));
-    // Possession value (tools/possession_value.py): what his passes and carries did to the chance of
-    // scoring minus the chance of conceding, per 90. Loaded from ../pv/ on first use, then re-rendered.
-    var pvT = pvTable();
-    if (pvT) {
-      var pvPool = pool.filter(function (q) { return pvOf(pvT, q) != null; });
-      var pvA = pvOf(pvT, main), pvB = pc ? pvOf(pvT, pc) : null;
-      var pvP = function (v) { return v == null ? null : plPct(pvPool, v, function (q) { return pvOf(pvT, q); }); };
-      if (pvA != null || pvB != null) s += plCard(pvA == null ? "&ndash;" : plSgn3(pvA), pc ? (pvB == null ? "&ndash;" : plSgn3(pvB)) : null, "PV/90", "accent",
-        siteHe() ? "ערך החזקה ל־90 דקות: כמה המסירות וההובלות שלו שינו את הסיכוי של הקבוצה להבקיע פחות את הסיכוי לספוג, בעשר הפעולות הבאות. איבוד כדור נספר כמינוס. מודל שנבחן על עונה שלא ראה."
-          : "Possession value per 90: how much his passes and carries changed the team's chance of scoring minus its chance of conceding over the next 10 actions. Losing the ball counts against him. Tested on a season the model never saw.",
-        pvP(pvA), pc && pvP(pvB));
-    } else pvLoad(function () { if (PL.main) plRender(); });
-
     document.getElementById("plStats").innerHTML = s;
     var activeTab = document.querySelector("nav.tabs button.active");
     if (activeTab && activeTab.dataset.view === "playerlab") writeUrlState("playerlab");

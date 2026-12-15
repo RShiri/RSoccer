@@ -65,6 +65,8 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   the cup views (league phase, bracket) are merged into `site/` with a `format` switch.
   Change those files in `XUCL/ucl_dashboard/` first: every `import_league.py ucl` copies them over `leagues/ucl/site/`,
   so an edit made only here is lost at the next update. A new file in `site/` (e.g. match_story.js) reaches `ucl/` as it is.
+  The same holds for every league's `own_files` (league.json): La Liga's and EPL's `portfolio-content.js` come from
+  `XLALIGA/laliga_dashboard/` and `XEPL/epl_dashboard/`; Serie A's lives only here.
 * **WhoScored's fixtures calendar is 403 to headless Chrome** (Dec 2026). Season match ids come in one
   block, about 2.2 ids per match in matchday order (other competitions interleave), so Serie A scrapes an id
   RANGE: `py seriea/scrape_range.py` (in XSERIEA) ` 2026-27 <lo> <hi>`. It records each id in `ws_range_<season>.json`

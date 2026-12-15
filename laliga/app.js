@@ -404,7 +404,7 @@
   }
   function matchRow(m) {
     var targetPage = window.location.pathname.includes("classic.html") ? "match_classic.html" : "match.html";
-    var link = m.has_events ? (targetPage + "?season=" + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id)) : null;
+    var link = (m.has_events || !m.played) ? (targetPage + "?season=" + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id)) : null;
     var inner =
       '<div class="mc-side home"><span class="nm">' + esc(m.home) + "</span>" + logoImg(m.home) + "</div>" +
       '<div class="mc-score">' + scoreCell(m) + "</div>" +
@@ -435,7 +435,9 @@
     ms.forEach(function (m) { (byMd[m.matchday] = byMd[m.matchday] || []).push(m); });
     var out = Object.keys(byMd).map(Number).sort(function (a, b) { return a - b; }).map(function (md) {
       var group = byMd[md].sort(function (a, b) { return (a.kickoff || a.date).localeCompare(b.kickoff || b.date); });
-      return '<div class="md-block"><h3 class="md-head">Matchday ' + md + "</h3>" +
+      // one matchday on screen: its written round-up (matchday_roundup.js) above the games
+      var ru = (mdFilter !== "all" && !q && window.MD_ROUNDUP) ? window.MD_ROUNDUP(D.matches, md) : "";
+      return '<div class="md-block"><h3 class="md-head">Matchday ' + md + "</h3>" + ru +
         '<div class="match-grid">' + group.map(matchRow).join("") + "</div></div>";
     }).join("");
     list.innerHTML = out;
@@ -2395,11 +2397,13 @@
   // Standouts + Team Lab are dot-heavy (the all-teams shot map alone is thousands of
   // circles), so we render them lazily the first time their tab is opened and re-mark
   // them dirty on a season switch rather than redrawing on every renderAll.
-  var heavyDirty = { standouts: true, teamlab: true, playerlab: true };
+  // projection too: it fetches LAST season's bundle (the prior), about twice the current one, so it waits for its tab
+  var heavyDirty = { standouts: true, teamlab: true, playerlab: true, projection: true };
   function renderHeavyIfNeeded(view) {
     if (view === "standouts" && heavyDirty.standouts) { refreshStandouts(); heavyDirty.standouts = false; }
     else if (view === "teamlab" && heavyDirty.teamlab) { refreshTeamLab(); heavyDirty.teamlab = false; }
     else if (view === "playerlab" && heavyDirty.playerlab) { refreshPlayerLab(); heavyDirty.playerlab = false; }
+    else if (view === "projection" && heavyDirty.projection) { renderProjection(); heavyDirty.projection = false; }
   }
 
   function renderAll() {
@@ -2414,11 +2418,10 @@
     renderXgLab();
     renderInsights();
     renderThinNotes();
-    renderProjection();
     renderData();
     renderDownloads();
     // defer the heavy views; redraw now only if one is already on screen
-    heavyDirty.standouts = true; heavyDirty.teamlab = true; heavyDirty.playerlab = true;
+    heavyDirty.standouts = true; heavyDirty.teamlab = true; heavyDirty.playerlab = true; heavyDirty.projection = true;
     var active = document.querySelector("nav.tabs button.active");
     if (active) renderHeavyIfNeeded(active.dataset.view);
     var hud = document.getElementById("hudStatus");

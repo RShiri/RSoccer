@@ -32,8 +32,8 @@
     return '<img src="' + esc(src) + '" alt="" width="' + (size || 20) +
       '" height="' + (size || 20) + '" loading="lazy" onerror="this.style.visibility=\'hidden\'">';
   }
-  function matchUrl(l, m) {
-    if (!m.ev) return null;
+  function matchUrl(l, m, upcoming) {
+    if (!m.ev && !upcoming) return null;   // a fixture opens its preview (match_preview.js)
     return l.key + "/match.html?season=" + encodeURIComponent(l.season) + "&id=" + encodeURIComponent(m.id);
   }
   function teamUrl(l, t) { return l.key + "/team.html#" + encodeURIComponent(l.season) + "/" + encodeURIComponent(t); }
@@ -73,7 +73,7 @@
 
   /* ---------- result / fixture cards ---------- */
   function card(l, m, upcoming) {
-    var u = matchUrl(l, m);
+    var u = matchUrl(l, m, upcoming);
     var head = '<div class="meta"><span class="lg" title="' + esc(nm(l)) + '">' + esc(nm(l).length > 13 ? l.short : nm(l)) + "</span><span>" +
       esc(m.md ? T("MD ", "מחזור ") + m.md : (m.st || "")) + " · " + esc(fmtDate(m.d, upcoming)) + "</span></div>";   // the weekday matters for what is coming, less for results
     var rows;

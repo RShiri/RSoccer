@@ -351,10 +351,9 @@
     renderExtra();
   }
 
-  /* ---------- written scouting report (selected clubs only) ----------
+  /* ---------- written scouting report (every player) ----------
      Every number in it comes from the player's own row, percentiles and match list: the text is
      assembled from rules, nothing is estimated or invented. */
-  var REPORT_CLUBS = { "Barcelona": 1, "Real Madrid": 1, "Atletico Madrid": 1, "Arsenal": 1, "Manchester City": 1 };
   var G1 = { CB: ["centre-back", "בלם"], FB: ["full-back", "מגן"], CM: ["central midfielder", "קשר"], AM: ["attacking midfielder or winger", "קשר התקפי או כנף"],
     FW: ["forward", "חלוץ"], GK: ["keeper", "שוער"] };
   function roleScore(q) {
@@ -372,7 +371,7 @@
   }
   function renderReport() {
     var host = document.getElementById("pcReport"); if (!host) return;
-    if (!cur || !REPORT_CLUBS[cur.team]) { host.innerHTML = ""; return; }
+    if (!cur) { host.innerHTML = ""; return; }
     var p = cur, g1 = G1[p.grp] || ["player", "שחקן"], gp = (GROUPS.filter(function (g) { return g[0] === p.grp; })[0] || ["", "players", "שחקנים"]);
     var lines = [];
     // 1 · overall: role score and its rank among the same position
@@ -382,7 +381,7 @@
     if (rs != null && at >= 0) {
       var tier = rs >= 80 ? ["one of the league's elite", "מהטובים בליגה"] : rs >= 65 ? ["clearly above average", "מעל הממוצע בבירור"] :
         rs >= 50 ? ["solid", "סולידי"] : rs >= 35 ? ["below the league's average", "מתחת לממוצע הליגה"] : ["among the weakest", "מהחלשים"];
-      lines.push(bi(p.name + " is " + tier[0] + " as a " + g1[0] + ": " + ordinal(at + 1) + " of " + peers.length + " " + gp[1].toLowerCase() +
+      lines.push(bi(p.name + " is " + tier[0] + (/^[aeiou]/i.test(g1[0]) ? " as an " : " as a ") + g1[0] + ": " + ordinal(at + 1) + " of " + peers.length + " " + gp[1].toLowerCase() +
           " on our role score (" + Math.round(rs) + "/100), from " + p.mins + " minutes in " + p.mp + " games.",
         p.name + " " + tier[1] + " כ" + g1[1] + ": מקום " + (at + 1) + " מתוך " + peers.length + " " + gp[2] + " בציון התפקיד שלנו (" + Math.round(rs) + "/100), אחרי " +
           p.mins + " דקות ב־" + p.mp + " משחקים.", "p"));
@@ -410,8 +409,10 @@
       var npg = p.npg != null ? p.npg : p.g, d = npg - p.npxg, band = 1.645 * Math.sqrt(p.npxg);
       var en = npg + " non-penalty goals from " + p.npxg.toFixed(1) + " xG", hb = npg + " שערים בלי פנדלים מ־" + p.npxg.toFixed(1) + " xG";
       lines.push(bi(Math.abs(d) > band ? en + (d > 0 ? ": finishing well above what his chances were worth, which rarely lasts a whole season." : ": well below what his chances were worth, so more goals should come if he keeps getting these chances.")
+          : Math.abs(d) >= 1.5 ? en + (d > 0 ? ": above what his chances were worth, though over this many chances that is still within normal variation." : ": below what his chances were worth, though over this many chances that is still within normal variation.")
           : en + ": finishing about in line with the quality of his chances.",
         Math.abs(d) > band ? hb + (d > 0 ? ": מסיים הרבה מעל שווי המצבים שלו, ודבר כזה לרוב לא מחזיק עונה שלמה." : ": הרבה מתחת לשווי המצבים שלו, כך שאם ימשיך לקבל מצבים כאלה השערים צפויים להגיע.")
+          : Math.abs(d) >= 1.5 ? hb + (d > 0 ? ": מעל שווי המצבים שלו, אבל בכמות מצבים כזו זה עדיין בגבול התנודה הרגילה." : ": מתחת לשווי המצבים שלו, אבל בכמות מצבים כזו זה עדיין בגבול התנודה הרגילה.")
           : hb + ": מסיים בערך לפי איכות המצבים שלו.", "p"));
     }
     // 4 · closest profile in the league
@@ -434,8 +435,8 @@
     }
     if (p.mins < SMALL) lines.push(bi("Small sample (" + p.mins + " minutes): read this as a first impression.", "מדגם קטן (" + p.mins + " דקות): כדאי לקרוא את זה כרושם ראשוני.", "p"));
     host.innerHTML = "<div class='tp-h4'>" + bi("Scouting report", "דוח סקאוטינג") + "</div>" + lines.join("") +
-      "<p class='tp-note'>" + bi("Written automatically from this page's data: every number comes from the stats and percentiles here. Reports are on for Barcelona, Real Madrid, Atlético Madrid, Arsenal and Manchester City.",
-        "נכתב אוטומטית מהנתונים בעמוד: כל מספר מגיע מהסטטיסטיקה והאחוזונים כאן. דוחות זמינים לברצלונה, ריאל מדריד, אתלטיקו מדריד, ארסנל ומנצ׳סטר סיטי.") + "</p>";
+      "<p class='tp-note'>" + bi("Written automatically from this page's data: every number comes from the stats and percentiles here.",
+        "נכתב אוטומטית מהנתונים בעמוד: כל מספר מגיע מהסטטיסטיקה והאחוזונים כאן.") + "</p>";
   }
 
   /* ---------- profile extras: where they play, passing partners, form (player_pages/<season>.js, on demand) ---------- */

@@ -87,30 +87,142 @@
       "</div>";
   }
 
+  /* ---------- season story: a written summary of the season so far, from the season bundle ---------- */
+  // Points against expected points (each game's xG turned into win/draw/loss odds with two
+  // independent Poisson counts), the runs, home and away, how the points came (from behind / thrown
+  // away, from the goal timeline), first half of the games against the second, best and worst results.
+  function pois(l, k) { var f = 1; for (var i = 2; i <= k; i++) f *= i; return Math.pow(l, k) * Math.exp(-l) / f; }
+  function xPts(xf, xa) {
+    var w = 0, d = 0;
+    for (var i = 0; i <= 10; i++) for (var j = 0; j <= 10; j++) { var p = pois(xf, i) * pois(xa, j); if (i > j) w += p; else if (i === j) d += p; }
+    return 3 * w + d;
+  }
+  function renderStory() {
+    var host = document.getElementById("tpStory"); if (!host) return;
+    var all = (D.matches || []).filter(function (m) { return m.played && m.hs != null && m.as != null; })
+      .sort(function (a, b) { return String(a.kickoff || a.date).localeCompare(String(b.kickoff || b.date)); });
+    var g = all.filter(function (m) { return m.home === team || m.away === team; }).map(function (m) {
+      var h = m.home === team, f = h ? m.hs : m.as, a = h ? m.as : m.hs;
+      return { m: m, h: h, opp: h ? m.away : m.home, f: f, a: a, r: f > a ? "W" : f < a ? "L" : "D", pts: f > a ? 3 : f === a ? 1 : 0,
+               xf: h ? m.xg_home : m.xg_away, xa: h ? m.xg_away : m.xg_home };
+    });
+    if (g.length < 3) { host.innerHTML = ""; return; }
+    var P = [], row = (D.standings || []).filter(function (r) { return r.team === team; })[0] || {}, nT = (D.standings || []).length || 20;
+    var pts = g.reduce(function (t, x) { return t + x.pts; }, 0), n = g.length;
+    // 1 · where they stand
+    var ppg = pts / n, rounds = (nT - 1) * 2;
+    P.push(bi(team + " are " + ordinal(row.rank || 0) + " with " + pts + " points from " + n + " games (" + f2(ppg) + " a game, a pace of about " + Math.round(ppg * rounds) + " over " + rounds + " games).",
+      team + " במקום ה־" + (row.rank || "–") + " עם " + pts + " נקודות מ־" + n + " משחקים (" + f2(ppg) + " למשחק, קצב של כ־" + Math.round(ppg * rounds) + " נקודות ב־" + rounds + " משחקים).", "p"));
+    // 2 · points against expected points, and the xG table
+    var gx = g.filter(function (x) { return x.xf != null && x.xa != null; });
+    if (gx.length >= 3) {
+      var xp = gx.reduce(function (t, x) { return t + xPts(x.xf, x.xa); }, 0), ap = gx.reduce(function (t, x) { return t + x.pts; }, 0), dlt = ap - xp;
+      var tab = {};
+      all.forEach(function (m) {
+        if (m.xg_home == null || m.xg_away == null) return;
+        [[m.home, m.xg_home, m.xg_away], [m.away, m.xg_away, m.xg_home]].forEach(function (s) { tab[s[0]] = (tab[s[0]] || 0) + xPts(s[1], s[2]); });
+      });
+      var order = Object.keys(tab).sort(function (a, b) { return tab[b] - tab[a]; }), xr = order.indexOf(team) + 1;
+      var verdict = Math.abs(dlt) < 3 ? ["about what their chances were worth", "בערך מה ששווי המצבים שלה מצדיק"]
+        : dlt > 0 ? ["more than their chances were worth: results have run ahead of performances, and that gap tends to close", "יותר ממה ששווי המצבים שלה מצדיק: התוצאות מקדימות את המשחק, ופער כזה נוטה להיסגר"]
+        : ["fewer than their chances were worth: performances have been better than results, which usually catch up", "פחות ממה ששווי המצבים שלה מצדיק: המשחק טוב מהתוצאות, ולרוב התוצאות משיגות אותו"];
+      P.push(bi("From the chances created and allowed (xG), their games were worth " + f1(xp) + " points; they took " + ap + ", " + verdict[0] + "." + (xr ? " On expected points they would be " + ordinal(xr) + "." : ""),
+        "לפי המצבים שיצרה ואפשרה (xG), המשחקים שלה היו שווים " + f1(xp) + " נקודות; היא לקחה " + ap + ", " + verdict[1] + "." + (xr ? " בטבלת הנקודות הצפויות היא הייתה במקום ה־" + xr + "." : ""), "p"));
+    }
+    // 3 · first half of the games against the second
+    if (n >= 8) {
+      var k = Math.floor(n / 2), a1 = g.slice(0, k), a2 = g.slice(k);
+      var p1 = a1.reduce(function (t, x) { return t + x.pts; }, 0) / a1.length, p2 = a2.reduce(function (t, x) { return t + x.pts; }, 0) / a2.length;
+      var xd = function (arr) { var q = arr.filter(function (x) { return x.xf != null; }); return q.length ? q.reduce(function (t, x) { return t + x.xf - x.xa; }, 0) / q.length : null; };
+      var x1 = xd(a1), x2 = xd(a2), sg = function (v) { return (v >= 0 ? "+" : "") + f2(v); };
+      var trend = Math.abs(p2 - p1) < 0.35 ? ["steady", "יציבה"] : p2 > p1 ? ["improving", "במגמת שיפור"] : ["fading", "בירידה"];
+      P.push(bi("The season is " + trend[0] + ": " + f2(p1) + " points a game in their first " + a1.length + " games, " + f2(p2) + " in the last " + a2.length +
+          (x1 != null && x2 != null ? " (xG difference per game " + sg(x1) + " then " + sg(x2) + ")" : "") + ".",
+        "העונה " + trend[1] + ": " + f2(p1) + " נקודות למשחק ב־" + a1.length + " המשחקים הראשונים, " + f2(p2) + " ב־" + a2.length + " האחרונים" +
+          (x1 != null && x2 != null ? " (הפרש xG למשחק " + sg(x1) + " ואחר כך " + sg(x2) + ")" : "") + ".", "p"));
+    }
+    // 4 · runs
+    function longest(test) { var best = 0, cur = 0, end = -1; g.forEach(function (x, i) { cur = test(x) ? cur + 1 : 0; if (cur > best) { best = cur; end = i; } }); return { n: best, end: end }; }
+    var unb = longest(function (x) { return x.r !== "L"; }), wl = longest(function (x) { return x.r !== "W"; }), ws = longest(function (x) { return x.r === "W"; });
+    var runs = [], runsH = [];
+    if (ws.n >= 3) { runs.push("a best winning run of " + ws.n); runsH.push("רצף ניצחונות של " + ws.n); }
+    if (unb.n >= 4 && unb.n > ws.n) { runs.push(unb.n + " unbeaten in a row" + (unb.end === n - 1 ? " (still going)" : "")); runsH.push(unb.n + " משחקים ברצף בלי הפסד" + (unb.end === n - 1 ? " (הרצף עדיין נמשך)" : "")); }
+    if (wl.n >= 4) { runs.push(wl.n + " without a win" + (wl.end === n - 1 ? " (still going)" : "")); runsH.push(wl.n + " משחקים בלי ניצחון" + (wl.end === n - 1 ? " (עדיין נמשך)" : "")); }
+    if (runs.length) P.push(bi("Runs: " + runs.join("; ") + ".", "רצפים: " + runsH.join("; ") + ".", "p"));
+    // 5 · home and away
+    var hm = g.filter(function (x) { return x.h; }), aw = g.filter(function (x) { return !x.h; });
+    if (hm.length >= 2 && aw.length >= 2) {
+      var pp = function (arr) { return arr.reduce(function (t, x) { return t + x.pts; }, 0) / arr.length; }, ph = pp(hm), pa = pp(aw);
+      var note = ph - pa >= 0.8 ? [" Much stronger at home.", " חזקה הרבה יותר בבית."] : pa - ph >= 0.3 ? [" Better away than at home, which is unusual.", " טובה יותר בחוץ מאשר בבית, וזה לא שכיח."] : ["", ""];
+      P.push(bi("At home " + f2(ph) + " points a game from " + hm.length + ", away " + f2(pa) + " from " + aw.length + "." + note[0],
+        "בבית " + f2(ph) + " נקודות למשחק מ־" + hm.length + ", בחוץ " + f2(pa) + " מ־" + aw.length + "." + note[1], "p"));
+    }
+    // 6 · points won from behind and thrown away from ahead (goal timeline)
+    var won = 0, lost = 0, nw = 0, nl = 0;
+    g.forEach(function (x) {
+      if (!x.m.gt || !x.m.gt.g) return;
+      var d = 0, behind = false, ahead = false;
+      x.m.gt.g.forEach(function (ev) { d += (ev[1] === 0) === x.h ? 1 : -1; if (d < 0) behind = true; if (d > 0) ahead = true; });
+      if (behind && x.pts > 0) { won += x.pts; nw++; }
+      if (ahead && x.pts < 3) { lost += 3 - x.pts; nl++; }
+    });
+    if (nw || nl) P.push(bi("Character: " + won + " points won after falling behind (" + nw + " games), " + lost + " dropped from winning positions (" + nl + " games).",
+      "אופי: " + won + " נקודות אחרי פיגור (" + nw + " משחקים), " + lost + " נקודות שאבדו ממצב של יתרון (" + nl + " משחקים).", "p"));
+    // 7 · best and worst results
+    var by = function (sgn) { return g.slice().sort(function (p, q) { return sgn * ((q.f - q.a) - (p.f - p.a)) || sgn * (q.f - p.f); })[0]; };
+    var best = by(1), worst = by(-1), res = function (x, he) { return (x.h ? (he ? "בבית מול " : "at home to ") : (he ? "בחוץ מול " : "away at ")) + x.opp + " " + x.f + "-" + x.a; };
+    var bw = [], bh = [];
+    if (best && best.f > best.a) { bw.push("best result " + res(best)); bh.push("התוצאה הטובה ביותר: " + res(best, true)); }
+    if (worst && worst.f < worst.a) { bw.push("heaviest defeat " + res(worst)); bh.push("ההפסד הכבד ביותר: " + res(worst, true)); }
+    if (bw.length) P.push(bi(bw.join("; ").replace(/^./, function (c) { return c.toUpperCase(); }) + ".", bh.join("; ") + ".", "p"));
+    host.innerHTML = P.join("") + bi("Written automatically from this season's results, xG and goal times. Expected points turn each game's xG into win, draw and loss odds.",
+      "נכתב אוטומטית מתוצאות העונה, ה־xG וזמני השערים. נקודות צפויות הופכות את ה־xG של כל משחק לסיכויי ניצחון, תיקו והפסד.", "p").replace("<p ", '<p class="tp-story-note" ');
+  }
+  function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
   /* ---------- scouting report ---------- */
   function renderReport() {
     var T = TP.teams[team], mt = T.metrics || {}, n = TP.n || 20, L = TP.league || {};
     var keys = Object.keys(M).filter(function (k) { return mt[k]; });
     var strong = keys.filter(function (k) { return mt[k][1] <= 3; }).sort(function (a, b) { return mt[a][1] - mt[b][1]; }).slice(0, 5);
-    var weak = keys.filter(function (k) { return mt[k][1] >= n - 2; }).sort(function (a, b) { return mt[b][1] - mt[a][1]; }).slice(0, 5);
+    // weaknesses: the league's bottom 3, and also metrics well below the club's OWN level (5+ places under its
+    // median rank and in the bottom half), so a top side's soft spots show too, not only a bottom side's
+    var ranks = keys.map(function (k) { return mt[k][1]; }).sort(function (a, b) { return a - b; });
+    var med = ranks.length ? ranks[Math.floor((ranks.length - 1) / 2)] : n / 2;
+    var relCut = Math.max(Math.ceil(n / 2), med + 5);
+    function isRel(k) { return mt[k][1] < n - 2 && mt[k][1] >= relCut; }
+    var weak = keys.filter(function (k) { return mt[k][1] >= n - 2 || isRel(k); }).sort(function (a, b) { return mt[b][1] - mt[a][1]; }).slice(0, 5);
+    // attack against defence: which side of the game carries the club
+    var AT = ["xg", "gf", "shots", "finish", "box"], DF = ["xga", "ga", "shotsA", "bigA", "keep"];
+    function avgRank(list) { var q = list.filter(function (k) { return mt[k]; }); return q.length ? q.reduce(function (t, k) { return t + mt[k][1]; }, 0) / q.length : null; }
+    var ra = avgRank(AT), rd = avgRank(DF), balance = "";
+    if (ra != null && rd != null && Math.abs(ra - rd) >= 3) {
+      var row0 = (D.standings || []).filter(function (r) { return r.team === team; })[0] || {}, pos = row0.rank;
+      var defFirst = rd < ra, lo = Math.round(Math.max(ra, rd)), hi = Math.round(Math.min(ra, rd));
+      balance = '<p class="tp-balance" data-he="' + esc((defFirst ? "ההגנה סוחבת את הקבוצה: מדדי ההגנה במקום " + hi + " בממוצע, מדדי ההתקפה רק במקום " + lo + "." : "ההתקפה סוחבת את הקבוצה: מדדי ההתקפה במקום " + hi + " בממוצע, מדדי ההגנה רק במקום " + lo + ".") +
+          (pos && pos <= 4 && defFirst ? " לקבוצה במקום ה־" + pos + ", ההתקפה לא מספיק קטלנית." : "")) + '">' +
+        esc((defFirst ? "The defence carries this side: its defensive metrics rank " + hi + " on average, its attacking ones only " + lo + "." : "The attack carries this side: its attacking metrics rank " + hi + " on average, its defensive ones only " + lo + ".") +
+          (pos && pos <= 4 && defFirst ? " For a side in " + ordinal(pos) + " place, the attack is not as sharp as the position suggests." : "")) + "</p>";
+    }
     function item(k, good) {
-      var v = mt[k][0], r = mt[k][1];
+      var v = mt[k][0], r = mt[k][1], rel = !good && isRel(k);
       return '<li class="' + (good ? "pos" : "neg") + '"><span class="tp-rank">' + (good ? "#" + r : "#" + r) + "</span><div><b>" + bi(M[k].en, M[k].he) + "</b>" +
         '<span class="tp-sent" data-he="' + esc(metricText(k, v, "he") + " (ממוצע הליגה " + M[k].f(L[k]) + ")") + '">' +
-        esc(metricText(k, v, "en") + " (league avg " + M[k].f(L[k]) + ")") + "</span></div></li>";
+        esc(metricText(k, v, "en") + " (league avg " + M[k].f(L[k]) + ")") + "</span>" +
+        (rel ? '<span class="tp-rel" data-he="' + esc("מתחת לרמה של הקבוצה עצמה (בדרך כלל סביב מקום " + med + ")") + '">' + esc("below the club's own level (usually around " + ordinal(med) + ")") + "</span>" : "") + "</div></li>";
     }
     var none = function (en, he) { return '<li class="none">' + bi(en, he) + "</li>"; };
     var cols = '<div class="tp-sw"><h3 class="pos">' + bi("Strengths", "חוזקות") + "</h3><ul>" +
       (strong.length ? strong.map(function (k) { return item(k, true); }).join("") : none("No metric in the league's top 3.", "אין מדד בין 3 הטובים בליגה.")) +
       '</ul></div><div class="tp-sw"><h3 class="neg">' + bi("Weaknesses", "חולשות") + "</h3><ul>" +
-      (weak.length ? weak.map(function (k) { return item(k, false); }).join("") : none("No metric in the league's bottom 3.", "אין מדד בין 3 החלשים בליגה.")) + "</ul></div>";
+      (weak.length ? weak.map(function (k) { return item(k, false); }).join("") : none("No metric in the league's bottom 3 or far below the club's own level.", "אין מדד בין 3 החלשים בליגה או הרחק מתחת לרמה של הקבוצה.")) + "</ul></div>";
     // full ranking strip: every metric, rank 1 (left) .. 20 (right)
     var strip = keys.sort(function (a, b) { return mt[a][1] - mt[b][1]; }).map(function (k) {
       var r = mt[k][1], pct = (r - 1) / Math.max(1, n - 1) * 100, cls = r <= 3 ? "pos" : r >= n - 2 ? "neg" : "";
       return '<div class="tp-rk"><span class="tp-rk-l">' + bi(M[k].en, M[k].he) + '</span><span class="tp-rk-v">' + (M[k].signed && mt[k][0] > 0 ? "+" : "") + M[k].f(mt[k][0]) +
         '</span><div class="tp-rk-track"><i class="' + cls + '" style="left:' + pct.toFixed(1) + '%"></i></div><span class="tp-rk-n">#' + r + "</span></div>";
     }).join("");
-    document.getElementById("tpReport").innerHTML = '<div class="tp-sw-wrap">' + cols + "</div>" +
+    document.getElementById("tpReport").innerHTML = balance + '<div class="tp-sw-wrap">' + cols + "</div>" +
       '<details class="tp-all"><summary>' + bi("Every metric, ranked (1 = best in the league)", "כל המדדים, מדורגים (1 = הטוב בליגה)") + '</summary><div class="tp-rks">' + strip + "</div></details>";
   }
 
@@ -346,7 +458,7 @@
     var ts = document.getElementById("teamSel");
     ts.innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     writeHash();
-    renderHero(); renderReport(); renderXI();
+    renderHero(); renderStory(); renderReport(); renderXI();
     var T = TP.teams[team];
     goalMap("tpConcededMap", T.conceded, T.shotsAgainst, true);
     sumBlock("tpConcededSum", T.concededSum, T.conceded.length, leagueShares("concededSum"), true);
