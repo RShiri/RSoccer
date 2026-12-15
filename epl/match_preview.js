@@ -159,7 +159,7 @@
   function sp(en, he, cls) { return "<span" + (cls ? ' class="' + cls + '"' : "") + ' data-he="' + esc(he) + '">' + esc(en) + "</span>"; }
   function crest(team) {
     var base = (window.MATCH_PREVIEW_LOGO || "");
-    return base ? '<img src="' + base + encodeURIComponent(team) + '.png" alt="" width="34" height="34" onerror="this.style.visibility=\'hidden\'">' : "";
+    return base ? '<img src="' + base + encodeURIComponent(String(team).replace(/\//g, "-")) + '.png" alt="" width="34" height="34" onerror="this.style.visibility=\'hidden\'">' : "";
   }
   // 1 · the three outcomes as numbers, then one bar (2px gaps), labels under the bar, never inside it
   function oddsBlock(rec, M) {

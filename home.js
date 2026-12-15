@@ -28,7 +28,7 @@
   function nm(l) { return he() ? l.he : l.name; }
   function crestDir(l) { return l.key; }
   function crest(l, team, size) {
-    var src = (l.crests && l.crests[team]) || ("team_logos/" + crestDir(l) + "/" + encodeURIComponent(team) + ".png");
+    var src = (l.crests && l.crests[team]) || ("team_logos/" + crestDir(l) + "/" + encodeURIComponent(String(team).replace(/\//g, "-")) + ".png");   // a "/" in a club name (Bodø/Glimt) is "-" in the file name
     return '<img src="' + esc(src) + '" alt="" width="' + (size || 20) +
       '" height="' + (size || 20) + '" loading="lazy" onerror="this.style.visibility=\'hidden\'">';
   }

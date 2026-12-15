@@ -22,10 +22,14 @@
     return Object.keys(T).map(function (k) { return T[k]; }).sort(function (a, b) { return b.p - a.p || b.gd - a.gd || b.gf - a.gf; });
   }
 
-  window.MD_ROUNDUP = function (matches, md) {
+  // opts.key(m): the round a match belongs to (default its matchday; UCL passes "md3" / a knockout stage);
+  // opts.table === false drops the "top of the table" line (knockout rounds)
+  window.MD_ROUNDUP = function (matches, md, opts) {
+    opts = opts || {};
+    var keyOf = opts.key || function (m) { return String(m.matchday); };
     var played = (matches || []).filter(function (m) { return m.played && m.hs != null && m.as != null; });
-    var round = played.filter(function (m) { return String(m.matchday) === String(md); });
-    var all = (matches || []).filter(function (m) { return String(m.matchday) === String(md); });
+    var round = played.filter(function (m) { return keyOf(m) === String(md); });
+    var all = (matches || []).filter(function (m) { return keyOf(m) === String(md); });
     if (round.length < 2) return "";
     var P = [];
     // 1 · goals
@@ -67,8 +71,8 @@
       "הכי הרבה מצבים: " + sc(open) + ", עם " + f2(open.xg_home + open.xg_away) + " xG בסך הכול."));
     // 5 · the table after the round (games up to the last kick-off of this matchday)
     var last = round.map(when).sort().pop();
-    var T = table(played.filter(function (m) { return when(m) <= last; }));
-    if (T.length >= 2) {
+    var T = table(played.filter(function (m) { return when(m) <= last && (!opts.tableFilter || opts.tableFilter(m)); }));
+    if (opts.table !== false && T.length >= 2) {
       var gap = T[0].p - T[1].p;
       P.push(bi("After the round " + T[0].t + " lead on " + T[0].p + " points, " + (gap ? gap + " clear of " + T[1].t : "level with " + T[1].t + " on points") + ".",
         "אחרי המחזור " + T[0].t + " בראש עם " + T[0].p + " נקודות, " + (gap ? gap + " לפני " + T[1].t : "בשוויון נקודות עם " + T[1].t) + "."));
