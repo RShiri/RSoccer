@@ -399,7 +399,10 @@
     var hasShotTimes = !!(D.shots && D.shots.some(function (s) { return s.min != null; }));
     var hasWinProb = !!(window.WINPROB_PARAMS && window.WINPROB_PARAMS.teams &&
       D.home.score != null && D.away.score != null && D.shots && D.shots.length);
+    var hasStory = typeof window.MATCH_STORY === "function";
     root.innerHTML = scoreboard(D) +
+      // Written match analysis (match_story.js) sits first, right under the scoreboard.
+      (hasStory ? block("Match analysis", "mv-story") : "") +
       (hasStats ? block("Match stats", "mv-stats") : "") +
       // Win-probability timeline sits between the stats and the shot map.
       (hasShotTimes ? block("xG momentum", "mv-momentum") : "") +
@@ -423,6 +426,7 @@
     buildSectionNav(root);
     wireExport(D, rec);
 
+    if (hasStory) window.MATCH_STORY(document.getElementById("mv-story"), D, rec, window.WC_DATA);
     if (hasStats) buildMatchStats(rec, D);
     if (hasShotTimes) buildMomentum(D);
     if (hasWinProb) buildWinProb(D);
