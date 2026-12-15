@@ -70,9 +70,89 @@
     return out.length ? [out.map(function (x) { return x[0]; }).join(" "), out.map(function (x) { return x[1]; }).join(" ")] : null;
   }
 
+  // Wording variants: each slot has several phrasings ([en, he] pairs); the match id picks one, so
+  // a match always reads the same while different matches read differently.
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function picker(seed) { return function (slot, list) { return list[hash(seed + "|" + slot) % list.length]; }; }
+
+  // What kind of match it was, from the score line and the order of the goals.
+  function matchKind(goals, hsc, asc) {
+    var margin = Math.abs(hsc - asc), total = hsc + asc, w = hsc > asc ? "home" : hsc < asc ? "away" : null;
+    var s = { home: 0, away: 0 }, worst = { home: 0, away: 0 }, prevRes = "D", decider = null;
+    goals.forEach(function (g) {
+      s[g.team]++;
+      worst.home = Math.min(worst.home, s.home - s.away); worst.away = Math.min(worst.away, s.away - s.home);
+      var r = s.home > s.away ? "H" : s.home < s.away ? "A" : "D";
+      if (r !== prevRes) decider = g;
+      prevRes = r;
+    });
+    var k = { winner: w, margin: margin, total: total, worst: worst, decider: decider };
+    if (!total) k.type = "goalless";
+    else if (w && margin >= 3) k.type = "rout";
+    else if (w && worst[w] <= -1) k.type = "comeback";
+    else if (w && decider && decider.team === w && decider.min >= 85) k.type = "late";
+    else if (total >= 5) k.type = w ? "thriller" : "highdraw";
+    else if (!w && hsc >= 2) k.type = "highdraw";
+    else if (w && total === 1) k.type = "narrow";
+    else k.type = w ? "win" : "draw";
+    return k;
+  }
+
+  // The opening sentence: says the score, in words that fit the kind of match.
+  function leadLine(V, k, name, score, pw) {
+    var W = k.winner, L = W ? (W === "home" ? "away" : "home") : null;
+    if (!W) {
+      var H = name.home, A = name.away, sc = score.home + "-" + score.away;
+      if (k.type === "goalless") return V("lead", [
+        [H + " and " + A + " drew 0-0.", H + " ו־" + A + " סיימו 0-0."],
+        ["No goals between " + H + " and " + A + ".", "בלי שערים בין " + H + " ל־" + A + "."],
+        [H + " v " + A + " ended goalless.", "המשחק בין " + H + " ל־" + A + " נגמר בלי שערים."]]);
+      if (k.type === "highdraw") return V("lead", [
+        [H + " and " + A + " shared " + (score.home + score.away) + " goals in a " + sc + " draw.", H + " ו־" + A + " חלקו " + (score.home + score.away) + " שערים בתיקו " + sc + "."],
+        ["Goals at both ends, no winner: " + H + " " + sc + " " + A + ".", "שערים בשני הצדדים ובלי מנצחת: " + H + " " + sc + " " + A + "."],
+        ["An open game between " + H + " and " + A + " finished " + sc + ".", "משחק פתוח בין " + H + " ל־" + A + " נגמר " + sc + "."]]);
+      return V("lead", [
+        [H + " and " + A + " drew " + sc + ".", H + " ו־" + A + " סיימו " + sc + "."],
+        [H + " " + sc + " " + A + ": the points were shared.", H + " " + sc + " " + A + ": הנקודות התחלקו."],
+        ["Honours even: " + H + " " + sc + " " + A + ".", "אין מנצחת: " + H + " " + sc + " " + A + "."]]);
+    }
+    var w = name[W], l = name[L], s = Math.max(score.home, score.away) + "-" + Math.min(score.home, score.away);
+    var dn = -k.worst[W], dmin = k.decider ? k.decider.min : null;
+    switch (k.type) {
+      case "rout": if (pw != null && pw < 0.6) return V("lead", [
+        [w + " put " + Math.max(score.home, score.away) + " past " + l + ", " + s + ".", w + " הבקיעה " + Math.max(score.home, score.away) + " שערים ל־" + l + ", " + s + "."],
+        ["A big scoreline for " + w + ": " + s + " against " + l + ".", "תוצאה גדולה ל־" + w + ": " + s + " מול " + l + "."]]);
+        return V("lead", [
+        [w + " ran over " + l + ", " + s + ".", w + " דרסה את " + l + ", " + s + "."],
+        ["A one-sided game: " + w + " beat " + l + " " + s + ".", "משחק חד־צדדי: " + w + " ניצחה את " + l + " " + s + "."],
+        [l + " had no answer as " + w + " won " + s + ".", "ל־" + l + " לא היו תשובות, ו־" + w + " ניצחה " + s + "."]]);
+      case "comeback": return V("lead", [
+        [w + " came from " + (dn === 1 ? "a goal" : dn + " goals") + " down to beat " + l + " " + s + ".", w + " חזרה מפיגור של " + (dn === 1 ? "שער" : dn + " שערים") + " וניצחה את " + l + " " + s + "."],
+        ["A turnaround: " + w + " were behind and still beat " + l + " " + s + ".", "מהפך: " + w + " פיגרה ובכל זאת ניצחה את " + l + " " + s + "."],
+        [l + " led, but " + w + " won " + s + ".", l + " הובילה, אבל " + w + " ניצחה " + s + "."]]);
+      case "late": return V("lead", [
+        [w + " beat " + l + " " + s + " with a winner in the " + nth(dmin) + " minute.", w + " ניצחה את " + l + " " + s + " עם שער ניצחון בדקה ה־" + dmin + "."],
+        ["Decided at the death: " + w + " " + s + " " + l + ", the winner in the " + nth(dmin) + " minute.", "הוכרע ברגע האחרון: " + w + " ניצחה את " + l + " " + s + ", שער הניצחון בדקה ה־" + dmin + "."],
+        [w + " left it late, beating " + l + " " + s + " (winner: " + nth(dmin) + " minute).", w + " השאירה את זה לסוף וניצחה את " + l + " " + s + " (שער הניצחון בדקה ה־" + dmin + ")."]]);
+      case "thriller": return V("lead", [
+        [w + " beat " + l + " " + s + " in a " + k.total + "-goal game.", w + " ניצחה את " + l + " " + s + " במשחק של " + k.total + " שערים."],
+        ["Goals everywhere: " + w + " " + s + " " + l + ".", "שערים בכל מקום: " + w + " ניצחה את " + l + " " + s + "."],
+        ["An open, end-to-end game went " + w + "'s way, " + s + " against " + l + ".", "משחק פתוח מצד לצד הלך לטובת " + w + ", " + s + " מול " + l + "."]]);
+      case "narrow": return V("lead", [
+        [w + " edged " + l + " 1-0.", w + " גברה על " + l + " 1-0."],
+        ["One goal was enough: " + w + " beat " + l + " 1-0.", "שער אחד הספיק: " + w + " ניצחה את " + l + " 1-0."],
+        [w + " beat " + l + " by the narrowest of margins, 1-0.", w + " ניצחה את " + l + " בהפרש המינימלי, 1-0."]]);
+      default: return V("lead", [
+        [w + " beat " + l + " " + s + ".", w + " ניצחה את " + l + " " + s + "."],
+        [w + " took the points against " + l + ", " + s + ".", w + " לקחה את הנקודות מול " + l + ", " + s + "."],
+        [s + " to " + w + " against " + l + ".", s + " ל־" + w + " מול " + l + "."]]);
+    }
+  }
+
   function story(D, rec, season) {
     var H = D.home.name, A = D.away.name, hsc = D.home.score, asc = D.away.score;
     if (hsc == null || asc == null) return null;
+    var V = picker(String((rec && rec.id) || (H + "|" + A + "|" + (D.date || ""))));
     var shots = D.shots || [], goals = (D.goals || []).slice().sort(function (a, b) { return (a.min || 0) - (b.min || 0); });
     var sh = { home: shots.filter(function (s) { return s.team === "home"; }), away: shots.filter(function (s) { return s.team === "away"; }) };
     var xg = { home: sum(sh.home, function (s) { return s.xg; }), away: sum(sh.away, function (s) { return s.xg; }) };
@@ -81,26 +161,51 @@
     var lines = [];
 
     // 1 · the result, and whether the chances back it up
+    var kind = matchKind(goals, hsc, asc);
     if (shots.length) {
-      var p = outcome(sh.home, sh.away);
+      var p = outcome(sh.home, sh.away), ch, lead = leadLine(V, kind, name, score, kind.winner ? p[kind.winner] : null);
       if (hsc !== asc) {
-        var w = hsc > asc ? "home" : "away", l = other[w], pw = p[w];
-        var head = name[w] + " beat " + name[l] + " " + Math.max(hsc, asc) + "-" + Math.min(hsc, asc), hhead = name[w] + " ניצחה את " + name[l] + " " + Math.max(hsc, asc) + "-" + Math.min(hsc, asc);
-        var xs = f2(xg[w]) + " xG to " + f2(xg[l]), hxs = f2(xg[w]) + " xG מול " + f2(xg[l]);
-        if (pw >= 0.6) lines.push(bi(head + ", and the chances back it up: " + xs + ". Replaying every shot with its xG, they win this game " + pct(pw) + "% of the time.",
-          hhead + ", והמצבים מגבים את זה: " + hxs + ". אם משחקים מחדש כל בעיטה לפי ה־xG שלה, היא מנצחת במשחק כזה ב־" + pct(pw) + "% מהפעמים."));
-        else if (pw < 0.35) lines.push(bi(head + " against the run of the chances: " + xs + ". Replaying every shot with its xG, they win this game only " + pct(pw) + "% of the time, and " + name[l] + " " + pct(p[l]) + "%.",
-          hhead + " למרות המצבים: " + hxs + ". אם משחקים מחדש כל בעיטה לפי ה־xG שלה, היא מנצחת במשחק כזה רק ב־" + pct(pw) + "% מהפעמים, ו־" + name[l] + " ב־" + pct(p[l]) + "%."));
-        else lines.push(bi(head + " in a game that was close on chances: " + xs + ". Replaying every shot with its xG, they win it " + pct(pw) + "% of the time.",
-          hhead + " במשחק צמוד מבחינת מצבים: " + hxs + ". אם משחקים מחדש כל בעיטה לפי ה־xG שלה, היא מנצחת בו ב־" + pct(pw) + "% מהפעמים."));
+        var w = hsc > asc ? "home" : "away", l = other[w], pw = p[w], W = name[w], Ln = name[l];
+        var xs = f2(xg[w]) + " xG to " + f2(xg[l]), hxs = f2(xg[w]) + " xG מול " + f2(xg[l]), P = pct(pw), PL = pct(p[l]);
+        if (pw >= 0.6) ch = V("chance", [
+          ["The chances back it up: " + xs + ". Replaying every shot with its xG, " + W + " win this game " + P + "% of the time.",
+           "המצבים מגבים את זה: " + hxs + ". אם משחקים מחדש כל בעיטה לפי ה־xG שלה, " + W + " מנצחת במשחק כזה ב־" + P + "% מהפעמים."],
+          ["No fluke: " + xs + ", a win for " + W + " " + P + "% of the time when every shot is replayed with its xG.",
+           "זה לא היה מזל: " + hxs + ", ניצחון של " + W + " ב־" + P + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה."],
+          ["Deserved on the chances, " + xs + ": replay every shot with its xG and " + W + " take this game " + P + "% of the time.",
+           "מגיע לפי המצבים, " + hxs + ": אם משחקים מחדש כל בעיטה לפי ה־xG שלה, " + W + " לוקחת את המשחק ב־" + P + "% מהפעמים."]]);
+        else if (pw < 0.35) ch = V("chance", [
+          ["It came against the run of the chances: " + xs + ". Replaying every shot with its xG, " + W + " win only " + P + "% of the time, and " + Ln + " " + PL + "%.",
+           "זה הגיע למרות המצבים: " + hxs + ". אם משחקים מחדש כל בעיטה לפי ה־xG שלה, " + W + " מנצחת רק ב־" + P + "% מהפעמים, ו־" + Ln + " ב־" + PL + "%."],
+          [Ln + " will wonder how they lost: " + xs + ". Replay every shot with its xG and " + Ln + " win " + PL + "% of the time, " + W + " only " + P + "%.",
+           Ln + " תתהה איך הפסידה: " + hxs + ". אם משחקים מחדש כל בעיטה לפי ה־xG שלה, " + Ln + " מנצחת ב־" + PL + "% מהפעמים, ו־" + W + " רק ב־" + P + "%."],
+          ["The numbers say " + W + " were fortunate: " + xs + ", a win only " + P + "% of the time when every shot is replayed with its xG (" + Ln + " " + PL + "%).",
+           "המספרים אומרים ש־" + W + " התמזלה: " + hxs + ", ניצחון רק ב־" + P + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה (" + Ln + " ב־" + PL + "%)."]]);
+        else ch = V("chance", [
+          ["On chances it was close: " + xs + ". Replaying every shot with its xG, " + W + " win it " + P + "% of the time.",
+           "מבחינת מצבים זה היה צמוד: " + hxs + ". אם משחקים מחדש כל בעיטה לפי ה־xG שלה, " + W + " מנצחת ב־" + P + "% מהפעמים."],
+          ["Little separated them on chances, " + xs + ": " + W + " win this game " + P + "% of the time when every shot is replayed with its xG.",
+           "מעט הפריד ביניהן במצבים, " + hxs + ": " + W + " מנצחת במשחק כזה ב־" + P + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה."],
+          ["It could have gone either way: " + xs + ", a " + W + " win " + P + "% of the time when every shot is replayed with its xG.",
+           "זה יכול היה ללכת לשני הכיוונים: " + hxs + ", ניצחון של " + W + " ב־" + P + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה."]]);
       } else {
-        var dh = H + " and " + A + " drew " + hsc + "-" + asc, hdh = H + " ו־" + A + " סיימו " + hsc + "-" + asc;
-        var fav = p.home >= p.away ? "home" : "away";
-        if (p[fav] >= 0.55) lines.push(bi(dh + ", and " + name[fav] + " will feel it was a win thrown away: " + f2(xg[fav]) + " xG to " + f2(xg[other[fav]]) + ", a win " + pct(p[fav]) + "% of the time when every shot is replayed with its xG.",
-          hdh + ", ו־" + name[fav] + " תרגיש שהחמיצה ניצחון: " + f2(xg[fav]) + " xG מול " + f2(xg[other[fav]]) + ", ניצחון ב־" + pct(p[fav]) + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה."));
-        else lines.push(bi(dh + ", a fair result on chances: " + f2(xg.home) + " xG to " + f2(xg.away) + " (a draw " + pct(p.draw) + "% of the time when every shot is replayed with its xG).",
-          hdh + ", תוצאה הוגנת לפי המצבים: " + f2(xg.home) + " xG מול " + f2(xg.away) + " (תיקו ב־" + pct(p.draw) + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה)."));
+        var fav = p.home >= p.away ? "home" : "away", F = name[fav], fx = f2(xg[fav]) + " xG to " + f2(xg[other[fav]]), hfx = f2(xg[fav]) + " xG מול " + f2(xg[other[fav]]);
+        if (p[fav] >= 0.55) ch = V("chance", [
+          [F + " will feel it was a win thrown away: " + fx + ", a win " + pct(p[fav]) + "% of the time when every shot is replayed with its xG.",
+           F + " תרגיש שהחמיצה ניצחון: " + hfx + ", ניצחון ב־" + pct(p[fav]) + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה."],
+          ["A win got away from " + F + ": " + fx + ". Replay every shot with its xG and they win " + pct(p[fav]) + "% of the time.",
+           "ניצחון חמק מ־" + F + ": " + hfx + ". אם משחקים מחדש כל בעיטה לפי ה־xG שלה, היא מנצחת ב־" + pct(p[fav]) + "% מהפעמים."],
+          [F + " made the better chances, " + fx + ", and win this game " + pct(p[fav]) + "% of the time when every shot is replayed with its xG.",
+           F + " ייצרה את המצבים הטובים יותר, " + hfx + ", ומנצחת במשחק כזה ב־" + pct(p[fav]) + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה."]]);
+        else ch = V("chance", [
+          ["A fair result on chances: " + f2(xg.home) + " xG to " + f2(xg.away) + " (a draw " + pct(p.draw) + "% of the time when every shot is replayed with its xG).",
+           "תוצאה הוגנת לפי המצבים: " + f2(xg.home) + " xG מול " + f2(xg.away) + " (תיקו ב־" + pct(p.draw) + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה)."],
+          ["The chances were level too: " + f2(xg.home) + " xG to " + f2(xg.away) + ", a draw " + pct(p.draw) + "% of the time when every shot is replayed with its xG.",
+           "גם המצבים היו שקולים: " + f2(xg.home) + " xG מול " + f2(xg.away) + ", תיקו ב־" + pct(p.draw) + "% מהפעמים כשמשחקים מחדש כל בעיטה לפי ה־xG שלה."],
+          ["Neither side did enough to win it: " + f2(xg.home) + " xG to " + f2(xg.away) + " (" + H + " " + pct(p.home) + "%, draw " + pct(p.draw) + "%, " + A + " " + pct(p.away) + "% when every shot is replayed with its xG).",
+           "אף קבוצה לא עשתה מספיק כדי לנצח: " + f2(xg.home) + " xG מול " + f2(xg.away) + " (" + H + " " + pct(p.home) + "%, תיקו " + pct(p.draw) + "%, " + A + " " + pct(p.away) + "% כשמשחקים מחדש כל בעיטה לפי ה־xG שלה)."]]);
       }
+      lines.push(bi(lead[0] + " " + ch[0], lead[1] + " " + ch[1]));
       if (D.home.pens != null && D.away.pens != null) {
         var pwn = D.home.pens > D.away.pens ? H : A;
         lines.push(bi(pwn + " went through on penalties, " + Math.max(D.home.pens, D.away.pens) + "-" + Math.min(D.home.pens, D.away.pens) + ".",
@@ -117,16 +222,28 @@
     ["home", "away"].forEach(function (t) {
       var g = goals.filter(function (x) { return x.team === t && !x.own; }).length, d = g - xg[t];
       var nsh = sh[t].length, sot = sh[t].filter(function (s) { return s.onTarget; }).length;
-      if (d >= 1) { fin.push(name[t] + " were clinical: " + g + (g === 1 ? " goal" : " goals") + " from " + f2(xg[t]) + " xG (" + nsh + " shots, " + sot + " on target)."); hfin.push(name[t] + " הייתה יעילה מאוד: " + (g === 1 ? "שער אחד" : g + " שערים") + " מ־" + f2(xg[t]) + " xG (" + nsh + " בעיטות, " + sot + " למסגרת)."); }
-      else if (d <= -1) { fin.push(name[t] + " wasted their chances: " + g + (g === 1 ? " goal" : " goals") + " from " + f2(xg[t]) + " xG (" + nsh + " shots, " + sot + " on target)."); hfin.push(name[t] + " בזבזה את המצבים: " + (g === 1 ? "שער אחד" : g + " שערים") + " מ־" + f2(xg[t]) + " xG (" + nsh + " בעיטות, " + sot + " למסגרת)."); }
+      var ge = g + (g === 1 ? " goal" : " goals"), gh = g === 1 ? "שער אחד" : g + " שערים", det = " (" + nsh + " shots, " + sot + " on target).", hdet = " (" + nsh + " בעיטות, " + sot + " למסגרת).", v;
+      if (d >= 1) v = V("fin-" + t, [
+        [name[t] + " were clinical: " + ge + " from " + f2(xg[t]) + " xG" + det, name[t] + " הייתה יעילה מאוד: " + gh + " מ־" + f2(xg[t]) + " xG" + hdet],
+        [name[t] + " made the most of what they had: " + ge + " from just " + f2(xg[t]) + " xG" + det, name[t] + " הוציאה את המקסימום ממה שהיה לה: " + gh + " מ־" + f2(xg[t]) + " xG בלבד" + hdet],
+        ["Sharp finishing from " + name[t] + ": " + ge + ", well above their " + f2(xg[t]) + " xG" + det, "גימור חד של " + name[t] + ": " + gh + ", הרבה מעל ה־" + f2(xg[t]) + " xG שלה" + hdet]]);
+      else if (d <= -1) v = V("fin-" + t, [
+        [name[t] + " wasted their chances: " + ge + " from " + f2(xg[t]) + " xG" + det, name[t] + " בזבזה את המצבים: " + gh + " מ־" + f2(xg[t]) + " xG" + hdet],
+        [name[t] + " should have scored more: " + f2(xg[t]) + " xG brought only " + ge + det, name[t] + " הייתה צריכה לכבוש יותר: " + f2(xg[t]) + " xG הביאו רק " + gh + hdet],
+        ["Poor finishing cost " + name[t] + ": " + ge + " from " + f2(xg[t]) + " xG" + det, "הגימור החלש עלה ל־" + name[t] + ": " + gh + " מ־" + f2(xg[t]) + " xG" + hdet]]);
+      if (v) { fin.push(v[0]); hfin.push(v[1]); }
     });
     var miss = shots.filter(function (s) { return !s.goal; }).sort(function (a, b) { return b.xg - a.xg; })[0];
     if (miss && miss.xg >= 0.3) {
       var pen = miss.sit === "Penalty";
-      fin.push((pen ? miss.player + " (" + name[miss.team] + ") missed a penalty in the " + nth(miss.min) + " minute." :
-        "The biggest miss: " + miss.player + " (" + name[miss.team] + ") in the " + nth(miss.min) + " minute, a " + f2(miss.xg) + " xG chance" + (miss.post ? " that hit the woodwork." : ".")));
-      hfin.push(pen ? miss.player + " (" + name[miss.team] + ") החמיץ פנדל בדקה ה־" + miss.min + "." :
-        "ההחמצה הגדולה: " + miss.player + " (" + name[miss.team] + ") בדקה ה־" + miss.min + ", מצב של " + f2(miss.xg) + " xG" + (miss.post ? " שנעצר בקורה." : "."));
+      var mp = miss.player + " (" + name[miss.team] + ")", mx = f2(miss.xg), wood = miss.post ? [" that hit the woodwork.", " שנעצר בקורה."] : [".", "."];
+      var mv = pen ? V("miss", [
+        [mp + " missed a penalty in the " + nth(miss.min) + " minute.", mp + " החמיץ פנדל בדקה ה־" + miss.min + "."],
+        ["A penalty went begging in the " + nth(miss.min) + " minute: " + mp + " failed to score.", "פנדל הלך לפח בדקה ה־" + miss.min + ": " + mp + " לא כבש."]]) : V("miss", [
+        ["The biggest miss: " + mp + " in the " + nth(miss.min) + " minute, a " + mx + " xG chance" + wood[0], "ההחמצה הגדולה: " + mp + " בדקה ה־" + miss.min + ", מצב של " + mx + " xG" + wood[1]],
+        ["The best chance that went begging fell to " + mp + " in the " + nth(miss.min) + " minute (" + mx + " xG)" + wood[0], "המצב הטוב ביותר שלא נוצל היה של " + mp + " בדקה ה־" + miss.min + " (" + mx + " xG)" + wood[1]],
+        [mp + " will want the " + nth(miss.min) + "-minute chance back: " + mx + " xG, no goal" + wood[0], mp + " ירצה לקבל בחזרה את המצב מהדקה ה־" + miss.min + ": " + mx + " xG, בלי שער" + wood[1]]]);
+      fin.push(mv[0]); hfin.push(mv[1]);
     }
     if (fin.length) lines.push(bi(fin.join(" "), hfin.join(" ")));
 
@@ -147,17 +264,20 @@
         flow.push("A back-and-forth game: both sides came from behind.");
         hflow.push("משחק הלוך־חזור: שתי הקבוצות חזרו מפיגור.");
       } else ["home", "away"].forEach(function (t) {
-        if (worst[t] <= -1 && (fr === t || !fr)) {
+        if (worst[t] <= -1 && (!fr || (fr === t && kind.type !== "comeback"))) {
           var down = -worst[t];
           flow.push(name[t] + " came back from " + down + (down === 1 ? " goal" : " goals") + " down to " + (fr === t ? "win" : "draw") + ".");
           hflow.push(name[t] + " חזרה מפיגור של " + (down === 1 ? "שער" : down + " שערים") + (fr === t ? " וניצחה." : " לתיקו."));
         }
       });
       if (!flow.length) {
-        flow.push(name[g0.team] + " scored first, through " + scorer0 + " in the " + nth(g0.min) + " minute.");
-        hflow.push(name[g0.team] + " פתחה את הניקוד, " + hscorer0 + " בדקה ה־" + g0.min + ".");
+        var fv = V("first", [
+          [name[g0.team] + " scored first, through " + scorer0 + " in the " + nth(g0.min) + " minute.", name[g0.team] + " פתחה את הניקוד, " + hscorer0 + " בדקה ה־" + g0.min + "."],
+          ["The opener came in the " + nth(g0.min) + " minute: " + scorer0 + " for " + name[g0.team] + ".", "השער הראשון הגיע בדקה ה־" + g0.min + ": " + hscorer0 + " ל־" + name[g0.team] + "."],
+          [(g0.min <= 15 ? "An early goal: " : "") + scorer0 + " put " + name[g0.team] + " ahead in the " + nth(g0.min) + " minute.", (g0.min <= 15 ? "שער מוקדם: " : "") + hscorer0 + " העלה את " + name[g0.team] + " ליתרון בדקה ה־" + g0.min + "."]]);
+        flow.push(fv[0]); hflow.push(fv[1]);
       }
-      if (decider && decider.min >= 80) {
+      if (decider && decider.min >= 80 && kind.type !== "late") {
         var who = decider.own ? "an own goal" : decider.scorer, hwho = decider.own ? "שער עצמי" : decider.scorer;
         flow.push("Settled late: " + who + " in the " + nth(decider.min) + " minute.");
         hflow.push("ההכרעה הגיעה מאוחר: " + hwho + " בדקה ה־" + decider.min + ".");
@@ -205,8 +325,10 @@
     if (rec && rec.ppda_home != null && rec.ppda_away != null) {
       var ph = rec.ppda_home, pa = rec.ppda_away, pr = ph <= pa ? "home" : "away", lo = Math.min(ph, pa), hi = Math.max(ph, pa);
       if (lo <= 10 && hi - lo >= 5) {
-        ctl.push(name[pr] + " pressed much higher: they let the opponent make " + f1(lo) + " passes per defensive action (PPDA), against " + f1(hi) + ".");
-        hctl.push(name[pr] + " לחצה הרבה יותר גבוה: היא נתנה ליריבה " + f1(lo) + " מסירות לכל פעולה הגנתית (PPDA), מול " + f1(hi) + ".");
+        var pv = V("ppda", [
+          [name[pr] + " pressed much higher: they let the opponent make " + f1(lo) + " passes per defensive action (PPDA), against " + f1(hi) + ".", name[pr] + " לחצה הרבה יותר גבוה: היא נתנה ליריבה " + f1(lo) + " מסירות לכל פעולה הגנתית (PPDA), מול " + f1(hi) + "."],
+          [name[pr] + " pressed from the front: a PPDA of " + f1(lo) + " (passes allowed per defensive action), against " + f1(hi) + " for " + name[other[pr]] + ".", name[pr] + " לחצה מלפנים: PPDA של " + f1(lo) + " (מסירות שהיא אפשרה לכל פעולה הגנתית), מול " + f1(hi) + " של " + name[other[pr]] + "."]]);
+        ctl.push(pv[0]); hctl.push(pv[1]);
       }
     }
     if (ctl.length) lines.push(bi(ctl.join(" "), hctl.join(" ")));
@@ -223,8 +345,12 @@
       if (q.a) { bits.push(q.a + (q.a === 1 ? " assist" : " assists")); hbits.push(q.a === 1 ? "בישול" : q.a + " בישולים"); }
       if (q.xg >= 0.3 && !q.g) { bits.push(f2(q.xg) + " xG"); hbits.push(f2(q.xg) + " xG"); }
       if (q.xa >= 0.3) { bits.push(f2(q.xa) + " xA"); hbits.push(f2(q.xa) + " xA"); }
-      pl.push("Player of the match: " + q.name + " (" + name[motm[1]] + ")" + (bits.length ? ", " + bits.join(", ") : "") + ".");
-      hpl.push("שחקן המשחק: " + q.name + " (" + name[motm[1]] + ")" + (hbits.length ? ", " + hbits.join(", ") : "") + ".");
+      var who2 = q.name + " (" + name[motm[1]] + ")", be = bits.length ? ", " + bits.join(", ") : "", bh = hbits.length ? ", " + hbits.join(", ") : "";
+      var mm = V("motm", [
+        ["Player of the match: " + who2 + be + ".", "שחקן המשחק: " + who2 + bh + "."],
+        ["The standout was " + who2 + be + ".", "הבולט על המגרש: " + who2 + bh + "."],
+        ["Best on the pitch: " + who2 + be + ".", "הטוב ביותר על המגרש: " + who2 + bh + "."]]);
+      pl.push(mm[0]); hpl.push(mm[1]);
     }
     ["home", "away"].forEach(function (t) {
       // shots this side's keeper faced: the other side's on-target efforts, with post-shot xG
@@ -234,13 +360,14 @@
       var L = players(D, t), gk = L.filter(function (q) { return /^GK/.test(q.pos || ""); })[0] || L[0];
       if (!gk || Math.abs(prevd) < 0.8) return;
       var saves = faced.length - conceded;
-      if (prevd > 0) {
-        pl.push(gk.name + " kept " + name[t] + " in it: " + saves + (saves === 1 ? " save" : " saves") + ", about " + f1(prevd) + " goals prevented by post-shot xG.");
-        hpl.push(gk.name + " החזיק את " + name[t] + " במשחק: " + saves + " הצלות, בערך " + f1(prevd) + " שערים שנמנעו לפי xG אחרי הבעיטה.");
-      } else {
-        pl.push("A rough day for " + gk.name + " (" + name[t] + "): " + conceded + " conceded from shots worth " + f1(prevd + conceded) + " post-shot xG.");
-        hpl.push("יום קשה ל־" + gk.name + " (" + name[t] + "): ספג " + conceded + " מבעיטות ששוות " + f1(prevd + conceded) + " xG אחרי הבעיטה.");
-      }
+      var sv = saves + (saves === 1 ? " save" : " saves"), hsv = saves === 1 ? "הצלה אחת" : saves + " הצלות", kv;
+      if (prevd > 0) kv = V("gk-" + t, [
+        [gk.name + " kept " + name[t] + " in it: " + sv + ", about " + f1(prevd) + " goals prevented by post-shot xG.", gk.name + " החזיק את " + name[t] + " במשחק: " + hsv + ", בערך " + f1(prevd) + " שערים שנמנעו לפי xG אחרי הבעיטה."],
+        ["A big game from " + gk.name + " in the " + name[t] + " goal: " + sv + ", around " + f1(prevd) + " goals saved above expectation (post-shot xG).", "משחק גדול של " + gk.name + " בשער של " + name[t] + ": " + hsv + ", בערך " + f1(prevd) + " שערים מעל המצופה (xG אחרי הבעיטה)."]]);
+      else kv = V("gk-" + t, [
+        ["A rough day for " + gk.name + " (" + name[t] + "): " + conceded + " conceded from shots worth " + f1(prevd + conceded) + " post-shot xG.", "יום קשה ל־" + gk.name + " (" + name[t] + "): ספג " + conceded + " מבעיטות ששוות " + f1(prevd + conceded) + " xG אחרי הבעיטה."],
+        [gk.name + " (" + name[t] + ") will want some of these back: " + conceded + " goals from shots worth " + f1(prevd + conceded) + " post-shot xG.", gk.name + " (" + name[t] + ") ירצה להחזיר חלק מהם: " + conceded + " שערים מבעיטות ששוות " + f1(prevd + conceded) + " xG אחרי הבעיטה."]]);
+      pl.push(kv[0]); hpl.push(kv[1]);
     });
     if (pl.length) lines.push(bi(pl.join(" "), hpl.join(" ")));
 
