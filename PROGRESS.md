@@ -18,3 +18,4 @@
 - 2026-12-13 20:19 sync_all: seriea: weekly_update rc=0
 - 2026-12-15 possession value (tools/possession_value.py, pv/): VAEP-style model, LightGBM, train 2022-23..2024-25, test 2025-26: AUC 0.726 v 0.694 distance-only; PV/90 repeats season to season r=0.73-0.75. PV/90 card + note in Player Lab; sync_all runs it before make_pages.
 - 2026-12-15 21:31 sync_all: fixtures from FotMob: laliga, epl, ucl, seriea
+- 2026-12-16 09:57 sync_all: fixtures from FotMob: seriea
