@@ -483,7 +483,7 @@
     var out = Object.keys(byMd).map(Number).sort(function (a, b) { return a - b; }).map(function (md) {
       var group = byMd[md].sort(function (a, b) { return (a.kickoff || a.date).localeCompare(b.kickoff || b.date); });
       // one matchday on screen: its written round-up (matchday_roundup.js) above the games
-      var ru = (mdFilter !== "all" && !q && window.MD_ROUNDUP) ? window.MD_ROUNDUP(D.matches, md) : "";
+      var ru = (mdFilter !== "all" && !q && window.MD_ROUNDUP) ? window.MD_ROUNDUP(D.matches, md, { stars: starsFor(renderMatches) }) : "";
       return '<div class="md-block"><h3 class="md-head">Matchday ' + md + "</h3>" + ru +
         '<div class="match-grid">' + group.map(matchRow).join("") + "</div></div>";
     }).join("");
@@ -2528,6 +2528,20 @@
   var PV_KEY = location.pathname.split("/").slice(-2)[0], _pvLoading = {};
   function pvTable() { return ((window.LL_PV || {})[PV_KEY] || {})[season] || null; }
   function pvOf(t, q) { var r = t[q.team + " @@ " + q.name]; return r && r[0] >= 90 ? r[1] / r[0] * 90 : null; }
+  // data/stars_<season>.js (make_pages.py): each match's best-rated player, for the round-up's player of the round.
+  // Loaded the first time a single matchday is shown; cb redraws once it is in.
+  var _starsLoading = {};
+  function starsFor(cb) {
+    var S = window.LL_STARS && window.LL_STARS[season];
+    if (S || _starsLoading[season]) return S || null;
+    _starsLoading[season] = true;
+    var sc = document.createElement("script"), s0 = season;
+    sc.src = "data/stars_" + encodeURIComponent(s0) + ".js?v=" + encodeURIComponent(IDX.v || "");
+    sc.onload = function () { if (s0 === season && window.LL_STARS && window.LL_STARS[s0]) cb(); };
+    sc.onerror = function () { sc.remove(); };   // no file for this season: the round-up goes without
+    document.head.appendChild(sc);
+    return null;
+  }
   function pvLoad(cb) {
     var k = PV_KEY + "_" + season;
     if (_pvLoading[k]) return;
