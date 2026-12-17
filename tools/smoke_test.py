@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Does the published site still work? Opens the main pages of every live competition in a real browser
+(Chromium through Playwright) and prints a short report (Hebrew, for the GitHub issue). Exits 1 when a
+page fails, 0 when all is well.
+
+    py tools/smoke_test.py                       # the live site
+    py tools/smoke_test.py http://localhost:8795/  # a local copy (py -m http.server 8795)
+
+Run by .github/workflows/smoke.yml after every GitHub Pages build and once a day. Per competition it opens
+the Standings, Matches, Player Lab, Team Lab and xG tabs, the latest analysed match, one team page and the
+club comparison, plus the home page; a page fails on a JavaScript error, a file of the site that doesn't
+load (404 / 5xx), a page that stays empty, or (phone size) a page wider than the screen. A 5xx is retried
+once: GitHub's servers sometimes answer 503 for a minute right after a deploy.
+"""
+import glob
+import json
+import os
+import sys
+import time
+from urllib.parse import urlparse
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("SMOKE_BASE", "https://rshiri.github.io/RSoccer/")).rstrip("/") + "/"
+NAMES = {"laliga": "הליגה הספרדית", "epl": "הפרמייר ליג", "ucl": "ליגת האלופות", "seriea": "הסרייה א",
+         "bundesliga": "הבונדסליגה", "ligue1": "הליגה הצרפתית"}
+BUST = str(int(time.time()))          # a fresh copy of each page, not one the CDN kept from before the deploy
+
+
+def leagues():
+    out = []
+    for p in sorted(glob.glob(os.path.join(ROOT, "leagues", "*", "league.json"))):
+        with open(p, encoding="utf-8") as fh:
+            lg = json.load(fh)
+        if lg.get("status") == "live" and not lg.get("hidden"):
+            out.append(lg["key"])
+    return out
+
+
+# what a page must show once it has loaded (a JS expression returning true / a short reason)
+READY = {
+    "standings": "document.querySelectorAll('table.standings tbody tr').length > 0",
+    "matches": "document.querySelectorAll('.match-card').length > 0",
+    "playerlab": "(document.getElementById('view-playerlab')||{innerText:''}).innerText.length > 300",
+    "teamlab": "document.querySelectorAll('th[data-k]').length > 0",
+    "xg": "(document.getElementById('view-xg')||document.querySelector('main')).innerText.length > 300",
+    "match": "document.querySelectorAll('main svg').length > 2",
+    "team": "document.querySelector('main').innerText.length > 500",
+    "compare": "document.querySelectorAll('#cmpGrid tbody tr').length > 0",
+    "home": "document.querySelectorAll('a[href*=\"match.html\"]').length > 0",
+}
+
+
+class Checker:
+    def __init__(self, browser):
+        self.browser = browser
+        self.host = urlparse(BASE).netloc
+
+    def open(self, url, kind, phone=False):
+        """Load url; return a list of problems (empty = fine) and the page (left open for the caller)."""
+        ctx = self.browser.new_context(viewport={"width": 375, "height": 812} if phone else {"width": 1280, "height": 900},
+                                       is_mobile=phone, has_touch=phone)
+        page = ctx.new_page()
+        errs, bad, five = [], [], []
+        page.on("pageerror", lambda e: errs.append(str(e).splitlines()[0][:160]))
+        page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errs.append(m.text[:160]))
+
+        def resp(r):
+            if urlparse(r.url).netloc == self.host and r.status >= 400:
+                (five if r.status >= 500 else bad).append(f"{r.status} {urlparse(r.url).path}")
+        page.on("response", resp)
+        try:
+            page.goto(url, wait_until="load", timeout=60000)
+            page.wait_for_function(READY[kind], timeout=25000)
+        except Exception as e:      # noqa: BLE001 - any failure is a finding
+            errs.append(("timed out waiting for the content" if "Timeout" in type(e).__name__ else str(e).splitlines()[0])[:160])
+        if phone and not errs:
+            sw, w = page.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
+            if sw > w + 2:
+                errs.append(f"wider than a phone screen ({sw}px > {w}px)")
+        problems = errs + bad + five
+        return problems, page, ctx, bool(five) and not errs and not bad
+
+    def check(self, url, kind, phone=False):
+        for attempt in (1, 2):
+            problems, page, ctx, only5xx = self.open(url, kind, phone)
+            ctx.close()
+            if not (only5xx and attempt == 1):
+                return problems
+            time.sleep(20)
+        return problems
+
+
+def main():
+    report, failed, n = [], 0, 0
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        c = Checker(browser)
+
+        def run(label, url, kind, phone=False):
+            nonlocal failed, n
+            n += 1
+            p = c.check(url, kind, phone)
+            if p:
+                failed += 1
+                report.append(f"* **{label}** ({url})\n" + "".join(f"  * `{x}`\n" for x in p[:6]))
+            print(("FAIL " if p else "ok   ") + label, *p[:3], sep="\n     " if p else "", file=sys.stderr)
+
+        run("עמוד הבית", f"{BASE}index.html?smoke={BUST}", "home")
+        run("עמוד הבית (טלפון)", f"{BASE}index.html?smoke={BUST}", "home", phone=True)
+        for key in leagues():
+            nm = NAMES.get(key, key)
+            # the season, a team and the latest analysed match, read from the page itself
+            ctx = browser.new_context()
+            page = ctx.new_page()
+            info = None
+            try:
+                page.goto(f"{BASE}{key}/index.html?smoke={BUST}", wait_until="load", timeout=60000)
+                page.wait_for_function("window.LL_INDEX && window.LL_DATA && window.LL_DATA.seasons[window.LL_INDEX.defaultSeason]", timeout=30000)
+                info = page.evaluate("""() => { const s = LL_INDEX.defaultSeason, D = LL_DATA.seasons[s];
+                    const ms = (D.matches || []).filter(m => m.played && m.has_events);
+                    const last = ms.sort((a, b) => String(a.date).localeCompare(String(b.date))).pop();
+                    return { s, team: (D.standings && D.standings[0] || {}).team || (last && last.home), id: last && last.id }; }""")
+            except Exception as e:  # noqa: BLE001
+                failed += 1
+                report.append(f"* **{nm}**: העמוד הראשי לא נטען ({str(e).splitlines()[0][:160]})\n")
+            ctx.close()
+            if not info:
+                continue
+            s = info["s"]
+            for tab, he in (("standings", "טבלה"), ("matches", "משחקים"), ("playerlab", "Player Lab"), ("teamlab", "Team Lab"), ("xg", "xG")):
+                run(f"{nm} · {he}", f"{BASE}{key}/index.html?smoke={BUST}#{s}/{tab}", tab)
+            run(f"{nm} · טבלה (טלפון)", f"{BASE}{key}/index.html?smoke={BUST}#{s}/standings", "standings", phone=True)
+            if info.get("id"):
+                u = f"{BASE}{key}/match.html?season={s}&id={info['id']}&smoke={BUST}"
+                run(f"{nm} · עמוד משחק", u, "match")
+                run(f"{nm} · עמוד משחק (טלפון)", u, "match", phone=True)
+            if info.get("team"):
+                u = f"{BASE}{key}/team.html?smoke={BUST}#{s}/{info['team']}"
+                run(f"{nm} · עמוד קבוצה", u, "team")
+                run(f"{nm} · עמוד קבוצה (טלפון)", u, "team", phone=True)
+            run(f"{nm} · השוואת קבוצות", f"{BASE}{key}/compare.html?smoke={BUST}", "compare")
+        browser.close()
+
+    stamp = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
+    if failed:
+        print(f"## בדיקת האתר: {failed} מתוך {n} עמודים נכשלו\n")
+        print("עמוד נכשל כשיש בו שגיאת JavaScript, קובץ של האתר שלא נטען, תוכן שלא הופיע, או (בטלפון) רוחב גדול מהמסך.\n")
+        print("".join(report))
+    else:
+        print(f"## בדיקת האתר: כל {n} העמודים תקינים\n")
+    print(f"_נבדק {stamp} UTC מול {BASE}_")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

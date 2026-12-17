@@ -515,6 +515,19 @@ def main():
     bar = read(os.path.join(SITE, "rsoccer.js")).replace("/*LEAGUES*/[]", json.dumps(nav_list(all_l), ensure_ascii=False), 1)
     print("  rsoccer.js (home):", "written" if write_if_changed(os.path.join(ROOT, "rsoccer.js"), bar) else "unchanged")
     print("  index.html:", "versioned" if version_home() else "unchanged")
+    # how much of GitHub Pages' 1 GB the site uses (the committed files); ARCHIVE_PLAN.md says what to do past 750 MB
+    try:
+        lst = subprocess.run(["git", "ls-tree", "-r", "-l", "HEAD"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout
+        mb = sum(int(x.split()[3]) for x in lst.splitlines() if x.split()[3].isdigit()) / 1e6
+        print(f"  site size: {mb:.0f} MB of GitHub Pages' 1 GB" + ("  WARNING: past 750 MB, see ARCHIVE_PLAN.md" if mb > 750 else ""))
+    except (OSError, IndexError, ValueError):
+        pass
+    # English text of the pages with no Hebrew (tools/i18n_check.py lists them all); a report, never a failure
+    try:
+        import i18n_check
+        i18n_check.report([lg["key"] for lg in all_l if lg.get("status") == "live" and os.path.isdir(os.path.join(ROOT, lg["key"]))])
+    except Exception as e:      # noqa: BLE001
+        print("  Hebrew check skipped:", e)
 
 
 def version_home():

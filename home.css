@@ -60,6 +60,7 @@ table.lead .ph.crest { object-fit: contain; padding: 3px; box-sizing: border-box
 .mcard .row.lose .nm, .mcard .row.lose .sc { color: var(--muted); }
 .mcard .xg { margin-top: 6px; font: 600 12px/1 var(--cond); letter-spacing: .06em; color: var(--dim); text-transform: uppercase; }
 .mcard .xg b { color: var(--info); font-weight: 700; }
+.mcard .fo { margin-top: 5px; font: 600 11px/1 var(--cond); letter-spacing: .06em; color: #ffb454; text-transform: uppercase; }
 .mcard .ko { font: 800 18px/1 var(--cond); color: var(--ink); }
 /* odds (match_preview.js model, from build_hub.js): home | draw | away */
 .ob { display: flex; gap: 2px; height: 5px; margin-top: 9px; }

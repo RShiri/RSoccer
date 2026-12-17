@@ -8,6 +8,7 @@
    matches get deep-scraped (see seriea/backfill.py). */
 (function () {
   "use strict";
+  var esc = window.RS_U.esc;   // site/util.js
   /* Per-season data bundles (build_split.py): data/index.js is loaded statically and lists the
      seasons plus a cache version; data/<season>.js is fetched on demand by loadSeason(), so a
      visit downloads one season, not all of them. */
@@ -167,11 +168,6 @@
     if (cls) e.className = cls;
     if (html != null) e.innerHTML = html;
     return e;
-  }
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
   }
   // every player name links to their profile on the player comparison page
   // a player's page is the Player Lab tab: #<season>/playerlab/<Team @@ Player> (the hashchange handler opens it)
@@ -645,6 +641,11 @@
     var open = link ? '<a class="match-card-link" href="' + link + '">' : "<div class='" + cls + "'>";
     var close = link ? "</a>" : "</div>";
     if (link) open = '<a class="' + cls + '" href="' + link + '">';
+    // saved from FotMob alone (WhoScored was cooling down): a small tag until the next scrape fills the match in
+    if (m.played && m.sources && m.sources.indexOf("whoscored") < 0) {
+      var fo = '<span class="mc-fo" title="Players, passes and the full shot map arrive with the next WhoScored scrape" data-he="נתונים חלקיים · FotMob">Partial data · FotMob</span>';
+      xg = xg ? xg.replace(/<\/div>$/, fo + "</div>") : '<div class="mc-xg">' + fo + "</div>";
+    }
     var ko = CUP && m.played && (m.aet || m.pens) ? '<div class="mc-xg">' + (m.pens ? "Penalties " + m.pens.join("-") : "After extra time") + "</div>" : "";
     return open + '<div class="mc-date">' + esc(matchMeta(m)) + fmtDate(m.date) + "</div>" + inner + xg + ko + close;
   }

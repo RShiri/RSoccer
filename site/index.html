@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="compare.css?v=2d0d06fa09" />
 <link rel="stylesheet" href="portfolio-theme.css?v=2d0d06fa09" />
 <script src="portfolio-content.js?v=2d0d06fa09"></script>
+<script src="util.js"></script>
 </head>
 <body class="laliga">
 <header class="site">
@@ -93,7 +94,7 @@
   <section id="view-players" class="view" role="tabpanel" aria-labelledby="tab-players">
     <div class="section-head">
       <h2>Player Statistics</h2>
-      <p>Goals, assists, xG and ratings aggregated across every deep-scraped match. Pick a leaderboard.
+      <p data-he-html="שערים, בישולים, xG וציונים מצטברים מכל המשחקים שנאספו לעומק. בחרו טבלת מובילים. ה־xG וה־xA מגיעים מ<b>מודל הבעיטות שלנו</b>, שאומן על יותר מ־77,600 בעיטות אמיתיות משתי ליגות ומהמונדיאל. לשונית ניתוח ה־xG מסבירה איך הוא בנוי.">Goals, assists, xG and ratings aggregated across every deep-scraped match. Pick a leaderboard.
          xG and xA come from <b>our own shot model</b>, trained on 77,600+ real shots from La&nbsp;Liga, the
          Premier&nbsp;League and the World Cup — the xG Analysis tab explains how it's built.</p>
     </div>
@@ -190,7 +191,7 @@
       <div class="so-controls">
         <label>X axis<select id="soScX"></select></label>
         <label>Y axis<select id="soScY"></select></label>
-        <label>Dot size<select id="soScSize"></select></label>
+        <label><span data-he="גודל הנקודה">Dot size</span><select id="soScSize"></select></label>
         <label>Position
           <select id="soScPos">
             <option value="all">All outfield + GK</option>
@@ -223,7 +224,7 @@
     </div>
 
     <h2 style="margin:34px 0 4px;font-size:20px">Leaderboards</h2>
-    <p class="hint" style="margin:0 0 16px">Top eight in each category. Per-90 boards use a minimum-minutes floor
+    <p class="hint" style="margin:0 0 16px" data-he="שמונה המובילים בכל קטגוריה. בטבלאות ל־90 דקות יש רף דקות מינימלי שעולה במהלך העונה (450 כשנצבר מספיק משחק), כדי שהופעות קצרות לא יעוותו אותן.">Top eight in each category. Per-90 boards use a minimum-minutes floor
        that grows with the season (450 once enough football has been played) so cameo appearances don't skew them.</p>
     <div class="stats-strip" id="playerLeaders"></div>
     <div class="lboards" id="playerBoards"></div>
@@ -338,7 +339,7 @@
     </div>
 
     <h2 style="margin:34px 0 4px;font-size:20px">Season totals</h2>
-    <p class="hint" style="margin:0 0 12px">Every club's season aggregate — sortable. Per-game rates (Sh/g, SoT/g,
+    <p class="hint" style="margin:0 0 12px" data-he="הסיכום העונתי של כל קבוצה, אפשר למיין. ממוצעים למשחק (Sh/g, SoT/g, BigCh/g) ואחוזים (Poss%, Pass%) נספרים רק במשחקים שנאספו לעומק; שערים ונקודות נספרים בכל משחק ששוחק.">Every club's season aggregate — sortable. Per-game rates (Sh/g, SoT/g,
        BigCh/g) and averages (Poss%, Pass%) count only deep-scraped games; goals/points count every played match.</p>
     <div class="controls">
       <label>Team
@@ -354,8 +355,8 @@
   <section id="view-xg" class="view" role="tabpanel" aria-labelledby="tab-xg">
     <div class="section-head">
       <h2>xG Efficiency Lab</h2>
-      <p>Do teams score as much as the quality of their chances says they should? These charts compare
-         <b>expected goals (xG)</b> with what actually happened. <span id="xgNote" class="hint"></span></p>
+      <p><span data-he="האם קבוצות מבקיעות כמו שאיכות ההזדמנויות שלהן אומרת שהן אמורות? הגרפים האלה משווים">Do teams score as much as the quality of their chances says they should? These charts compare</span>
+         <b data-he="שערים צפויים (xG)">expected goals (xG)</b> <span data-he="למה שקרה בפועל.">with what actually happened.</span> <span id="xgNote" class="hint"></span></p>
     </div>
     <details class="explainer" id="explainer-xg" open>
       <summary><h3>New here? What is xG?</h3></summary>
@@ -390,7 +391,7 @@
       </div>
       <div class="card">
         <h3>How closely do goals follow xG?</h3>
-        <p class="hint">If xG were perfect, goals would track it exactly. This measures how strong that link has been
+        <p class="hint" data-he="אם ה־xG היה מושלם, השערים היו עוקבים אחריו בדיוק. זה מודד כמה חזק הקשר הזה העונה, וכמה כישרון סיום או מזל מוסיפים רעש מעליו.">If xG were perfect, goals would track it exactly. This measures how strong that link has been
            this season — and how much finishing skill or luck is adding noise on top.</p>
         <div id="corrBox"></div>
         <div class="insight" id="corrInsight"></div>
@@ -444,7 +445,7 @@
 
     <div class="card full-card">
       <h3>Is there a home advantage?</h3>
-      <p class="hint">Average xG created by clubs playing at home vs away. A clear gap suggests the home side tends to
+      <p class="hint" data-he="ממוצע ה־xG שקבוצות מייצרות בבית מול בחוץ. פער ברור מרמז שהמארחת נוטה לייצר הזדמנויות טובות יותר: יתרון הבית הקלאסי, במונחים של איכות הזדמנויות.">Average xG created by clubs playing at home vs away. A clear gap suggests the home side tends to
          create better chances — the classic home advantage, in chance-quality terms.</p>
       <div id="homeAway"></div>
     </div>
@@ -460,7 +461,7 @@
 
     <div class="card full-card">
       <h3>Did the team that "deserved" it actually win?</h3>
-      <p class="hint">For every game with xG, we check whether the side with more xG (the better chances) got the
+      <p class="hint" data-he="בכל משחק עם xG בודקים אם הצד עם יותר xG (ההזדמנויות הטובות יותר) קיבל את התוצאה. אחוז התאמה גבוה אומר שה־xG עוקב אחרי המציאות; אי־התאמות (✘) הן המשחקים שהלכו נגד מהלך המשחק, לעתים קרובות בגלל בעיטת חלומות, פנדל או כרטיס אדום.">For every game with xG, we check whether the side with more xG (the better chances) got the
          result. A high match rate means xG is tracking reality; mismatches (✘) are the games that defied the
          underlying play — often decided by a worldie, a penalty, or a red card.</p>
       <div class="table-scroll" id="agreement"></div>
@@ -478,14 +479,14 @@
   <section id="view-data" class="view" role="tabpanel" aria-labelledby="tab-data">
     <div class="section-head">
       <h2>Full Database</h2>
-      <p>The complete dataset behind this site — game results, per-game team stats and league standings, exported
+      <p data-he="כל מאגר הנתונים שמאחורי האתר: תוצאות משחקים, סטטיסטיקות קבוצה לכל משחק וטבלאות הליגה, מיוצאים מהמקורות שנאספו (לוח משחקים מ־FotMob ואירועים מ־WhoScored). הורידו את הטבלאות כ־CSV, את הכול כמסד SQLite, או עיינו בכל התוצאות למטה.">The complete dataset behind this site — game results, per-game team stats and league standings, exported
          from the scraped sources (FotMob schedule + WhoScored events). Download the tables as CSV, the whole thing
          as a SQLite database, or browse every result below.</p>
     </div>
     <div class="data-grid" id="dataDownloads"></div>
     <div class="card full-card" style="margin-top:18px">
       <h3>SQLite database</h3>
-      <p class="hint">One file with every table (matches, team_match_stats, players, standings), ready for SQL
+      <p class="hint" data-he="קובץ אחד עם כל הטבלאות (matches, team_match_stats, players, standings), מוכן לשאילתות SQL בכל כלי (DB Browser for SQLite, Python וכו').">One file with every table (matches, team_match_stats, players, standings), ready for SQL
          queries in any tool (DB Browser for SQLite, Python, etc.).</p>
       <a class="png-btn" id="sqliteLink" href="database/laliga.sqlite" download>⬇ laliga.sqlite</a>
     </div>

@@ -109,7 +109,8 @@
       var hw = m.hs > m.as || (m.pen && m.pen[0] > m.pen[1]), aw = m.as > m.hs || (m.pen && m.pen[1] > m.pen[0]);
       rows = '<div class="row ' + (hw ? "win" : aw ? "lose" : "") + '">' + crest(l, m.h, 22) + '<span class="nm">' + esc(m.h) + '</span><span class="sc">' + m.hs + "</span></div>" +
              '<div class="row ' + (aw ? "win" : hw ? "lose" : "") + '">' + crest(l, m.a, 22) + '<span class="nm">' + esc(m.a) + '</span><span class="sc">' + m.as + "</span></div>" +
-             (m.xh != null ? '<div class="xg">xG <b>' + m.xh.toFixed(2) + "</b> – <b>" + m.xa.toFixed(2) + "</b></div>" : '<div class="xg">' + T("Result only", "תוצאה בלבד") + "</div>");
+             (m.xh != null ? '<div class="xg">xG <b>' + m.xh.toFixed(2) + "</b> – <b>" + m.xa.toFixed(2) + "</b></div>" : '<div class="xg">' + T("Result only", "תוצאה בלבד") + "</div>") +
+             (m.fo ? '<div class="fo" title="' + esc(T("Players, passes and the full shot map arrive with the next WhoScored scrape", "שחקנים, מסירות ומפת הבעיטות המלאה יגיעו בסריקת WhoScored הבאה")) + '">' + T("Partial data · FotMob", "נתונים חלקיים · FotMob") + "</div>" : "");
     }
     var tag = u ? "a" : "div";
     return "<" + tag + ' class="mcard" style="--acc:' + esc(l.accent) + '"' + (u ? ' href="' + esc(u) + '"' : "") + ">" + head + rows + "</" + tag + ">";

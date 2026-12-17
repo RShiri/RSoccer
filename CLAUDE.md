@@ -105,4 +105,15 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **Search in Hebrew**: `leagues/teams_he.json` (club → Hebrew name or list of names). make_pages prints any club missing from it.
 * **Link previews, icon, phone manifest**: make_pages puts one `<!--rs-meta-->` block into every page's head (description,
   og:*, icons, manifest); the pictures are in `assets/`, drawn by `py tools/make_icons.py`.
+* **Smoke test** (`.github/workflows/smoke.yml`, `tools/smoke_test.py`, 2026-12-17): after every Pages build and daily
+  05:30 UTC it opens each live competition's main tabs, latest match, a team page and the comparison in Chromium (desktop +
+  phone) and opens one `site-smoke` issue on a JS error, a 404/5xx, an empty page or a page wider than a phone; closes it when clear.
+  `py tools/smoke_test.py http://localhost:8795/` checks a local copy.
+* **Shared helpers: `site/util.js`** (`window.RS_U`: esc, he, xg rounding, share) loads before the page scripts on index / match /
+  team / compare. `tools/build_hub.js` loads it before match_preview.js. rsoccer.js keeps its own copies (the home page has no util.js).
+* **Service worker: `sw.js`** at the site root (hand-edited, registered by rsoccer.js): HTML network-first, every other file served
+  from the phone and refreshed in the background. To retire it, replace it with one that calls `self.registration.unregister()`.
+* **Missing Hebrew:** make_pages runs `tools/i18n_check.py` (it mirrors brand.js: data-he, data-he-html, RS_I18N keys, whole-paragraph keys)
+  and prints the static page texts with no translation. Site size is printed too; past 750 MB see ARCHIVE_PLAN.md.
+* Matches saved from FotMob alone (`sources` without "whoscored") show a "Partial data · FotMob" tag (Matches tab, home cards via hub.js `fo`).
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.

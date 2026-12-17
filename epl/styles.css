@@ -434,6 +434,7 @@ input::placeholder { color: var(--muted-2); }
 .match-card .mc-side.away { grid-area: away; }
 .match-card .mc-side .nm { font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .match-card .mc-score { grid-area: score; text-align: center; }
+.match-card .mc-fo { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #ffb454; }
 .match-card .mc-xg { grid-area: xg; font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; margin-top: 4px; }
 .mc-score .sc { font-weight: 800; font-style: italic; font-size: 30px; letter-spacing: 0.02em; white-space: nowrap; padding: 0 8px; }
 .mc-score .sc.up { font-weight: 600; font-style: normal; font-size: 13px; color: var(--muted); }

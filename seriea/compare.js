@@ -13,9 +13,9 @@
   var season, D, TP, stripKey = "xg", mapX = "xg", mapY = "xga", sortKey = null, sortDir = 1;
   var tooltip = document.getElementById("tooltip");
 
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var esc = window.RS_U.esc;
   function bi(en, he, tag, cls) { tag = tag || "span"; return "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-he="' + esc(he) + '">' + esc(en) + "</" + tag + ">"; }
-  function he() { return document.documentElement.getAttribute("data-site-lang") === "he"; }   // set by brand.js
+  var he = window.RS_U.he;   // set by brand.js
   function load(src, cb) {
     var sc = document.createElement("script");
     sc.src = src + "?v=" + encodeURIComponent(IDX.v || "");

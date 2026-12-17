@@ -13,7 +13,7 @@
   // a cup (html[data-format="cup"], UCL): first-phase KPIs (group / league phase), "the competition" not "the league"
   var CUP = document.documentElement.getAttribute("data-format") === "cup";
   var LGA = CUP ? ["all-club avg", "ממוצע כל המועדונים"] : ["league avg", "ממוצע הליגה"];
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var esc = window.RS_U.esc;
   function profUrl(name) { return "index.html#" + season + "/playerlab/" + encodeURIComponent(team + " @@ " + name); }
   function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
@@ -521,5 +521,16 @@
     });
     loadSeason(season, renderAll);
   }
+  // Share (phones): this team page's link into the phone's share sheet
+  (function () {
+    var b = document.getElementById("tpShare");
+    if (!b || !window.RS_U.canShare()) return;
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      var h = document.querySelector("main h1, main h2"), club = h ? h.textContent.trim() : "";
+      var lg = (document.querySelector("header.site .title") || {}).textContent || "";
+      window.RS_U.share({ title: (club ? club + " · " : "") + lg.trim() + " · RSoccer", url: location.href }).catch(function () {});
+    });
+  })();
   start();
 })();

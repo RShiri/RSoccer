@@ -42,8 +42,7 @@
   });
 
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var esc = window.RS_U.esc;
   function logoImg(team) {
     return '<img src="' + esc(crestSrc(team)) + '" alt="" width="44" height="44" loading="lazy" ' +
       'onerror="this.style.visibility=\'hidden\'">';
@@ -366,9 +365,7 @@
   function wireExport(D, rec) {
     var btn = document.getElementById("exportPng");
     if (!btn || !window.LL_EXPORT) return;
-    btn.addEventListener("click", function () {
-      var oldText = btn.textContent;
-      btn.disabled = true; btn.textContent = "Rendering…";
+    function board() {
       var sum = function (side) { return D.shots.filter(function (s) { return s.team === side; }).reduce(function (t, s) { return t + (s.xg || 0); }, 0); };
       var dt = D.date ? new Date(D.date + "T00:00:00") : null;
       var M = {
@@ -389,11 +386,40 @@
         crests: { home: crestSrc(D.home.name), away: crestSrc(D.away.name) },
         source: "Data: WhoScored · xG: our own shot model"
       };
-      var slug = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
-      var name = slug(D.home.name) + "-" + (D.home.score == null ? "" : D.home.score) + "-" + (D.away.score == null ? "" : D.away.score) + "-" + slug(D.away.name) + (D.date ? "-" + D.date : "") + ".png";
-      window.LL_EXPORT.render(M).then(function (cv) { return window.LL_EXPORT.download(cv, name); })
+      return M;
+    }
+    var slug = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
+    var name = slug(D.home.name) + "-" + (D.home.score == null ? "" : D.home.score) + "-" + (D.away.score == null ? "" : D.away.score) + "-" + slug(D.away.name) + (D.date ? "-" + D.date : "") + ".png";
+    btn.addEventListener("click", function () {
+      var oldText = btn.textContent;
+      btn.disabled = true; btn.textContent = "Rendering…";
+      window.LL_EXPORT.render(board()).then(function (cv) { return window.LL_EXPORT.download(cv, name); })
         .catch(function (e) { alert("Could not render the image: " + (e && e.message ? e.message : e)); })
         .then(function () { btn.disabled = false; btn.textContent = oldText; });
+    });
+
+    // Share (phones): the image goes into the phone's share sheet with a link to this page. The first tap draws
+    // it; if the browser no longer counts that as a tap by the time the image is ready, the button asks for one more.
+    var sb = document.getElementById("sharePng");
+    if (!sb || !window.RS_U.canShare()) return;
+    var file = null, label = sb.innerHTML;
+    var score = (D.home.score == null ? " v " : " " + D.home.score + "-" + D.away.score + " ");
+    function go() {
+      return window.RS_U.share({ title: document.title, text: D.home.name + score + D.away.name, file: file })
+        .then(function () { sb.innerHTML = label; }, function (e) {
+          if (e && e.name === "NotAllowedError") { sb.innerHTML = '<span data-he="מוכן: הקישו לשיתוף">Ready: tap to share</span>'; return; }
+          return window.RS_U.share({ title: document.title, text: D.home.name + score + D.away.name }).catch(function () {});
+        });
+    }
+    sb.hidden = false;
+    sb.addEventListener("click", function () {
+      if (file) { go(); return; }
+      sb.disabled = true; sb.innerHTML = '<span data-he="מכין…">Preparing…</span>';
+      window.LL_EXPORT.render(board()).then(function (cv) {
+        return new Promise(function (res) { cv.toBlob(res, "image/png"); });
+      }).then(function (blob) {
+        if (blob) file = new File([blob], name, { type: "image/png" });
+      }).catch(function () {}).then(function () { sb.disabled = false; return go(); });
     });
   }
 
@@ -507,7 +533,8 @@
     var recPng = (function () { var r = matchRecord(); return r && r.png; })();
     var png = D.png || recPng;
     // Drawn in the browser (match_export.js): works on the static site, any device, no server.
-    var pngBtn = (window.LL_EXPORT ? '<button type="button" class="png-btn" id="exportPng">⬇ Download image</button>' : "") +
+    var pngBtn = (window.LL_EXPORT ? '<button type="button" class="png-btn" id="exportPng">⬇ Download image</button>' +
+        '<button type="button" class="png-btn" id="sharePng" hidden><span data-he="שיתוף">Share</span></button>' : "") +
       (png ? '<a class="png-btn png-btn-alt" href="' + esc(png) + '" target="_blank" rel="noopener" download title="Infographic rendered by the pipeline">Pipeline PNG</a>' : "");
 
     return '<div class="match-top">' + pngBtn + "</div>" +

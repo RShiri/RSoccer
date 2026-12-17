@@ -1,0 +1,74 @@
+# After every publish (a GitHub Pages build) and once a day: do the pages still work? (tools/smoke_test.py)
+# Opens the main pages of every live competition in Chromium, desktop and phone size. A failure opens one
+# issue labelled site-smoke (a notification in the GitHub app), a changed report adds a comment, and the
+# issue is closed once every page works again. Run it by hand with "test" ticked to see the notification.
+name: Site smoke test
+
+on:
+  page_build:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Open a test issue (to see that the notification arrives)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: smoke
+  cancel-in-progress: true      # a newer deploy replaces the check of an older one
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/smoke_test.py
+            leagues/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright + Chromium
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - name: Let the CDN pick up the new deploy
+        if: github.event_name == 'page_build'
+        run: sleep 90
+      - name: Check and open / update / close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST: ${{ inputs.test }}
+        run: |
+          set +e
+          python tools/smoke_test.py > report.md
+          bad=$?
+          set -e
+          if [ "$TEST" = "true" ]; then
+            bad=1
+            printf '\n_זו התראת בדיקה שהופעלה ידנית: ההתראות מגיעות. אפשר לסגור._\n' >> report.md
+          fi
+          cat report.md
+          open=$(gh issue list --label site-smoke --state open --json number --jq '.[0].number // empty')
+          if [ "$bad" = "1" ]; then
+            gh label create site-smoke --color b60205 --description "RSoccer smoke test" 2>/dev/null || true
+            if [ -z "$open" ]; then
+              gh issue create --title "RSoccer: עמוד באתר לא עובד" --label site-smoke --body-file report.md
+            else
+              last=$(gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body')
+              if [ "$(printf '%s' "$last" | grep -v '^_נבדק')" != "$(grep -v '^_נבדק' report.md)" ]; then
+                gh issue comment "$open" --body-file report.md
+              fi
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "כל העמודים עובדים שוב ($(date -u '+%Y-%m-%d %H:%M') UTC)."
+          fi

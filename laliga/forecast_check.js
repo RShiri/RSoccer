@@ -5,7 +5,7 @@
    calibration chart (when we said 60%, did it happen about 60% of the time?) and the biggest upsets.
    window.FORECAST_CHECK.render(host, seasonData, seasonKey). */
 (function () {
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var esc = window.RS_U.esc;
   function sp(en, he, cls) { return "<span" + (cls ? ' class="' + cls + '"' : "") + ' data-he="' + esc(he) + '">' + esc(en) + "</span>"; }
   function para(en, he, cls) { return "<p" + (cls ? ' class="' + cls + '"' : "") + ' data-he="' + esc(he) + '">' + esc(en) + "</p>"; }
   function pc(x) { return Math.round(x * 100) + "%"; }

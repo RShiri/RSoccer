@@ -34,7 +34,7 @@ function leagues() {
 const r2 = x => (x == null ? null : Math.round(x * 100) / 100);
 
 // the match preview's odds model (site/match_preview.js), so each upcoming fixture carries its odds
-const PW = load([path.join(ROOT, "site", "match_preview.js")]), PREVIEW = PW.MATCH_PREVIEW;
+const PW = load([path.join(ROOT, "site", "util.js"), path.join(ROOT, "site", "match_preview.js")]), PREVIEW = PW.MATCH_PREVIEW;
 function oddsOf(m, D) {
   try {
     const M = PREVIEW.odds(m, D);
@@ -64,7 +64,9 @@ function leaders(players, minMins) {
 function matchRow(m) {
   return { id: m.id, d: m.date, k: m.kickoff || null, md: m.matchday || null, st: m.stage || null,
            h: m.home, a: m.away, hs: m.hs, as: m.as, xh: r2(m.xg_home), xa: r2(m.xg_away),
-           ev: !!m.has_events, pen: m.pens || null, aet: !!m.aet };
+           ev: !!m.has_events, pen: m.pens || null, aet: !!m.aet,
+           // saved from FotMob alone (WhoScored was cooling down): no player / pass data until the next scrape
+           fo: m.played && Array.isArray(m.sources) && m.sources.indexOf("whoscored") < 0 ? 1 : undefined };
 }
 
 function league(lg) {

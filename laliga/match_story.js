@@ -5,12 +5,12 @@
    row in the season bundle (may be null), season the bundle itself (for form streaks).
    English with Hebrew in data-he (the site's language switch swaps it). */
 (function () {
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var esc = window.RS_U.esc;
   function bi(en, he, tag, cls) { tag = tag || "p"; return "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-he="' + esc(he) + '">' + esc(en) + "</" + tag + ">"; }
   function sum(a, f) { return a.reduce(function (t, x) { return t + (f(x) || 0); }, 0); }
   // toFixed, like the scoreboard and the momentum chart: a sum such as 1.7249999 then reads 1.72 everywhere on the
   // page (Math.round(x * 100) made it 1.73 here only, because 1.7249999 * 100 = 172.5)
-  function f2(x) { return Number(x).toFixed(2); }
+  var f2 = window.RS_U.xg;
   function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
   function pct(x) { return Math.round(x * 100); }
   function nth(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }

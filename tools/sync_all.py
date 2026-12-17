@@ -256,7 +256,7 @@ def on_main():
 # Files people edit by hand. Uncommitted changes there mean someone is mid-edit: publishing then would
 # build pages from half-done code and commit it under "[RSoccer] update", so the run waits.
 HAND_EDITED = ["site", "tools", "tests", "home.js", "home.css", "CLAUDE.md", "PLAN.md", "README.md",
-               "README_HE.md", "leagues/seriea/site", ":(glob)leagues/*/league.json", "leagues/teams_he.json"]
+               "README_HE.md", "ARCHIVE_PLAN.md", "sw.js", "leagues/seriea/site", ":(glob)leagues/*/league.json", "leagues/teams_he.json"]
 
 
 class _PublishLock:

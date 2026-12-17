@@ -219,6 +219,11 @@
   function watchSorts() { markSorts(); new MutationObserver(queueSorts).observe(document.body, { childList: true, subtree: true }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchSorts); else watchSorts();
 
+  /* ---- service worker (sw.js at the site root): repeat visits load the site's files from the phone ---- */
+  if ("serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href)) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register(base + "sw.js", { scope: base || "./" }).catch(function () {}); });
+  }
+
   // brand.js builds its bar on DOMContentLoaded; this listener is added later, so it runs after it
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
   window.addEventListener("sitelangchange", build);

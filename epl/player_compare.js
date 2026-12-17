@@ -22,9 +22,9 @@
   var LG = CUP ? ["the competition", "בתחרות"] : ["the league", "בליגה"];
   var season, D, TP, ALL = [], POOL = [], group = "all", minsSel = "auto", pcX = "npxg", pcY = "xa", cur = null, vsA = null, vsB = null, vsScale = "auto", simScope = "pos", boardK = null, boardScope = "pos";
 
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var esc = window.RS_U.esc;
   function bi(en, he, tag) { tag = tag || "span"; return "<" + tag + ' data-he="' + esc(he) + '">' + esc(en) + "</" + tag + ">"; }
-  function he() { return document.documentElement.getAttribute("data-site-lang") === "he"; }
+  var he = window.RS_U.he;
   function load(src, cb) {
     var sc = document.createElement("script");
     sc.src = src + "?v=" + encodeURIComponent(IDX.v || "");

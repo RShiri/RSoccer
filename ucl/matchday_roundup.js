@@ -4,7 +4,7 @@
    rated least likely, from match_preview.js when it is loaded), the result that went against the
    chances (xG), the game with the most chances, and the top of the table after the round. */
 (function () {
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var esc = window.RS_U.esc;
   function bi(en, he) { return '<p data-he="' + esc(he) + '">' + esc(en) + "</p>"; }
   function f2(x) { return (Math.round(x * 100) / 100).toFixed(2); }
   function pc(x) { return Math.round(x * 100) + "%"; }
