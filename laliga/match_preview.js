@@ -257,6 +257,63 @@
     });
   }
 
+  /* ---------- head to head: earlier meetings in every season we have (data/h2h.js, loaded here) ---------- */
+  function h2hLoad(cb) {
+    if (window.LL_H2H) { cb(window.LL_H2H); return; }
+    var v = (window.LL_INDEX && window.LL_INDEX.v) || "";
+    var sc = document.createElement("script");
+    sc.src = "data/h2h.js" + (v ? "?v=" + encodeURIComponent(v) : "");
+    sc.onload = function () { cb(window.LL_H2H || null); };
+    sc.onerror = function () { cb(null); };
+    document.head.appendChild(sc);
+  }
+  function h2hFill(el, rec, X) {
+    if (!X) { el.remove(); return; }
+    var H = rec.home, A = rec.away, hi = X.teams.indexOf(H), ai = X.teams.indexOf(A);
+    var before = String(rec.kickoff || rec.date || "9999").slice(0, 10);
+    var ms = hi < 0 || ai < 0 ? [] : X.m.filter(function (r) {
+      return ((r[2] === hi && r[3] === ai) || (r[2] === ai && r[3] === hi)) && r[1] < before;
+    }).sort(function (a, b) { return a[1] < b[1] ? 1 : -1; });
+    var since = (X.seasons[0] || "").replace("-", "/");
+    var head = '<h4>' + sp("Head to head", "ראש בראש") + "</h4>";
+    if (!ms.length) {
+      el.innerHTML = head + bi("No earlier meeting in our data (since " + since + ").", "אין מפגש קודם בנתונים שלנו (מאז " + since + ").", "p", "mp-cap");
+      return;
+    }
+    var w = [0, 0, 0], g = [0, 0], xg = [0, 0], xn = 0;
+    ms.forEach(function (r) {
+      var hg = r[2] === hi ? r[4] : r[5], ag = r[2] === hi ? r[5] : r[4];
+      g[0] += hg; g[1] += ag;
+      w[hg > ag ? 0 : hg === ag ? 1 : 2]++;
+      if (r[6] != null && r[7] != null) { xn++; xg[0] += r[2] === hi ? r[6] : r[7]; xg[1] += r[2] === hi ? r[7] : r[6]; }
+    });
+    var n = ms.length;
+    var col = function (cls, k, en, he) { return '<div class="mp-o ' + cls + '"><b>' + k + "</b>" + sp(en, he, "mp-o-l") + "</div>"; };
+    var seg = function (cls, k, tip) { return k ? '<i class="' + cls + '" style="flex:' + (k / n).toFixed(3) + '" data-tip="' + esc(tip) + '"></i>' : ""; };
+    var rows = ms.slice(0, 6).map(function (r) {
+      var s = X.seasons[r[0]], hn = X.teams[r[2]], an = X.teams[r[3]], hw = r[4] > r[5], aw = r[5] > r[4];
+      var d = new Date(r[1] + "T12:00:00Z"), ds = isNaN(d) ? r[1] : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      var body = '<span class="mp-h-d">' + esc(ds) + "</span>" +
+        '<span class="mp-h-t h' + (hw ? " win" : "") + '">' + esc(hn) + "</span>" +
+        '<span class="mp-h-s">' + r[4] + "–" + r[5] + "</span>" +
+        '<span class="mp-h-t a' + (aw ? " win" : "") + '">' + esc(an) + "</span>" +
+        '<span class="mp-h-x">' + (r[6] != null && r[7] != null ? "xG " + f1(r[6]) + "–" + f1(r[7]) : "") + "</span>";
+      return r[8] ? '<a class="mp-h-row" href="match.html?season=' + encodeURIComponent(s) + "&id=" + encodeURIComponent(r[8]) + '">' + body + "</a>"
+                  : '<div class="mp-h-row">' + body + "</div>";
+    }).join("");
+    var xs = xn ? " · xG " + f1(xg[0]) + "–" + f1(xg[1]) + (xn < n ? " (" + xn + ")" : "") : "";
+    var xsHe = xn ? ". xG: " + H + " " + f1(xg[0]) + ", " + A + " " + f1(xg[1]) + (xn < n ? " (ב־" + xn + " משחקים)" : "") : "";
+    el.innerHTML = head +
+      '<div class="mp-odds mp-h2h-rec">' + col("h", w[0], H + " wins", "ניצחונות " + H) + col("d", w[1], "Draws", "תיקו") + col("a", w[2], A + " wins", "ניצחונות " + A) +
+      '<div class="mp-bar2">' + seg("h", w[0], H + " " + w[0]) + seg("d", w[1], "Draws " + w[1]) + seg("a", w[2], A + " " + w[2]) + "</div></div>" +
+      bi((n === 1 ? "1 meeting" : n + " meetings") + " since " + since + ", goals " + H + " " + g[0] + "–" + g[1] + " " + A + xs + " (home and away games together)." +
+         (n > 6 ? " The last 6:" : ""),
+         (n === 1 ? "מפגש אחד" : n + " מפגשים") + " מאז " + since + " (משחקי בית וחוץ יחד). שערים: " + H + " " + g[0] + ", " + A + " " + g[1] + xsHe + "." +
+         (n > 6 ? " 6 האחרונים:" : ""), "p", "mp-cap") +
+      '<div class="mp-h-list">' + rows + "</div>";
+    wireTips();
+  }
+
   function bar(rec, M) {
     var seg = function (cls, p, lbl, he) { return '<span class="mp-seg ' + cls + '" style="flex:' + Math.max(p, 0.02).toFixed(3) + '"><b>' + pc(p) + '</b><em data-he="' + esc(he) + '">' + esc(lbl) + "</em></span>"; };
     return '<div class="mp-bar">' + seg("h", M.home, rec.home, rec.home) + seg("d", M.draw, "Draw", "תיקו") + seg("a", M.away, rec.away, rec.away) + "</div>";
@@ -275,6 +332,7 @@
       host.className = "mv-story mv-preview";
       var R = reasons(rec, M);
       host.innerHTML = oddsBlock(rec, M) + goalsBlock(rec, M) + tapeBlock(rec, M) +
+        '<div class="mp-card mp-h2h" id="mpH2h"><h4>' + sp("Head to head", "ראש בראש") + "</h4></div>" +
         '<h4 class="mp-why">' + sp("Why these odds", "למה אלה הסיכויים") + "</h4>" + R.slice(2).join("") +
         bi("Written automatically from this season's results: each team's attack and defence is 60% xG and 40% goals, compared with the league average at that venue, " +
            "with recent games weighted more and few-game teams pulled toward average. The expected goals feed a Poisson score grid. Tested on 2,362 past matches, where it clearly beat plain home/draw/away rates. " +
@@ -283,6 +341,8 @@
            "משחקים אחרונים שוקלים יותר, וקבוצה עם מעט משחקים נמשכת לממוצע. השערים הצפויים נכנסים לטבלת תוצאות לפי התפלגות פואסון. המודל נבדק על 2,362 משחקי עבר, ושם הוא ניבא טוב בבירור משיעורי בית/תיקו/חוץ פשוטים. " +
            "הסיכויים הם ל־90 דקות; פציעות, הרחקות והרכבים לא נמצאים בנתונים.", "p", "mv-story-note");
       wireTips();
+      var hh = host.querySelector("#mpH2h");
+      if (hh) h2hLoad(function (X) { h2hFill(hh, rec, X); });
       return true;
     }
   };
