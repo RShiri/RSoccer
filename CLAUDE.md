@@ -48,6 +48,9 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   `tools/register_fixtures_task.ps1`, 2026-12-15 with the user's OK). Per competition: `build_schedule.py` (no browser), and only
   if the schedule changed (ignoring `generated_utc`) `build_site.py`, commit + push in the source repo, then `sync_all.publish()`.
   RSoccer_Update (the scraping updater) is disabled by the user's choice since 2026-12-13: ask before enabling it.
+* **The weekend's scrape: `\RSoccer\RSoccer_Monday`** (Mondays 07:00, hourly for 12 h, `pythonw tools\sync_all.py --auto`,
+  registered by `tools/register_monday_task.ps1`, 2026-12-17 with the user's OK). `due_matches()` also counts matches saved
+  from FotMob alone in the last 21 days, unless `~/.rsoccer/ws_block.json` says WhoScored is cooling down.
   A failed rebuild/push/publish is retried next run (`%LOCALAPPDATA%\RSoccer\fixtures_state.json`); schedules are compared with the committed copy.
 
 ## Gotchas

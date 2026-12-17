@@ -49,6 +49,8 @@ LOCK_DIR = os.environ.get("TEMP") or os.environ.get("TMP") or STATE_DIR
 FINISH_MARGIN = datetime.timedelta(hours=3)     # kickoff + this = over (extra time and penalties fit)
 STALE_AFTER = datetime.timedelta(days=7)        # still not finished after this = postponed / placeholder
 REFRESH_EVERY = datetime.timedelta(days=3)      # run a quiet competition anyway, for fixture changes
+PARTIAL_WINDOW = datetime.timedelta(days=21)    # a match saved from FotMob alone this recently is retried
+WS_BLOCK_FILE = os.path.join(os.path.expanduser("~"), ".rsoccer", "ws_block.json")   # ws_session.py's cool-down
 BACKOFF_FIRST = datetime.timedelta(minutes=30)
 BACKOFF_MAX = datetime.timedelta(hours=24)
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -116,8 +118,29 @@ def newest_season(pkg):
     return names[-1] if names else None
 
 
+def ws_blocked(now):
+    """WhoScored's cool-down (ws_session.py): while it runs, retrying FotMob-only matches is pointless."""
+    try:
+        with open(WS_BLOCK_FILE, encoding="utf-8") as fh:
+            until = json.load(fh).get("until")
+        return bool(until) and now < datetime.datetime.fromisoformat(until)
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def partial(path):
+    """Saved, but from FotMob alone (no WhoScored event stream): backfill.py --redo-partial finishes it."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        return False
+    return bool(d.get("events")) and "whoscored" not in (d.get("_sources") or [])
+
+
 def due_matches(lg, now):
-    """(season, [match ...]) over and not scraped yet, oldest first."""
+    """(season, [match ...]) over and not scraped yet, oldest first; also, unless WhoScored is
+    cooling down, recent matches saved from FotMob alone (the pipeline's --redo-partial completes them)."""
     repo, pkg = pipeline(lg)
     season = newest_season(pkg)
     if not season:
@@ -125,10 +148,19 @@ def due_matches(lg, now):
     with open(os.path.join(pkg, "schedules", f"SCHEDULE_{season}.json"), encoding="utf-8") as fh:
         matches = json.load(fh).get("matches", [])
     mdir = os.environ.get(f"{lg.get('env', lg['key']).upper()}_MATCH_DIR") or os.path.join(pkg, "matches")
-    due = []
+    due, retry = [], not ws_blocked(now)
     for m in matches:
         fid = m.get("fotmob_id")
-        if fid is None or str(fid).startswith("of-") or os.path.exists(os.path.join(mdir, season, f"{fid}.json")):
+        if fid is None or str(fid).startswith("of-"):
+            continue
+        raw = os.path.join(mdir, season, f"{fid}.json")
+        if os.path.exists(raw):
+            try:
+                age = now - datetime.datetime.fromisoformat(str(m["kickoff_utc"]).replace("Z", "+00:00"))
+            except (KeyError, TypeError, ValueError):
+                continue
+            if retry and datetime.timedelta(0) <= age <= PARTIAL_WINDOW and partial(raw):
+                due.append(m)
             continue
         if m.get("finished"):
             due.append(m)
