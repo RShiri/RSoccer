@@ -216,15 +216,71 @@ def on_main():
     return rc == 0
 
 
+# Files people edit by hand. Uncommitted changes there mean someone is mid-edit: publishing then would
+# build pages from half-done code and commit it under "[RSoccer] update", so the run waits.
+HAND_EDITED = ["site", "tools", "tests", "home.js", "home.css", "CLAUDE.md", "PLAN.md", "README.md",
+               "README_HE.md", "leagues/seriea/site", ":(glob)leagues/*/league.json"]
+
+
+class _PublishLock:
+    """One publish at a time (the fixtures task and a run by hand both call publish())."""
+    def __init__(self):
+        self.fh = None
+
+    def __enter__(self):
+        import msvcrt
+        self.fh = open(os.path.join(LOCK_DIR, "rsoccer_publish.lock"), "a+")
+        try:
+            self.fh.seek(0)
+            msvcrt.locking(self.fh.fileno(), msvcrt.LK_NBLCK, 1)
+            return True
+        except OSError:
+            self.fh.close()
+            self.fh = None
+            return False
+
+    def __exit__(self, *exc):
+        if self.fh:
+            import msvcrt
+            self.fh.seek(0)
+            msvcrt.locking(self.fh.fileno(), msvcrt.LK_UNLCK, 1)
+            self.fh.close()
+
+
+def safe_to_publish():
+    if os.path.exists(os.path.join(ROOT, ".git", "MERGE_HEAD")):
+        log("publish: a merge is unfinished in RSoccer (.git/MERGE_HEAD) -- not publishing")
+        return False
+    _, dirty = run(["git", "status", "--porcelain", "--", *HAND_EDITED])
+    if (dirty or "").strip():
+        log("publish: uncommitted hand edits (" + ", ".join(l[3:] for l in dirty.splitlines() if l.strip())[:200]
+            + ") -- not publishing until they are committed")
+        return False
+    return True
+
+
 def publish(push, notes):
-    if not on_main():
+    with _PublishLock() as got:
+        if not got:
+            log("publish: another publish is running -- skipped")
+            return False
+        return _publish(push, notes)
+
+
+def _publish(push, notes):
+    if not on_main() or not safe_to_publish():
         return False
     for lg in leagues():
         if lg.get("static") or not lg.get("source") or not os.path.isdir(os.path.join(ROOT, lg["source"])):
             continue
+        if lock_held(lg):        # a scrape by hand is writing that build: keep the copy already here
+            notes.append(f"{lg['key']} skipped (scrape running)")
+            continue
         rc, _ = run([PY, os.path.join(HERE, "import_league.py"), lg["key"]])
         if rc:
             notes.append(f"{lg['key']} import rc={rc}")
+            run(["git", "checkout", "-q", "--", lg["key"], f"team_logos/{lg['key']}"])   # back to the last good copy
+            run(["git", "clean", "-fdq", "--", lg["key"], f"team_logos/{lg['key']}"])
     # possession value per player (pv/), from the match files just imported; a failure keeps the old files
     rc, _ = run([PY, os.path.join(HERE, "possession_value.py")])
     if rc:
@@ -234,19 +290,35 @@ def publish(push, notes):
     rc, _ = run(["git", "diff", "--cached", "--quiet"])
     if rc == 0:
         log("publish: nothing changed")
-        return True
+        return push_if_ahead(push)
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     with open(os.path.join(ROOT, "PROGRESS.md"), "a", encoding="utf-8") as fh:
         fh.write(f"- {stamp} sync_all: {'; '.join(notes) or 'imported'}\n")
     run(["git", "add", "PROGRESS.md"])
     run(["git", "commit", "-q", "-m", f"[RSoccer] update {stamp}"], check=True)
-    if push:
-        rc, _ = run(["git", *GH, "push", "-q", "origin", "main"])
-        if rc:   # rejected: merge (never force) and push again
-            run(["git", *GH, "pull", "--no-rebase", "-q", "origin", "main"], check=True)
-            rc, _ = run(["git", *GH, "push", "-q", "origin", "main"])
+    return push_if_ahead(push)
+
+
+def push_if_ahead(push):
+    """Push main; also catches a commit whose push failed last time. A rejected push is merged
+    (never forced); a merge with conflicts is aborted so nothing half-merged is ever published."""
+    if not push:
+        return True
+    run(["git", *GH, "fetch", "-q", "origin", "main"])
+    _, ahead = run(["git", "rev-list", "--count", "origin/main..main"])
+    if (ahead or "0").strip() == "0":
+        log("publish: done (nothing to push)")
+        return True
+    rc, _ = run(["git", *GH, "push", "-q", "origin", "main"])
+    if rc:
+        rc, _ = run(["git", *GH, "pull", "--no-rebase", "-q", "origin", "main"])
         if rc:
+            run(["git", "merge", "--abort"])
+            log("publish: merge with origin/main has conflicts -- aborted; needs a hand merge")
             return False
+        rc, _ = run(["git", *GH, "push", "-q", "origin", "main"])
+    if rc:
+        return False
     log("publish: done")
     return True
 

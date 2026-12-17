@@ -34,6 +34,9 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * `py tools/make_pages.py` then writes every `<key>/` page from `site/`, translating names, brand and
   accent (tools/sync_core.py pairs) and versioning assets (`?v=` content hash).
 * `py tools/sync_all.py` does all of it, then commits and pushes through `gh` (no credential window).
+  `publish()` takes a lock (`rsoccer_publish.lock`), refuses while `.git/MERGE_HEAD` exists or while hand-edited files
+  (`site/`, `tools/`, `home.*`, `leagues/*/league.json`, docs) have uncommitted changes, aborts a conflicted merge, and
+  `import_league.py` refuses to delete a folder's files when its source is missing or would lose >20%. Commit your edits first.
 * **ONE scheduled process for every league: `\RSoccer\RSoccer_Update`** (every 15 min, `pythonw tools\sync_all.py --auto`,
   registered by `tools/register_update_task.ps1`). Each tick lists, per competition, matches that are over and have no raw
   scrape; a competition with something due runs its own pipeline (`<repo>/<pkg>/weekly_update.py` in XLALIGA/XEPL/XUCL/XSERIEA) one at a time, never two Chromes at once, then everything is imported and pushed.
@@ -45,6 +48,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   `tools/register_fixtures_task.ps1`, 2026-12-15 with the user's OK). Per competition: `build_schedule.py` (no browser), and only
   if the schedule changed (ignoring `generated_utc`) `build_site.py`, commit + push in the source repo, then `sync_all.publish()`.
   RSoccer_Update (the scraping updater) is disabled by the user's choice since 2026-12-13: ask before enabling it.
+  A failed rebuild/push/publish is retried next run (`%LOCALAPPDATA%\RSoccer\fixtures_state.json`); schedules are compared with the committed copy.
 
 ## Gotchas
 - **One player page: the Player Lab tab.** The old comparison page lives inside it: `player_compare.js` runs in an
@@ -64,7 +68,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   Write chart colours as La Liga's literals (`#d7ff3a` lime, etc.); make_pages swaps the accent per league.
 * **Packed match files** (`tools/pack.py`): a list of records becomes `{_k, _v}`, player names index `_n`,
   booleans 0/1 for the keys in `_b`. `site/match.js unpack()` restores the exact object (checked on all
-  1,671 La Liga files). This is about 3× smaller, so four leagues fit Pages' 1 GB. UCL has its own match.js, so `"pack": false`.
+  1,671 La Liga files). This is about 3× smaller, so four leagues fit Pages' 1 GB. UCL's own match.js has the same unpack() (XUCL), so UCL is packed too since 2026-12-17.
 * **UCL keeps its own front-end** (`leagues/ucl/site/`, copied from XUCL by import_league `own_files`) until
   the cup views (league phase, bracket) are merged into `site/` with a `format` switch.
   Change those files in `XUCL/ucl_dashboard/` first: every `import_league.py ucl` copies them over `leagues/ucl/site/`,

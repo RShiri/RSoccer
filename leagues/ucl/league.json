@@ -48,5 +48,5 @@
   ],
   "_doc_own": "Cup format: until the stage/knockout views are merged into site/, UCL keeps its own copy of the front-end (copied from XUCL by import_league.py).",
   "old_site": "https://rshiri.github.io/XUCL/",
-  "pack": false
+  "pack": true
 }

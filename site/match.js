@@ -40,8 +40,8 @@
   });
 
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function logoImg(team) {
     return '<img src="' + LOGO + encodeURIComponent(team.replace(/\//g, "-")) + '.png" alt="" width="44" height="44" loading="lazy" ' +
       'onerror="this.style.visibility=\'hidden\'">';
@@ -1026,8 +1026,8 @@
     svg.push("</svg>");
     function sc(v) { return v == null ? "-" : v; }
     var legend = '<div class="mv-wp-legend">' +
-      '<span><i style="background:' + colH + '"></i>' + esc(D.home.name) + " — <b>" + finH.toFixed(2) + "</b> xG (" + sc(D.home.score) + " goals)</span>" +
-      '<span><i style="background:' + colA + '"></i>' + esc(D.away.name) + " — <b>" + finA.toFixed(2) + "</b> xG (" + sc(D.away.score) + " goals)</span>" +
+      '<span><i style="background:' + colH + '"></i>' + esc(D.home.name) + " — <b>" + finH.toFixed(2) + "</b> xG (" + sc(D.home.score) + (D.home.score == 1 ? " goal)" : " goals)") + "</span>" +
+      '<span><i style="background:' + colA + '"></i>' + esc(D.away.name) + " — <b>" + finA.toFixed(2) + "</b> xG (" + sc(D.away.score) + (D.away.score == 1 ? " goal)" : " goals)") + "</span>" +
       "</div>";
     host.innerHTML = '<p class="mv-wp-hint">Cumulative <b>expected goals</b> over the match — each step is a shot, as tall as its xG. ' +
       "The higher line built the better chances, the steep stretches show when; ⚽ marks goals (hover or tap one for the scorer).</p>" +

@@ -22,6 +22,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,25 +49,58 @@ def content_hash(raw):
         return hashlib.sha1(raw).hexdigest()
 
 
+STATE = os.path.join(S.STATE_DIR, "fixtures_state.json")
+
+
+def load_state():
+    try:
+        with open(STATE, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(st):
+    with open(STATE, "w", encoding="utf-8") as fh:
+        json.dump(st, fh, indent=1)
+
+
+def committed(repo, path):
+    """The file as last committed (None if it never was): what "changed" is judged against, so a
+    schedule fetched by a run that then failed to build is still a change on the next run."""
+    rel = os.path.relpath(path, repo).replace(os.sep, "/")
+    r = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=repo, stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL, creationflags=S.NO_WINDOW)
+    return r.stdout if r.returncode == 0 else None
+
+
 def git_push(repo, paths, msg, push):
     S.run(["git", "add", "--", *paths], cwd=repo)
     rc, _ = S.run(["git", "diff", "--cached", "--quiet"], cwd=repo)
-    if rc == 0:
-        return "nothing to commit"
-    rc, _ = S.run(["git", "commit", "-q", "-m", msg], cwd=repo)
+    note = "nothing to commit"
     if rc:
-        return f"commit rc={rc}"
+        rc, _ = S.run(["git", "commit", "-q", "-m", msg], cwd=repo)
+        if rc:
+            return False, f"commit rc={rc}"
+        note = "committed"
     if not push:
-        return "committed"
+        return True, note
+    _, ahead = S.run(["git", "rev-list", "--count", "@{u}..HEAD"], cwd=repo)
+    if (ahead or "").strip() == "0":
+        return True, note
     rc, _ = S.run(["git", *S.GH, "push", "-q", "origin", "HEAD"], cwd=repo)
-    if rc:   # rejected: merge (never force) and push again
-        S.run(["git", *S.GH, "pull", "--no-rebase", "-q", "origin", "HEAD"], cwd=repo)
+    if rc:   # rejected: merge (never force) and push again; a conflicted merge is aborted
+        rc, _ = S.run(["git", *S.GH, "pull", "--no-rebase", "-q", "origin", "HEAD"], cwd=repo)
+        if rc:
+            S.run(["git", "merge", "--abort"], cwd=repo)
+            return False, "merge with origin has conflicts, aborted"
         rc, _ = S.run(["git", *S.GH, "push", "-q", "origin", "HEAD"], cwd=repo)
-    return "pushed" if rc == 0 else f"push rc={rc}"
+    return (rc == 0), ("pushed" if rc == 0 else f"push rc={rc}")
 
 
-def update(lg, push):
-    """True when the competition's schedule changed and it was rebuilt."""
+def update(lg, push, st):
+    """True when the competition's schedule changed and it was rebuilt. A rebuild or push that
+    fails is remembered in fixtures_state.json and tried again on the next run."""
     repo, pkg = S.pipeline(lg)
     name = os.path.basename(pkg)
     season = S.newest_season(pkg)
@@ -82,19 +116,28 @@ def update(lg, push):
     if rc:
         S.log(f"fixtures: {lg['key']}: build_schedule rc={rc}, schedule kept as it was")
         return False
-    if content_hash(read_bytes(sched)) == content_hash(old):
-        if old is not None:   # only the fetch stamp moved: put the file back, so git sees no change
-            with open(sched, "wb") as fh:
+    retry = st.setdefault("retry", [])
+    base = committed(repo, sched)
+    if content_hash(read_bytes(sched)) == content_hash(base if base is not None else old) and lg["key"] not in retry:
+        if old is not None and content_hash(old) == content_hash(read_bytes(sched)):
+            with open(sched, "wb") as fh:   # only the fetch stamp moved: put the file back, so git sees no change
                 fh.write(old)
         S.log(f"fixtures: {lg['key']} {season}: no change")
         return False
+    if lg["key"] not in retry:
+        retry.append(lg["key"])
+    save_state(st)                    # a killed or failed run is picked up next time
     dash = name + "_dashboard"
     rc, _ = S.run([S.PY_CON, "-u", os.path.join(dash, "build_site.py")], cwd=repo)
     if rc:
-        S.log(f"fixtures: {lg['key']}: build_site rc={rc}, not published")
+        S.log(f"fixtures: {lg['key']}: build_site rc={rc}, will retry next run")
         return False
-    note = git_push(repo, [os.path.join(name, "schedules"), dash], f"[{name.upper()}] fixtures and results from FotMob ({season})", push)
+    ok, note = git_push(repo, [os.path.join(name, "schedules"), dash], f"[{name.upper()}] fixtures and results from FotMob ({season})", push)
     S.log(f"fixtures: {lg['key']} {season}: schedule changed, rebuilt, {note}")
+    if ok:
+        retry.remove(lg["key"])
+    st["publish"] = True              # RSoccer imports the local build either way
+    save_state(st)
     return True
 
 
@@ -115,6 +158,7 @@ def main():
             S.log("fixtures: another fixtures run is still going, skipped")
             return
 
+    st = load_state()
     changed = []
     for lg in S.leagues():
         if lg.get("static") or lg.get("status") == "finished" or not lg.get("source"):
@@ -124,13 +168,15 @@ def main():
         if not os.path.isdir(S.pipeline(lg)[1]):
             continue
         try:
-            if update(lg, not args.no_push):
+            if update(lg, not args.no_push, st):
                 changed.append(lg["key"])
         except Exception as e:   # one competition failing never stops the others
             S.log(f"fixtures: {lg['key']}: {type(e).__name__}: {e}")
-    if changed:
-        ok = S.publish(not args.no_push, [f"fixtures from FotMob: {', '.join(changed)}"])
-        S.log(f"fixtures: published ({', '.join(changed)})" if ok else "fixtures: publish failed")
+    if changed or st.get("publish"):
+        ok = S.publish(not args.no_push, [f"fixtures from FotMob: {', '.join(changed) or 'retry'}"])
+        S.log(f"fixtures: published ({', '.join(changed) or 'retry'})" if ok else "fixtures: publish failed, will retry next run")
+        st["publish"] = not ok
+        save_state(st)
     else:
         S.log("fixtures: nothing changed")
 

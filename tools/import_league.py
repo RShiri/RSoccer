@@ -60,12 +60,21 @@ def sync_tree(src, dst, transform=None, only=None):
                     fh.write(b)
                 changed += 1
     if os.path.isdir(dst):
+        stale = []
+        have = 0
         for base, _dirs, files in os.walk(dst):
             for f in files:
+                have += 1
                 dp = os.path.join(base, f)
                 if os.path.normcase(os.path.relpath(dp, dst)) not in want:
-                    os.remove(dp)
-                    removed += 1
+                    stale.append(dp)
+        # A missing or half-built source must never wipe the published copy.
+        if stale and (not want or (have >= 20 and len(stale) > 0.2 * have)):
+            raise SystemExit(f"refusing to remove {len(stale)} of {have} files in {dst}: "
+                             f"source {src} has {len(want)} (missing or incomplete?)")
+        for dp in stale:
+            os.remove(dp)
+            removed += 1
     return changed, removed
 
 
