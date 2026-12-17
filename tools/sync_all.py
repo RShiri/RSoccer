@@ -63,6 +63,11 @@ def log(msg):
     if sys.stdout is not None:
         print(line, flush=True)
     os.makedirs(STATE_DIR, exist_ok=True)
+    try:                                         # keep one old copy: update.log.1, about 2 MB each
+        if os.path.getsize(LOG_FILE) > 2_000_000:
+            os.replace(LOG_FILE, LOG_FILE + ".1")
+    except OSError:                              # no log yet, or another run has it open: try next time
+        pass
     with open(LOG_FILE, "a", encoding="utf-8") as fh:
         fh.write(line + "\n")
 

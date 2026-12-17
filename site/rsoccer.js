@@ -60,13 +60,15 @@
     ".rs-bar.rsc .rsc-nav a{padding:10px 12px;font-size:13px}.rs-bar.rsc .rsc-nav a.rsc-home{font-size:15px}}";
 
   /* ---- search: clubs and players of every competition's current season (search.js, loaded on first use) ---- */
-  var IDXS = null, loading = false, res = null, hits = [], sel = 0;
+  var IDXS = null, loading = false, failed = false, res = null, hits = [], sel = 0;
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function loadIndex(cb) {
     if (window.RS_SEARCH) { cb(); return; }
     if (loading) return; loading = true;
     var sc = document.createElement("script"); sc.src = base + "search.js?v=" + Date.now().toString(36).slice(0, -4);
-    sc.onload = sc.onerror = function () { loading = false; cb(); }; document.head.appendChild(sc);
+    sc.onload = function () { loading = false; failed = false; cb(); };
+    sc.onerror = function () { loading = false; failed = true; sc.remove(); cb(); };   // typing again retries
+    document.head.appendChild(sc);
   }
   function entries() {
     if (IDXS) return IDXS;
@@ -102,7 +104,7 @@
       return '<a href="' + esc(e.url) + '" role="option" style="--acc:' + esc(e.l.acc || "#d7ff3a") + '"' + (i === 0 ? ' class="on"' : "") + ">" +
         "<i>" + (e.kind === "club" ? (he() ? "מועדון" : "Club") : (he() ? "שחקן" : "Player")) + "</i><span>" + esc(e.name) + "</span>" +
         "<em>" + esc((e.kind === "player" ? e.team + " · " : "") + (he() ? e.l.he : e.l.n)) + "</em></a>";
-    }).join("") : '<div class="none">' + (window.RS_SEARCH ? (he() ? "לא נמצא מועדון או שחקן" : "No club or player found") : (he() ? "טוען…" : "Loading…")) + "</div>";
+    }).join("") : '<div class="none">' + (window.RS_SEARCH ? (he() ? "לא נמצא מועדון או שחקן" : "No club or player found") : (failed ? (he() ? "החיפוש לא נטען, נסו שוב" : "Search didn't load, try again") : he() ? "טוען…" : "Loading…")) + "</div>";
     res.style.display = "block"; place(inp);
   }
   function wireSearch(bar) {
@@ -114,7 +116,7 @@
       if (end) bar.insertBefore(box, end); else bar.appendChild(box);
       var inp = box.querySelector("input");
       inp.addEventListener("focus", function () { loadIndex(function () { IDXS = null; show(inp); }); });
-      inp.addEventListener("input", function () { show(inp); });
+      inp.addEventListener("input", function () { if (failed) loadIndex(function () { IDXS = null; show(inp); }); show(inp); });
       inp.addEventListener("keydown", function (e) {
         if (!res || res.style.display === "none") return;
         var as = res.querySelectorAll("a");

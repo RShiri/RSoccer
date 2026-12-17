@@ -84,6 +84,10 @@ def render(lg, base, all_leagues):
         attr, path = m.group(1), m.group(2)
         if path == "data/index.js":
             return f'{attr}="{path}?v={dv}"'
+        if path == "database/manifest.js":     # the download list: versioned by its own content
+            mp = os.path.join(ROOT, key, "database", "manifest.js")
+            if os.path.exists(mp):
+                return f'{attr}="{path}?v={hashlib.sha1(open(mp, "rb").read()).hexdigest()[:10]}"'
         if path in assets:
             return f'{attr}="{path}?v={v}"'
         return m.group(0)
