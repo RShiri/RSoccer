@@ -63,6 +63,17 @@ def files_for(lg, base):
         for f in sorted(os.listdir(own)):
             if f.endswith((".html", ".js", ".css")):
                 out[f] = read(os.path.join(own, f))
+    # Hebrew: each competition's own dictionary (RS_I18N, keyed by the exact English text) misses sentences of the
+    # shared pages that La Liga's has. La Liga's, put through the same name translation as the pages, fills the gaps.
+    if reps and "portfolio-content.js" in out:
+        bp = os.path.join(ROOT, "leagues", base["key"], "site", "portfolio-content.js")
+        m = re.search(r"^window\.RS_I18N = (\{.*?^\});", read(bp), re.S | re.M) if os.path.exists(bp) else None
+        if m:
+            out["portfolio-content.js"] += (
+                "\n// Added by tools/make_pages.py: La Liga's dictionary for any text this one lacks.\n"
+                "(function () { var B = " + translate(m.group(1), reps) + ";\n"
+                "  var D = window.RS_I18N = window.RS_I18N || {};\n"
+                "  for (var k in B) if (!Object.prototype.hasOwnProperty.call(D, k)) D[k] = B[k];\n})();\n")
     return out
 
 
