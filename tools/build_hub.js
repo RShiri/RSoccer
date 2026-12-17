@@ -34,7 +34,7 @@ function leagues() {
 const r2 = x => (x == null ? null : Math.round(x * 100) / 100);
 
 // the match preview's odds model (site/match_preview.js), so each upcoming fixture carries its odds
-const PREVIEW = load([path.join(ROOT, "site", "match_preview.js")]).MATCH_PREVIEW;
+const PW = load([path.join(ROOT, "site", "match_preview.js")]), PREVIEW = PW.MATCH_PREVIEW;
 function oddsOf(m, D) {
   try {
     const M = PREVIEW.odds(m, D);
@@ -74,6 +74,9 @@ function league(lg) {
   const s = IDX.defaultSeason;
   const W = load([path.join(dir, s + ".js")]);
   const D = W.LL_DATA.seasons[s];
+  // a cup's odds also use its clubs' domestic form (data/domestic.js, written by make_pages.py)
+  const domP = path.join(dir, "domestic.js");
+  PW.LL_DOMESTIC = fs.existsSync(domP) ? load([domP]).LL_DOMESTIC : undefined;
   const players = W.LL_PLAYERS[s] || [];
   const played = D.matches.filter(m => m.played && m.hs != null);
   const today = new Date().toISOString().slice(0, 10);

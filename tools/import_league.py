@@ -36,8 +36,13 @@ def load_league(key):
         return json.load(fh)
 
 
-def sync_tree(src, dst, transform=None, only=None):
-    """Mirror src -> dst. transform(path_in, path_out) writes one file and returns True if it changed."""
+# files tools/make_pages.py writes into <key>/data/ itself: never stale
+MADE_HERE = re.compile(r"(h2h|priors|domestic|stars_\d{4}-\d{2})\.js$")
+
+
+def sync_tree(src, dst, transform=None, only=None, keep=None):
+    """Mirror src -> dst. transform(path_in, path_out) writes one file and returns True if it changed.
+    keep: a compiled pattern of file names in dst that are not the source's and stay."""
     changed = removed = 0
     want = set()
     for base, _dirs, files in os.walk(src):
@@ -66,6 +71,9 @@ def sync_tree(src, dst, transform=None, only=None):
             for f in files:
                 have += 1
                 dp = os.path.join(base, f)
+                if keep and keep.fullmatch(f):
+                    have -= 1
+                    continue
                 if os.path.normcase(os.path.relpath(dp, dst)) not in want:
                     stale.append(dp)
         # A missing or half-built source must never wipe the published copy.
@@ -98,7 +106,8 @@ def main():
         if not os.path.isdir(sd):
             print(f"  {d}: (none in source)")
             continue
-        c, r = sync_tree(sd, os.path.join(out, d), fix_png_text if d == "data" else None)
+        tf = fix_png_text if d == "data" else (pack.pack_lab_file if d == "player_lab" else None)
+        c, r = sync_tree(sd, os.path.join(out, d), tf, keep=MADE_HERE if d == "data" else None)
         print(f"  {d}: {c} written, {r} removed")
 
     def fix_detail(obj):

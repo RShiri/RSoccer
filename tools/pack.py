@@ -15,6 +15,7 @@ changes nothing adds nothing to git).
 """
 import json
 import os
+import re
 
 NAME_KEYS = ("player", "recv", "scorer", "assist", "name", "from", "to", "team_name", "opp")
 
@@ -140,6 +141,56 @@ def write_if_changed(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     return True
+
+
+def pack_lab(obj):
+    """Player Lab team file {player: {kind: [[..., opponent], ...]}}: the opponent at the end of every row
+    becomes an index into "_o" (about 28% smaller). Returned as it is when any list row doesn't end in a
+    string, or when it is packed already. app.js plUnpack() undoes it."""
+    if not isinstance(obj, dict) or "_o" in obj:
+        return obj
+    opp, ix, out = [], {}, {}
+    for name, pl in obj.items():
+        if not isinstance(pl, dict):
+            return obj
+        q = {}
+        for k, v in pl.items():
+            if isinstance(v, list):
+                rows = []
+                for r in v:
+                    if not (isinstance(r, list) and r and isinstance(r[-1], str)):
+                        return obj
+                    if r[-1] not in ix:
+                        ix[r[-1]] = len(opp)
+                        opp.append(r[-1])
+                    rows.append(r[:-1] + [ix[r[-1]]])
+                q[k] = rows
+            else:
+                q[k] = v
+        out[name] = q
+    return dict({"_o": opp}, **out)
+
+
+def unpack_lab(obj):
+    if not isinstance(obj, dict) or "_o" not in obj:
+        return obj
+    o = obj["_o"]
+    return {n: {k: ([r[:-1] + [o[r[-1]]] for r in v] if isinstance(v, list) else v) for k, v in pl.items()}
+            for n, pl in obj.items() if n != "_o"}
+
+
+def pack_lab_file(src, dst):
+    """One player_lab/<season>/<Team>.js: the assignment line keeps its form, the object is packed."""
+    with open(src, encoding="utf-8") as fh:
+        s = fh.read()
+    m = re.search(r"^(window\.LL_PLAYERLAB\[[^\n]*?\] = )(\{.*\});?\s*$", s, re.S | re.M)
+    if not m:
+        return write_if_changed(dst, s)
+    obj = json.loads(m.group(2))
+    packed = pack_lab(obj)
+    if unpack_lab(json.loads(json.dumps(packed))) != unpack_lab(obj):
+        raise ValueError("player lab pack round trip failed: " + src)
+    return write_if_changed(dst, s[:m.start()] + m.group(1) + json.dumps(packed, separators=(",", ":"), ensure_ascii=False) + ";\n")
 
 
 def pack_file(src, dst, fix=None):
