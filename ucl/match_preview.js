@@ -314,6 +314,76 @@
     wireTips();
   }
 
+  /* ---------- club colours (LL_INDEX.teamColors: [primary, secondary]) ----------
+     Each side takes its primary, else its secondary, else a neutral that reads; a colour must stand out
+     from the card it sits on, from the grey of the draw, and (away side) from the home colour. */
+  var CC = (function () {
+    function rgb(h) {
+      h = String(h || "").trim();
+      var m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(h);
+      if (m) return [+m[1], +m[2], +m[3]];
+      h = h.replace("#", "");
+      if (h.length === 3) h = h.replace(/./g, function (c) { return c + c; });
+      var n = parseInt(h, 16);
+      return (isNaN(n) || h.length !== 6) ? null : [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function lab(c) {
+      var f = function (v) { v /= 255; return v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92; };
+      var r = f(c[0]), g = f(c[1]), b = f(c[2]);
+      var t = function (v) { return v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116; };
+      var x = t((r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047), y = t(r * 0.2126 + g * 0.7152 + b * 0.0722), z = t((r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883);
+      return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+    }
+    function dE(a, b) {
+      var A = rgb(a), B = rgb(b); if (!A || !B) return 100;
+      A = lab(A); B = lab(B);
+      return Math.sqrt(Math.pow(A[0] - B[0], 2) + Math.pow(A[1] - B[1], 2) + Math.pow(A[2] - B[2], 2));
+    }
+    function surface(el) {
+      var v = el && getComputedStyle(el).getPropertyValue("--plate");
+      return (v && rgb(v)) ? v : "#15171c";
+    }
+    function kit(team) {
+      var tc = (window.LL_INDEX && window.LL_INDEX.teamColors) || {};
+      if (tc[team]) return tc[team];
+      var f = function (s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }, k = f(team);
+      for (var t in tc) if (f(t) === k) return tc[t];
+      return [];
+    }
+    function lum(c) {
+      return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+      function lin(v) { v /= 255; return v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92; }
+    }
+    function hex(c) { return "#" + c.map(function (v) { return ("0" + Math.round(v).toString(16)).slice(-2); }).join(""); }
+    // a club colour too dark for the dark card (navy, black) is lifted toward white, hue kept, until it
+    // reaches 2.5:1 contrast with the card
+    function lift(c, bg) {
+      var C = rgb(c), B = rgb(bg); if (!C || !B) return c;
+      var lb = lum(B);
+      for (var k = 0; k <= 10; k++) {
+        var m = C.map(function (v) { return v + (255 - v) * k / 10; });
+        var l = lum(m), r = (Math.max(l, lb) + 0.05) / (Math.min(l, lb) + 0.05);
+        if (r >= 2.5 || lb > l) return k ? hex(m) : c;
+      }
+      return c;
+    }
+    return {
+      pair: function (home, away, el) {
+        var bg = surface(el), GREY = "#5b6270";
+        function ok(c, other) { return !!rgb(c) && dE(c, GREY) >= 16 && (!other || dE(c, other) >= 28); }
+        var up = function (c) { return c ? lift(c, bg) : c; };
+        var kh = kit(home), ka = kit(away);
+        var h = [up(kh[0]), up(kh[1]), "#3b82f6"].filter(function (c) { return ok(c); })[0];
+        var a = [up(ka[0]), up(ka[1]), "#9fd0ff", "#e6e9f2", "#f0b64a", "#ff4d93"].filter(function (c) { return ok(c, h); })[0] || "#9fd0ff";
+        return { h: h, a: a };
+      }
+    };
+  })();
+  window.RS_CLUB_COLOURS = CC;
+  function paint(host, rec) {
+    try { var c = CC.pair(rec.home, rec.away, host); host.style.setProperty("--c-h", c.h); host.style.setProperty("--c-a", c.a); } catch (e) { /* keep the defaults */ }
+  }
+
   function bar(rec, M) {
     var seg = function (cls, p, lbl, he) { return '<span class="mp-seg ' + cls + '" style="flex:' + Math.max(p, 0.02).toFixed(3) + '"><b>' + pc(p) + '</b><em data-he="' + esc(he) + '">' + esc(lbl) + "</em></span>"; };
     return '<div class="mp-bar">' + seg("h", M.home, rec.home, rec.home) + seg("d", M.draw, "Draw", "תיקו") + seg("a", M.away, rec.away, rec.away) + "</div>";
@@ -330,6 +400,7 @@
         return false;
       }
       host.className = "mv-story mv-preview";
+      paint(host, rec);
       var R = reasons(rec, M);
       host.innerHTML = oddsBlock(rec, M) + goalsBlock(rec, M) + tapeBlock(rec, M) +
         '<div class="mp-card mp-h2h" id="mpH2h"><h4>' + sp("Head to head", "ראש בראש") + "</h4></div>" +
