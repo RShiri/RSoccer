@@ -298,6 +298,10 @@ table.standings td.team, table.proj td.team { text-align: left; }
 table.standings td.pos, table.proj td.pos { color: var(--muted-2); font-family: var(--font-display); font-weight: 600; font-size: 15px; width: 30px; }
 table.standings td.pts, table.proj td.pts { font-size: 19px; font-weight: 800; color: var(--accent); }
 table.standings tbody tr:hover, table.proj tbody tr:hover { background: var(--plate-2); }
+table.standings td.c-x { color: var(--muted); font-variant-numeric: tabular-nums; }
+table.standings td.c-xpts { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.standings .xd { display: inline-block; margin-left: 5px; font-size: 11px; color: var(--muted-2); min-width: 30px; text-align: left; }
+table.standings .xd.up { color: var(--good); } table.standings .xd.dn { color: var(--bad); }
 tr.z-ucl  td.pos { box-shadow: inset 3px 0 0 var(--zone-ucl); }
 tr.z-uel  td.pos { box-shadow: inset 3px 0 0 var(--zone-uel); }
 tr.z-uecl td.pos { box-shadow: inset 3px 0 0 var(--zone-uecl); }
@@ -704,9 +708,10 @@ body.is-loading main > *:not(.footer-note) { opacity: 0.55; pointer-events: none
   table.standings th:nth-child(6), table.standings td:nth-child(6),
   table.standings th:nth-child(7), table.standings td:nth-child(7),
   table.standings th:nth-child(8), table.standings td:nth-child(8),
-  table.standings th:nth-child(11), table.standings td:nth-child(11) { display: none; }
+  table.standings .c-ppda, table.standings .c-x, table.standings .xd { display: none; }
   table.standings .form-cell { min-width: 0; padding-right: 10px; }
   table.standings .form { gap: 2px; }
+  table.standings .form .fd:nth-last-child(n+4) { display: none; }   /* phones: the last 3 results (oldest first) */
   table.standings .fd { width: 13px; height: 16px; font-size: 9.5px; line-height: 16px; }
   table.standings .team-cell .nm { max-width: 100px; }
   table.standings th:first-child, table.standings td.pos { position: sticky; left: 0; z-index: 2; background: var(--plate); }

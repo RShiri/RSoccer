@@ -21,3 +21,4 @@
 - 2026-12-16 09:57 sync_all: fixtures from FotMob: seriea
 - 2026-12-17 04:09 sync_all: possession_value rc=1
 - 2026-12-17 13:16 sync_all: fixtures from FotMob: laliga
+- 2026-12-17 15:04 sync_all: imported

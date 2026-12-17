@@ -11,7 +11,8 @@
      visit downloads one season, not all of them. */
   var IDX = window.LL_INDEX;
   if (!IDX || !IDX.seasons) {
-    document.body.innerHTML = "<p style='padding:40px'>data/index.js failed to load — run epl_dashboard/build_split.py.</p>";
+    document.body.innerHTML = "<p style='padding:40px'>The league data didn't load. Check your connection and reload the page. " +
+      "<span dir='rtl' lang='he'>הנתונים לא נטענו. בדקו את החיבור וטענו את הדף מחדש.</span></p>";
     return;
   }
   window.LL_DATA = window.LL_DATA || { seasons: {} };
@@ -389,6 +390,29 @@
     if (!rows.length) { host.innerHTML = emptyHtml("No results yet this season", "Standings appear after the first matchday."); return; }
     var total = rows.length;
     var showPpda = rows.filter(function (r) { return r.ppda != null; }).length >= total / 2;   // PPDA needs event data
+    // xG for / against and expected points (xPts) from every played match that has xG
+    var xs = {};
+    D.matches.forEach(function (m) {
+      if (!m.played || m.xg_home == null || m.xg_away == null) return;
+      var xp = matchXpts(m.xg_home, m.xg_away);
+      [[m.home, m.xg_home, m.xg_away, xp[0]], [m.away, m.xg_away, m.xg_home, xp[1]]].forEach(function (q) {
+        var o = xs[q[0]] || (xs[q[0]] = { n: 0, f: 0, a: 0, p: 0 });
+        o.n++; o.f += q[1]; o.a += q[2]; o.p += q[3];
+      });
+    });
+    var showX = rows.filter(function (r) { var o = xs[r.team]; return o && o.n >= r.P * 0.8; }).length >= total / 2;
+    var hx = siteHe();
+    function xCells(r) {
+      var o = xs[r.team];
+      if (!o || !o.n) return "<td class='c-x'>–</td><td class='c-x'>–</td><td class='c-xpts'>–</td>";
+      var d = r.Pts - o.p, sd = (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1);
+      var part = o.n < r.P ? (hx ? " (" + o.n + " משחקים עם xG)" : " (" + o.n + " games with xG)") : "";
+      var tip = (hx ? "נקודות צפויות " + o.p.toFixed(1) + ", בפועל " + r.Pts + " (" + sd + ")"
+                    : "Expected points " + o.p.toFixed(1) + ", actual " + r.Pts + " (" + sd + ")") + part;
+      return "<td class='c-x'>" + o.f.toFixed(1) + "</td><td class='c-x'>" + o.a.toFixed(1) + "</td>" +
+        "<td class='c-xpts' title='" + esc(tip) + "'>" + o.p.toFixed(1) +
+        "<small class='xd" + (d >= 2 ? " up" : d <= -2 ? " dn" : "") + "'>" + sd + "</small></td>";
+    }
     var body = rows.map(function (r) {
       return '<tr class="' + zoneOf(r.rank, total) + '">' +
         '<td class="pos">' + r.rank + "</td>" +
@@ -396,13 +420,18 @@
         "<td>" + r.P + "</td><td>" + r.W + "</td><td>" + r.D + "</td><td>" + r.L + "</td>" +
         "<td>" + r.GF + "</td><td>" + r.GA + "</td><td>" + (r.GD > 0 ? "+" + r.GD : r.GD) + "</td>" +
         '<td class="pts">' + r.Pts + "</td>" +
-        (showPpda ? "<td>" + (r.ppda != null ? r.ppda.toFixed(1) : "–") + "</td>" : "") +
+        (showX ? xCells(r) : "") +
+        (showPpda ? "<td class='c-ppda'>" + (r.ppda != null ? r.ppda.toFixed(1) : "–") + "</td>" : "") +
         '<td class="form-cell">' + formDots(r.form) + "</td></tr>";
     }).join("");
     host.innerHTML =
       "<table class='standings'><thead><tr><th>#</th><th class='team'>Team</th>" +
       "<th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th>" +
-      (showPpda ? "<th title='Passes allowed per defensive action in your defensive two-thirds — season average, lower = more intense pressing'>PPDA</th>" : "") +
+      (showX ? "<th class='c-x' title='" + (hx ? "סך ה-xG שהקבוצה יצרה" : "Expected goals created") + "'>xGF</th>" +
+        "<th class='c-x' title='" + (hx ? "סך ה-xG שהקבוצה ספגה" : "Expected goals conceded") + "'>xGA</th>" +
+        "<th class='c-xpts' title='" + (hx ? "נקודות צפויות לפי ה-xG בכל משחק; המספר הקטן: נקודות בפועל פחות צפויות"
+          : "Expected points from each match's xG; the small number is actual points minus expected") + "'>xPts</th>" : "") +
+      (showPpda ? "<th class='c-ppda' title='Passes allowed per defensive action in your defensive two-thirds — season average, lower = more intense pressing'>PPDA</th>" : "") +
       "<th class='form-cell'>Form</th>" +
       "</tr></thead><tbody>" + body + "</tbody></table>" +
       "<div class='zone-legend'>" +
@@ -2504,6 +2533,7 @@
     var sc = document.createElement("script");
     sc.src = "../pv/" + encodeURIComponent(k) + ".js?v=" + encodeURIComponent(IDX.v || "");
     sc.onload = function () { if (pvTable()) cb(); };
+    sc.onerror = function () { _pvLoading[k] = false; sc.remove(); };   // a failed load can be tried again
     document.head.appendChild(sc);
   }
   function plPassPct(x) { return (x == null ? 0 : x) + "%"; }
@@ -2811,11 +2841,10 @@
   // links to a player (#<season>/playerlab/<Team @@ Player>) from anywhere on this page
   window.addEventListener("hashchange", function () {
     var u = readUrlState();
-    if (u.view !== "playerlab") {
-      if (u.view && document.getElementById("view-" + u.view) && _selectTab) _selectTab(u.view, true);
-      return;
-    }
-    var go = function () { if (u.player) openPlayer(u.player); else if (_selectTab) _selectTab("playerlab", true); };
+    var go = u.view !== "playerlab"
+      ? function () { if (u.view && document.getElementById("view-" + u.view) && _selectTab) _selectTab(u.view, true); }
+      : function () { if (u.player) openPlayer(u.player); else if (_selectTab) _selectTab("playerlab", true); };
+    // back / forward (or a pasted link) to another season: load that season's data, not only the tab
     if (u.season && u.season !== season && IDX.seasons[u.season]) {
       season = u.season;
       var sel = document.getElementById("seasonSel"); if (sel) sel.value = season;

@@ -112,7 +112,21 @@
     var ranks = keys.map(function (k) { return mt[k][1]; }).sort(function (a, b) { return a - b; });
     var med = ranks.length ? ranks[Math.floor((ranks.length - 1) / 2)] : n / 2;
     var relCut = Math.max(Math.ceil(n / 2), med + 5);
-    function isRel(k) { return mt[k][1] < n - 2 && mt[k][1] >= relCut; }
+    // ...and clearly worse than the league average (half a standard deviation or more), so a metric where
+    // the club sits right on the average is not called a weakness
+    function badGap(k) {
+      var vals = [], best = null;
+      Object.keys(TP.teams).forEach(function (t) {
+        var q = (TP.teams[t].metrics || {})[k];
+        if (q && q[0] != null) { vals.push(q[0]); if (q[1] === 1) best = q[0]; }
+      });
+      if (vals.length < 4 || best == null) return 1;
+      var mean = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+      var sd = Math.sqrt(vals.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / vals.length);
+      if (!sd) return 0;
+      return (mean - mt[k][0]) * (best >= mean ? 1 : -1) / sd;
+    }
+    function isRel(k) { return mt[k][1] < n - 2 && mt[k][1] >= relCut && badGap(k) >= 0.5; }
     var weak = keys.filter(function (k) { return mt[k][1] >= n - 2 || isRel(k); }).sort(function (a, b) { return mt[b][1] - mt[a][1]; }).slice(0, 5);
     // attack against defence: which side of the game carries the club
     var AT = ["xg", "gf", "shots", "finish", "box"], DF = ["xga", "ga", "shotsA", "bigA", "keep"];
@@ -267,11 +281,24 @@
     }
     var sitDefs = {}; Object.keys(SIT).forEach(function (k) { sitDefs[k] = SIT[k]; });
     var html = '<div class="tp-sum-total"><b>' + total + "</b> " + (conceded ? bi("goals conceded", "שערים שנספגו") : bi("goals scored", "שערים שנכבשו")) +
-      " · <b>" + (sum.head || 0) + "</b> " + bi("headers", "בראש") + "</div>" +
+      " · <b>" + (sum.head || 0) + "</b> " + bi("headers", "בראש") + gapNote(total, conceded) + "</div>" +
       '<h4 class="tp-h4">' + bi("By zone", "לפי אזור") + "</h4>" + bars(sum.zone || {}, ZONE, leagueSum.zone) +
       '<h4 class="tp-h4">' + bi("By situation", "לפי מצב") + "</h4>" + bars(sum.sit || {}, sitDefs, leagueSum.sit) +
       '<p class="tp-note">' + bi("Thin mark = league-wide share.", "הקו הדק = החלק בכל הליגה.") + "</p>";
     document.getElementById(hostId).innerHTML = html;
+  }
+  // the table counts own goals and games without event data; the maps don't: say why the totals differ
+  function gapNote(total, conceded) {
+    var row = (D.standings || []).filter(function (r) { return r.team === team; })[0];
+    if (!row) return "";
+    var inTable = conceded ? row.GA : row.GF, d = inTable - total;
+    if (!(d > 0)) return "";
+    var all = (TP.teams[team].mp || 0) >= row.P;
+    var en = all ? (d === 1 ? "1 own goal" : d + " own goals") + (conceded ? "" : " by opponents") + " not shown"
+                 : d + " more in games without event data or own goals";
+    var heT = all ? (d === 1 ? "שער עצמי אחד" : d + " שערים עצמיים") + (conceded ? "" : " של היריבות") + " לא מוצגים"
+                  : "עוד " + d + " במשחקים בלי נתוני אירועים או שערים עצמיים";
+    return ' <span class="tp-gap">(' + bi("table: " + inTable + "; " + en, "בטבלה: " + inTable + "; " + heT) + ")</span>";
   }
   function leagueShares(key) {
     var z = {}, s = {}, tz = 0;
