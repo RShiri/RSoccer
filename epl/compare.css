@@ -320,3 +320,11 @@ a:hover .ha-team { fill: var(--accent); }
 .tp-legend i.zk.ucl { background: rgba(168, 85, 247, .45); } .tp-legend i.zk.po { background: rgba(159, 208, 255, .22); } .tp-legend i.zk.rel { background: rgba(255, 42, 77, .35); }
 .race-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .race-mini:hover { background: var(--plate); }
+
+/* colour swatches in the hints (classes, not inline colours: the charts are drawn in these literals,
+   swapped per league by make_pages, and the design themes must not re-point them) */
+.hint .sw { display: inline-block; width: .8em; height: .8em; border-radius: 2px; vertical-align: -.05em; margin: 0 .15em; }
+.hint .sw-acc { background: #a855f7; }
+.hint .sw-red { background: #ff2a4d; }
+.hint .sw-pale, .hint .sw-cold { background: #9fd0ff; }
+html[data-format="cup"] .hint .sw-cold { background: #b9bfc9; }

@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=3760d0edbe" />
-<link rel="stylesheet" href="portfolio-theme.css?v=3760d0edbe" />
-<link rel="stylesheet" href="team.css?v=3760d0edbe" />
-<link rel="stylesheet" href="compare.css?v=3760d0edbe" />
-<script src="portfolio-content.js?v=3760d0edbe"></script>
+<link rel="stylesheet" href="styles.css?v=b3f6173f21" />
+<link rel="stylesheet" href="portfolio-theme.css?v=b3f6173f21" />
+<link rel="stylesheet" href="team.css?v=b3f6173f21" />
+<link rel="stylesheet" href="compare.css?v=b3f6173f21" />
+<script src="portfolio-content.js?v=b3f6173f21"></script>
 </head>
 <body class="seriea">
 <header class="site">
@@ -35,13 +35,13 @@
 
   <!-- 1 · rank grid -->
   <h2 class="tp-h" data-he="1 · מפת דירוגים">1 · Rank grid</h2>
-  <p class="league-only hint" data-he-html="כל תא הוא המקום של הקבוצה בליגה במדד: <b>ירוק</b> = בין הטובות, <b>אדום</b> = בין החלשות. במדדי <b>סגנון</b> אין טוב ורע, ולכן הם בכחול: כהה = נמוך, בהיר = גבוה. לחיצה על כותרת ממיינת, ולחיצה על עמודה מציגה אותה ברצועה שמתחת. העכבר על תא מראה את הערך.">
-    Every cell is the club's league rank on that metric: <b>green</b> = near the top, <b>red</b> = near the bottom.
-    <b>Style</b> metrics have no good or bad, so they are blue: dark = low, bright = high. Click a header to sort and to
+  <p class="league-only hint" data-he-html="כל תא הוא המקום של הקבוצה בליגה במדד: <i class='sw sw-acc'></i> = בין הטובות, <i class='sw sw-red'></i> = בין החלשות. במדדי <b>סגנון</b> אין טוב ורע, ולכן הם בצבע ניטרלי <i class='sw sw-cold'></i>: כהה = נמוך, בהיר = גבוה. לחיצה על כותרת ממיינת, ולחיצה על עמודה מציגה אותה ברצועה שמתחת. העכבר על תא מראה את הערך.">
+    Every cell is the club's league rank on that metric: <i class="sw sw-acc"></i> = near the top, <i class="sw sw-red"></i> = near the bottom.
+    <b>Style</b> metrics have no good or bad, so they get a neutral colour <i class="sw sw-cold"></i>: dark = low, bright = high. Click a header to sort and to
     show that metric in the strip below; hover a cell for the value.</p>
-  <p class="cup-only hint" data-he-html="כל תא הוא המקום של הקבוצה במדד מבין כל המועדונים בעונה: <b>כחול</b> = בין הטובות, <b>אדום</b> = בין החלשות. במדדי <b>סגנון</b> אין טוב ורע, ולכן הם באפור: כהה = נמוך, בהיר = גבוה. לחיצה על כותרת ממיינת, ולחיצה על עמודה מציגה אותה ברצועה שמתחת. העכבר על תא מראה את הערך.">
-    Every cell is the club's rank among every club of the season on that metric: <b>blue</b> = near the top, <b>red</b> = near the bottom.
-    <b>Style</b> metrics have no good or bad, so they are grey: dark = low, bright = high. Click a header to sort and to
+  <p class="cup-only hint" data-he-html="כל תא הוא המקום של הקבוצה במדד מבין כל המועדונים בעונה: <i class='sw sw-acc'></i> = בין הטובות, <i class='sw sw-red'></i> = בין החלשות. במדדי <b>סגנון</b> אין טוב ורע, ולכן הם בצבע ניטרלי <i class='sw sw-cold'></i>: כהה = נמוך, בהיר = גבוה. לחיצה על כותרת ממיינת, ולחיצה על עמודה מציגה אותה ברצועה שמתחת. העכבר על תא מראה את הערך.">
+    Every cell is the club's rank among every club of the season on that metric: <i class="sw sw-acc"></i> = near the top, <i class="sw sw-red"></i> = near the bottom.
+    <b>Style</b> metrics have no good or bad, so they get a neutral colour <i class="sw sw-cold"></i>: dark = low, bright = high. Click a header to sort and to
     show that metric in the strip below; hover a cell for the value.</p>
   <div class="card cmp-card"><div class="table-scroll" id="cmpGrid"></div></div>
 
@@ -97,12 +97,12 @@
 
   <!-- 6 · where they win the ball -->
   <h2 class="tp-h" data-he="6 · איפה זוכים בכדור">6 · Where they win the ball</h2>
-  <p class="hint" data-he-html="כל מגרש הוא קבוצה שתוקפת ימינה, וכל משבצת היא החלק שלה מהחטיפות של הקבוצה (תיקול מוצלח, חטיפה, כדור חוזר, מסירה שנחסמה). במצב <b>מול הליגה</b>: ירוק = זוכה שם בכדור יותר מהממוצע, כחול = פחות. הקו הלבן והמספר בכותרת הם גובה החטיפה הממוצע. מסודר מהבלוק הגבוה לנמוך.">
+  <p class="hint" data-he-html="כל מגרש הוא קבוצה שתוקפת ימינה, וכל משבצת היא החלק שלה מהחטיפות של הקבוצה (תיקול מוצלח, חטיפה, כדור חוזר, מסירה שנחסמה). במצב <b><span class='league-only'>מול הליגה</span><span class='cup-only'>מול כל המועדונים</span></b>: <i class='sw sw-acc'></i> = זוכה שם בכדור יותר מהממוצע, <i class='sw sw-cold'></i> = פחות. הקו הלבן והמספר בכותרת הם גובה החטיפה הממוצע. מסודר מהבלוק הגבוה לנמוך.">
     Each pitch is a club attacking to the right; each cell is its share of the club's ball wins (tackles won,
-    interceptions, recoveries, blocked passes). In <b>v league</b> mode, green = wins the ball there more than average,
-    blue = less. The white line, and the number in the header, is the average height of its ball wins. Ordered from the highest block to the lowest.</p>
+    interceptions, recoveries, blocked passes). In <b><span class="league-only">v league</span><span class="cup-only">v all clubs</span></b> mode, <i class="sw sw-acc"></i> = wins the ball there more than average,
+    <i class="sw sw-cold"></i> = less. The white line, and the number in the header, is the average height of its ball wins. Ordered from the highest block to the lowest.</p>
   <div class="cmp-controls"><div class="seg" role="group" id="winMode">
-    <button class="seg-btn active" data-m="rel" data-he="מול הליגה">V league</button>
+    <button class="seg-btn active" data-m="rel"><span class="league-only" data-he="מול הליגה">V league</span><span class="cup-only" data-he="מול כל המועדונים">V all clubs</span></button>
     <button class="seg-btn" data-m="abs" data-he="כמות">Volume</button></div></div>
   <div class="mini-grid" id="cmpWins"></div>
 
@@ -115,9 +115,9 @@
 
   <!-- 8 · form -->
   <h2 class="tp-h" data-he="8 · כושר: xG לאורך העונה">8 · Form: xG through the season</h2>
-  <p class="hint" data-he-html="ממוצע נע של 5 משחקים: <b style='color:#3fa9f5'>xG שהקבוצה יצרה</b> מול <b style='color:#ff2a4d'>xG שהיא אפשרה</b>. כשהירוק מעל האדום, הקבוצה שולטת במשחקים. הפסים הקטנים בתחתית הם התוצאות: ירוק = ניצחון, אפור = תיקו, אדום = הפסד. המספר בכותרת = הפרש ה־xG בחמשת המשחקים האחרונים.">
+  <p class="hint" data-he-html="ממוצע נע של 5 משחקים: <b style='color:#3fa9f5'>xG שהקבוצה יצרה</b> מול <b style='color:#ff2a4d'>xG שהיא אפשרה</b>. כשקו ה־xG שנוצר מעל קו ה־xG שהותר, הקבוצה שולטת במשחקים. הפסים הקטנים בתחתית הם התוצאות: <i class='sw sw-acc'></i> = ניצחון, אפור = תיקו, אדום = הפסד. המספר בכותרת = הפרש ה־xG בחמשת המשחקים האחרונים.">
     Five-game rolling average: <b style="color:#3fa9f5">xG created</b> against <b style="color:#ff2a4d">xG allowed</b>.
-    Green above red means the club is on top in its games. The ticks at the bottom are results: green = win,
+    Created above allowed means the club is on top in its games. The ticks at the bottom are results: <i class="sw sw-acc"></i> = win,
     grey = draw, red = loss. The number in the header = xG difference over the last five games.</p>
   <div class="mini-grid" id="cmpForm"></div>
 
@@ -132,20 +132,20 @@
 
   <!-- 10 · where they lose the ball -->
   <h2 class="tp-h" data-he="10 · איפה מאבדים את הכדור">10 · Where they lose the ball</h2>
-  <p class="hint" data-he-html="אותו מגרש כמו בחטיפות, הפעם לאיבודים במשחק פתוח (מסירה שנכשלה, נלקח ממנו הכדור, דריבל שנכשל, נגיעה רעה). במצב <b>מול הליגה</b>: אדום = מאבדת שם יותר מהממוצע. הקו הלבן תוחם את השליש של הקבוצה, איבוד שם הוא הכי מסוכן. מסודר מהקבוצה שמאבדת הכי מעט בשליש שלה.">
+  <p class="hint" data-he-html="אותו מגרש כמו בחטיפות, הפעם לאיבודים במשחק פתוח (מסירה שנכשלה, נלקח ממנו הכדור, דריבל שנכשל, נגיעה רעה). במצב <b><span class='league-only'>מול הליגה</span><span class='cup-only'>מול כל המועדונים</span></b>: אדום = מאבדת שם יותר מהממוצע. הקו הלבן תוחם את השליש של הקבוצה, איבוד שם הוא הכי מסוכן. מסודר מהקבוצה שמאבדת הכי מעט בשליש שלה.">
     Same pitches as the ball wins, now for open-play losses (failed pass, dispossessed, failed take-on, bad touch). In
-    <b>v league</b> mode, red = loses it there more than average. The white line marks the club's own third, where a loss
+    <b><span class="league-only">v league</span><span class="cup-only">v all clubs</span></b> mode, red = loses it there more than average. The white line marks the club's own third, where a loss
     hurts most. Ordered from the fewest losses in the own third.</p>
   <div class="cmp-controls"><div class="seg" role="group" id="lossMode">
-    <button class="seg-btn active" data-m="rel" data-he="מול הליגה">V league</button>
+    <button class="seg-btn active" data-m="rel"><span class="league-only" data-he="מול הליגה">V league</span><span class="cup-only" data-he="מול כל המועדונים">V all clubs</span></button>
     <button class="seg-btn" data-m="abs" data-he="כמות">Volume</button></div></div>
   <div class="mini-grid" id="cmpLosses"></div>
 
   <!-- 11 · pass sonar -->
   <h2 class="tp-h" data-he="11 · סונאר מסירות">11 · Pass sonar</h2>
-  <p class="hint" data-he-html="לאן הקבוצה מוסרת: כל פלח הוא כיוון (למעלה = לעבר שער היריבה), האורך הוא חלק המסירות בכיוון הזה, והצבע הוא האורך הממוצע שלהן: <b style='color:#9fd0ff'>כחול</b> = קצרות, <b style='color:#3fa9f5'>ירוק</b> = ארוכות. רק משחק פתוח. המספר בכותרת = אחוז המסירות קדימה.">
+  <p class="hint" data-he-html="לאן הקבוצה מוסרת: כל פלח הוא כיוון (למעלה = לעבר שער היריבה), האורך הוא חלק המסירות בכיוון הזה, והצבע הוא האורך הממוצע שלהן: <i class='sw sw-pale'></i> = קצרות, <i class='sw sw-acc'></i> = ארוכות. רק משחק פתוח. המספר בכותרת = אחוז המסירות קדימה.">
     Where a club passes: each wedge is a direction (up = towards the opponent's goal), its length is the share of passes
-    that way and its colour their average length: <b style="color:#9fd0ff">blue</b> = short, <b style="color:#3fa9f5">green</b>
+    that way and its colour their average length: <i class="sw sw-pale"></i> = short, <i class="sw sw-acc"></i>
     = long. Open play only. The number in the header = share of passes played forward.</p>
   <div class="mini-grid sonar-grid" id="cmpSonar"></div>
 
@@ -176,7 +176,7 @@
 <footer class="site-foot"><span id="footNote"></span></footer>
 
 <script src="data/index.js?v=98a7a8adb1"></script>
-<script src="compare.js?v=3760d0edbe"></script>
-<script src="rsoccer.js?v=3760d0edbe"></script>
+<script src="compare.js?v=b3f6173f21"></script>
+<script src="rsoccer.js?v=b3f6173f21"></script>
 </body>
 </html>

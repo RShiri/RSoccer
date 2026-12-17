@@ -73,6 +73,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   Player Lab files are packed too (`pack.pack_lab`: each row's opponent → index into `_o`; `app.js plUnpack()`).
 * **Files make_pages writes into `<key>/data/`**: priors.js, h2h.js, stars_<season>.js (each match's best-rated player, for
   the round-up), and for UCL domestic.js (its clubs' domestic league games: the odds use them, see match_preview.js domPrior).
+  crests.js where a club's crest is not in team_logos/<key>/ (a FotMob link, another league's file, or "" = none): match.js crestSrc().
   `import_league.py` leaves them alone (MADE_HERE). Old seasons' stars files are written once.
 * **UCL uses `site/` too** (since 2026-12-17): `league.json "format": "cup"` makes make_pages write
   `<html data-format="cup">`; the JS reads it (`CUP` in app/team/compare/player_compare.js) for the league-phase and old

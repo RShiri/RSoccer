@@ -30,7 +30,9 @@
   function loadImg(src) {
     return new Promise(function (res) {
       if (!src) { res(null); return; }
-      var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src;
+      var i = new Image();
+      if (/^https?:/.test(src)) i.crossOrigin = "anonymous";   // a FotMob crest (data/crests.js) must not taint the canvas
+      i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src;
     });
   }
   function slant(ctx, x, y, w, h, cut) {
