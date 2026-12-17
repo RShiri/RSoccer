@@ -128,8 +128,8 @@
     return e;
   }
   function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
   // every player name links to their profile on the player comparison page
@@ -165,7 +165,7 @@
     if (!d) return "";
     var dt = new Date(d + "T00:00:00");
     if (isNaN(dt)) return d;
-    return dt.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    return dt.toLocaleDateString("en-GB", { weekday: "short", month: "short", day: "numeric" });
   }
 
   /* ---------------- Shared scatter engine (ported verbatim from the WC2026 dashboard) ---- */
@@ -495,7 +495,7 @@
   function scoreCell(m) {
     if (m.played) return '<span class="sc">' + m.hs + " – " + m.as + "</span>";
     var t = m.kickoff ? new Date(m.kickoff) : null;
-    var time = (t && !isNaN(t)) ? t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+    var time = (t && !isNaN(t)) ? t.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : "";
     return '<span class="sc up">' + (time || "vs") + "</span>";
   }
   function matchMeta(m) {
@@ -511,7 +511,7 @@
       '<div class="mc-score">' + scoreCell(m) + "</div>" +
       '<div class="mc-side away">' + logoImg(m.away) + '<span class="nm">' + esc(m.away) + "</span></div>";
     var xg = (m.xg_home != null && m.xg_away != null)
-      ? '<div class="mc-xg">xG ' + m.xg_home.toFixed(2) + " – " + m.xg_away.toFixed(2) + (m.xg_estimated ? ' <span class="est-tag" title="Model-estimated xG">est</span>' : "") + "</div>" : "";
+      ? '<div class="mc-xg">xG ' + m.xg_home.toFixed(2) + " – " + m.xg_away.toFixed(2) + "</div>" : "";   // every xG here is our model's: the old "est" tag on every match read as a warning
     var cls = "match-card" + (m.played ? " played" : " upcoming") + (link ? " has-link" : "");
     var open = link ? '<a class="match-card-link" href="' + link + '">' : "<div class='" + cls + "'>";
     var close = link ? "</a>" : "</div>";
@@ -654,7 +654,7 @@
     host.innerHTML = svg.join("");
     host.querySelectorAll("circle.pt").forEach(function (c) {
       c.addEventListener("mousemove", function (e) {
-        tooltip.innerHTML = '<div class="t-team">' + c.dataset.team + " vs " + c.dataset.opp + "</div>" +
+        tooltip.innerHTML = '<div class="t-team">' + esc(c.dataset.team) + " vs " + esc(c.dataset.opp) + "</div>" +
           '<div class="t-line">Goals: ' + c.dataset.g + " · xG: " + c.dataset.xg + "</div>";
         tooltip.style.opacity = "1";
         tooltip.style.left = (e.clientX + 14) + "px";
@@ -705,7 +705,7 @@
     host.innerHTML = svg.join("");
     host.querySelectorAll("rect.xd").forEach(function (c) {
       c.addEventListener("mousemove", function (e) {
-        tooltip.innerHTML = '<div class="t-line">' + c.getAttribute("data-info") + "</div>";
+        tooltip.innerHTML = '<div class="t-line">' + esc(c.getAttribute("data-info")) + "</div>";
         tooltip.style.opacity = "1";
         tooltip.style.left = (e.clientX + 14) + "px";
         tooltip.style.top = (e.clientY + 14) + "px";
@@ -1806,7 +1806,7 @@
       "<div class='bx-legend'><span><i class='bx-dash'></i>League average: " + ax.toFixed(1) + " made · " + ay.toFixed(1) + " allowed</span><span><i class='bx-ring pos'></i>Net positive (makes more than it allows)</span><span><i class='bx-ring neg'></i>Net negative</span></div>";
     function show(el, e) {
       var p = el.getAttribute("data-info").split("|"), n = parseFloat(p[3]);
-      tooltip.innerHTML = '<div class="t-team">' + p[0] + '</div><div class="t-line">Made ' + p[1] + "/g · Allowed " + p[2] +
+      tooltip.innerHTML = '<div class="t-team">' + esc(p[0]) + '</div><div class="t-line">Made ' + esc(p[1]) + "/g · Allowed " + p[2] +
         "/g</div><div class='t-line'>Net " + (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(1) + " · " + p[4] + " games</div>";
       var bb = el.getBoundingClientRect();
       tooltip.style.opacity = "1";
@@ -2361,6 +2361,13 @@
     heavyDirty.standouts = true; heavyDirty.teamlab = true; heavyDirty.playerlab = true;
     var active = document.querySelector("nav.tabs button.active");
     if (active) renderHeavyIfNeeded(active.dataset.view);
+    var upd = document.getElementById("updStamp"), gen = String(ALL.generated || "");
+    if (upd && gen) {
+      var gd = new Date(gen.slice(0, 10) + "T12:00:00"), gs = isNaN(gd) ? gen.slice(0, 10) : gd.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+      upd.textContent = "Updated " + gs + ", " + gen.slice(11, 16);
+      upd.setAttribute("data-he", "עודכן " + gs + ", " + gen.slice(11, 16));
+      upd.title = "When this competition's data was last built";
+    }
     var hud = document.getElementById("hudStatus");
     if (hud) hud.innerHTML = (D.stageNow && !isFirst({ stage: D.stageNow }) ? "<b>" + esc(STAGE_SHORT[D.stageNow] || "") + "</b>" : "MD <b>" + (D.counts.current_matchday || 0) + "</b>") + " · <b>" + (D.counts.played || 0) + "</b>/" +
       (D.counts.total || 0) + " played · <b>" + (D.counts.with_xg || 0) + "</b> xG · upd " + esc(String(ALL.generated || "").slice(5, 16));

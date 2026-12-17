@@ -25,6 +25,22 @@
   var urlState = readUrlState();
   var season = (urlState.season && IDX.seasons[urlState.season]) ? urlState.season : IDX.defaultSeason;
   var D = ALL.seasons[season] || { counts: {}, standings: [], matches: [] };
+  // The current matchday is the latest one at least half played: a postponed game played early
+  // (Serie A MD23 on 2 Dec 2026) must not jump the Matches tab, the HUD and the minute floors ahead.
+  function fixCurrentMd(S) {
+    if (!S || !S.matches || S._mdFixed) return;
+    var by = {}, best = 0;
+    S.matches.forEach(function (m) {
+      if (!m.matchday) return;
+      var r = by[m.matchday] || (by[m.matchday] = { n: 0, p: 0 });
+      r.n++; if (m.played) r.p++;
+    });
+    Object.keys(by).forEach(function (k) { if (by[k].p * 2 >= by[k].n && +k > best) best = +k; });
+    S.counts = S.counts || {};
+    if (best) S.counts.current_matchday = best;
+    S._mdFixed = true;
+  }
+  fixCurrentMd(D);
   var PLAYERS = PLAYERS_ALL[season] || [];
   var seasonLoading = {};
 
@@ -51,13 +67,15 @@
     document.body.classList.add("is-loading");
     var st = document.getElementById("standings");
     if (st && !st.innerHTML.trim()) st.innerHTML = skeletonRows(12);
-    var foot = document.getElementById("footNote");
+    // a season loaded in the background (another season's data) leaves the footer alone
+    var foot = key === season ? document.getElementById("footNote") : null, footWas = foot && foot.textContent;
     if (foot) foot.textContent = "Loading season " + key.replace("-", "/") + "…";
     var sc = document.createElement("script");
     sc.src = "data/" + encodeURIComponent(key) + ".js?v=" + encodeURIComponent(IDX.v || "");
     sc.onload = function () {
       document.body.removeAttribute("aria-busy");
       document.body.classList.remove("is-loading");
+      if (foot && foot.textContent.indexOf("Loading season") === 0) foot.textContent = footWas;
       var cbs = seasonLoading[key]; delete seasonLoading[key];
       cbs.forEach(function (f) { f(); });
     };
@@ -65,7 +83,7 @@
       document.body.removeAttribute("aria-busy");
       document.body.classList.remove("is-loading");
       delete seasonLoading[key];
-      if (foot) foot.textContent = "Could not load data/" + key + ".js — rebuild with seriea_dashboard/build_split.py.";
+      if (foot) foot.textContent = "Could not load the " + key.replace("-", "/") + " season. Please reload the page.";
     };
     document.head.appendChild(sc);
   }
@@ -89,8 +107,8 @@
     return e;
   }
   function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
   // every player name links to their profile on the player comparison page
@@ -127,7 +145,7 @@
     if (!d) return "";
     var dt = new Date(d + "T00:00:00");
     if (isNaN(dt)) return d;
-    return dt.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    return dt.toLocaleDateString("en-GB", { weekday: "short", month: "short", day: "numeric" });
   }
 
   /* ---------------- Shared scatter engine (ported verbatim from the WC2026 dashboard) ---- */
@@ -399,7 +417,7 @@
   function scoreCell(m) {
     if (m.played) return '<span class="sc">' + m.hs + " – " + m.as + "</span>";
     var t = m.kickoff ? new Date(m.kickoff) : null;
-    var time = (t && !isNaN(t)) ? t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+    var time = (t && !isNaN(t)) ? t.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : "";
     return '<span class="sc up">' + (time || "vs") + "</span>";
   }
   function matchRow(m) {
@@ -410,7 +428,7 @@
       '<div class="mc-score">' + scoreCell(m) + "</div>" +
       '<div class="mc-side away">' + logoImg(m.away) + '<span class="nm">' + esc(m.away) + "</span></div>";
     var xg = (m.xg_home != null && m.xg_away != null)
-      ? '<div class="mc-xg">xG ' + m.xg_home.toFixed(2) + " – " + m.xg_away.toFixed(2) + (m.xg_estimated ? ' <span class="est-tag" title="Model-estimated xG">est</span>' : "") + "</div>" : "";
+      ? '<div class="mc-xg">xG ' + m.xg_home.toFixed(2) + " – " + m.xg_away.toFixed(2) + "</div>" : "";   // every xG here is our model's: the old "est" tag on every match read as a warning
     var cls = "match-card" + (m.played ? " played" : " upcoming") + (link ? " has-link" : "");
     var open = link ? '<a class="match-card-link" href="' + link + '">' : "<div class='" + cls + "'>";
     var close = link ? "</a>" : "</div>";
@@ -553,8 +571,8 @@
         // "TeamA vs TeamB" reads like it's describing the fixture as a whole, so a dot
         // with 0 goals looked like a misreported 0-0 — this is one team's OWN tally
         // (they can easily be the side that didn't score), so say so plainly.
-        tooltip.innerHTML = '<div class="t-team">' + c.dataset.team + " <span style='color:var(--muted-2);font-weight:600'>vs " + c.dataset.opp + "</span></div>" +
-          '<div class="t-line">' + c.dataset.team + " scored " + c.dataset.g + " from " + c.dataset.xg + " xG of their own chances</div>";
+        tooltip.innerHTML = '<div class="t-team">' + esc(c.dataset.team) + " <span style='color:var(--muted-2);font-weight:600'>vs " + esc(c.dataset.opp) + "</span></div>" +
+          '<div class="t-line">' + esc(c.dataset.team) + " scored " + esc(c.dataset.g) + " from " + esc(c.dataset.xg) + " xG of their own chances</div>";
         tooltip.style.opacity = "1";
         tooltip.style.left = (e.clientX + 14) + "px";
         tooltip.style.top = (e.clientY + 14) + "px";
@@ -604,7 +622,7 @@
     host.innerHTML = svg.join("");
     host.querySelectorAll("rect.xd").forEach(function (c) {
       c.addEventListener("mousemove", function (e) {
-        tooltip.innerHTML = '<div class="t-line">' + c.getAttribute("data-info") + "</div>";
+        tooltip.innerHTML = '<div class="t-line">' + esc(c.getAttribute("data-info")) + "</div>";
         tooltip.style.opacity = "1";
         tooltip.style.left = (e.clientX + 14) + "px";
         tooltip.style.top = (e.clientY + 14) + "px";
@@ -1808,7 +1826,7 @@
       "<div class='bx-legend'><span><i class='bx-dash'></i>League average: " + ax.toFixed(1) + " made · " + ay.toFixed(1) + " allowed</span><span><i class='bx-ring pos'></i>Net positive (makes more than it allows)</span><span><i class='bx-ring neg'></i>Net negative</span></div>";
     function show(el, e) {
       var p = el.getAttribute("data-info").split("|"), n = parseFloat(p[3]);
-      tooltip.innerHTML = '<div class="t-team">' + p[0] + '</div><div class="t-line">Made ' + p[1] + "/g · Allowed " + p[2] +
+      tooltip.innerHTML = '<div class="t-team">' + esc(p[0]) + '</div><div class="t-line">Made ' + esc(p[1]) + "/g · Allowed " + p[2] +
         "/g</div><div class='t-line'>Net " + (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(1) + " · " + p[4] + " games</div>";
       var bb = el.getBoundingClientRect();
       tooltip.style.opacity = "1";
@@ -2197,10 +2215,13 @@
   // loaded (never fetched just for this — runProjection() below triggers that fetch and
   // re-renders once it lands, so the first paint of a new season falls back to a flat
   // prior and quietly upgrades a moment later rather than blocking on a network request).
+  var priorsLoading = false;
   function priorSeasonStrengths() {
     var keys = Object.keys((IDX && IDX.seasons) || {}).sort();
     var i = keys.indexOf(season);
     var prevKey = i > 0 ? keys[i - 1] : null;
+    // data/priors.js (make_pages.py) carries last season's strengths: a few KB, not the whole season
+    if (window.LL_PRIORS && window.LL_PRIORS[season]) return { prevKey: prevKey, str: window.LL_PRIORS[season] };
     var prevD = prevKey && ALL.seasons[prevKey];
     if (!prevD) return { prevKey: prevKey, str: null };
     var S = computeStrengths(prevD, null);
@@ -2218,7 +2239,17 @@
   }
   function runProjection() {
     var prior = priorSeasonStrengths();
-    if (prior.prevKey && !prior.str && ALL.seasons[prior.prevKey] === undefined) {
+    if (prior.prevKey && !prior.str && window.LL_PRIORS === undefined && !priorsLoading) {
+      priorsLoading = true;
+      var ps = document.createElement("script");
+      ps.src = "data/priors.js?v=" + encodeURIComponent(IDX.v || "");
+      ps.onload = ps.onerror = function () {
+        if (window.LL_PRIORS === undefined) window.LL_PRIORS = null;   // missing: fall back to last season's bundle
+        var active = document.querySelector("nav.tabs button.active");
+        if (active && active.dataset.view === "projection") renderProjection();
+      };
+      document.head.appendChild(ps);
+    } else if (prior.prevKey && !prior.str && window.LL_PRIORS !== undefined && ALL.seasons[prior.prevKey] === undefined) {
       // Last season exists but its bundle hasn't been fetched yet — load it in the
       // background and re-render this tab once it's in, so the numbers quietly firm up
       // instead of the page staying on a flat-average projection all season.
@@ -2408,6 +2439,7 @@
 
   function renderAll() {
     D = ALL.seasons[season];
+    fixCurrentMd(D);
     PLAYERS = PLAYERS_ALL[season] || [];
     renderOverview();
     renderStandings();
@@ -2424,6 +2456,13 @@
     heavyDirty.standouts = true; heavyDirty.teamlab = true; heavyDirty.playerlab = true; heavyDirty.projection = true;
     var active = document.querySelector("nav.tabs button.active");
     if (active) renderHeavyIfNeeded(active.dataset.view);
+    var upd = document.getElementById("updStamp"), gen = String(ALL.generated || "");
+    if (upd && gen) {
+      var gd = new Date(gen.slice(0, 10) + "T12:00:00"), gs = isNaN(gd) ? gen.slice(0, 10) : gd.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+      upd.textContent = "Updated " + gs + ", " + gen.slice(11, 16);
+      upd.setAttribute("data-he", "עודכן " + gs + ", " + gen.slice(11, 16));
+      upd.title = "When this competition's data was last built";
+    }
     var hud = document.getElementById("hudStatus");
     if (hud) hud.innerHTML = "MD <b>" + (D.counts.current_matchday || 0) + "</b> · <b>" + (D.counts.played || 0) + "</b>/" +
       (D.counts.total || 0) + " played · <b>" + (D.counts.with_xg || 0) + "</b> xG · upd " + esc(String(ALL.generated || "").slice(5, 16));

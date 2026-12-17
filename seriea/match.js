@@ -40,8 +40,8 @@
   });
 
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function logoImg(team) {
     return '<img src="' + LOGO + encodeURIComponent(team.replace(/\//g, "-")) + '.png" alt="" width="44" height="44" loading="lazy" ' +
       'onerror="this.style.visibility=\'hidden\'">';
@@ -163,8 +163,8 @@
     document.title = rec.home + " v " + rec.away + " · " + document.title.split(" · ").pop();
     var ko = rec.kickoff ? new Date(rec.kickoff) : null, parts = [];
     if (rec.matchday) parts.push("Matchday " + rec.matchday);
-    if (ko && !isNaN(ko)) parts.push(ko.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ", " +
-      ko.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }));
+    if (ko && !isNaN(ko)) parts.push(ko.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ", " +
+      ko.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
     else if (rec.date) parts.push(rec.date);
     if (rec.venue) parts.push(rec.venue);
     document.getElementById("matchRoot").innerHTML =
@@ -372,7 +372,7 @@
         home: { name: D.home.name, color: D.home.color, score: D.home.score },
         away: { name: D.away.name, color: D.away.color, score: D.away.score },
         matchday: rec && rec.matchday,
-        date: dt && !isNaN(dt) ? dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
+        date: dt && !isNaN(dt) ? dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
         venue: D.venue || "",
         season: SEASON,
         xg: D.shots && D.shots.length ? [sum("home"), sum("away")] : null,
@@ -473,7 +473,7 @@
     else if (D.stage && !/group stage/i.test(D.stage)) parts.push(D.stage);
     if (D.date) {
       var dt = new Date(D.date + "T00:00:00");
-      parts.push(isNaN(dt) ? D.date : dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }));
+      parts.push(isNaN(dt) ? D.date : dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }));
     }
     if (D.venue) parts.push(D.venue);
     if (SEASON) parts.push("Serie A " + SEASON.replace("-", "/"));
@@ -1026,8 +1026,8 @@
     svg.push("</svg>");
     function sc(v) { return v == null ? "-" : v; }
     var legend = '<div class="mv-wp-legend">' +
-      '<span><i style="background:' + colH + '"></i>' + esc(D.home.name) + " — <b>" + finH.toFixed(2) + "</b> xG (" + sc(D.home.score) + " goals)</span>" +
-      '<span><i style="background:' + colA + '"></i>' + esc(D.away.name) + " — <b>" + finA.toFixed(2) + "</b> xG (" + sc(D.away.score) + " goals)</span>" +
+      '<span><i style="background:' + colH + '"></i>' + esc(D.home.name) + " — <b>" + finH.toFixed(2) + "</b> xG (" + sc(D.home.score) + (D.home.score == 1 ? " goal)" : " goals)") + "</span>" +
+      '<span><i style="background:' + colA + '"></i>' + esc(D.away.name) + " — <b>" + finA.toFixed(2) + "</b> xG (" + sc(D.away.score) + (D.away.score == 1 ? " goal)" : " goals)") + "</span>" +
       "</div>";
     host.innerHTML = '<p class="mv-wp-hint">Cumulative <b>expected goals</b> over the match — each step is a shot, as tall as its xG. ' +
       "The higher line built the better chances, the steep stretches show when; ⚽ marks goals (hover or tap one for the scorer).</p>" +

@@ -41,8 +41,8 @@
   });
 
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function logoImg(team) {
     return '<img src="' + LOGO + logoFile(team) + '.png" alt="" width="44" height="44" loading="lazy" ' +
       'onerror="this.style.visibility=\'hidden\'">';
@@ -120,7 +120,7 @@
     var rec0 = matchRecord();
     if (rec0 && !rec0.played && window.MATCH_PREVIEW) { bootPreview(rec0); return; }
     loadScript("matches_detail/" + encodeURIComponent(id) + ".js" + VER, function () {
-      if (window.MATCH_DETAIL) boot(window.MATCH_DETAIL);
+      if (window.MATCH_DETAIL) boot(unpack(window.MATCH_DETAIL));
       else fail("Match data loaded but was empty.");
     }, function () { fail("No detailed data for this match (it may not have shot/pass events yet)."); });
   });
@@ -131,8 +131,8 @@
     document.title = rec.home + " v " + rec.away + " · " + document.title.split(" · ").pop();
     var ko = rec.kickoff ? new Date(rec.kickoff) : null, parts = [];
     if (rec.matchday) parts.push("Matchday " + rec.matchday);
-    if (ko && !isNaN(ko)) parts.push(ko.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ", " +
-      ko.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }));
+    if (ko && !isNaN(ko)) parts.push(ko.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ", " +
+      ko.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
     else if (rec.date) parts.push(rec.date);
     if (rec.venue) parts.push(rec.venue);
     document.getElementById("matchRoot").innerHTML =
@@ -341,7 +341,7 @@
         home: { name: D.home.name, color: D.home.color, score: D.home.score },
         away: { name: D.away.name, color: D.away.color, score: D.away.score },
         matchday: rec && rec.matchday,
-        date: dt && !isNaN(dt) ? dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
+        date: dt && !isNaN(dt) ? dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
         venue: D.venue || "",
         season: SEASON,
         xg: D.shots && D.shots.length ? [sum("home"), sum("away")] : null,
@@ -363,6 +363,39 @@
   }
 
   /* ================= BOOT ================= */
+  /* RSoccer ships match files packed (tools/pack.py): a list of records is {_k:[keys], _v:[[values]]},
+     the player-name fields hold an index into _n, and the keys listed in _b are 0/1 for false/true.
+     unpack() gives back exactly the object the builders wrote; an unpacked file passes through. */
+  function unpack(d) {
+    if (!d || !d._n) return d;
+    var names = d._n, bools = {}, nk = {};
+    (d._b || []).forEach(function (k) { bools[k] = 1; });
+    (d._nk || []).forEach(function (k) { nk[k] = 1; });
+    function un(o) {
+      if (Array.isArray(o)) return o.map(un);
+      if (!o || typeof o !== "object") return o;
+      if (o._k && o._v) {
+        var ks = o._k;
+        return o._v.map(function (row) {
+          var r = {};
+          for (var i = 0; i < ks.length; i++) {
+            var k = ks[i], v = row[i];
+            if (v === undefined) continue;
+            if (nk[k] && typeof v === "number") v = names[v];
+            else if (bools[k] && (v === 0 || v === 1)) v = v === 1;
+            else v = un(v);
+            r[k] = v;
+          }
+          return r;
+        });
+      }
+      var out = {};
+      for (var key in o) if (key !== "_n" && key !== "_b" && key !== "_nk") out[key] = un(o[key]);
+      return out;
+    }
+    return un(d);
+  }
+
   function boot(D) {
     document.title = D.home.name + " " + D.home.score + "-" + D.away.score + " " + D.away.name + " · UCL";
     var cols = teamColours(D);
@@ -443,7 +476,7 @@
     else if (D.stage && !/group stage/i.test(D.stage)) parts.push(D.stage);
     if (D.date) {
       var dt = new Date(D.date + "T00:00:00");
-      parts.push(isNaN(dt) ? D.date : dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }));
+      parts.push(isNaN(dt) ? D.date : dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }));
     }
     if (D.venue) parts.push(D.venue);
     if (SEASON) parts.push("Champions League " + SEASON.replace("-", "/"));
@@ -964,8 +997,8 @@
     svg.push("</svg>");
     function sc(v) { return v == null ? "-" : v; }
     var legend = '<div class="mv-wp-legend">' +
-      '<span><i style="background:' + colH + '"></i>' + esc(D.home.name) + " — <b>" + finH.toFixed(2) + "</b> xG (" + sc(D.home.score) + " goals)</span>" +
-      '<span><i style="background:' + colA + '"></i>' + esc(D.away.name) + " — <b>" + finA.toFixed(2) + "</b> xG (" + sc(D.away.score) + " goals)</span>" +
+      '<span><i style="background:' + colH + '"></i>' + esc(D.home.name) + " — <b>" + finH.toFixed(2) + "</b> xG (" + sc(D.home.score) + (D.home.score == 1 ? " goal)" : " goals)") + "</span>" +
+      '<span><i style="background:' + colA + '"></i>' + esc(D.away.name) + " — <b>" + finA.toFixed(2) + "</b> xG (" + sc(D.away.score) + (D.away.score == 1 ? " goal)" : " goals)") + "</span>" +
       "</div>";
     host.innerHTML = '<p class="mv-wp-hint">Cumulative <b>expected goals</b> over the match — each step is a shot, as tall as its xG. ' +
       "The higher line built the better chances, the steep stretches show when; ⚽ marks goals (hover or tap one for the scorer).</p>" +
