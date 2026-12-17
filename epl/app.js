@@ -2341,6 +2341,8 @@
   function pct(x) { return x <= 0 ? "–" : x >= 0.995 ? "99%+" : (x * 100).toFixed(x < 0.1 ? 1 : 0) + "%"; }
   function bar(x, cls) { return '<div class="pbar"><span class="' + cls + '" style="width:' + Math.max(2, x * 100).toFixed(0) + '%"></span><em>' + pct(x) + "</em></div>"; }
   function renderProjection() {
+    var acc = document.getElementById("projAcc");
+    if (acc && window.FORECAST_CHECK) { try { window.FORECAST_CHECK.render(acc, D, season); } catch (e) { acc.innerHTML = ""; } }
     var host = document.getElementById("projTable");
     var banner = document.getElementById("projChamp");
     if (D.status === "not_started") {
