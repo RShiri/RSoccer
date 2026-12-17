@@ -14,6 +14,7 @@ The home page (index.html) and leagues.js at the repo root list the competitions
 """
 import glob
 import hashlib
+import html
 import json
 import os
 import re
@@ -54,12 +55,56 @@ def files_for(lg, base):
         if os.path.isfile(p) and f.endswith((".html", ".js", ".css")):
             t = read(p)
             out[f] = translate(t, reps) if reps and f != "rsoccer.js" else t
+            if f == "app.js":      # the table zones of this competition (league.json "zones"), else app.js's La Liga ones
+                out[f] = out[f].replace("/*ZONES*/null", json.dumps(lg["zones"], ensure_ascii=False) if lg.get("zones") else "null", 1)
     own = os.path.join(ROOT, "leagues", lg["key"], "site")
     if os.path.isdir(own):
         for f in sorted(os.listdir(own)):
             if f.endswith((".html", ".js", ".css")):
                 out[f] = read(os.path.join(own, f))
     return out
+
+
+SITE_URL = "https://rshiri.github.io/RSoccer/"
+META = re.compile(r"\n?<!--rs-meta-->.*?<!--/rs-meta-->", re.S)
+PAGE_WHAT = {"index.html": "table, results and fixtures, match odds, xG, players and the season projection",
+             "match.html": "Match Centre: xG, shot and pass maps, win probability, or the odds before kick-off",
+             "team.html": "club pages: season story, strengths and weaknesses, next matches, probable XI",
+             "compare.html": "every club side by side", "player_compare.html": "players side by side"}
+
+
+def head_meta(t, rel, page, lg=None):
+    """Description, link-preview (Open Graph) tags, the icon and the phone manifest, in one marked block in <head>,
+    so a shared link shows a card in WhatsApp / Telegram and the site can be added to a phone's home screen.
+    The pictures are drawn by tools/make_icons.py into assets/."""
+    tm = re.search(r"<title>([^<]*)</title>", t)
+    title = html.unescape(tm.group(1)) if tm else "RSoccer"
+    if lg:
+        desc = f"{lg['name']} on RSoccer · {PAGE_WHAT.get(page, 'football stats, match by match')}."
+        url = SITE_URL + lg["key"] + "/" + page
+    else:
+        desc = ("Football stats, match by match, for La Liga, the Premier League, Serie A and the Champions League: "
+                "tables, results, fixtures, match odds, xG, shot and pass maps, and a profile for every player.")
+        url = SITE_URL
+    a = lambda s: html.escape(s, quote=True)
+    block = ("<!--rs-meta-->\n"
+             f'<meta name="description" content="{a(desc)}" />\n'
+             f'<meta property="og:type" content="website" />\n'
+             f'<meta property="og:site_name" content="RSoccer" />\n'
+             f'<meta property="og:title" content="{a(title)}" />\n'
+             f'<meta property="og:description" content="{a(desc)}" />\n'
+             f'<meta property="og:url" content="{a(url)}" />\n'
+             f'<meta property="og:image" content="{SITE_URL}assets/og.png" />\n'
+             '<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />\n'
+             '<meta name="twitter:card" content="summary_large_image" />\n'
+             f'<link rel="icon" href="{rel}assets/icon.svg" type="image/svg+xml" />\n'
+             f'<link rel="icon" href="{rel}assets/icon-192.png" sizes="192x192" type="image/png" />\n'
+             f'<link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png" />\n'
+             f'<link rel="manifest" href="{rel}assets/manifest.webmanifest" />\n'
+             "<!--/rs-meta-->")
+    t = META.sub("", t)
+    t = re.sub(r'\n?<meta name="description"[^>]*>', "", t)            # the page's own, if any: the block has one
+    return re.sub(r"(<title>[^<]*</title>)", lambda m: m.group(1) + "\n" + block, t, count=1)
 
 
 ASSET = re.compile(r'(src|href)="([A-Za-z0-9_\-./]+\.(?:js|css))(?:\?v=[0-9a-f]*)?"')
@@ -100,6 +145,7 @@ def render(lg, base, all_leagues):
                        f' data-league="{key}">', t, count=1)
             if "rsoccer.js" not in t:
                 t = t.replace("</body>", f'<script src="rsoccer.js?v={v}"></script>\n</body>', 1)
+            t = head_meta(t, "../", f, lg)
         if f == "rsoccer.js":
             t = t.replace("/*LEAGUES*/[]", json.dumps(nav_list(all_leagues), ensure_ascii=False), 1)
         changed += write_if_changed(os.path.join(ROOT, key, f), t)
@@ -334,6 +380,11 @@ def search_index(all_leagues):
     """search.js at the site root: every club and player of each competition's current season, for the
     search box in the top bar (rsoccer.js loads it the first time the box is used)."""
     rows = []
+    he_p = os.path.join(ROOT, "leagues", "teams_he.json")      # Hebrew club names, so "ברצלונה" finds Barcelona
+    he_names = {}
+    if os.path.exists(he_p):
+        with open(he_p, encoding="utf-8") as fh:
+            he_names = {k: (v if isinstance(v, list) else [v]) for k, v in json.load(fh).items() if not k.startswith("_")}
     for l in nav_list(all_leagues):
         key = l["key"]
         p = os.path.join(ROOT, key, "data", "index.js")
@@ -360,7 +411,11 @@ def search_index(all_leagues):
         rows.append({"k": key, "s": season, "n": l["name"], "he": l["he"], "acc": l.get("accent"),
                      # player links: the Player Lab tab where app.js hosts it, else the old player page (UCL)
                      "pp": "index.html#{s}/playerlab/" if "LL_PC" in read(os.path.join(ROOT, key, "app.js")) else "player_compare.html#{s}/",
-                     "t": {t: sorted(set(players.get(t, []))) for t in sorted(teams)}})
+                     "t": {t: sorted(set(players.get(t, []))) for t in sorted(teams)},
+                     "th": {t: he_names[t] for t in sorted(teams) if t in he_names}})
+    missing = sorted({t for r in rows for t in r["t"]} - set(he_names))
+    if missing:
+        print("  search.js: no Hebrew name in leagues/teams_he.json for", ", ".join(missing))
     txt = ("// AUTO-GENERATED by tools/make_pages.py: clubs and players for the top-bar search (rsoccer.js).\nwindow.RS_SEARCH = " +
            json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";\n")
     return write_if_changed(os.path.join(ROOT, "search.js"), txt)
@@ -426,7 +481,7 @@ def version_home():
             return m.group(0)
         with open(f, "rb") as fh:
             return f'{attr}="{path}?v={hashlib.sha1(fh.read()).hexdigest()[:10]}"'
-    return write_if_changed(p, ASSET.sub(ver, t))
+    return write_if_changed(p, head_meta(ASSET.sub(ver, t), "", "index.html"))
 
 
 if __name__ == "__main__":

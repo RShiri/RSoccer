@@ -61,7 +61,12 @@
 
   /* ---- search: clubs and players of every competition's current season (search.js, loaded on first use) ---- */
   var IDXS = null, loading = false, failed = false, res = null, hits = [], sel = 0;
-  function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  // accents off, lower case; Hebrew: geresh/gershayim and quotes alike, final letters as ordinary ones (so "צ'לסי" = "צ׳לסי")
+  function norm(s) {
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f\u0591-\u05c7]/g, "").toLowerCase()
+      .replace(/[\u05f3\u2019`]/g, "'").replace(/[\u05f4\u201d]/g, '"')
+      .replace(/[\u05da\u05dd\u05df\u05e3\u05e5]/g, function (c) { return { "\u05da": "\u05db", "\u05dd": "\u05de", "\u05df": "\u05e0", "\u05e3": "\u05e4", "\u05e5": "\u05e6" }[c]; });
+  }
   function loadIndex(cb) {
     if (window.RS_SEARCH) { cb(); return; }
     if (loading) return; loading = true;
@@ -75,7 +80,8 @@
     IDXS = [];
     (window.RS_SEARCH || []).forEach(function (l) {
       Object.keys(l.t).forEach(function (t) {
-        IDXS.push({ kind: "club", name: t, team: t, l: l, n: norm(t), url: base + l.k + "/team.html#" + l.s + "/" + encodeURIComponent(t) });
+        var hn = (l.th || {})[t] || [];
+        IDXS.push({ kind: "club", name: t, he: hn[0], team: t, l: l, n: norm(t), ns: hn.map(norm), url: base + l.k + "/team.html#" + l.s + "/" + encodeURIComponent(t) });
         l.t[t].forEach(function (p) {
           IDXS.push({ kind: "player", name: p, team: t, l: l, n: norm(p), url: base + l.k + "/" + l.pp.replace("{s}", l.s) + encodeURIComponent(t + " @@ " + p) });
         });
@@ -83,9 +89,12 @@
     });
     return IDXS;
   }
-  function score(e, q) {
-    var i = e.n.indexOf(q); if (i < 0) return -1;
-    return (i === 0 ? 0 : /[\s\-']/.test(e.n.charAt(i - 1)) ? 1 : 2) * 2 + (e.kind === "club" ? 0 : 1);
+  function score1(n, q, e) {
+    var i = n.indexOf(q); if (i < 0) return -1;
+    return (i === 0 ? 0 : /[\s\-'/.]/.test(n.charAt(i - 1)) ? 1 : 2) * 2 + (e.kind === "club" ? 0 : 1);
+  }
+  function score(e, q) {       // the best of the English name and the Hebrew ones
+    return [e.n].concat(e.ns || []).reduce(function (b, n) { var s = score1(n, q, e); return s >= 0 && (b < 0 || s < b) ? s : b; }, -1);
   }
   function place(inp) {
     var r = inp.getBoundingClientRect(), w = Math.min(window.innerWidth - 16, Math.max(380, r.width));
@@ -100,9 +109,10 @@
     hits = entries().map(function (e) { return [score(e, q), e]; }).filter(function (x) { return x[0] >= 0; })
       .sort(function (a, b) { return a[0] - b[0] || a[1].name.length - b[1].name.length; }).slice(0, 14).map(function (x) { return x[1]; });
     sel = 0;
+    var heQ = /[\u0590-\u05ff]/.test(q);     // typed in Hebrew: show the clubs' Hebrew names
     res.innerHTML = hits.length ? hits.map(function (e, i) {
       return '<a href="' + esc(e.url) + '" role="option" style="--acc:' + esc(e.l.acc || "#d7ff3a") + '"' + (i === 0 ? ' class="on"' : "") + ">" +
-        "<i>" + (e.kind === "club" ? (he() ? "מועדון" : "Club") : (he() ? "שחקן" : "Player")) + "</i><span>" + esc(e.name) + "</span>" +
+        "<i>" + (e.kind === "club" ? (he() ? "מועדון" : "Club") : (he() ? "שחקן" : "Player")) + "</i><span>" + esc((he() || heQ) && e.he ? e.he : e.name) + "</span>" +
         "<em>" + esc((e.kind === "player" ? e.team + " · " : "") + (he() ? e.l.he : e.l.n)) + "</em></a>";
     }).join("") : '<div class="none">' + (window.RS_SEARCH ? (he() ? "לא נמצא מועדון או שחקן" : "No club or player found") : (failed ? (he() ? "החיפוש לא נטען, נסו שוב" : "Search didn't load, try again") : he() ? "טוען…" : "Loading…")) + "</div>";
     res.style.display = "block"; place(inp);

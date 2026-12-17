@@ -42,5 +42,49 @@
     "ligue1",
     "ligue 1 mcdonald's",
     "ligue 1 uber eats"
+  ],
+  "zones": [
+    {
+      "cls": "z-ucl",
+      "from": 1,
+      "to": 3,
+      "en": "Champions League",
+      "he": "ליגת האלופות"
+    },
+    {
+      "cls": "z-uclq",
+      "from": 4,
+      "to": 4,
+      "en": "Champions League qualifying",
+      "he": "מוקדמות ליגת האלופות"
+    },
+    {
+      "cls": "z-uel",
+      "from": 5,
+      "to": 5,
+      "en": "Europa League",
+      "he": "הליגה האירופית"
+    },
+    {
+      "cls": "z-uecl",
+      "from": 6,
+      "to": 6,
+      "en": "Conference play-off",
+      "he": "פלייאוף הקונפרנס"
+    },
+    {
+      "cls": "z-po",
+      "from": -3,
+      "to": -3,
+      "en": "Relegation play-off",
+      "he": "פלייאוף ירידה"
+    },
+    {
+      "cls": "z-rel",
+      "from": -2,
+      "to": -1,
+      "en": "Relegation",
+      "he": "ירידה"
+    }
   ]
 }

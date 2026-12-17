@@ -98,4 +98,10 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * Raw scrapes are git-ignored in each source repo (`<pkg>/matches/`). Backup: `py tools/backup_raw.py` writes one zip per
   competition-season to `C:\Users\<you>\RSoccer_backup` (outside OneDrive) with SHA256SUMS; `--verify` checks them.
 * Pushes: never force. If rejected: `git pull --no-rebase`, resolve, push. Commit trailer per the user's rules.
+* **Per-competition table zones**: league.json `"zones"` (list of `{cls, from, to, en, he}`, negative places count from the
+  bottom; classes z-ucl, z-uclq, z-uel, z-uecl, z-po, z-rel) is written into app.js (`/*ZONES*/`) by make_pages; without it
+  La Liga's are used. The projection's "relegated" column uses the z-rel places.
+* **Search in Hebrew**: `leagues/teams_he.json` (club → Hebrew name or list of names). make_pages prints any club missing from it.
+* **Link previews, icon, phone manifest**: make_pages puts one `<!--rs-meta-->` block into every page's head (description,
+  og:*, icons, manifest); the pictures are in `assets/`, drawn by `py tools/make_icons.py`.
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.

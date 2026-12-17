@@ -90,14 +90,25 @@
   }
   var tooltip = document.getElementById("tooltip");
 
-  /* European / relegation zones (Premier League): UCL top 4, Europa 5, Conference play-off 6,
-     relegation bottom 3. Purely cosmetic shading + a legend. */
+  /* Table zones: European places and relegation. Each competition's leagues/<key>/league.json "zones" (written in
+     here by tools/make_pages.py), else Premier League's: Champions League top 4, Europa 5, Conference play-off 6, bottom 3 down.
+     "from"/"to" are table places; a negative one counts from the bottom (-1 = last). Cosmetic shading + the legend. */
+  var ZONES = null || [
+    { cls: "z-ucl", from: 1, to: 4, en: "Champions League", he: "ליגת האלופות" },
+    { cls: "z-uel", from: 5, to: 5, en: "Europa League", he: "הליגה האירופית" },
+    { cls: "z-uecl", from: 6, to: 6, en: "Conference play-off", he: "פלייאוף הקונפרנס" },
+    { cls: "z-rel", from: -3, to: -1, en: "Relegation", he: "ירידה" }];
+  function zPlace(n, total) { return n < 0 ? total + 1 + n : n; }
   function zoneOf(rank, total) {
-    if (rank <= 4) return "z-ucl";
-    if (rank === 5) return "z-uel";
-    if (rank === 6) return "z-uecl";
-    if (rank > total - 3) return "z-rel";
+    for (var i = 0; i < ZONES.length; i++) {
+      var z = ZONES[i];
+      if (rank >= zPlace(z.from, total) && rank <= zPlace(z.to, total)) return z.cls;
+    }
     return "";
+  }
+  function relegatedCount(total) {     // the projection's "relegated" column: the places in the z-rel zone
+    var z = ZONES.filter(function (x) { return x.cls === "z-rel"; })[0];
+    return z ? zPlace(z.to, total) - zPlace(z.from, total) + 1 : 3;
   }
 
   /* ---------------- tiny DOM helpers ---------------- */
@@ -434,11 +445,9 @@
       (showPpda ? "<th class='c-ppda' title='Passes allowed per defensive action in your defensive two-thirds — season average, lower = more intense pressing'>PPDA</th>" : "") +
       "<th class='form-cell'>Form</th>" +
       "</tr></thead><tbody>" + body + "</tbody></table>" +
-      "<div class='zone-legend'>" +
-      "<span><i class='z-ucl'></i>Champions League</span>" +
-      "<span><i class='z-uel'></i>Europa League</span>" +
-      "<span><i class='z-uecl'></i>Conference play-off</span>" +
-      "<span><i class='z-rel'></i>Relegation</span></div>";
+      "<div class='zone-legend'>" + ZONES.map(function (z) {
+        return "<span><i class='" + esc(z.cls) + "'></i><span data-he=\"" + esc(z.he || z.en) + "\">" + esc(z.en) + "</span></span>";
+      }).join("") + "</div>";
   }
 
   /* ---- Matches (grouped by matchday) ---- */
@@ -2306,7 +2315,7 @@
       exp[m.home] += 3 * pH + pD; exp[m.away] += 3 * pA + pD;
     });
     // Monte-Carlo for title / top-4 / European / relegation probabilities.
-    var N = 3000, tally = {};
+    var N = 3000, tally = {}, nRel = relegatedCount(teams.length);
     teams.forEach(function (t) { tally[t] = { title: 0, top4: 0, europe: 0, rel: 0, ptsSum: 0 }; });
     var gd0 = {}; (D.standings || []).forEach(function (r) { gd0[r.team] = r.GD; });
     for (var s = 0; s < N; s++) {
@@ -2327,7 +2336,7 @@
         if (rk === 1) tally[t].title++;
         if (rk <= 4) tally[t].top4++;
         if (rk <= 6) tally[t].europe++;
-        if (rk > teams.length - 3) tally[t].rel++;
+        if (rk > teams.length - nRel) tally[t].rel++;
       });
     }
     var proj = teams.map(function (t) {

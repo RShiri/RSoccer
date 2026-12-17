@@ -143,3 +143,14 @@ html[data-site-lang="he"] .tp-story { direction: rtl; text-align: right; }
 .tp-rel { display: block; font-size: 11.5px; opacity: .7; margin-top: 2px; font-style: italic; }
 
 .tp-notfound { grid-column: 1 / -1; margin: 0 0 12px; padding: 8px 12px; border-inline-start: 3px solid #ffb020; background: rgba(255,176,32,.08); font-size: 13.5px; }
+
+/* phones: the header's two links and two pickers don't fit beside the brand. Links on one row, the club picker
+   (the wide one) and the season picker share the next, so nothing runs off the screen (was 507px wide at 375). */
+@media (max-width: 640px) {
+  header.site .header-right { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; gap: 6px 10px; margin-left: 0; min-width: 0; padding-bottom: 6px; }
+  header.site .header-right .tp-back { font-size: 12.5px; }
+  header.site .header-right .season-pick { min-width: 0; }
+  header.site .header-right .season-pick:has(#teamSel) { flex: 1 1 190px; }
+  header.site .header-right .season-pick select { max-width: 100%; min-width: 0; }
+  header.site .header-right .season-pick:has(#teamSel) select { width: 100%; }
+}

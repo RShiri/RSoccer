@@ -332,3 +332,11 @@ html[data-site-lang="he"] .mp-h2h .mp-cap { direction: rtl; }
   .mp-o b { font-size: 34px; }
 }
 html[data-site-lang="he"] .mp-card h4, html[data-site-lang="he"] .mp-cap, html[data-site-lang="he"] .mp-why { direction: rtl; text-align: right; }
+
+/* phones: the image download is the least important thing on the page; a small outline button, not a bright
+   block above the score */
+@media (max-width: 640px) {
+  .match-top { margin-bottom: 8px; }
+  .match-top .png-btn { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); padding: 5px 10px; font-size: 12px; clip-path: none; }
+  .match-top .png-btn:hover { background: transparent; color: var(--accent); }
+}
