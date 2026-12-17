@@ -27,6 +27,56 @@
     }).sort(function (a, b) { return when(a).localeCompare(when(b)); });
   }
 
+  // Cup ties: data/domestic.js (make_pages.py domestic()) holds the cup clubs' domestic league games. A club's
+  // strength there (games before kick-off, recent ones weighted up), put on the cup's scale so each league's cup
+  // clubs average out to the cup average, is what its cup games are shrunk toward. Clubs from leagues we don't
+  // scrape keep the plain average. Backtest on 450 UCL games 2024-27: Brier 0.579 -> 0.573.
+  var DOM_HL = 10, DOM_W = 4;
+  function domPrior(season) {
+    var X = window.LL_DOMESTIC;
+    if (!X || !X.g || !season || !season.matches) return null;
+    if (season._domP !== undefined) return season._domP;
+    function rate(t, before) {
+      var g = X.g[t];
+      if (!g) return null;
+      var N = 0;
+      while (N < g.length && g[N][0] < before) N++;
+      if (N < 3) return null;
+      var sa = 0, sd = 0, sw = 0;
+      for (var i = 0; i < N; i++) { var w = Math.pow(0.5, (N - 1 - i) / DOM_HL); sa += w * g[i][1]; sd += w * g[i][2]; sw += w; }
+      return { atk: (sa + 3) / (sw + 3), def: (sd + 3) / (sw + 3), n: N };
+    }
+    var teams = {}, last = "", by = {}, scale = {};
+    season.matches.forEach(function (m) { teams[m.home] = 1; teams[m.away] = 1; if (when(m) > last) last = when(m); });
+    Object.keys(teams).forEach(function (t) {
+      var l = X.lg[t], r = l && rate(t, last + "~");
+      if (!r) return;
+      var b = by[l] || (by[l] = { a: 0, d: 0, n: 0 });
+      b.a += Math.log(r.atk); b.d += Math.log(r.def); b.n++;
+    });
+    Object.keys(by).forEach(function (l) { scale[l] = { a: Math.exp(by[l].a / by[l].n), d: Math.exp(by[l].d / by[l].n) }; });
+    season._domP = function (t, before) {
+      var l = X.lg[t], s = scale[l], r = s && rate(t, before);
+      return r ? { atk: r.atk / s.a, def: r.def / s.d, w: DOM_W, n: r.n, league: l } : null;
+    };
+    return season._domP;
+  }
+
+  // a line under the method note when a club's domestic form went into the odds (cup ties)
+  function domNote(M) {
+    var LN = { laliga: ["La " + "Liga", "הליגה הספרדית"]   // split: make_pages would rename "La Liga" to each competition
+             , epl: ["Premier League", "הפרמייר ליג"], seriea: ["Serie A", "הסרייה א"] };
+    var q = [[M.H, 0], [M.A, 1]].filter(function (x) { return x[0].prior && x[0].prior.league; });
+    if (!q.length) return "";
+    var en = [], he = [];
+    q.forEach(function (x) {
+      var t = x[1] ? M.rec.away : M.rec.home, l = LN[x[0].prior.league] || [x[0].prior.league, x[0].prior.league];
+      en.push(t + " (" + l[0] + ")"); he.push(t + " (" + l[1] + ")");
+    });
+    return bi("Also in these odds: the domestic league form of " + en.join(" and ") + ", put on the Champions League's scale. A club from a league we don't cover starts from the average.",
+      "גם בסיכויים האלה: הכושר בליגה המקומית של " + he.join(" ו־") + ", מותאם לרמה של ליגת האלופות. קבוצה מליגה שאנחנו לא מכסים מתחילה מהממוצע.", "p", "mv-story-note");
+  }
+
   function model(rec, season) {
     var played = history(season, when(rec));
     if (played.length < 10) return null;
@@ -44,7 +94,12 @@
         var bf = home ? blend(m.xg_home, m.hs) : blend(m.xg_away, m.as), ba = home ? blend(m.xg_away, m.as) : blend(m.xg_home, m.hs);
         sa += w * bf / (home ? lg.bH : lg.bA); sd += w * ba / (home ? lg.bA : lg.bH); sw += w;
       });
-      return { atk: (sa + SHRINK) / (sw + SHRINK), def: (sd + SHRINK) / (sw + SHRINK), n: N, games: games };
+      // season.prior(team, kickoff) -> {atk, def, w}: a strength from elsewhere (e.g. the club's domestic league)
+      // that the games here are shrunk toward instead of the average
+      var pf = typeof season.prior === "function" ? season.prior : domPrior(season);
+      var P = pf ? pf(team, when(rec)) : null;
+      var pa = P ? P.atk : 1, pd = P ? P.def : 1, pw = P ? P.w : SHRINK;
+      return { atk: (sa + pw * pa) / (sw + pw), def: (sd + pw * pd) / (sw + pw), n: N, games: games, prior: P };
     }
     var H = rating(rec.home), A = rating(rec.away);
     var lh = lg.bH * H.atk * A.def, la = lg.bA * A.atk * H.def;
@@ -67,7 +122,7 @@
       scores.push([i, j, q]);
     }
     scores.sort(function (a, b) { return b[2] - a[2]; });
-    return { home: pH, draw: pD, away: pA, lh: lh, la: la, scores: scores.slice(0, 3), top: scores.slice(0, 6), grid: grid, H: H, A: A, lg: lg, played: played };
+    return { rec: rec, home: pH, draw: pD, away: pA, lh: lh, la: la, scores: scores.slice(0, 3), top: scores.slice(0, 6), grid: grid, H: H, A: A, lg: lg, played: played };
   }
 
   // Season numbers of one team, for the reasons: per-game xG for/against, goals, venue record, form.
@@ -410,7 +465,7 @@
            "Odds are for 90 minutes; injuries, suspensions and line-ups are not in the data.",
            "נכתב אוטומטית מתוצאות העונה: ההתקפה וההגנה של כל קבוצה הן 60% xG ו־40% שערים, ביחס לממוצע הליגה באותו מגרש (בית או חוץ), " +
            "משחקים אחרונים שוקלים יותר, וקבוצה עם מעט משחקים נמשכת לממוצע. השערים הצפויים נכנסים לטבלת תוצאות לפי התפלגות פואסון. המודל נבדק על 2,362 משחקי עבר, ושם הוא ניבא טוב בבירור משיעורי בית/תיקו/חוץ פשוטים. " +
-           "הסיכויים הם ל־90 דקות; פציעות, הרחקות והרכבים לא נמצאים בנתונים.", "p", "mv-story-note");
+           "הסיכויים הם ל־90 דקות; פציעות, הרחקות והרכבים לא נמצאים בנתונים.", "p", "mv-story-note") + domNote(M);
       wireTips();
       var hh = host.querySelector("#mpH2h");
       if (hh) h2hLoad(function (X) { h2hFill(hh, rec, X); });

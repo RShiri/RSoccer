@@ -57,6 +57,27 @@
       if (shock) P.push(bi("The shock: " + sc(shock.m) + ". Before kick-off " + shock.w + " had a " + pc(shock.p) + " chance of winning.",
         "ההפתעה: " + sc(shock.m) + ". לפני שריקת הפתיחה הסיכוי של " + shock.w + " לנצח היה " + pc(shock.p) + "."));
     }
+    // 3b · player of the round: the best WhoScored rating of the round's games (data/stars_<season>.js,
+    // one row per match: [name, team, rating, goals, assists, xG, xA, minutes])
+    if (opts.stars) {
+      var star = null;
+      round.forEach(function (m) {
+        var s = opts.stars[String(m.id)];
+        if (!s) return;
+        var k = [s[2], s[3] + s[4], s[5] + s[6]];
+        if (!star || k[0] > star.k[0] || (k[0] === star.k[0] && (k[1] > star.k[1] || (k[1] === star.k[1] && k[2] > star.k[2])))) star = { s: s, m: m, k: k };
+      });
+      if (star) {
+        var s0 = star.s, ga = [], gaHe = [];
+        if (s0[3]) { ga.push(s0[3] + (s0[3] === 1 ? " goal" : " goals")); gaHe.push(s0[3] === 1 ? "שער" : s0[3] + " שערים"); }
+        if (s0[4]) { ga.push(s0[4] + (s0[4] === 1 ? " assist" : " assists")); gaHe.push(s0[4] === 1 ? "בישול" : s0[4] + " בישולים"); }
+        var xx = f2(s0[5] + s0[6]);
+        P.push(bi("Player of the round: " + s0[0] + " (" + s0[1] + "), rated " + s0[2].toFixed(1) + " in " + sc(star.m) + ". " +
+            (ga.length ? ga.join(" and ") + ", " : "") + "xG + xA " + xx + ".",
+          "שחקן המחזור: " + s0[0] + " (" + s0[1] + "), ציון " + s0[2].toFixed(1) + " ב־" + sc(star.m) + ". " +
+            (gaHe.length ? gaHe.join(" ו־") + ", " : "") + "xG + xA " + xx + "."));
+      }
+    }
     // 4 · result against the chances, and the game with the most chances
     var withXg = round.filter(function (m) { return m.xg_home != null && m.xg_away != null; });
     var steal = withXg.filter(function (m) { return (m.hs > m.as && m.xg_away - m.xg_home >= 0.8) || (m.as > m.hs && m.xg_home - m.xg_away >= 0.8); })
