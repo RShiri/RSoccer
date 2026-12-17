@@ -176,7 +176,7 @@
 
       /* ---------- header ---------- */
       var mid = W / 2;
-      var tab = M.tab || ("Premier League" + (M.matchday ? " · Matchday " + M.matchday : ""));
+      var tab = M.tab || ("Premier League" + (M.matchday ? " · Matchday " + M.matchday : M.stage ? " · " + M.stage : ""));
       ctx.font = font(700, 15, false, DISP);
       var tabW = 44; for (var ti = 0; ti < tab.length; ti++) tabW += ctx.measureText(tab[ti].toUpperCase()).width + 1.8;
       ctx.fillStyle = C.lime; ctx.beginPath(); ctx.moveTo(mid - tabW / 2, 0); ctx.lineTo(mid + tabW / 2, 0); ctx.lineTo(mid + tabW / 2 - 10, 28); ctx.lineTo(mid - tabW / 2 + 10, 28); ctx.closePath(); ctx.fill();

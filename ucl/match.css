@@ -90,6 +90,11 @@ body.match nav.tabs { align-items: center; align-self: center; }
 .shot-detail .sd-head { font-family: var(--font-display); font-weight: 700; font-size: 18px; text-transform: uppercase; margin-bottom: 4px; }
 .shot-detail .sd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap: 8px 18px; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .shot-detail .sd-grid div span { color: var(--muted-2); }
+.sd-xgcmp { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.sd-xgcmp-head { color: var(--muted-2); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.sd-xgcmp-row { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 0; font-variant-numeric: tabular-nums; }
+.sd-xgcmp-row span { color: var(--muted-2); }
+.sd-xgcmp-row b { font-family: var(--font-display); font-size: 15px; }
 
 .side-panels { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: start; }
 .lineups-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -104,6 +109,8 @@ body.match nav.tabs { align-items: center; align-self: center; }
 .lineup-card li .pos { color: var(--muted-2); font-size: 12px; }
 .lineup-card .subhdr { padding: 6px 16px; font-family: var(--font-label); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted-2); border-top: 1px solid var(--line); margin-top: 4px; }
 .lineup-card li .star { color: var(--warn); }
+.lineup-card li .pname a.plink { color: inherit; text-decoration: none; }
+.lineup-card li .pname a.plink:hover, .lineup-card li .pname a.plink:focus-visible { color: var(--accent); }
 .lineup-card li .pname { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex: 1; overflow: hidden; }
 .lineup-card li .badges { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; white-space: nowrap; }
 .lineup-card li .ast, .legend-row .ast { color: var(--info); font-weight: 800; font-size: 12px; }
@@ -188,9 +195,16 @@ body.match nav.tabs { align-items: center; align-self: center; }
 /* ---- on-target shot map ---- */
 .ot-count { font-size: 13px; color: var(--muted-2); font-weight: 600; margin-left: 4px; }
 
-/* win-probability chart styling (.mv-wp-hint/.mv-wp-wrap/.mv-wp-chart/.mv-wp-legend) lives in
-   styles.css alongside the rest of the dashboard's chart classes — match.js renders into those,
-   not classes scoped to this file. */
+/* ---- win probability ---- */
+.mv-wp-note { color: var(--muted); font-size: 13px; margin: 0 0 12px; line-height: 1.5; max-width: 90ch; }
+.mv-wp-note b { color: var(--text); }
+.mv-wp-wrap { background: var(--plate); padding: 14px 10px 8px; clip-path: var(--plate-cut); }
+.mv-wp-chart { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.mv-wp-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.mv-wp-legend i { display: inline-block; width: 22px; height: 4px; margin-right: 7px; vertical-align: middle; }
+.mv-wp-legend b { color: var(--text); }
+.mv-wp-tip { display: none; text-align: center; margin-top: 8px; font-size: 13px; color: var(--text); background: var(--well); border-left: 4px solid var(--accent); padding: 6px 10px; }
+.mv-wp-tip.show { display: block; }
 
 /* ---- penalty shootout ---- */
 .so-summary { font-size: 15px; margin: 0 0 12px; }
@@ -224,6 +238,8 @@ header.site nav.tabs { order: 2; flex: 0 0 auto; height: auto; margin-left: auto
 
 /* shot-path legend swatch (Shot map) */
 .legend-row .ln-swatch { width: 14px; height: 0; border-top: 2px solid var(--text); opacity: 0.5; display: inline-block; }
+/* FotMob-only match: one line where the pass / position views would be */
+.mv-nopass { margin: 8px 0 28px; padding: 12px 16px; border: 1px dashed var(--line, #2a2f3a); color: var(--muted, #9aa3b2); font-size: 14px; }
 
 /* Match analysis (match_story.js): the written report under the scoreboard */
 .mv-story { max-width: 78ch; }
@@ -245,9 +261,9 @@ html[data-site-lang="he"] .mv-story { direction: rtl; text-align: right; }
 .mp-o-l { font-size: 12px; color: var(--muted-2); text-transform: uppercase; letter-spacing: .06em; }
 .mp-bar2 { grid-column: 1 / -1; display: flex; gap: 2px; height: 12px; }
 .mp-bar2 i { display: block; min-width: 3px; }
-.mp-bar2 i.h, .mp-sc-t i.h { background: var(--accent); }
+.mp-bar2 i.h, .mp-sc-t i.h { background: var(--c-h, var(--accent)); }
 .mp-bar2 i.d, .mp-sc-t i.d { background: #5b6270; }
-.mp-bar2 i.a, .mp-sc-t i.a { background: #9fd0ff; }
+.mp-bar2 i.a, .mp-sc-t i.a { background: var(--c-a, #9fd0ff); }
 .mp-bar2 i:first-child { border-radius: 4px 0 0 4px; } .mp-bar2 i:last-child { border-radius: 0 4px 4px 0; }
 .mp-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
 .mp-card { background: var(--plate, #15171c); border: 1px solid var(--line); padding: 14px 16px; }
@@ -291,8 +307,8 @@ html[data-site-lang="he"] .mv-story { direction: rtl; text-align: right; }
 .mp-t-r { font-size: 10.5px; color: var(--muted-2); min-width: 24px; }
 .mp-t-track { height: 8px; display: flex; } .mp-t-side.h .mp-t-track { justify-content: flex-end; }
 .mp-t-track i { display: block; height: 100%; }
-.mp-t-side.h .mp-t-track i { background: var(--accent); border-radius: 4px 0 0 4px; opacity: .55; }
-.mp-t-side.a .mp-t-track i { background: #9fd0ff; border-radius: 0 4px 4px 0; opacity: .55; }
+.mp-t-side.h .mp-t-track i { background: var(--c-h, var(--accent)); border-radius: 4px 0 0 4px; opacity: .55; }
+.mp-t-side.a .mp-t-track i { background: var(--c-a, #9fd0ff); border-radius: 0 4px 4px 0; opacity: .55; }
 .mp-t-side.win .mp-t-track i { opacity: 1; }
 .mp-h2h { margin: 14px 0 6px; }
 .mp-h2h .mp-h2h-rec { margin: 0 0 8px; }
@@ -308,8 +324,6 @@ html[data-site-lang="he"] .mp-h2h .mp-cap { direction: rtl; }
 .mp-h-t.h { text-align: right; } .mp-h-t.win { color: var(--text); font-weight: 700; }
 .mp-h-s { text-align: center; font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text); }
 .mp-h-x { font-size: 11.5px; color: var(--muted-2); text-align: right; }
-html[data-site-lang="he"] .mp-h-d { text-align: right; }
-html[data-site-lang="he"] .mp-h2h .mp-cap { direction: rtl; }
 @media (max-width: 720px) {
   .mp-h-row { grid-template-columns: 1fr 40px 1fr; gap: 6px; font-size: 13px; }
   .mp-h-d { grid-column: 1 / -1; } .mp-h-x { display: none; }

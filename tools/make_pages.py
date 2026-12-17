@@ -7,9 +7,10 @@
 site/ is written in La Liga's terms (leagues/laliga/league.json). For each competition <key> every file
 of site/ is translated to that competition (tools/sync_core.py: names, brand, folders, accent colour)
 and written to <key>/, next to the data tools/import_league.py put there. A competition can replace a
-shared file, or add its own, in leagues/<key>/site/ (UCL's cup views, per-league text and win model);
-those are copied as they are. Asset links get a content-hash `?v=`; data/index.js keeps the version
-its own build wrote. Every page also loads rsoccer.js (competition switcher). Writes only what changed.
+shared file, or add its own, in leagues/<key>/site/ (per-league text and win model); those are copied as
+they are. A cup (league.json "format": "cup", UCL) gets <html data-format="cup">, which switches the shared
+code to its cup views (league phase / groups, knockout bracket, rounds). Asset links get a content-hash
+`?v=`; data/index.js keeps the version its own build wrote. Every page also loads rsoccer.js (competition switcher). Writes only what changed.
 The home page (index.html) and leagues.js at the repo root list the competitions.
 """
 import glob
@@ -96,8 +97,12 @@ def render(lg, base, all_leagues):
     for f, t in files.items():
         if f.endswith(".html"):
             t = ASSET.sub(ver, t)
-            t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-league="[^"]*"', "", m.group(1)) +
-                       f' data-league="{key}">', t, count=1)
+            # data-format="cup" switches the shared code to the cup views (league phase / groups, bracket, rounds)
+            fmt = ' data-format="cup"' if lg.get("format") == "cup" else ""
+            t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-(league|format)="[^"]*"', "", m.group(1)) +
+                       f' data-league="{key}"{fmt}>', t, count=1)
+            if not os.path.exists(os.path.join(ROOT, key, "data", "domestic.js")):   # only cups have one (domestic())
+                t = re.sub(r'<script src="data/domestic\.js[^"]*"></script>[^\n]*\n', "", t)
             if "rsoccer.js" not in t:
                 t = t.replace("</body>", f'<script src="rsoccer.js?v={v}"></script>\n</body>', 1)
         if f == "rsoccer.js":

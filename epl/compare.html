@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=d70420bfa7" />
-<link rel="stylesheet" href="portfolio-theme.css?v=d70420bfa7" />
-<link rel="stylesheet" href="team.css?v=d70420bfa7" />
-<link rel="stylesheet" href="compare.css?v=d70420bfa7" />
-<script src="portfolio-content.js?v=d70420bfa7"></script>
+<link rel="stylesheet" href="styles.css?v=866ef5ff55" />
+<link rel="stylesheet" href="portfolio-theme.css?v=866ef5ff55" />
+<link rel="stylesheet" href="team.css?v=866ef5ff55" />
+<link rel="stylesheet" href="compare.css?v=866ef5ff55" />
+<script src="portfolio-content.js?v=866ef5ff55"></script>
 </head>
 <body class="epl">
 <header class="site">
@@ -35,24 +35,34 @@
 
   <!-- 1 · rank grid -->
   <h2 class="tp-h" data-he="1 · מפת דירוגים">1 · Rank grid</h2>
-  <p class="hint" data-he-html="כל תא הוא המקום של הקבוצה בליגה במדד: <b>ירוק</b> = בין הטובות, <b>אדום</b> = בין החלשות. במדדי <b>סגנון</b> אין טוב ורע, ולכן הם בכחול: כהה = נמוך, בהיר = גבוה. לחיצה על כותרת ממיינת, ולחיצה על עמודה מציגה אותה ברצועה שמתחת. העכבר על תא מראה את הערך.">
+  <p class="league-only hint" data-he-html="כל תא הוא המקום של הקבוצה בליגה במדד: <b>ירוק</b> = בין הטובות, <b>אדום</b> = בין החלשות. במדדי <b>סגנון</b> אין טוב ורע, ולכן הם בכחול: כהה = נמוך, בהיר = גבוה. לחיצה על כותרת ממיינת, ולחיצה על עמודה מציגה אותה ברצועה שמתחת. העכבר על תא מראה את הערך.">
     Every cell is the club's league rank on that metric: <b>green</b> = near the top, <b>red</b> = near the bottom.
     <b>Style</b> metrics have no good or bad, so they are blue: dark = low, bright = high. Click a header to sort and to
+    show that metric in the strip below; hover a cell for the value.</p>
+  <p class="cup-only hint" data-he-html="כל תא הוא המקום של הקבוצה במדד מבין כל המועדונים בעונה: <b>כחול</b> = בין הטובות, <b>אדום</b> = בין החלשות. במדדי <b>סגנון</b> אין טוב ורע, ולכן הם באפור: כהה = נמוך, בהיר = גבוה. לחיצה על כותרת ממיינת, ולחיצה על עמודה מציגה אותה ברצועה שמתחת. העכבר על תא מראה את הערך.">
+    Every cell is the club's rank among every club of the season on that metric: <b>blue</b> = near the top, <b>red</b> = near the bottom.
+    <b>Style</b> metrics have no good or bad, so they are grey: dark = low, bright = high. Click a header to sort and to
     show that metric in the strip below; hover a cell for the value.</p>
   <div class="card cmp-card"><div class="table-scroll" id="cmpGrid"></div></div>
 
   <!-- 2 · metric strip -->
   <h2 class="tp-h" data-he="2 · רצועת מדד">2 · One metric, all clubs</h2>
-  <p class="hint" data-he-html="כל 20 המועדונים על ציר אחד, לפי הערך האמיתי ולא רק לפי המקום. הקו המקווקו הוא ממוצע הליגה, כך שרואים כמה רחוק כל קבוצה ממנו.">
+  <p class="league-only hint" data-he-html="כל 20 המועדונים על ציר אחד, לפי הערך האמיתי ולא רק לפי המקום. הקו המקווקו הוא ממוצע הליגה, כך שרואים כמה רחוק כל קבוצה ממנו.">
     All 20 clubs on one axis by their actual value, not just their rank. The dashed line is the league average, so you
     can see how far each club sits from it.</p>
+  <p class="cup-only hint" data-he-html="כל המועדונים בעונה על ציר אחד, לפי הערך האמיתי ולא רק לפי המקום. הקו המקווקו הוא הממוצע של כל המועדונים, כך שרואים כמה רחוק כל קבוצה ממנו. המדדים הם ממוצע למשחק על פני כל המשחקים שנאספו לעומק, כולל נוקאאוט.">
+    Every club of the season on one axis by its actual value, not just its rank. The dashed line is the average of all
+    clubs, so you can see how far each club sits from it. Metrics are per game over every deep-scraped match, knockouts included.</p>
   <div class="cmp-controls"><label class="season-pick"><span data-he="מדד">Metric</span> <select id="stripSel"></select></label></div>
   <div class="card cmp-card"><div id="cmpStrip"></div></div>
 
   <!-- 3 · style map -->
   <h2 class="tp-h" data-he="3 · מפת סגנונות">3 · Style map</h2>
-  <p class="hint" data-he-html="שני מדדים זה מול זה. הקווים המקווקווים הם ממוצע הליגה, והם מחלקים את המפה לארבעה סגנונות. בחר תבנית מוכנה או שני צירים משלך.">
+  <p class="league-only hint" data-he-html="שני מדדים זה מול זה. הקווים המקווקווים הם ממוצע הליגה, והם מחלקים את המפה לארבעה סגנונות. בחר תבנית מוכנה או שני צירים משלך.">
     Two metrics against each other. The dashed lines are the league averages and split the map into four styles. Pick a
+    preset or any two axes.</p>
+  <p class="cup-only hint" data-he-html="שני מדדים זה מול זה. הקווים המקווקווים הם הממוצע של כל המועדונים, והם מחלקים את המפה לארבעה סגנונות. בחר תבנית מוכנה או שני צירים משלך.">
+    Two metrics against each other. The dashed lines are the all-club averages and split the map into four styles. Pick a
     preset or any two axes.</p>
   <div class="cmp-controls">
     <div class="seg" role="group" id="mapPresets"></div>
@@ -63,15 +73,21 @@
 
   <!-- 4 · race -->
   <h2 class="tp-h" data-he="4 · המרוץ">4 · The race</h2>
-  <p class="hint" data-he-html="המקום בטבלה אחרי כל מחזור. מעבר עם העכבר על קבוצה (או על הסמל שלה) מדגיש את הקו שלה. משחק שנדחה נספר במחזור המקורי שלו, ומשחק שהוקדם ממחזור מאוחר נספר במחזור האחרון.">
+  <p class="league-only hint" data-he-html="המקום בטבלה אחרי כל מחזור. מעבר עם העכבר על קבוצה (או על הסמל שלה) מדגיש את הקו שלה. משחק שנדחה נספר במחזור המקורי שלו, ומשחק שהוקדם ממחזור מאוחר נספר במחזור האחרון.">
     League position after every matchday. Hover a club (or its crest) to pick out its line. A postponed game counts in
     its original matchday; one brought forward from a later round counts in the last column.</p>
+  <p class="cup-only hint" data-he-html="המקום בטבלה אחרי כל מחזור, רק בשלב הראשון: טבלת שלב הליגה (מ־2024-25) או מרוץ נפרד לכל בית (עד 2023-24). משחקי נוקאאוט לא נספרים. מעבר עם העכבר על קבוצה מדגיש את הקו שלה.">
+    Table position after every matchday, first phase only: the league-phase table (from 2024-25) or one race per group
+    (to 2023-24). Knockout games never count. Hover a club (or its crest) to pick out its line.</p>
   <div class="card cmp-card"><div id="cmpRace"></div></div>
 
   <!-- 5 · club v club -->
   <h2 class="tp-h" data-he="5 · קבוצה מול קבוצה">5 · Club v club</h2>
-  <p class="hint" data-he-html="שתי קבוצות, כל המדדים. אורך הפס הוא המיקום בליגה (פס מלא = ראשונה), והקבוצה שמדורגת גבוה יותר במדד מודגשת. במדדי <b>סגנון</b> אין מנצחת, הפס רק מראה מי גבוהה יותר.">
+  <p class="league-only hint" data-he-html="שתי קבוצות, כל המדדים. אורך הפס הוא המיקום בליגה (פס מלא = ראשונה), והקבוצה שמדורגת גבוה יותר במדד מודגשת. במדדי <b>סגנון</b> אין מנצחת, הפס רק מראה מי גבוהה יותר.">
     Two clubs, every metric. Bar length is the league rank (full bar = first), and the club ranked higher on a metric
+    is highlighted. <b>Style</b> metrics have no winner; the bar only shows who is higher.</p>
+  <p class="cup-only hint" data-he-html="שתי קבוצות, כל המדדים. אורך הפס הוא המיקום מבין כל המועדונים (פס מלא = ראשונה), והקבוצה שמדורגת גבוה יותר במדד מודגשת. במדדי <b>סגנון</b> אין מנצחת, הפס רק מראה מי גבוהה יותר.">
+    Two clubs, every metric. Bar length is the rank among all clubs (full bar = first), and the club ranked higher on a metric
     is highlighted. <b>Style</b> metrics have no winner; the bar only shows who is higher.</p>
   <div class="cmp-controls">
     <label class="season-pick"><span data-he="קבוצה א׳">Club A</span> <select id="vsA"></select></label>
@@ -148,15 +164,19 @@
 
   <!-- 14 · home v away -->
   <h2 class="tp-h" data-he="14 · בית מול חוץ">14 · Home v away</h2>
-  <p class="hint" data-he-html="נקודות למשחק בבית ובחוץ. קו ארוך = קבוצה שתלויה במגרש הביתי שלה.">
+  <p class="league-only hint" data-he-html="נקודות למשחק בבית ובחוץ. קו ארוך = קבוצה שתלויה במגרש הביתי שלה.">
     Points per game at home and away. A long line = a club that leans on its home ground.</p>
+  <p class="cup-only hint" data-he-html="נקודות למשחק בבית ובחוץ, רק בשלב הליגה או הבתים: בנוקאאוט משחקים על הסכום של שני משחקים, והגמר במגרש ניטרלי. קו ארוך = קבוצה שתלויה במגרש הביתי שלה. במדגם של 3-4 משחקים בכל צד, פער קטן הוא רעש.">
+    Points per game at home and away, league or group phase only: knockout legs are played for the aggregate and the final
+    is on neutral ground, so they are left out. A long line = a club that leans on its home ground. With 3-4 games on
+    each side, a small gap is noise.</p>
   <div class="card cmp-card"><div id="cmpHome"></div></div>
 </main>
 <div id="tooltip" class="tooltip"></div>
 <footer class="site-foot"><span id="footNote"></span></footer>
 
 <script src="data/index.js?v=42c35feab4"></script>
-<script src="compare.js?v=d70420bfa7"></script>
-<script src="rsoccer.js?v=d70420bfa7"></script>
+<script src="compare.js?v=866ef5ff55"></script>
+<script src="rsoccer.js?v=866ef5ff55"></script>
 </body>
 </html>

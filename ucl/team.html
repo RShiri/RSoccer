@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-league="ucl">
+<html lang="en" data-league="ucl" data-format="cup">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,16 +10,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=9d92b18d19" />
-<link rel="stylesheet" href="portfolio-theme.css?v=9d92b18d19" />
-<link rel="stylesheet" href="team.css?v=9d92b18d19" />
-<script src="portfolio-content.js?v=9d92b18d19"></script>
+<link rel="stylesheet" href="styles.css?v=166868de38" />
+<link rel="stylesheet" href="portfolio-theme.css?v=166868de38" />
+<link rel="stylesheet" href="team.css?v=166868de38" />
+<script src="portfolio-content.js?v=166868de38"></script>
 </head>
 <body class="ucl">
 <header class="site">
   <div class="header-inner">
     <div class="brand">
-      <h1 class="title"><a href="index.html" class="tp-home">Champions<span>League</span></a></h1>
+      <h1 class="title"><a href="index.html" class="tp-home">Champions <span>League</span></a></h1>
       <div class="sub" data-he="דף קבוצה">Team page</div>
     </div>
     <div class="header-right">
@@ -33,12 +33,14 @@
 
 <main class="tp">
   <section class="tp-hero" id="tpHero"></section>
+  <div id="tpNext" class="tp-next"></div>
 
   <h2 class="tp-h" data-he="סיפור העונה">Season story</h2>
   <div class="tp-story" id="tpStory"></div>
 
   <h2 class="tp-h" data-he="דוח סקאוטינג">Scouting report</h2>
-  <p class="hint" data-he-html="נכתב אוטומטית: כל מדד הוא ממוצע למשחק על פני כל המשחקים שנאספו לעומק (כולל נוקאאוט), מדורג מול כל המועדונים בעונה. <b>חוזקות</b> הן מדדים שבהם הקבוצה בין 3 הטובות, ו<b>חולשות</b> הן מדדים שבהם היא בין 3 החלשות.">Written automatically: every metric is a per-game average over every deep-scraped match (knockouts included), ranked against every club of the season. <b>Strengths</b> are where the club is top 3, <b>weaknesses</b> where it is bottom 3.</p>
+  <p class="league-only hint" data-he-html="נכתב אוטומטית: כל מדד מדורג מול 19 הקבוצות האחרות. <b>חוזקות</b> הן מדדים שבהם הקבוצה בין 3 הטובות בליגה, ו<b>חולשות</b> הן מדדים שבהם היא בין 3 החלשות, או הרחק מתחת לרמה שלה עצמה (5 מקומות ויותר מתחת למקום הטיפוסי שלה, ובחצי התחתון).">Written automatically: every metric is ranked against the other 19 clubs. <b>Strengths</b> are where the club is top 3 in the league, <b>weaknesses</b> where it is bottom 3, or far below its own level (5+ places under its typical rank, and in the bottom half).</p>
+  <p class="cup-only hint" data-he-html="נכתב אוטומטית: כל מדד הוא ממוצע למשחק על פני כל המשחקים שנאספו לעומק (כולל נוקאאוט), מדורג מול כל המועדונים בעונה. <b>חוזקות</b> הן מדדים שבהם הקבוצה בין 3 הטובות, ו<b>חולשות</b> הן מדדים שבהם היא בין 3 החלשות.">Written automatically: every metric is a per-game average over every deep-scraped match (knockouts included), ranked against every club of the season. <b>Strengths</b> are where the club is top 3, <b>weaknesses</b> where it is bottom 3.</p>
   <div class="tp-report" id="tpReport"></div>
 
   <div class="tp-grid2">
@@ -72,7 +74,8 @@
   <div class="tp-grid2" id="tpFlanks"></div>
 
   <h2 class="tp-h" data-he="דקות חזקות וחלשות">Strong and weak minutes</h2>
-  <p class="hint" data-he-html="שערים שכבשה וספגה בכל רבע שעה, בסך הכול לעונה, לצד הממוצע של כל המועדונים, לאותו מספר משחקים. שערים בהארכה נספרים בעמודה האחרונה. הדקות של WhoScored ממשיכות לרוץ בתוספת הזמן (45+2 נרשם כ־47), כך שגבולות המחציות מקורבים.">Goals scored and conceded in each quarter-hour, season totals, against the all-club average over the same number of games. Extra-time goals land in the last column. WhoScored minutes run on through stoppage time (45+2 is logged as 47), so the half-time boundary is approximate.</p>
+  <p class="league-only hint" data-he-html="שערים שכבשה וספגה בכל רבע שעה, בסך הכול לעונה, לצד ממוצע הליגה לקבוצה. הדקות של WhoScored ממשיכות לרוץ בתוספת הזמן (45+2 נרשם כ־47), כך שגבולות המחציות מקורבים.">Goals scored and conceded in each quarter-hour, season totals, against the league average per club. WhoScored minutes run on through stoppage time (45+2 is logged as 47), so the half-time boundary is approximate.</p>
+  <p class="cup-only hint" data-he-html="שערים שכבשה וספגה בכל רבע שעה, בסך הכול לעונה, לצד הממוצע של כל המועדונים, לאותו מספר משחקים. שערים בהארכה נספרים בעמודה האחרונה. הדקות של WhoScored ממשיכות לרוץ בתוספת הזמן (45+2 נרשם כ־47), כך שגבולות המחציות מקורבים.">Goals scored and conceded in each quarter-hour, season totals, against the all-club average over the same number of games. Extra-time goals land in the last column. WhoScored minutes run on through stoppage time (45+2 is logged as 47), so the half-time boundary is approximate.</p>
   <div class="card" id="tpTiming"></div>
   <div id="tpState" class="tp-state"></div>
 
@@ -81,8 +84,10 @@
 <footer class="site-foot"><span id="footNote"></span></footer>
 
 <script src="data/index.js?v=a3d48d999e"></script>
-<script src="team_story.js?v=9d92b18d19"></script>
-<script src="team.js?v=9d92b18d19"></script>
-<script src="rsoccer.js?v=9d92b18d19"></script>
+<script src="team_story.js?v=166868de38"></script>
+<script src="data/domestic.js?v=a53f4371c4"></script>   <!-- a cup's clubs' domestic league form, for the odds (make_pages.py domestic(); dropped where there is none) -->
+<script src="match_preview.js?v=166868de38"></script>
+<script src="team.js?v=166868de38"></script>
+<script src="rsoccer.js?v=166868de38"></script>
 </body>
 </html>

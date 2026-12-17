@@ -372,6 +372,7 @@
         home: { name: D.home.name, color: D.home.color, score: D.home.score },
         away: { name: D.away.name, color: D.away.color, score: D.away.score },
         matchday: rec && rec.matchday,
+        stage: koLabel(rec),
         date: dt && !isNaN(dt) ? dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
         venue: D.venue || "",
         season: SEASON,
@@ -467,9 +468,13 @@
   // "Matchday 3 · Sat 29 Aug 2026 · Premier League 2026/27". The detail files still carry a
   // "Group Stage" label inherited from the World Cup port; the matchday from the season
   // bundle replaces it.
+  // a cup's knockout tie ("Round of 16, leg 2"); its first phase names the group ("Group B · Matchday 3")
+  var KO_STAGE = { PO: "Knockout playoff", R16: "Round of 16", QF: "Quarter-final", SF: "Semi-final", F: "Final" };
+  function koLabel(rec) { return rec && KO_STAGE[rec.stage] ? KO_STAGE[rec.stage] + (rec.leg ? ", leg " + rec.leg : "") : ""; }
   function metaLine(D) {
     var rec = matchRecord(), parts = [];
-    if (rec && rec.matchday) parts.push("Matchday " + rec.matchday);
+    if (koLabel(rec)) parts.push(koLabel(rec));
+    else if (rec && rec.matchday) parts.push((rec.group ? "Group " + rec.group + " · " : "") + "Matchday " + rec.matchday);
     else if (D.stage && !/group stage/i.test(D.stage)) parts.push(D.stage);
     if (D.date) {
       var dt = new Date(D.date + "T00:00:00");

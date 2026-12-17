@@ -31,8 +31,8 @@
     // 1 · where they stand
     var ppg = pts / n, rounds = (nT - 1) * 2;
     var wdl = [g.filter(function (x) { return x.r === "W"; }).length, g.filter(function (x) { return x.r === "D"; }).length, g.filter(function (x) { return x.r === "L"; }).length];
-    if (opts.cup) P.push(bi(team + " have played " + n + " games: " + wdl[0] + " won, " + wdl[1] + " drawn, " + wdl[2] + " lost (" + f2(ppg) + " points a game)" + (row.rank ? "; " + ordinal(row.rank) + " in the league-phase table" : "") + ".",
-      team + " שיחקה " + n + " משחקים: " + wdl[0] + " ניצחונות, " + wdl[1] + " תיקו, " + wdl[2] + " הפסדים (" + f2(ppg) + " נקודות למשחק)" + (row.rank ? "; מקום " + row.rank + " בטבלת שלב הליגה" : "") + ".", "p"));
+    if (opts.cup) P.push(bi(team + " have played " + n + " games: " + wdl[0] + " won, " + wdl[1] + " drawn, " + wdl[2] + " lost (" + f2(ppg) + " points a game)" + (row.group ? "; " + ordinal(row.grank) + " in Group " + row.group : row.rank ? "; " + ordinal(row.rank) + " in the league-phase table" : "") + ".",
+      team + " שיחקה " + n + " משחקים: " + wdl[0] + " ניצחונות, " + wdl[1] + " תיקו, " + wdl[2] + " הפסדים (" + f2(ppg) + " נקודות למשחק)" + (row.group ? "; מקום " + row.grank + " בבית " + row.group : row.rank ? "; מקום " + row.rank + " בטבלת שלב הליגה" : "") + ".", "p"));
     else P.push(bi(team + (row.rank ? " are " + ordinal(row.rank) : " have") + " with " + pts + " points from " + n + " games (" + f2(ppg) + " a game, a pace of about " + Math.round(ppg * rounds) + " over " + rounds + " games).",
       team + " במקום ה־" + (row.rank || "–") + " עם " + pts + " נקודות מ־" + n + " משחקים (" + f2(ppg) + " למשחק, קצב של כ־" + Math.round(ppg * rounds) + " נקודות ב־" + rounds + " משחקים).", "p"));
     // 2 · points against expected points, and the xG table

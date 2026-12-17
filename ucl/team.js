@@ -10,8 +10,11 @@
   var season, team, D, TP;
   var tooltip = document.getElementById("tooltip");
 
+  // a cup (html[data-format="cup"], UCL): first-phase KPIs (group / league phase), "the competition" not "the league"
+  var CUP = document.documentElement.getAttribute("data-format") === "cup";
+  var LGA = CUP ? ["all-club avg", "ממוצע כל המועדונים"] : ["league avg", "ממוצע הליגה"];
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function profUrl(name) { return "player_compare.html#" + season + "/" + encodeURIComponent(team + " @@ " + name); }
+  function profUrl(name) { return "index.html#" + season + "/playerlab/" + encodeURIComponent(team + " @@ " + name); }
   function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
   function f2(x) { return (Math.round(x * 100) / 100).toFixed(2); }
@@ -105,8 +108,10 @@
       (T.formations[0] ? " · " + bi("Usual shape", "מערך קבוע") + " <b>" + esc(T.formations[0][0]) + "</b>" : "") + "</div>" +
       '<div class="tp-formrow">' + form + "</div></div></div>" +
       '<div class="tp-kpis">' +
-      (row.group ? kpi(esc(row.group) + row.grank, "Group · place", "בית · מקום") : kpi("#" + (row.rank || "–"), "League phase", "שלב הליגה")) +
-      kpi(row.Pts != null ? row.Pts : "–", row.group ? "Group points" : "League-phase pts", row.group ? "נקודות בבית" : "נקודות בשלב הליגה") +
+      (!CUP ? kpi("#" + (row.rank || "–"), "Position", "מקום")
+        : row.group ? kpi(esc(row.group) + row.grank, "Group · place", "בית · מקום") : kpi("#" + (row.rank || "–"), "League phase", "שלב הליגה")) +
+      kpi(row.Pts != null ? row.Pts : "–", !CUP ? "Points" : row.group ? "Group points" : "League-phase pts",
+        !CUP ? "נקודות" : row.group ? "נקודות בבית" : "נקודות בשלב הליגה") +
       kpi((row.W || 0) + "-" + (row.D || 0) + "-" + (row.L || 0), "W-D-L", "נ-ת-ה") +
       kpi((row.GF || 0) + ":" + (row.GA || 0), "Goals", "שערים") +
       kpi(mt.xg ? f2(mt.xg[0]) : "–", "xG / game", "xG למשחק") +
@@ -114,10 +119,40 @@
       "</div>";
   }
 
-  /* ---------- season story: team_story.js (shared with the league team pages) ---------- */
+  /* ---------- the next three matches, each with the preview's odds (match_preview.js) ---------- */
+  function renderNext() {
+    var host = document.getElementById("tpNext");
+    if (!host) return;
+    var MP = window.MATCH_PREVIEW;
+    var up = (D.matches || []).filter(function (m) { return !m.played && (m.home === team || m.away === team); })
+      .sort(function (a, b) { return String(a.kickoff || a.date).localeCompare(String(b.kickoff || b.date)); }).slice(0, 3);
+    if (!up.length) { host.innerHTML = ""; return; }
+    var cards = up.map(function (m) {
+      var home = m.home === team, opp = home ? m.away : m.home, M = null;
+      try { M = MP && MP.odds(m, D); } catch (e) { M = null; }
+      var d = new Date(m.kickoff || m.date), ok = !isNaN(d);
+      var ds = ok ? d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : String(m.date || "");
+      var ts = ok && m.kickoff ? d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : "";
+      var odds = "";
+      if (M) {
+        var w = home ? M.home : M.away, l = home ? M.away : M.home, pc = function (x) { return Math.round(x * 100) + "%"; };
+        var cc = window.RS_CLUB_COLOURS ? window.RS_CLUB_COLOURS.pair(team, opp, host) : { h: ACC, a: BLUE };
+        odds = '<div class="tp-nx-bar"><i style="flex:' + w.toFixed(3) + ";background:" + cc.h + '"></i><i class="d" style="flex:' + M.draw.toFixed(3) +
+          '"></i><i style="flex:' + l.toFixed(3) + ";background:" + cc.a + '"></i></div>' +
+          '<div class="tp-nx-o"><span>' + bi("Win " + pc(w), "ניצחון " + pc(w)) + "</span><span>" + bi("Draw " + pc(M.draw), "תיקו " + pc(M.draw)) +
+          "</span><span>" + bi("Loss " + pc(l), "הפסד " + pc(l)) + "</span></div>";
+      }
+      return '<a class="tp-nx" href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) + '">' +
+        '<div class="tp-nx-meta">' + esc(ds) + (ts ? " · " + esc(ts) : "") + (m.matchday ? " · " + bi("MD " + m.matchday, "מחזור " + m.matchday) : "") + "</div>" +
+        '<div class="tp-nx-opp">' + crest(opp, 28) + "<b>" + esc(opp) + "</b>" + (home ? bi("home", "בית", "em") : bi("away", "חוץ", "em")) + "</div>" + odds + "</a>";
+    }).join("");
+    host.innerHTML = '<h2 class="tp-h">' + bi("Next matches", "המשחקים הבאים") + '</h2><div class="tp-nx-row">' + cards + "</div>";
+  }
+
+  /* ---------- season story: team_story.js (shared with the UCL team page) ---------- */
   function renderStory() {
     var host = document.getElementById("tpStory");
-    if (host && window.TEAM_STORY) window.TEAM_STORY(host, D, team, { cup: true });
+    if (host && window.TEAM_STORY) window.TEAM_STORY(host, D, team, { cup: CUP });
   }
 
   /* ---------- scouting report ---------- */
@@ -125,12 +160,13 @@
     var T = TP.teams[team], mt = T.metrics || {}, n = TP.n || 20, L = TP.league || {};
     var keys = Object.keys(M).filter(function (k) { return mt[k]; });
     var strong = keys.filter(function (k) { return mt[k][1] <= 3; }).sort(function (a, b) { return mt[a][1] - mt[b][1]; }).slice(0, 5);
-    // weaknesses: the competition's bottom 3, and also metrics well below the club's OWN level (5+ places under
-    // its median rank and in the bottom half) and clearly worse than the average (half a standard deviation or
-    // more), so a top side's soft spots show too (the same rule as the league team pages)
+    // weaknesses: the league's bottom 3, and also metrics well below the club's OWN level (5+ places under its
+    // median rank and in the bottom half), so a top side's soft spots show too, not only a bottom side's
     var ranks = keys.map(function (k) { return mt[k][1]; }).sort(function (a, b) { return a - b; });
     var med = ranks.length ? ranks[Math.floor((ranks.length - 1) / 2)] : n / 2;
     var relCut = Math.max(Math.ceil(n / 2), med + 5);
+    // ...and clearly worse than the league average (half a standard deviation or more), so a metric where
+    // the club sits right on the average is not called a weakness
     function badGap(k) {
       var vals = [], best = null;
       Object.keys(TP.teams).forEach(function (t) {
@@ -145,26 +181,38 @@
     }
     function isRel(k) { return mt[k][1] < n - 2 && mt[k][1] >= relCut && badGap(k) >= 0.5; }
     var weak = keys.filter(function (k) { return mt[k][1] >= n - 2 || isRel(k); }).sort(function (a, b) { return mt[b][1] - mt[a][1]; }).slice(0, 5);
+    // attack against defence: which side of the game carries the club
+    var AT = ["xg", "gf", "shots", "finish", "box"], DF = ["xga", "ga", "shotsA", "bigA", "keep"];
+    function avgRank(list) { var q = list.filter(function (k) { return mt[k]; }); return q.length ? q.reduce(function (t, k) { return t + mt[k][1]; }, 0) / q.length : null; }
+    var ra = avgRank(AT), rd = avgRank(DF), balance = "";
+    if (ra != null && rd != null && Math.abs(ra - rd) >= 3) {
+      var row0 = (D.standings || []).filter(function (r) { return r.team === team; })[0] || {}, pos = row0.rank;
+      var defFirst = rd < ra, lo = Math.round(Math.max(ra, rd)), hi = Math.round(Math.min(ra, rd));
+      balance = '<p class="tp-balance" data-he="' + esc((defFirst ? "ההגנה סוחבת את הקבוצה: מדדי ההגנה במקום " + hi + " בממוצע, מדדי ההתקפה רק במקום " + lo + "." : "ההתקפה סוחבת את הקבוצה: מדדי ההתקפה במקום " + hi + " בממוצע, מדדי ההגנה רק במקום " + lo + ".") +
+          (pos && pos <= 4 && defFirst ? " לקבוצה במקום ה־" + pos + ", ההתקפה לא מספיק קטלנית." : "")) + '">' +
+        esc((defFirst ? "The defence carries this side: its defensive metrics rank " + hi + " on average, its attacking ones only " + lo + "." : "The attack carries this side: its attacking metrics rank " + hi + " on average, its defensive ones only " + lo + ".") +
+          (pos && pos <= 4 && defFirst ? " For a side in " + ordinal(pos) + " place, the attack is not as sharp as the position suggests." : "")) + "</p>";
+    }
     function item(k, good) {
       var v = mt[k][0], r = mt[k][1], rel = !good && isRel(k);
       return '<li class="' + (good ? "pos" : "neg") + '"><span class="tp-rank">' + (good ? "#" + r : "#" + r) + "</span><div><b>" + bi(M[k].en, M[k].he) + "</b>" +
-        '<span class="tp-sent" data-he="' + esc(metricText(k, v, "he") + " (ממוצע כל המועדונים " + M[k].f(L[k]) + ")") + '">' +
-        esc(metricText(k, v, "en") + " (all-club avg " + M[k].f(L[k]) + ")") + "</span>" +
+        '<span class="tp-sent" data-he="' + esc(metricText(k, v, "he") + " (" + LGA[1] + " " + M[k].f(L[k]) + ")") + '">' +
+        esc(metricText(k, v, "en") + " (" + LGA[0] + " " + M[k].f(L[k]) + ")") + "</span>" +
         (rel ? '<span class="tp-rel" data-he="' + esc("מתחת לרמה של הקבוצה עצמה (בדרך כלל סביב מקום " + med + ")") + '">' + esc("below the club's own level (usually around " + ordinal(med) + ")") + "</span>" : "") + "</div></li>";
     }
     var none = function (en, he) { return '<li class="none">' + bi(en, he) + "</li>"; };
     var cols = '<div class="tp-sw"><h3 class="pos">' + bi("Strengths", "חוזקות") + "</h3><ul>" +
-      (strong.length ? strong.map(function (k) { return item(k, true); }).join("") : none("No metric in the top 3 of the competition.", "אין מדד בין 3 הטובים בתחרות.")) +
+      (strong.length ? strong.map(function (k) { return item(k, true); }).join("") : (CUP ? none("No metric in the top 3 of the competition.", "אין מדד בין 3 הטובים בתחרות.") : none("No metric in the league's top 3.", "אין מדד בין 3 הטובים בליגה."))) +
       '</ul></div><div class="tp-sw"><h3 class="neg">' + bi("Weaknesses", "חולשות") + "</h3><ul>" +
-      (weak.length ? weak.map(function (k) { return item(k, false); }).join("") : none("No clear weakness: no metric in the bottom 3, or well below the club's own level.", "אין חולשה ברורה: אף מדד לא בין 3 החלשים או הרבה מתחת לרמה של הקבוצה.")) + "</ul></div>";
+      (weak.length ? weak.map(function (k) { return item(k, false); }).join("") : none("No metric in the league's bottom 3 or far below the club's own level.", "אין מדד בין 3 החלשים בליגה או הרחק מתחת לרמה של הקבוצה.")) + "</ul></div>";
     // full ranking strip: every metric, rank 1 (left) .. 20 (right)
     var strip = keys.sort(function (a, b) { return mt[a][1] - mt[b][1]; }).map(function (k) {
       var r = mt[k][1], pct = (r - 1) / Math.max(1, n - 1) * 100, cls = r <= 3 ? "pos" : r >= n - 2 ? "neg" : "";
       return '<div class="tp-rk"><span class="tp-rk-l">' + bi(M[k].en, M[k].he) + '</span><span class="tp-rk-v">' + (M[k].signed && mt[k][0] > 0 ? "+" : "") + M[k].f(mt[k][0]) +
         '</span><div class="tp-rk-track"><i class="' + cls + '" style="left:' + pct.toFixed(1) + '%"></i></div><span class="tp-rk-n">#' + r + "</span></div>";
     }).join("");
-    document.getElementById("tpReport").innerHTML = '<div class="tp-sw-wrap">' + cols + "</div>" +
-      '<details class="tp-all"><summary>' + bi("Every metric, ranked (1 = best in the competition)", "כל המדדים, מדורגים (1 = הטוב בתחרות)") + '</summary><div class="tp-rks">' + strip + "</div></details>";
+    document.getElementById("tpReport").innerHTML = balance + '<div class="tp-sw-wrap">' + cols + "</div>" +
+      '<details class="tp-all"><summary>' + (CUP ? bi("Every metric, ranked (1 = best in the competition)", "כל המדדים, מדורגים (1 = הטוב בתחרות)") : bi("Every metric, ranked (1 = best in the league)", "כל המדדים, מדורגים (1 = הטוב בליגה)")) + '</summary><div class="tp-rks">' + strip + "</div></details>";
   }
 
   /* ---------- probable XI on a vertical pitch ---------- */
@@ -286,11 +334,24 @@
     }
     var sitDefs = {}; Object.keys(SIT).forEach(function (k) { sitDefs[k] = SIT[k]; });
     var html = '<div class="tp-sum-total"><b>' + total + "</b> " + (conceded ? bi("goals conceded", "שערים שנספגו") : bi("goals scored", "שערים שנכבשו")) +
-      " · <b>" + (sum.head || 0) + "</b> " + bi("headers", "בראש") + "</div>" +
+      " · <b>" + (sum.head || 0) + "</b> " + bi("headers", "בראש") + gapNote(total, conceded) + "</div>" +
       '<h4 class="tp-h4">' + bi("By zone", "לפי אזור") + "</h4>" + bars(sum.zone || {}, ZONE, leagueSum.zone) +
       '<h4 class="tp-h4">' + bi("By situation", "לפי מצב") + "</h4>" + bars(sum.sit || {}, sitDefs, leagueSum.sit) +
-      '<p class="tp-note">' + bi("Thin mark = share across every club.", "הקו הדק = החלק בכל המועדונים.") + "</p>";
+      '<p class="tp-note">' + (CUP ? bi("Thin mark = share across every club.", "הקו הדק = החלק בכל המועדונים.") : bi("Thin mark = league-wide share.", "הקו הדק = החלק בכל הליגה.")) + "</p>";
     document.getElementById(hostId).innerHTML = html;
+  }
+  // the table counts own goals and games without event data; the maps don't: say why the totals differ
+  function gapNote(total, conceded) {
+    var row = (D.standings || []).filter(function (r) { return r.team === team; })[0];
+    if (!row) return "";
+    var inTable = conceded ? row.GA : row.GF, d = inTable - total;
+    if (!(d > 0)) return "";
+    var all = (TP.teams[team].mp || 0) >= row.P;
+    var en = all ? (d === 1 ? "1 own goal" : d + " own goals") + (conceded ? "" : " by opponents") + " not shown"
+                 : d + " more in games without event data or own goals";
+    var heT = all ? (d === 1 ? "שער עצמי אחד" : d + " שערים עצמיים") + (conceded ? "" : " של היריבות") + " לא מוצגים"
+                  : "עוד " + d + " במשחקים בלי נתוני אירועים או שערים עצמיים";
+    return ' <span class="tp-gap">(' + bi("table: " + inTable + "; " + en, "בטבלה: " + inTable + "; " + heT) + ")</span>";
   }
   function leagueShares(key) {
     var z = {}, s = {}, tz = 0;
@@ -315,11 +376,11 @@
       var top = defs.slice().sort(function (a, b) { return (me[b[0]] - L[b[0]]) - (me[a[0]] - L[a[0]]); })[0];
       var diff = me[top[0]] - L[top[0]];
       var verdict = kind === "made"
-        ? (diff > 3 ? ["Uses the " + top[1].toLowerCase() + " more than most clubs: " + Math.round(me[top[0]]) + "% of its entries (all clubs " + Math.round(L[top[0]]) + "%).",
-                      "משתמשת ב" + top[2] + " יותר משאר המועדונים: " + Math.round(me[top[0]]) + "% מהכניסות שלה (כל המועדונים " + Math.round(L[top[0]]) + "%)."]
+        ? (diff > 3 ? ["Uses the " + top[1].toLowerCase() + " more than the league: " + Math.round(me[top[0]]) + "% of its entries (league " + Math.round(L[top[0]]) + "%).",
+                      "משתמשת ב" + top[2] + " יותר מהליגה: " + Math.round(me[top[0]]) + "% מהכניסות שלה (ליגה " + Math.round(L[top[0]]) + "%)."]
                     : ["Balanced across the flanks.", "מאוזנת בין האגפים."])
-        : (diff > 3 ? ["Most exposed on its " + top[1].toLowerCase() + ": " + Math.round(me[top[0]]) + "% of what it allows (all clubs " + Math.round(L[top[0]]) + "%).",
-                      "הכי חשופה ב" + top[2] + " שלה: " + Math.round(me[top[0]]) + "% ממה שהיא מאפשרת (כל המועדונים " + Math.round(L[top[0]]) + "%)."]
+        : (diff > 3 ? ["Most exposed on its " + top[1].toLowerCase() + ": " + Math.round(me[top[0]]) + "% of what it allows (league " + Math.round(L[top[0]]) + "%).",
+                      "הכי חשופה ב" + top[2] + " שלה: " + Math.round(me[top[0]]) + "% ממה שהיא מאפשרת (ליגה " + Math.round(L[top[0]]) + "%)."]
                     : ["No flank stands out as a weak side.", "אין אגף שבולט כחלש."]);
       return '<div class="card tp-flank"><h3>' + bi(title, he) + '</h3><div class="tp-flank-n">' + f1(me.n / mp) + " " + bi("per game", "למשחק") + "</div>" +
         defs.map(function (d) {
@@ -365,7 +426,7 @@
     var verdict = '<p class="tp-verdict"><span data-he="' + esc("הרבע־שעה החזק: " + BUCKETS[bestI] + "′ (" + (net[bestI] >= 0 ? "+" : "") + net[bestI] + "). החלש: " + BUCKETS[worstI] + "′ (" + (net[worstI] >= 0 ? "+" : "") + net[worstI] + ").") + '">' +
       esc("Strongest quarter-hour: " + BUCKETS[bestI] + "′ (" + (net[bestI] >= 0 ? "+" : "") + net[bestI] + "). Weakest: " + BUCKETS[worstI] + "′ (" + (net[worstI] >= 0 ? "+" : "") + net[worstI] + ").") + "</span></p>";
     host.innerHTML = '<div class="tp-timing">' + cols + '</div><div class="tp-legend"><span><i style="background:' + ACC + '"></i>' + bi("Scored", "כבשה") +
-      '</span><span><i style="background:' + RED + '"></i>' + bi("Conceded", "ספגה") + '</span><span><i class="dash"></i>' + bi("All-club average (goals scored)", "ממוצע כל המועדונים (שערים שנכבשו)") + "</span></div>" + verdict;
+      '</span><span><i style="background:' + RED + '"></i>' + bi("Conceded", "ספגה") + '</span><span><i class="dash"></i>' + (CUP ? bi("All-club average (goals scored)", "ממוצע כל המועדונים (שערים שנכבשו)") : bi("League average (goals scored)", "ממוצע הליגה (שערים שנכבשו)")) + "</span></div>" + verdict;
 
     // game state: share of match time ahead / level / behind (same maths as the Team Lab table)
     var l = 0, d = 0, tr = 0, len = 0;
@@ -392,9 +453,9 @@
 
   /* ---------- wiring ---------- */
   function renderAll() {
-    D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season] || { league: {}, teams: {}, n: 0 };
-    if (!D) { document.getElementById("tpHero").innerHTML = '<div class="empty"><b>Missing data for ' + esc(season) + "</b><span>Run build_data.py and build_split.py.</span></div>"; return; }
-    if (!Object.keys(TP.teams).length) { renderNoRich(); return; }
+    D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season];
+    if (D && (!TP || !Object.keys(TP.teams || {}).length) && (D.standings || []).length) { TP = { league: {}, teams: {}, n: 0 }; renderNoRich(); return; }
+    if (!D || !TP) { document.getElementById("tpHero").innerHTML = '<div class="empty"><b>No team data for ' + esc(season.replace("-", "/")) + " yet.</b><span>Pick another season above.</span></div>"; return; }
     var teams = Object.keys(TP.teams).sort();
     var asked = team, notFound = false;
     if (team && !TP.teams[team]) {   // "sevilla", "Atletico Madrid" for "Atlético Madrid": match without case and accents
@@ -406,7 +467,7 @@
     var ts = document.getElementById("teamSel");
     ts.innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     writeHash();
-    renderHero(); renderStory(); renderReport(); renderXI();
+    renderHero(); renderNext(); renderStory(); renderReport(); renderXI();
     if (notFound) document.getElementById("tpHero").insertAdjacentHTML("afterbegin", '<p class="tp-notfound" data-he="' + esc("לא נמצא מועדון בשם \"" + asked + "\" בעונה " + season.replace("-", "/") + ". מוצג " + team + ".") + '">' +
       esc('No club called "' + asked + '" in ' + season.replace("-", "/") + ". Showing " + team + ".") + "</p>");
     var T = TP.teams[team];
@@ -419,21 +480,20 @@
     document.getElementById("tpCompare").href = "compare.html#" + encodeURIComponent(season);
     document.getElementById("footNote").textContent = "Team page · season " + season + " · " + T.mp + " matches with event data · generated " + (IDX.generated || "");
   }
-  // seasons without the deep-scraped layer (no matches_detail, so no team_pages entries): the hero
-  // comes from the results, every other block explains why it is empty
+  // a season without the deep-scraped layer (no matches_detail, so no team_pages entries, e.g. UCL 2022-23):
+  // the hero and next matches come from the results, every other block says why it is empty
   function renderNoRich() {
     var teams = (D.standings || []).map(function (r) { return r.team; }).sort();
-    if (teams.indexOf(team) < 0) team = ((D.standings || [])[0] || {}).team || teams[0];
+    if (teams.indexOf(team) < 0) team = teams[0];
     document.getElementById("teamSel").innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     writeHash();
-    if (!team) { document.getElementById("tpHero").innerHTML = '<div class="empty"><b>' + bi("No clubs yet this season", "עדיין אין קבוצות בעונה הזו") + "</b></div>"; return; }
-    renderHero();
-    var s = esc(season.replace("-", "/"));
+    renderHero(); renderNext(); renderStory();
+    var s = season.replace("-", "/");
     var msg = '<div class="empty"><b data-he="לעונה הזו עדיין אין נתוני אירועים">No event data for this season yet</b>' +
-      '<span data-he="' + esc("החלק הזה נבנה מהאירועים של WhoScored (הרכבים, בעיטות, מסירות), ואלה עוד לא נאספו לעונה " + season.replace("-", "/") + ".") + '">' +
-      "This part is built from WhoScored's event data (line-ups, shots, passes), which hasn't been scraped for " + s + " yet.</span></div>";
+      '<span data-he="' + esc("החלק הזה נבנה מהאירועים של WhoScored (הרכבים, בעיטות, מסירות), ואלה עוד לא נאספו לעונה " + s + ".") + '">' +
+      esc("This part is built from WhoScored's event data (line-ups, shots, passes), which hasn't been scraped for " + s + " yet.") + "</span></div>";
     ["tpReport", "tpXI", "tpShapes", "tpStarters", "tpConcededMap", "tpConcededSum", "tpScoredMap", "tpScoredSum", "tpFlanks", "tpTiming", "tpState"]
-      .forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = id === "tpReport" || id === "tpXI" || id === "tpConcededMap" || id === "tpScoredMap" || id === "tpFlanks" || id === "tpTiming" ? msg : ""; });
+      .forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = /^tp(Report|XI|ConcededMap|ScoredMap|Flanks|Timing)$/.test(id) ? msg : ""; });
     document.getElementById("tpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
     document.getElementById("tpCompare").href = "compare.html#" + encodeURIComponent(season);
     document.getElementById("footNote").textContent = "Team page · season " + season + " · results only (no event data) · generated " + (IDX.generated || "");

@@ -10,7 +10,7 @@ site/                          THE ONE COPY of the front-end, written in La Liga
   index/match/team/compare/player_compare .html + .js, *.css, match_export.js
   rsoccer.js                   competition switcher (added to every page)
 leagues/<key>/league.json      identity: names (en/he), brand, accent, folders, fotmob id, source, png_base
-leagues/<key>/site/            files of its own: portfolio-content.js, winprob_params.js, or (UCL) a whole front-end
+leagues/<key>/site/            files of its own: portfolio-content.js, winprob_params.js
 <key>/                         GENERATED per competition: translated site files + data the pages load
   data/ matches_detail/ team_pages/ player_pages/ player_lab/ database/
 team_logos/<key>/              crests (pages use ../team_logos/<key>/)
@@ -58,9 +58,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   embedded mode when `#view-playerlab` exists, loaded by `app.js pcShow()` the first time the tab renders and driven by
   `window.LL_PC.show(season, mainKey, compareKey)`. Clicks inside it on another player come back through
   `window.LL_PC_onSelect` → `app.js openPlayer`. Player links everywhere are `index.html#<season>/playerlab/<Team @@ Player>`
-  (a `hashchange` handler opens them); `player_compare.html` is only a redirect for old links. UCL has its own copies
-  (`leagues/ucl/site/`), changed the same way.
-- **No stored match images, no links to the old sites.** `import_league.py` sets `png`/`png_dark` to null; every Match
+  (a `hashchange` handler opens them); `player_compare.html` is only a redirect for old links.- **No stored match images, no links to the old sites.** `import_league.py` sets `png`/`png_dark` to null; every Match
   Centre draws its image in the browser (`match_export.js`, "Download image").
 - **The World Cup is not part of RSoccer** (the user's call, 2026-12-08): it stays its own site on XWORLDCUPTWIT. Only
   the live leagues are here, and the home page's counts cover only them.
@@ -71,17 +69,19 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   Write chart colours as La Liga's literals (`#d7ff3a` lime, etc.); make_pages swaps the accent per league.
 * **Packed match files** (`tools/pack.py`): a list of records becomes `{_k, _v}`, player names index `_n`,
   booleans 0/1 for the keys in `_b`. `site/match.js unpack()` restores the exact object (checked on all
-  1,671 La Liga files). This is about 3× smaller, so four leagues fit Pages' 1 GB. UCL's own match.js has the same unpack() (XUCL), so UCL is packed too since 2026-12-17.
-  Player Lab files are packed too (`pack.pack_lab`: each row's opponent → index into `_o`; `app.js plUnpack()`, also in XUCL).
+  1,671 La Liga files). This is about 3× smaller, so four leagues fit Pages' 1 GB. UCL is packed too since 2026-12-17.
+  Player Lab files are packed too (`pack.pack_lab`: each row's opponent → index into `_o`; `app.js plUnpack()`).
 * **Files make_pages writes into `<key>/data/`**: priors.js, h2h.js, stars_<season>.js (each match's best-rated player, for
   the round-up), and for UCL domestic.js (its clubs' domestic league games: the odds use them, see match_preview.js domPrior).
   `import_league.py` leaves them alone (MADE_HERE). Old seasons' stars files are written once.
-* **UCL keeps its own front-end** (`leagues/ucl/site/`, copied from XUCL by import_league `own_files`) until
-  the cup views (league phase, bracket) are merged into `site/` with a `format` switch.
-  Change those files in `XUCL/ucl_dashboard/` first: every `import_league.py ucl` copies them over `leagues/ucl/site/`,
-  so an edit made only here is lost at the next update. A new file in `site/` (e.g. match_story.js) reaches `ucl/` as it is.
-  The same holds for every league's `own_files` (league.json): La Liga's and EPL's `portfolio-content.js` come from
-  `XLALIGA/laliga_dashboard/` and `XEPL/epl_dashboard/`; Serie A's lives only here.
+* **UCL uses `site/` too** (since 2026-12-17): `league.json "format": "cup"` makes make_pages write
+  `<html data-format="cup">`; the JS reads it (`CUP` in app/team/compare/player_compare.js) for the league-phase and old
+  group tables, the knockout bracket, round keys (md1..md8 + stage names), the 8/24 projection cut-offs and cup wording.
+  Cup-only / league-only HTML uses the classes `cup-only` / `league-only` (styles.css hides the other). The front-end
+  copies in `XUCL/ucl_dashboard/` are no longer used here.
+  `own_files` (league.json) are a league's portfolio files only: `portfolio-content.js` (+ UCL's `winprob_params.js`);
+  every `import_league.py` copies them from the source repo over `leagues/<key>/site/`, so change them there first
+  (`XLALIGA/laliga_dashboard/`, `XEPL/epl_dashboard/`, `XUCL/ucl_dashboard/`); Serie A's lives only here.
 * **WhoScored's fixtures calendar is 403 to headless Chrome** (Dec 2026). Season match ids come in one
   block, about 2.2 ids per match in matchday order (other competitions interleave), so Serie A scrapes an id
   RANGE: `py seriea/scrape_range.py` (in XSERIEA) ` 2026-27 <lo> <hi>`. It records each id in `ws_range_<season>.json`

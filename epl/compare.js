@@ -7,6 +7,8 @@
   var IDX = window.LL_INDEX;
   window.LL_DATA = window.LL_DATA || { seasons: {} };
   window.LL_TEAMPAGE = window.LL_TEAMPAGE || {};
+  // a cup (html[data-format="cup"], UCL): first-phase race, "all-club" averages, no knockout games at home v away
+  var CUP = document.documentElement.getAttribute("data-format") === "cup";
   var ACC = "#a855f7", RED = "#ff2a4d", BLUE = "#9fd0ff";
   var season, D, TP, stripKey = "xg", mapX = "xg", mapY = "xga", sortKey = null, sortDir = 1;
   var tooltip = document.getElementById("tooltip");
@@ -84,7 +86,8 @@
   /* ---------- 1 · rank grid ---------- */
   function cellBg(k, r, n) {
     var t = (r - 1) / Math.max(1, n - 1);
-    if (BY[k].dir === "n") return "rgba(159,208,255," + (0.08 + (1 - t) * 0.62).toFixed(2) + ")";
+    // style metrics: blue, or grey in a cup, whose accent is blue already
+    if (BY[k].dir === "n") return (CUP ? "rgba(185,191,201," : "rgba(159,208,255,") + (0.08 + (1 - t) * 0.62).toFixed(2) + ")";
     if (t < 0.5) return "rgba(168,85,247," + ((0.5 - t) * 2 * 0.8).toFixed(2) + ")";
     return "rgba(255,42,77," + ((t - 0.5) * 2 * 0.75).toFixed(2) + ")";
   }
@@ -112,7 +115,7 @@
         keys.map(function (k, i) {
           var r = rank(t, k), v = val(t, k);
           if (r == null) return "<td class='cmp-c'>–</td>";
-          var tip = t + " · " + BY[k].en + ": " + fmt(k, v) + " " + BY[k].uen + " · league avg " + fmt(k, TP.league[k]) + " · rank " + r + "/" + n;
+          var tip = t + " · " + BY[k].en + ": " + fmt(k, v) + " " + BY[k].uen + " · " + (CUP ? "all-club avg " : "league avg ") + fmt(k, TP.league[k]) + " · rank " + r + "/" + n;
           var tt = (r - 1) / Math.max(1, n - 1), ink = BY[k].dir === "n" ? tt < 0.3 : tt < 0.22;   // dark digits on the brightest fills
           return "<td class='cmp-c" + (i && BY[keys[i - 1]].g !== BY[k].g ? " gstart" : "") + (ink ? " ink" : "") + "' style='background:" + cellBg(k, r, n) + "' data-tip='" + esc(tip) + "'>" + r + "</td>";
         }).join("") + "</tr>";
@@ -162,7 +165,7 @@
     var avgX = X(TP.league[k]);
     var g = "<line x1='" + padL + "' y1='" + mid + "' x2='" + (W - padR) + "' y2='" + mid + "' class='cmp-axis'/>" +
       "<line x1='" + avgX + "' y1='14' x2='" + avgX + "' y2='" + (H - 26) + "' class='cmp-avg'/>" +
-      "<text x='" + avgX + "' y='10' class='cmp-lab mid'>" + (he() ? "ממוצע ליגה " : "league avg ") + fmt(k, TP.league[k]) + "</text>";
+      "<text x='" + avgX + "' y='10' class='cmp-lab mid'>" + (he() ? (CUP ? "ממוצע כל המועדונים " : "ממוצע ליגה ") : (CUP ? "all-club avg " : "league avg ")) + fmt(k, TP.league[k]) + "</text>";
     pts.forEach(function (p) {
       var y = mid + p.off, r = rank(p.t, k);
       var tip = p.t + " · " + fmt(k, p.v) + " " + BY[k].uen + " · rank " + r + "/" + TP.n;
@@ -234,38 +237,65 @@
     document.querySelectorAll("#mapPresets .seg-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-p") === preset && !!P); });
   }
 
-  /* ---------- 4 · position race ---------- */
-  function renderRace() {
-    var ms = (D.matches || []).filter(function (m) { return m.played && m.matchday; });
-    // the last "real" matchday = the latest one with at least half its games played; games brought
-    // forward from later rounds (e.g. Supercopa reschedules) count in that last column, so the
-    // final positions still match the table
-    var perMd = {}; ms.forEach(function (m) { perMd[m.matchday] = (perMd[m.matchday] || 0) + 1; });
-    var half = Math.max(1, Math.floor(((D.standings || []).length || 20) / 4));
-    var maxMd = Object.keys(perMd).reduce(function (a, k) { return perMd[k] >= half ? Math.max(a, +k) : a; }, 0);
-    if (!maxMd) { document.getElementById("cmpRace").innerHTML = "<div class='empty'>" + bi("No matchdays yet", "עדיין אין מחזורים") + "</div>"; return; }
-    var all = (D.standings || []).map(function (s) { return s.team; });
-    var acc = {}; all.forEach(function (t) { acc[t] = { p: 0, gd: 0, gf: 0 }; });
-    var pos = {}; all.forEach(function (t) { pos[t] = []; });
+  /* ---------- 4 · position race ----------
+     A league: every club over every matchday. A cup (UCL) has a table only in its first phase: league-phase
+     seasons (from 2024-25) race all 36 clubs over the 8 matchdays (ties: GD, GF, away GF, wins, away wins;
+     1-8 → R16, 9-24 → playoff, 25-36 out); group seasons (to 2023-24) get one small race per group of four
+     (top 2 through, 3rd → Europa League). Knockout ties never count. */
+  function raceTable(ms, teamsList, maxMd) {
+    var acc = {}; teamsList.forEach(function (t) { acc[t] = { p: 0, gd: 0, gf: 0, agf: 0, w: 0, aw: 0 }; });
+    var pos = {}; teamsList.forEach(function (t) { pos[t] = []; });
     for (var md = 1; md <= maxMd; md++) {
       ms.forEach(function (m) {
         if ((md < maxMd ? m.matchday !== md : m.matchday < maxMd) || !acc[m.home] || !acc[m.away]) return;
         var h = acc[m.home], a = acc[m.away];
-        h.gf += m.hs; a.gf += m.as; h.gd += m.hs - m.as; a.gd += m.as - m.hs;
-        if (m.hs > m.as) h.p += 3; else if (m.hs < m.as) a.p += 3; else { h.p++; a.p++; }
+        h.gf += m.hs; a.gf += m.as; a.agf += m.as; h.gd += m.hs - m.as; a.gd += m.as - m.hs;
+        if (m.hs > m.as) { h.p += 3; h.w++; } else if (m.hs < m.as) { a.p += 3; a.w++; a.aw++; } else { h.p++; a.p++; }
       });
-      all.slice().sort(function (x, y) { var X = acc[x], Y = acc[y]; return Y.p - X.p || Y.gd - X.gd || Y.gf - X.gf || x.localeCompare(y); })
-        .forEach(function (t, i) { pos[t].push(i + 1); });
+      teamsList.slice().sort(function (x, y) {
+        var X = acc[x], Y = acc[y];
+        return Y.p - X.p || Y.gd - X.gd || Y.gf - X.gf || (CUP ? Y.agf - X.agf || Y.w - X.w || Y.aw - X.aw : 0) || x.localeCompare(y);
+      }).forEach(function (t, i) { pos[t].push(i + 1); });
     }
+    return pos;
+  }
+  // the last "real" matchday = the latest one with at least half its games played; games brought
+  // forward from later rounds (e.g. Supercopa reschedules) count in that last column, so the
+  // final positions still match the table
+  function lastMatchday(ms, perRound) {
+    var perMd = {}; ms.forEach(function (m) { perMd[m.matchday] = (perMd[m.matchday] || 0) + 1; });
+    var half = Math.max(1, Math.floor(perRound / 2));
+    return Object.keys(perMd).reduce(function (a, k) { return perMd[k] >= half ? Math.max(a, +k) : a; }, 0);
+  }
+  function wireRace(host) {
+    host.querySelectorAll(".cmp-line").forEach(function (el) {
+      var svg = el.ownerSVGElement;
+      el.addEventListener("pointerenter", function () { svg.classList.add("focus"); el.classList.add("hot"); el.parentNode.appendChild(el); });
+      el.addEventListener("pointerleave", function () { svg.classList.remove("focus"); el.classList.remove("hot"); });
+    });
+  }
+  function renderRace() {
+    var host = document.getElementById("cmpRace");
+    var ms = (D.matches || []).filter(function (m) { return m.played && m.matchday && (!CUP || (m.hs != null && (m.stage === "league" || m.stage === "group"))); });
+    if (CUP && D.format === "groups" && D.groups && Object.keys(D.groups).length) { renderGroupRaces(host, ms); return; }
+    var all = (D.standings || []).map(function (s) { return s.team; });
+    var maxMd = lastMatchday(ms, (all.length || 20) / 2);
+    if (!maxMd) { host.innerHTML = "<div class='empty'>" + (CUP ? bi("No league-phase matchdays yet", "עדיין אין מחזורים בשלב הליגה") : bi("No matchdays yet", "עדיין אין מחזורים")) + "</div>"; return; }
+    var pos = raceTable(ms, all, maxMd);
     var n = all.length, W = 1000, pl = 34, pr = 190, pt = 16, rowH = 24, H = pt + rowH * (n - 1) + 40;
     function X(md) { return pl + (maxMd === 1 ? 0 : (md - 1) / (maxMd - 1)) * (W - pl - pr); }
     function Y(p) { return pt + (p - 1) * rowH; }
-    var g = "";
+    var g = "", zw = W - pl - pr;
     for (var p = 1; p <= n; p++) g += "<text x='" + (pl - 10) + "' y='" + (Y(p) + 4) + "' class='cmp-lab end'>" + p + "</text>";
-    for (md = 1; md <= maxMd; md++) if (md === 1 || md % 5 === 0 || md === maxMd) g += "<text x='" + X(md) + "' y='" + (H - 12) + "' class='cmp-lab mid'>" + md + "</text>";
-    // zones: UCL (1-4) and relegation (18-20)
-    g = "<rect x='" + pl + "' y='" + (Y(1) - rowH / 2) + "' width='" + (W - pl - pr) + "' height='" + rowH * 4 + "' class='cmp-zone ucl'/>" +
-      "<rect x='" + pl + "' y='" + (Y(n - 2) - rowH / 2) + "' width='" + (W - pl - pr) + "' height='" + rowH * 3 + "' class='cmp-zone rel'/>" + g;
+    for (var md = 1; md <= maxMd; md++) if (CUP || md === 1 || md % 5 === 0 || md === maxMd) g += "<text x='" + X(md) + "' y='" + (H - 12) + "' class='cmp-lab mid'>" + md + "</text>";
+    if (CUP) {   // zones: 1-8 straight to the round of 16, 9-24 knockout playoff, 25-36 out
+      g = "<rect x='" + pl + "' y='" + (Y(1) - rowH / 2) + "' width='" + zw + "' height='" + rowH * Math.min(8, n) + "' class='cmp-zone ucl'/>" +
+        (n > 8 ? "<rect x='" + pl + "' y='" + (Y(9) - rowH / 2) + "' width='" + zw + "' height='" + rowH * (Math.min(24, n) - 8) + "' class='cmp-zone po'/>" : "") +
+        (n > 24 ? "<rect x='" + pl + "' y='" + (Y(25) - rowH / 2) + "' width='" + zw + "' height='" + rowH * (n - 24) + "' class='cmp-zone rel'/>" : "") + g;
+    } else {     // zones: UCL (1-4) and relegation (18-20)
+      g = "<rect x='" + pl + "' y='" + (Y(1) - rowH / 2) + "' width='" + zw + "' height='" + rowH * 4 + "' class='cmp-zone ucl'/>" +
+        "<rect x='" + pl + "' y='" + (Y(n - 2) - rowH / 2) + "' width='" + zw + "' height='" + rowH * 3 + "' class='cmp-zone rel'/>" + g;
+    }
     all.forEach(function (t) {
       var col = teamColour(t), d = pos[t].map(function (p, i) { return (i ? "L" : "M") + X(i + 1).toFixed(1) + " " + Y(p); }).join(" ");
       var fin = pos[t][pos[t].length - 1];
@@ -275,15 +305,48 @@
         (crestUrl(t) ? "<image href='" + esc(crestUrl(t)) + "' x='" + (X(maxMd) + 12) + "' y='" + (Y(fin) - 9) + "' width='18' height='18'/>" : "") +
         "<text x='" + (X(maxMd) + 36) + "' y='" + (Y(fin) + 4) + "' class='cmp-rname'>" + esc(t) + "</text></g>";
     });
-    g += "<text x='" + (pl + (W - pl - pr) / 2) + "' y='" + (H) + "' class='cmp-lab mid'>" + (he() ? "מחזור" : "matchday") + "</text>";
-    var host = document.getElementById("cmpRace");
-    host.innerHTML = "<svg viewBox='0 0 " + W + " " + (H + 4) + "' class='cmp-svg cmp-race'>" + g + "</svg>";
-    var svg = host.querySelector("svg");
-    host.querySelectorAll(".cmp-line").forEach(function (el) {
-      el.addEventListener("pointerenter", function () { svg.classList.add("focus"); el.classList.add("hot"); el.parentNode.appendChild(el); });
-      el.addEventListener("pointerleave", function () { svg.classList.remove("focus"); el.classList.remove("hot"); });
-    });
+    g += "<text x='" + (pl + (W - pl - pr) / 2) + "' y='" + (H) + "' class='cmp-lab mid'>" + (CUP ? (he() ? "מחזור בשלב הליגה" : "league-phase matchday") : (he() ? "מחזור" : "matchday")) + "</text>";
+    host.innerHTML = "<svg viewBox='0 0 " + W + " " + (H + 4) + "' class='cmp-svg cmp-race'>" + g + "</svg>" +
+      (CUP ? "<div class='tp-legend'><span><i class='zk ucl'></i>" + bi("1-8: round of 16", "1-8: שמינית הגמר") + "</span><span><i class='zk po'></i>" +
+        bi("9-24: knockout playoff", "9-24: פלייאוף") + "</span><span><i class='zk rel'></i>" + bi("25-36: out", "25-36: מודחות") + "</span></div>" : "");
+    wireRace(host);
   }
+  // a cup's group seasons: one small race per group of four over its six matchdays
+  function renderGroupRaces(host, ms) {
+    var Gs = D.groups, html = "";
+    Object.keys(Gs).sort().forEach(function (gk) {
+      var rows = Gs[gk].slice().sort(function (a, b) { return (a.grank || a.rank) - (b.grank || b.rank); });
+      var all = rows.map(function (r) { return r.team; });
+      var gms = ms.filter(function (m) { return all.indexOf(m.home) >= 0 && all.indexOf(m.away) >= 0; });
+      var maxMd = lastMatchday(gms, 2);
+      if (!maxMd) return;
+      var pos = raceTable(gms, all, maxMd);
+      // the last column is the official group table (head-to-head decides ties in this format)
+      if (gms.length >= all.length * (all.length - 1)) all.forEach(function (t, i) { pos[t][maxMd - 1] = i + 1; });
+      var W = 300, pl = 18, pr = 118, pt = 12, rowH = 24, n = all.length, H = pt + rowH * (n - 1) + 30;
+      function X(md) { return pl + (maxMd === 1 ? 0 : (md - 1) / (maxMd - 1)) * (W - pl - pr); }
+      function Y(p) { return pt + (p - 1) * rowH; }
+      var g = "<rect x='" + pl + "' y='" + (Y(1) - rowH / 2) + "' width='" + (W - pl - pr) + "' height='" + rowH * 2 + "' class='cmp-zone ucl'/>" +
+        "<rect x='" + pl + "' y='" + (Y(3) - rowH / 2) + "' width='" + (W - pl - pr) + "' height='" + rowH + "' class='cmp-zone po'/>";
+      for (var md = 1; md <= maxMd; md++) g += "<text x='" + X(md) + "' y='" + (H - 6) + "' class='cmp-lab mid'>" + md + "</text>";
+      all.forEach(function (t) {
+        var col = teamColour(t), d = pos[t].map(function (p, i) { return (i ? "L" : "M") + X(i + 1).toFixed(1) + " " + Y(p); }).join(" ");
+        var fin = pos[t][pos[t].length - 1];
+        g += "<g class='cmp-line' data-team='" + esc(t) + "' data-tip='" + esc(t + " · " + (he() ? "מקום " : "finished ") + fin) + "'>" +
+          "<path d='" + d + "' stroke='" + col + "'/><circle cx='" + X(maxMd) + "' cy='" + Y(fin) + "' r='4' fill='" + col + "'/>" +
+          (crestUrl(t) ? "<image href='" + esc(crestUrl(t)) + "' x='" + (X(maxMd) + 8) + "' y='" + (Y(fin) - 8) + "' width='16' height='16'/>" : "") +
+          "<text x='" + (X(maxMd) + 28) + "' y='" + (Y(fin) + 4) + "' class='cmp-rname'>" + esc(t) + "</text></g>";
+      });
+      html += "<div class='mini-card race-mini'><div class='mini-h'><b>" + bi("Group " + gk, "בית " + gk) + "</b></div>" +
+        "<svg viewBox='0 0 " + W + " " + H + "' class='cmp-svg cmp-race'>" + g + "</svg></div>";
+    });
+    if (!html) { host.innerHTML = "<div class='empty'>" + bi("No group matchdays yet", "עדיין אין מחזורים בשלב הבתים") + "</div>"; return; }
+    host.innerHTML = "<div class='mini-grid race-grid'>" + html + "</div>" +
+      "<div class='tp-legend'><span><i class='zk ucl'></i>" + bi("1-2: round of 16", "1-2: שמינית הגמר") + "</span><span><i class='zk po'></i>" +
+      bi("3rd: Europa League", "3: הליגה האירופית") + "</span></div>";
+    wireRace(host);
+  }
+
 
   /* ---------- 5 · club v club ---------- */
   var vsA = null, vsB = null;
@@ -369,7 +432,7 @@
       var cells = share[t].map(function (v, i) {
         var cx = (i % gx) * cw, cy = 68 - (Math.floor(i / gx) + 1) * ch, fill;
         if (o.mode === "abs") fill = "rgba(" + o.hot + "," + (v / maxAbs * 0.9).toFixed(2) + ")";
-        else { var d = (v - lg[i]) / maxRel; fill = d > 0 ? "rgba(" + o.hot + "," + (d * 0.95).toFixed(2) + ")" : "rgba(159,208,255," + (-d * 0.8).toFixed(2) + ")"; }
+        else { var d = (v - lg[i]) / maxRel; fill = d > 0 ? "rgba(" + o.hot + "," + (d * 0.95).toFixed(2) + ")" : CUP ? "rgba(185,191,201," + (-d * 0.6).toFixed(2) + ")" : "rgba(159,208,255," + (-d * 0.8).toFixed(2) + ")"; }
         return "<rect x='" + cx.toFixed(2) + "' y='" + cy.toFixed(2) + "' width='" + cw.toFixed(2) + "' height='" + ch.toFixed(2) + "' fill='" + fill + "'/>";
       }).join("");
       var b = o.line(t);
@@ -463,9 +526,10 @@
     var maxS = 1;
     list.forEach(function (t) { TP.teams[t].sonar.forEach(function (b) { maxS = Math.max(maxS, b[0]); }); });
     var n = 16, step = 2 * Math.PI / n;
-    function colour(len) {   // short = pale blue, long = lime
+    var AC = [1, 3, 5].map(function (i) { return parseInt(ACC.substr(i, 2), 16); });   // the competition's accent
+    function colour(len) {   // short = pale blue, long = the accent
       var f = Math.max(0, Math.min(1, (len - 10) / 22));
-      return "rgb(" + Math.round(159 + (215 - 159) * f) + "," + Math.round(208 + (255 - 208) * f) + "," + Math.round(255 + (58 - 255) * f) + ")";
+      return "rgb(" + Math.round(159 + (AC[0] - 159) * f) + "," + Math.round(208 + (AC[1] - 208) * f) + "," + Math.round(255 + (AC[2] - 255) * f) + ")";
     }
     document.getElementById("cmpSonar").innerHTML = list.map(function (t) {
       var son = TP.teams[t].sonar, g = "<circle cx='50' cy='50' r='44' class='son-ring'/><circle cx='50' cy='50' r='22' class='son-ring'/>" +
@@ -550,7 +614,9 @@
   function renderHomeAway() {
     var T = {};
     (D.matches || []).forEach(function (m) {
-      if (!m.played || m.hs == null) return;
+      // a cup: league / group phase only: a knockout tie's two legs are played for the aggregate, and a
+      // final is on neutral ground, so they would blur what playing at home is worth
+      if (!m.played || m.hs == null || (CUP && m.stage !== "league" && m.stage !== "group")) return;
       [[m.home, m.hs, m.as, m.xg_home, m.xg_away, "h"], [m.away, m.as, m.hs, m.xg_away, m.xg_home, "a"]].forEach(function (q) {
         var r = (T[q[0]] = T[q[0]] || { h: { n: 0, pts: 0, gf: 0, ga: 0, xf: 0, xa: 0, w: 0, d: 0, l: 0 }, a: { n: 0, pts: 0, gf: 0, ga: 0, xf: 0, xa: 0, w: 0, d: 0, l: 0 } })[q[5]];
         r.n++; r.gf += q[1]; r.ga += q[2]; r.xf += q[3] || 0; r.xa += q[4] || 0;
@@ -560,7 +626,7 @@
     var list = Object.keys(T).filter(function (t) { return T[t].h.n && T[t].a.n; }).map(function (t) {
       var r = T[t]; return { t: t, h: r.h, a: r.a, ph: r.h.pts / r.h.n, pa: r.a.pts / r.a.n };
     }).sort(function (x, y) { return (y.ph - y.pa) - (x.ph - x.pa); });
-    if (!list.length) { document.getElementById("cmpHome").innerHTML = "<div class='empty'>" + bi("No matches played yet", "עדיין לא שוחקו משחקים") + "</div>"; return; }
+    if (!list.length) { document.getElementById("cmpHome").innerHTML = "<div class='empty'>" + (CUP ? bi("No league or group-phase matches played yet", "עדיין לא שוחקו משחקים בשלב הליגה או הבתים") : bi("No matches played yet", "עדיין לא שוחקו משחקים")) + "</div>"; return; }
     var W = 980, rh = 24, pl = 190, pr = 150, pt = 26, H = pt + list.length * rh + 10;
     function X(v) { return pl + v / 3 * (W - pl - pr); }
     var g = "";
@@ -585,7 +651,28 @@
   /* ---------- wiring ---------- */
   function renderAll() {
     D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season];
-    if (!D || !TP) { document.getElementById("cmpGrid").innerHTML = "<div class='empty'><b>Missing data for " + esc(season) + "</b></div>"; return; }
+    if (!D) { document.getElementById("cmpGrid").innerHTML = "<div class='empty'><b>Missing data for " + esc(season) + "</b></div>"; return; }
+    document.getElementById("cmpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
+    document.getElementById("cmpPlayers").href = "index.html#" + encodeURIComponent(season) + "/playerlab";
+    history.replaceState(null, "", "#" + season);
+    document.getElementById("footNote").textContent = "Club comparison · season " + season + " · generated " + (IDX.generated || "");
+    // a season without the deep-scraped layer (e.g. UCL 2022-23): only the graphics built from the results
+    // (the race, home v away) can be drawn; every other one says why it is empty
+    var rich = !!(TP && Object.keys(TP.teams || {}).length);
+    document.body.classList.toggle("no-rich", !rich);
+    if (!rich) {
+      if (!TP) TP = { league: {}, teams: {}, n: 0 };
+      var s2 = season.replace("-", "/");
+      var msg = "<div class='empty'><b data-he='לעונה הזו עדיין אין נתוני אירועים'>No event data for this season yet</b><span data-he='" +
+        esc("הגרף הזה נבנה מהאירועים של WhoScored, ואלה עוד לא נאספו לעונה " + s2 + ". המרוץ ובית מול חוץ למטה צריכים רק את התוצאות.") + "'>" +
+        esc("This graphic is built from WhoScored's event data, which hasn't been scraped for " + s2 + " yet. The race and home v away below only need the results.") + "</span></div>";
+      ["cmpGrid", "cmpStrip", "cmpMap", "cmpVs", "cmpWins", "cmpNets", "cmpForm", "cmpState", "cmpLosses", "cmpSonar", "cmpDepend", "cmpSet"]
+        .forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = msg; });
+      ["stripSel", "mapX", "mapY", "vsA", "vsB"].forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = ""; });
+      document.getElementById("mapPresets").innerHTML = "";
+      renderRace(); renderHomeAway();
+      return;
+    }
     var keys = avail();
     if (keys.indexOf(stripKey) < 0) stripKey = "xg";
     fillSelect(document.getElementById("stripSel"), keys, stripKey);
@@ -603,10 +690,6 @@
     });
     renderGrid(); renderStrip(); renderMap(); renderRace(); renderVs(); renderWins(); renderNets(); renderForm();
     renderState(); renderLosses(); renderSonar(); renderDepend(); renderSetPieces(); renderHomeAway();
-    document.getElementById("cmpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
-    document.getElementById("cmpPlayers").href = "index.html#" + encodeURIComponent(season) + "/playerlab";
-    history.replaceState(null, "", "#" + season);
-    document.getElementById("footNote").textContent = "Club comparison · season " + season + " · generated " + (IDX.generated || "");
   }
   function start() {
     var h = location.hash.replace(/^#/, "");
