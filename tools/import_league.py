@@ -37,7 +37,7 @@ def load_league(key):
 
 
 # files tools/make_pages.py writes into <key>/data/ itself: never stale
-MADE_HERE = re.compile(r"(h2h|priors|domestic|stars_\d{4}-\d{2})\.js$")
+MADE_HERE = re.compile(r"(h2h|priors|domestic|crests|stars_\d{4}-\d{2})\.js$")
 
 
 def sync_tree(src, dst, transform=None, only=None, keep=None):

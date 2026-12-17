@@ -38,13 +38,13 @@ table.cmp-grid tbody tr:hover td { box-shadow: inset 0 1px 0 var(--text), inset 
 .cmp-axlab { font: 700 15px var(--font-display); fill: var(--text); text-transform: uppercase; letter-spacing: .04em; }
 .cmp-axlab.end { text-anchor: end; }
 .cmp-frame { fill: none; stroke: var(--line); }
-.cmp-quad { font: 800 italic 20px var(--font-display); fill: rgba(215, 255, 58, .32); text-transform: uppercase; letter-spacing: .02em; }
+.cmp-quad { font: 800 italic 20px var(--font-display); fill: rgba(59, 130, 246, .32); text-transform: uppercase; letter-spacing: .02em; }
 .cmp-quad.end { text-anchor: end; }
 
 /* race */
-.cmp-zone.ucl { fill: rgba(59, 130, 246, .10); }
-.cmp-zone.po { fill: rgba(159, 208, 255, .05); }
+.cmp-zone.ucl { fill: rgba(59, 130, 246, .06); }
 .cmp-zone.rel { fill: rgba(255, 42, 77, .08); }
+.cmp-zone.po { fill: rgba(159, 208, 255, .05); }   /* a cup: 9-24 knockout playoff / a group's 3rd place */
 .cmp-line path { fill: none; stroke-width: 2.2; opacity: .75; stroke-linejoin: round; transition: opacity .15s; }
 .cmp-line { cursor: pointer; }
 .cmp-rname { font: 600 13px var(--font-label); fill: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
@@ -71,7 +71,7 @@ table.cmp-grid tbody tr:hover td { box-shadow: inset 0 1px 0 var(--text), inset 
 .vs-bar { height: 12px; background: var(--plate-2); position: relative; }
 .vs-bar i { position: absolute; top: 0; bottom: 0; background: rgba(185, 191, 201, .35); }
 .vs-bar.a i { right: 0; } .vs-bar.b i { left: 0; }
-.vs-bar i.win { background: var(--hatch-accent); }
+.vs-bar i.win { background: var(--hatch-lime); }
 .vs-row.neutral .vs-bar i { background: rgba(159, 208, 255, .45); }
 /* A stays on the left in Hebrew too, so the two bars always grow out from the metric names */
 .vs-head, .vs-rows { direction: ltr; }
@@ -104,7 +104,7 @@ table.cmp-grid tbody tr:hover td { box-shadow: inset 0 1px 0 var(--text), inset 
 .gs-track { position: absolute; left: 42px; right: 36px; top: 0; bottom: 0; }
 .gs-track::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
 .gs-cell i { position: absolute; top: 4px; bottom: 4px; }
-.gs-cell .gs-f { left: 50%; background: var(--hatch-accent); }
+.gs-cell .gs-f { left: 50%; background: var(--hatch-lime); }
 .gs-cell .gs-a { right: 50%; background: var(--hatch-red); }
 .gs-cell b { position: absolute; left: 4px; top: 2px; font: 700 14px var(--font-display); }
 .gs-d.pos { color: #3b82f6; } .gs-d.neg { color: #ff2a4d; }
@@ -190,7 +190,7 @@ table.cmp-grid tbody tr:hover td { box-shadow: inset 0 1px 0 var(--text), inset 
 .pc-bcols span:nth-child(5), .pc-bcols span:nth-child(6) { text-align: end; }
 .pc-brow { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.06); color: var(--text); padding: 6px 10px; font: inherit; text-align: start; cursor: pointer; }
 .pc-brow:hover { background: var(--plate-2); }
-.pc-brow.me { background: rgba(215, 255, 58, .08); outline: 1px solid var(--accent); }
+.pc-brow.me { background: rgba(59, 130, 246, .08); outline: 1px solid var(--accent); }
 .pc-brow .pc-rank { color: var(--muted); font: 700 16px var(--font-display); }
 .pc-bname { display: grid; min-width: 0; }
 .pc-bname b { font: 700 15px var(--font-display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -241,6 +241,10 @@ table.cmp-grid tbody tr:hover td { box-shadow: inset 0 1px 0 var(--text), inset 
 .pc-head .pc-export { margin-inline-start: auto; align-self: flex-start; white-space: nowrap; }
 .pc-kpis span[data-tip] { cursor: help; }
 .pc-extra { margin-top: 18px; display: grid; gap: 16px; }
+.pc-report:empty { display: none; }
+.pc-report { margin: 14px 0 4px; padding: 12px 16px; border: 1px solid var(--line, rgba(255,255,255,.08)); border-inline-start: 3px solid var(--accent); background: rgba(255,255,255,.015); }
+.pc-report p { margin: 6px 0; line-height: 1.55; max-width: 92ch; }
+.pc-report p.tp-note { margin-top: 10px; }
 .pc-x3 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }
 .pc-xcard { border: 1px solid var(--line, rgba(255,255,255,.08)); padding: 12px 14px; background: rgba(255,255,255,.015); min-width: 0; }
 .pc-heat { width: 100%; height: auto; display: block; background: #12241a; }
@@ -311,14 +315,16 @@ a:hover .ha-team { fill: var(--accent); }
 @media (max-width: 420px) { header.site .season-pick > span { display: none; } header.site .tp-back { font-size: 12px; } }
 #cmpState { overflow-x: auto; }
 
-/* UCL position race: zone key + one small race per group (group-stage seasons) */
+/* a cup's position race (compare.js renderRace): zone key + one small race per group (group-stage seasons) */
 .tp-legend i.zk { border-radius: 0; width: 14px; }
 .tp-legend i.zk.ucl { background: rgba(59, 130, 246, .45); } .tp-legend i.zk.po { background: rgba(159, 208, 255, .22); } .tp-legend i.zk.rel { background: rgba(255, 42, 77, .35); }
 .race-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .race-mini:hover { background: var(--plate); }
 
-/* written scouting report (player_compare.js renderReport) */
-.pc-report:empty { display: none; }
-.pc-report { margin: 14px 0 4px; padding: 12px 16px; border: 1px solid var(--line, rgba(255,255,255,.08)); border-inline-start: 3px solid var(--accent); background: rgba(255,255,255,.015); }
-.pc-report p { margin: 6px 0; line-height: 1.55; max-width: 92ch; }
-.pc-report p.tp-note { margin-top: 10px; }
+/* colour swatches in the hints (classes, not inline colours: the charts are drawn in these literals,
+   swapped per league by make_pages, and the design themes must not re-point them) */
+.hint .sw { display: inline-block; width: .8em; height: .8em; border-radius: 2px; vertical-align: -.05em; margin: 0 .15em; }
+.hint .sw-acc { background: #3b82f6; }
+.hint .sw-red { background: #ff2a4d; }
+.hint .sw-pale, .hint .sw-cold { background: #9fd0ff; }
+html[data-format="cup"] .hint .sw-cold { background: #b9bfc9; }

@@ -5,7 +5,8 @@
   "use strict";
 
   var LOGO = "../team_logos/ucl/";
-  function logoFile(name) { return encodeURIComponent(String(name).replace(/\//g, "-")); }  // "Bodø/Glimt" → Bodø-Glimt.png
+  // a club's crest: team_logos/<key>/<name>.png, or the link in data/crests.js (made by make_pages) for clubs not there
+  function crestSrc(team) { var c = window.LL_CRESTS; return c && Object.prototype.hasOwnProperty.call(c, team) ? c[team] : LOGO + encodeURIComponent(String(team).replace(/\//g, "-")) + ".png"; }
   var PW = 100, PH = 64; // pitch SVG units (length x width)
   var tooltip = document.getElementById("tooltip");
 
@@ -44,7 +45,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function logoImg(team) {
-    return '<img src="' + LOGO + logoFile(team) + '.png" alt="" width="44" height="44" loading="lazy" ' +
+    return '<img src="' + esc(crestSrc(team)) + '" alt="" width="44" height="44" loading="lazy" ' +
       'onerror="this.style.visibility=\'hidden\'">';
   }
   // Player headshot (FotMob, matched by team+surname at build time — see
@@ -52,7 +53,7 @@
   // matching isn't perfect); omitting the <img> entirely is the fallback, no broken-image icon.
   function photoImg(p) {
     if (!p.photo) return '<span class="ph-photo noimg" aria-hidden="true"></span>';
-    return '<img class="ph-photo" src="' + esc(p.photo) + '" alt="" width="22" height="22" loading="lazy" ' +
+    return '<img class="ph-photo" src="' + esc(p.photo) + '" alt="" width="28" height="28" loading="lazy" ' +
       'onerror="this.style.visibility=\'hidden\'">';
   }
   function qid() {
@@ -125,6 +126,39 @@
     }, function () { fail("No detailed data for this match (it may not have shot/pass events yet)."); });
   });
 
+  /* RSoccer ships match files packed (tools/pack.py): a list of records is {_k:[keys], _v:[[values]]},
+     the player-name fields hold an index into _n, and the keys listed in _b are 0/1 for false/true.
+     unpack() gives back exactly the object the builders wrote; an unpacked file passes through. */
+  function unpack(d) {
+    if (!d || !d._n) return d;
+    var names = d._n, bools = {}, nk = {};
+    (d._b || []).forEach(function (k) { bools[k] = 1; });
+    (d._nk || []).forEach(function (k) { nk[k] = 1; });
+    function un(o) {
+      if (Array.isArray(o)) return o.map(un);
+      if (!o || typeof o !== "object") return o;
+      if (o._k && o._v) {
+        var ks = o._k;
+        return o._v.map(function (row) {
+          var r = {};
+          for (var i = 0; i < ks.length; i++) {
+            var k = ks[i], v = row[i];
+            if (v === undefined) continue;
+            if (nk[k] && typeof v === "number") v = names[v];
+            else if (bools[k] && (v === 0 || v === 1)) v = v === 1;
+            else v = un(v);
+            r[k] = v;
+          }
+          return r;
+        });
+      }
+      var out = {};
+      for (var key in o) if (key !== "_n" && key !== "_b" && key !== "_nk") out[key] = un(o[key]);
+      return out;
+    }
+    return un(d);
+  }
+
   // An upcoming match has no detail file: show its header and the written preview (match_preview.js)
   // with the odds, from the season bundle alone.
   function bootPreview(rec) {
@@ -143,6 +177,7 @@
       '</h1><div class="sb-meta">' + parts.map(esc).join(" · ") + "</div></div>" +
       '<section class="mv-block"><h2 class="mv-title">Match preview</h2><div id="mv-preview"></div></section>';
     window.MATCH_PREVIEW_LOGO = LOGO;
+    window.MATCH_PREVIEW_CREST = crestSrc;
     window.MATCH_PREVIEW.render(document.getElementById("mv-preview"), rec, window.WC_DATA);
   }
 
@@ -208,7 +243,7 @@
      the coordinate mappers and key frame positions. ---- */
   var GM = (function () {
     // GoalMouthY and GoalMouthZ use different units, so Z is scaled on its own: the frame
-    // must keep a real goal's 7.32 × 2.44 m shape (3 : 1), not the raw units' ~1.8 : 1.
+    // must keep a real goal's 7.32 x 2.44 m shape (3 : 1), not the raw units' ~1.8 : 1.
     var GW = 100, GROUND = 31, GY0 = 43, GYR = 14, GZTOP = 48;
     var ZK = ((54.8 - 45.2) / GYR * GW / 3) / 38;   // crossbar (Z 38) at a third of the goal's width
     function gxOf(gy) { return (Math.max(GY0, Math.min(GY0 + GYR, gy)) - GY0) / GYR * GW; }
@@ -234,11 +269,10 @@
   })();
 
   /* ---- team colours with a collision guard ----
-     Two clubs whose primaries are near-identical (Liverpool #C8102E vs Nottingham Forest #DD0000)
-     would make every home/away-coloured mark on the page indistinguishable. Measure the CIE76 ΔE
-     between the two; below the threshold, move the away side to its secondary kit colour
-     (LL_INDEX.teamColors, from ucl/team_colors.py), then to a neutral fallback that also reads
-     against the pitch. */
+     Two clubs whose primaries are near-identical (Sevilla #D81E05 vs Atlético #CB3524) would make
+     every home/away-coloured mark on the page indistinguishable. Measure the CIE76 ΔE between the
+     two; below the threshold, move the away side to its secondary kit colour (LL_INDEX.teamColors,
+     from ucl/team_colors.py), then to a neutral fallback that also reads against the pitch. */
   function hexRgb(h) {
     h = String(h || "").replace("#", "");
     if (h.length === 3) h = h.replace(/./g, function (c) { return c + c; });
@@ -341,6 +375,7 @@
         home: { name: D.home.name, color: D.home.color, score: D.home.score },
         away: { name: D.away.name, color: D.away.color, score: D.away.score },
         matchday: rec && rec.matchday,
+        stage: koLabel(rec),
         date: dt && !isNaN(dt) ? dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
         venue: D.venue || "",
         season: SEASON,
@@ -351,10 +386,10 @@
         shots: D.shots || [],
         passes: D.passes || [],
         lineups: D.lineups || null,
-        crests: { home: LOGO + logoFile(D.home.name) + ".png", away: LOGO + logoFile(D.away.name) + ".png" },
+        crests: { home: crestSrc(D.home.name), away: crestSrc(D.away.name) },
         source: "Data: WhoScored · xG: our own shot model"
       };
-      var slug = function (s) { return String(s).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
+      var slug = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
       var name = slug(D.home.name) + "-" + (D.home.score == null ? "" : D.home.score) + "-" + (D.away.score == null ? "" : D.away.score) + "-" + slug(D.away.name) + (D.date ? "-" + D.date : "") + ".png";
       window.LL_EXPORT.render(M).then(function (cv) { return window.LL_EXPORT.download(cv, name); })
         .catch(function (e) { alert("Could not render the image: " + (e && e.message ? e.message : e)); })
@@ -363,41 +398,8 @@
   }
 
   /* ================= BOOT ================= */
-  /* RSoccer ships match files packed (tools/pack.py): a list of records is {_k:[keys], _v:[[values]]},
-     the player-name fields hold an index into _n, and the keys listed in _b are 0/1 for false/true.
-     unpack() gives back exactly the object the builders wrote; an unpacked file passes through. */
-  function unpack(d) {
-    if (!d || !d._n) return d;
-    var names = d._n, bools = {}, nk = {};
-    (d._b || []).forEach(function (k) { bools[k] = 1; });
-    (d._nk || []).forEach(function (k) { nk[k] = 1; });
-    function un(o) {
-      if (Array.isArray(o)) return o.map(un);
-      if (!o || typeof o !== "object") return o;
-      if (o._k && o._v) {
-        var ks = o._k;
-        return o._v.map(function (row) {
-          var r = {};
-          for (var i = 0; i < ks.length; i++) {
-            var k = ks[i], v = row[i];
-            if (v === undefined) continue;
-            if (nk[k] && typeof v === "number") v = names[v];
-            else if (bools[k] && (v === 0 || v === 1)) v = v === 1;
-            else v = un(v);
-            r[k] = v;
-          }
-          return r;
-        });
-      }
-      var out = {};
-      for (var key in o) if (key !== "_n" && key !== "_b" && key !== "_nk") out[key] = un(o[key]);
-      return out;
-    }
-    return un(d);
-  }
-
   function boot(D) {
-    document.title = D.home.name + " " + D.home.score + "-" + D.away.score + " " + D.away.name + " · UCL";
+    document.title = D.home.name + " " + D.home.score + "-" + D.away.score + " " + D.away.name + " · Champions League";   // the display name (make_pages renames it per league)
     var cols = teamColours(D);
     D.home.color = cols.home; D.away.color = cols.away;   // every downstream mark reads these
     document.documentElement.style.setProperty("--c-home", cols.home);
@@ -414,30 +416,33 @@
       return '<section class="mv-block"><h2 class="mv-title">' + title + '</h2><div id="' + id + '"></div></section>';
     }
     var hasDribbles = !!(D.dribbles && D.dribbles.length);
+    // A match saved from FotMob alone has shots but no pass stream: the pass, network, position and heat-map
+    // views would be empty pitches, so they wait (with one note) until WhoScored fills the match in.
+    var hasPasses = !!(D.passes && D.passes.length);
+    var NOPASS = "Pass maps, the pass network, average positions and heat maps appear once this match is fully scraped.";
     var hasGoals = !!(D.goals && D.goals.length);
     var hasShootout = !!(D.shootout && D.shootout.length);
-    // Win probability needs the calibrated model (winprob_params.js) plus a played
-    // match with shot events — skip the block silently for upcoming fixtures or
-    // when the params script is missing.
+    // Win probability needs the calibrated params, a played match and shot events.
     var hasShotTimes = !!(D.shots && D.shots.some(function (s) { return s.min != null; }));
-    var hasWinProb = !!(window.WINPROB_PARAMS && D.shots && D.shots.length &&
-      D.home.score != null && D.away.score != null);
+    var hasWinProb = !!(window.WINPROB_PARAMS && window.WINPROB_PARAMS.teams &&
+      D.home.score != null && D.away.score != null && D.shots && D.shots.length);
     var hasStory = typeof window.MATCH_STORY === "function";
     root.innerHTML = scoreboard(D) +
       // Written match analysis (match_story.js) sits first, right under the scoreboard.
       (hasStory ? block("Match analysis", "mv-story") : "") +
       (hasStats ? block("Match stats", "mv-stats") : "") +
-      // Live win probability sits between the stats and the shot map.
+      // Win-probability timeline sits between the stats and the shot map.
       (hasShotTimes ? block("xG momentum", "mv-momentum") : "") +
       (hasWinProb ? block("Win probability", "mv-winprob") : "") +
       block("Shot map", "mv-shots") +
       // On-target shot map sits directly under the xG shot map.
       block("On-target shots", "mv-shots-ot") +
-      block("Pass explorer", "mv-passes") +
+      (hasPasses ? block("Pass explorer", "mv-passes") : "") +
       (hasDribbles ? block("Dribbles", "mv-dribbles") : "") +
-      block("Pass network", "mv-network") +
-      block("Average position", "mv-avgpos") +
-      (D.heat ? block("Player heatmaps", "mv-heatmap") : "") +
+      (hasPasses ? block("Pass network", "mv-network") : "") +
+      (hasPasses ? block("Average position", "mv-avgpos") : "") +
+      (hasPasses && D.heat ? block("Player heatmaps", "mv-heatmap") : "") +
+      (hasPasses ? "" : '<p class="mv-nopass">' + NOPASS + "</p>") +
       block("Line-ups", "mv-lineups") +
       // All Goals Map sits below every stats section.
       (hasGoals ? block("All goals map", "mv-goals") : "") +
@@ -454,11 +459,9 @@
     if (hasWinProb) buildWinProb(D);
     buildShots(D);
     buildOnTargetShots(D);
-    buildPasses(D);
+    if (hasPasses) buildPasses(D);
     if (hasDribbles) buildDribbles(D);
-    buildNetwork(D);
-    buildAvgPos(D);
-    buildHeatmap(D);
+    if (hasPasses) { buildNetwork(D); buildAvgPos(D); buildHeatmap(D); }
     buildLineups(D);
     if (hasGoals) buildAllGoals(D);
     if (hasGoals) buildGoalReplays(D);
@@ -468,10 +471,12 @@
   // "Matchday 3 · Sat 29 Aug 2026 · Champions League 2026/27". The detail files still carry a
   // "Group Stage" label inherited from the World Cup port; the matchday from the season
   // bundle replaces it.
+  // a cup's knockout tie ("Round of 16, leg 2"); its first phase names the group ("Group B · Matchday 3")
+  var KO_STAGE = { PO: "Knockout playoff", R16: "Round of 16", QF: "Quarter-final", SF: "Semi-final", F: "Final" };
+  function koLabel(rec) { return rec && KO_STAGE[rec.stage] ? KO_STAGE[rec.stage] + (rec.leg ? ", leg " + rec.leg : "") : ""; }
   function metaLine(D) {
     var rec = matchRecord(), parts = [];
-    var KO = { PO: "Knockout playoff", R16: "Round of 16", QF: "Quarter-final", SF: "Semi-final", F: "Final" };
-    if (rec && KO[rec.stage]) parts.push(KO[rec.stage] + (rec.leg ? ", leg " + rec.leg : ""));
+    if (koLabel(rec)) parts.push(koLabel(rec));
     else if (rec && rec.matchday) parts.push((rec.group ? "Group " + rec.group + " · " : "") + "Matchday " + rec.matchday);
     else if (D.stage && !/group stage/i.test(D.stage)) parts.push(D.stage);
     if (D.date) {
@@ -521,9 +526,15 @@
   }
 
   /* ================= MATCH STATS (head-to-head, from data.js) ================= */
+  // xg_model and xg_fotmob are handled specially in statRows() below — _merge_sources()
+  // in ucl/scraper.py only ever populates the plain "xg" provider stat from FotMob
+  // (its docstring: "xG is FotMob-only"), so a single STAT_DEFS "xg" entry silently
+  // showed FotMob's number unlabelled while our own calibrated model's xG (already
+  // shown at the top of the scoreboard) never appeared in this comparison panel at all.
   var STAT_DEFS = [
     ["possession", "Possession", true, true],
-    ["xg", "Expected goals (xG)", false, true],
+    ["xg_model", "Expected goals (xG, ours)", false, true],
+    ["xg_fotmob", "Expected goals (xG, FotMob)", false, true],
     ["shots", "Shots", false, true],
     ["sot", "Shots on target", false, true],
     ["big_chances", "Big chances", false, true],
@@ -560,21 +571,36 @@
   }
 
   // One row per STAT_DEFS entry that has a value: {label, h, a, hpct, hBetter, aBetter, isXg, pct}.
-  // Provider stats first, event-derived numbers as the fallback. Shared by the stats panel
-  // and the in-browser image export.
+  // Provider stats first, event-derived numbers as the fallback — EXCEPT xg_model/xg_fotmob,
+  // which are two genuinely different numbers (our own calibrated shot model vs. FotMob's
+  // published figure) and must never fall back into each other: xg_model always comes from
+  // the event stream, xg_fotmob always from the provider's "xg" stat (FotMob-only per
+  // _merge_sources) and shows "–" rather than silently substituting the other model's number
+  // when FotMob's isn't available for a match. Shared by the stats panel and the image export.
   function statRows(rec, D) {
     var s = (rec && rec.stats) || {};
     var es = eventStats(D);
     return STAT_DEFS.map(function (def) {
       var key = def[0];
-      var pair = s[key] || [null, null];
-      if (pair[0] == null && pair[1] == null && es.home[key] != null) pair = [es.home[key], es.away[key]];
+      var pair;
+      if (key === "xg_model") {
+        pair = [es.home.xg, es.away.xg];
+      } else if (key === "xg_fotmob") {
+        // rec.stats.xg is build_data.py's OWN recomputed model value (same number as
+        // xg_model, not FotMob's) — FotMob's actual figure only survives as these two
+        // top-level fields, the same ones the Data tab's "xG (FotMob)" column reads.
+        pair = (rec && rec.xg_home_fotmob != null && rec.xg_away_fotmob != null)
+          ? [rec.xg_home_fotmob, rec.xg_away_fotmob] : [null, null];
+      } else {
+        pair = s[key] || [null, null];
+        if (pair[0] == null && pair[1] == null && es.home[key] != null) pair = [es.home[key], es.away[key]];
+      }
       var h = pair[0], a = pair[1];
       if (h == null && a == null) return null;
       var hv = h == null ? 0 : h, av = a == null ? 0 : a, total = hv + av;
       return { label: def[1], h: h, a: a, hpct: total > 0 ? (hv / total) * 100 : 50,
                hBetter: def[3] ? hv > av : hv < av, aBetter: def[3] ? av > hv : av < hv,
-               isXg: key === "xg", pct: !!def[2] };
+               isXg: key === "xg_model" || key === "xg_fotmob", pct: !!def[2] };
     }).filter(Boolean);
   }
 
@@ -646,88 +672,90 @@
       rows + cap + extraStatsHtml(D) + "</div>";
   }
 
-  /* ================= WIN PROBABILITY (calibrated in-play model) ================= */
-  /* Live win probability priced by the pre-fit Poisson model in winprob_params.js
-     (per-team att/def strengths + home advantage, calibrated offline by the
-     tradepipe). Each minute the remaining-goal rates blend the pre-match
-     expectation with the last 15 minutes of live xG, then a truncated
-     double-Poisson grid over the remaining goals — offset by the current score —
-     prices home/draw/away. League football: stoppage folds into minute 90,
-     no extra time, so the lines always resolve to the real result at 90'. */
+  /* ================= WIN PROBABILITY (calibrated Poisson model) ================= */
+  /* In-play win-probability timeline. Pre-match goal rates come from the calibrated
+     attack/defence strengths in winprob_params.js (double-Poisson model fit on four
+     seasons of EPL + Champions League + three World Cups); every minute the remaining-goals
+     rate blends the pre-match rate with the recent-15' xG pace, then a truncated
+     double-Poisson grid offset by the running score prices P(home/draw/away).
+     Stoppage-time events fold into 90' (no extra time in a league match), so the
+     90' point is always the actual result. */
   function buildWinProb(D) {
     var host = document.getElementById("mv-winprob");
+    if (!host) return;
     var P = window.WINPROB_PARAMS;
-    if (!host || !P) return;
+    if (!P || !P.teams) return;
     var shots = (D.shots || []).filter(function (s) { return s.min != null; });
+    if (!shots.length) {
+      host.innerHTML = '<div class="shot-detail empty">No shot data for the win-probability timeline.</div>';
+      return;
+    }
+    var maxMin = 90;
+    function fold(m) { return m > 90 ? 90 : m; }                    // stoppage time → 90'
+    function shotT(s) { return fold((s.min || 0) + (s.sec || 0) / 60); }
     var goals = (D.goals || []).slice().sort(function (a, b) { return a.min - b.min; });
-    function eff(m) { return m > 90 ? 90 : m; }        // stoppage time folds into 90'
 
-    /* ---- model ---- */
-    var mu = P.mu, hfa = P.hfa, w = P.w, MG = P.maxGoals, lamFloor = P.lamFloor;
-    // unseen team name (e.g. newly promoted) ≈ league-average strengths
-    function T(name) { return (P.teams && P.teams[name]) || { att: mu, def: mu }; }
-    var th = T(D.home.name), ta = T(D.away.name);
-    var lamHPre = th.att * ta.def / mu * hfa;          // home side always at its own venue
-    var lamAPre = ta.att * th.def / mu / hfa;
+    /* ---- the calibrated model ---- */
+    var mu = P.mu, hfa = P.hfa, w = P.w, G = P.maxGoals, lamFloor = P.lamFloor;
+    function tp(name) { return P.teams[name] || { att: mu, def: mu }; }  // promoted/unseen → league average
+    var th = tp(D.home.name), ta = tp(D.away.name);
+    // League venue: home-field advantage multiplies the home rate, divides the away rate.
+    var lamHpre = th.att * ta.def / mu * hfa;
+    var lamApre = ta.att * th.def / mu / hfa;
+    function pois(k, lam) { var f = 1; for (var i = 2; i <= k; i++) f *= i; return Math.exp(-lam) * Math.pow(lam, k) / f; }
     function scoreAt(t) {
       var h = 0, a = 0;
-      goals.forEach(function (g) { if (eff(g.min) <= t) { if (g.team === "home") h++; else a++; } });
+      goals.forEach(function (g) { if (fold(g.min) <= t + 1e-9) { if (g.team === "home") h++; else a++; } });
       return [h, a];
     }
-    function pace15(side, t) {                          // live xG per minute over (t-15, t]
-      var s = 0;
-      shots.forEach(function (sh) {
-        var m = eff(sh.min);
-        if (sh.team === side && m > t - 15 && m <= t) s += sh.xg;
-      });
-      return s / 15;
+    function recXg(side, t) {       // xG in the last 15' window (t-15, t]
+      var c = 0;
+      shots.forEach(function (s) { var m = shotT(s); if (s.team === side && m > t - 15 - 1e-9 && m <= t + 1e-9) c += s.xg || 0; });
+      return c;
     }
-    function lamRem(pre, side, t) {                     // expected goals left for one side
-      var rem = (90 - t) / 90;
-      var lam = rem * ((1 - w) * pre + w * 90 * pace15(side, t));
-      return Math.max(lam, lamFloor * rem);
+    function lamRem(lamPre, rec15, t) {   // expected remaining goals for one side
+      var frac = (maxMin - t) / maxMin;
+      return Math.max(frac * ((1 - w) * lamPre + w * maxMin * (rec15 / 15)), lamFloor * frac);
     }
-    function pois(lam) {                                // Poisson pmf table 0..maxGoals
-      var a = [Math.exp(-lam)];
-      for (var k = 1; k <= MG; k++) a.push(a[k - 1] * lam / k);
-      return a;
-    }
-    function probsAt(t) {                               // [P(home win), P(draw), P(away win)]
+    // truncated double-Poisson grid over remaining goals (renormalised), offset by the score
+    function probs(t) {
       var sc = scoreAt(t), cH = sc[0], cA = sc[1];
-      var ph = pois(lamRem(lamHPre, "home", t)), pa = pois(lamRem(lamAPre, "away", t));
-      var pH = 0, pD = 0, pA = 0, tot = 0;
-      for (var i = 0; i <= MG; i++) for (var j = 0; j <= MG; j++) {
+      var lH = lamRem(lamHpre, recXg("home", t), t), lA = lamRem(lamApre, recXg("away", t), t);
+      var ph = [], pa = [], k;
+      for (k = 0; k <= G; k++) { ph.push(pois(k, lH)); pa.push(pois(k, lA)); }
+      var tot = 0, pW = 0, pD = 0, pL = 0;
+      for (var i = 0; i <= G; i++) for (var j = 0; j <= G; j++) {
         var p = ph[i] * pa[j]; tot += p;
-        var d = cH + i - cA - j;
-        if (d > 0) pH += p; else if (d < 0) pA += p; else pD += p;
+        var d = (cH + i) - (cA + j);
+        if (d > 0) pW += p; else if (d === 0) pD += p; else pL += p;
       }
-      return [pH / tot, pD / tot, pA / tot];            // renormalise the truncated grid
+      return [pW / tot * 100, pD / tot * 100, pL / tot * 100];
     }
-    window.WINPROB_AT = probsAt;                        // console/test hook
+    // exposed for numeric cross-checks / debugging (read-only)
+    window.WINPROB_DEBUG = { probs: probs, lamHpre: lamHpre, lamApre: lamApre };
 
-    // Display honesty: a live 0.6% renders as a sliver reading "<1%", never a flat 0
-    // glued to the axis — only the full-time endpoint may sit at a true 0/100.
-    function liveCl(v) { return Math.max(0.8, Math.min(99.2, v)); }
+    /* ---- per-minute series (extra t-ε point before each goal keeps the jump sharp) ---- */
     function fmtPct(p) { return p > 0 && p < 1 ? "<1" : p > 99 && p < 100 ? ">99" : String(Math.round(p)); }
-
-    // sample every minute + a sharp kink just before each goal minute
+    // Display honesty: a live 0.6% is a sliver reading "<1%", never a flat 0 glued to
+    // the axis — only the full-time endpoint may sit at a true 0/100.
+    function liveCl(v) { return Math.max(0.8, Math.min(99.2, v)); }
     var goalMins = {};
-    goals.forEach(function (g) { var m = eff(g.min); if (m > 0) goalMins[m] = true; });
+    goals.forEach(function (g) { goalMins[fold(g.min)] = true; });
     var times = [];
-    for (var t = 0; t <= 90; t++) {
+    for (var t = 0; t <= maxMin; t++) {
       if (goalMins[t] && t > 0) times.push(t - 0.001);
       times.push(t);
     }
     var ptsH = [], ptsA = [], ptsD = [];
     times.forEach(function (tt) {
-      var pr = probsAt(tt), last = tt === 90;           // 90' is exact (hits 0/100)
-      ptsH.push([tt, last ? pr[0] * 100 : liveCl(pr[0] * 100)]);
-      ptsA.push([tt, last ? pr[2] * 100 : liveCl(pr[2] * 100)]);
-      ptsD.push([tt, pr[1] * 100]);
+      var pr = probs(tt), last = tt >= maxMin;      // the 90' endpoint is exact — never clamp it
+      ptsH.push([tt, last ? pr[0] : liveCl(pr[0])]);
+      ptsA.push([tt, last ? pr[2] : liveCl(pr[2])]);
+      ptsD.push([tt, pr[1]]);
     });
     var finH = ptsH[ptsH.length - 1][1], finA = ptsA[ptsA.length - 1][1], finD = ptsD[ptsD.length - 1][1];
 
-    /* ---- colours (blue/orange fallback when the two kits are too close) ---- */
+    /* ---- colours (fall back to a high-contrast pair for near-identical kits) ---- */
     var colH = D.home.color || "#9aa5bf", colA = D.away.color || "#e6e9f2";
     function hex(c) { var m = /^#?([0-9a-f]{6})$/i.exec(c || ""); if (!m) return null; var n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
     var ch = hex(colH), ca = hex(colA);
@@ -739,7 +767,7 @@
     /* ---- geometry ---- */
     var W = 820, HT = 360, padL = 46, padR = 64, padT = 18, padB = 42;
     var plotW = W - padL - padR, plotH = HT - padT - padB;
-    function sx(m) { return padL + plotW * m / 90; }
+    function sx(m) { return padL + plotW * m / maxMin; }
     function sy(p) { return padT + plotH * (1 - p / 100); }
     function valAt(pts, minute) { var v = pts.length ? pts[0][1] : 0; for (var i = 0; i < pts.length; i++) { if (pts[i][0] <= minute + 1e-9) v = pts[i][1]; else break; } return v; }
     function cl(v) { return Math.max(0, Math.min(100, v)); }
@@ -751,15 +779,15 @@
       function flush() {
         if (!seg.length) return;
         var ys = seg.map(function (p) { return p[1]; });
-        var Pp = seg.map(function (p, i) {
+        var Pn = seg.map(function (p, i) {
           if (i === 0 || i === seg.length - 1) return [p[0], cl(p[1])];
           var lo = Math.max(0, i - 2), hi = Math.min(seg.length - 1, i + 2), s = 0, c = 0;
           for (var k = lo; k <= hi; k++) { s += ys[k]; c++; }
           return [p[0], cl(s / c)];
         });
-        d += (d === "" ? "M " : " L ") + sx(Pp[0][0]).toFixed(1) + " " + sy(Pp[0][1]).toFixed(1);
-        for (var i = 0; i < Pp.length - 1; i++) {
-          var p0 = Pp[i - 1] || Pp[i], p1 = Pp[i], p2 = Pp[i + 1], p3 = Pp[i + 2] || Pp[i + 1];
+        d += (d === "" ? "M " : " L ") + sx(Pn[0][0]).toFixed(1) + " " + sy(Pn[0][1]).toFixed(1);
+        for (var i = 0; i < Pn.length - 1; i++) {
+          var p0 = Pn[i - 1] || Pn[i], p1 = Pn[i], p2 = Pn[i + 1], p3 = Pn[i + 2] || Pn[i + 1];
           var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
           var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
           d += " C " + sx(c1x).toFixed(1) + " " + sy(c1y).toFixed(1) + " " + sx(c2x).toFixed(1) + " " + sy(c2y).toFixed(1) + " " + sx(p2[0]).toFixed(1) + " " + sy(p2[1]).toFixed(1);
@@ -774,7 +802,7 @@
       return d;
     }
     var baseY = sy(0);
-    function areaD(pts) { return smoothD(pts) + " L " + sx(90).toFixed(1) + " " + baseY.toFixed(1) + " L " + sx(0).toFixed(1) + " " + baseY.toFixed(1) + " Z"; }
+    function areaD(pts) { return smoothD(pts) + " L " + sx(maxMin).toFixed(1) + " " + baseY.toFixed(1) + " L " + sx(0).toFixed(1) + " " + baseY.toFixed(1) + " Z"; }
 
     var svg = ['<svg viewBox="0 0 ' + W + ' ' + HT + '" class="mv-wp-chart" preserveAspectRatio="xMidYMid meet" role="img">'];
     // vertical fade gradients for the area fills (opaque near the line → transparent at baseline)
@@ -785,45 +813,43 @@
     // y gridlines at 0/25/50/75/100 with a brighter 50% midline
     [0, 25, 50, 75, 100].forEach(function (yv) {
       var y = sy(yv);
-      svg.push('<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + (yv === 50 ? "#33405f" : "#1a2340") + '" stroke-width="' + (yv === 50 ? 1.3 : 1) + '"/>');
+      svg.push('<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--line)" stroke-width="' + (yv === 50 ? 1.6 : 1) + '"' + (yv === 50 ? "" : ' opacity="0.55"') + '/>');
       svg.push('<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" fill="var(--muted)" font-size="10.5" text-anchor="end">' + yv + '%</text>');
     });
     // x ticks every 15' + HT dashed line at 45
-    for (var xm = 0; xm <= 90; xm += 15) {
+    for (var xm = 0; xm <= maxMin; xm += 15) {
       svg.push('<text x="' + sx(xm).toFixed(1) + '" y="' + (HT - padB + 16) + '" fill="var(--muted)" font-size="10.5" text-anchor="middle">' + xm + "'</text>");
     }
-    svg.push('<line x1="' + sx(45).toFixed(1) + '" y1="' + padT + '" x2="' + sx(45).toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#2b3557" stroke-width="1" stroke-dasharray="3 3"/>');
+    svg.push('<line x1="' + sx(45).toFixed(1) + '" y1="' + padT + '" x2="' + sx(45).toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>');
     svg.push('<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (HT - 4) + '" fill="var(--text)" font-size="12" text-anchor="middle">Minute</text>');
-    // full-time annotation with the actual result (kept clear of the crest column;
-    // its box is registered below so the goal chips route around it too)
-    var annTxt = "90′ — actual: " + D.home.score + "–" + D.away.score;
-    var annX = W - padR - 28, annY = padT + 12;
-    svg.push('<text x="' + annX + '" y="' + annY + '" fill="var(--muted)" font-size="11.5" text-anchor="end">' + annTxt + "</text>");
+    // "the endpoint is the truth" annotation (kept clear of the crest in the right margin)
+    svg.push('<text x="' + (W - padR - 26) + '" y="' + (padT - 6) + '" fill="var(--muted)" font-size="10.5" text-anchor="end">90&#8242; = actual result</text>');
     // area fills (behind the lines), then draw line, away, home on top
     svg.push('<path d="' + areaD(ptsA) + '" fill="url(#wpGradA)" stroke="none"/>');
     svg.push('<path d="' + areaD(ptsH) + '" fill="url(#wpGradH)" stroke="none"/>');
     svg.push('<path d="' + smoothD(ptsD) + '" fill="none" stroke="' + colD + '" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.85"/>');
     svg.push('<path d="' + smoothD(ptsA) + '" fill="none" stroke="' + colA + '" stroke-width="2.6" stroke-linejoin="round"/>');
     svg.push('<path d="' + smoothD(ptsH) + '" fill="none" stroke="' + colH + '" stroke-width="2.6" stroke-linejoin="round"/>');
-    // goal markers + score chips (running score at each goal, placed to avoid overlaps)
+    // running score at each goal (sorted), for the callout chips
     var _hc = 0, _ac = 0;
     goals.forEach(function (g) { if (g.team === "home") _hc++; else _ac++; g._sh = _hc; g._sa = _ac; });
-    var placed = [{ x1: annX - annTxt.length * 6.2, y1: annY - 12, x2: annX, y2: annY + 4 }];
+    var placed = [];   // chip bounding boxes, to avoid overlaps
     function overlaps(a, b) { return !(a.x2 < b.x1 - 3 || b.x2 < a.x1 - 3 || a.y2 < b.y1 - 3 || b.y2 < a.y1 - 3); }
     goals.forEach(function (g) {
       var col = g.team === "home" ? colH : colA;
       var pts = g.team === "home" ? ptsH : ptsA;
-      var gm = eff(g.min);
+      var gm = fold(g.min);
       var gx = sx(gm), gy = sy(valAt(pts, gm));
       var gName = g.team === "home" ? D.home.name : D.away.name;
       var info = g.min + "' " + g.scorer + (g.pen ? " (pen)" : "") + (g.own ? " (OG)" : "") + " — " + gName;
-      svg.push('<circle cx="' + gx.toFixed(1) + '" cy="' + gy.toFixed(1) + '" r="5" fill="' + col + '" stroke="#050611" stroke-width="1.4" data-info="' + esc(info) + '"></circle>');
+      svg.push('<circle cx="' + gx.toFixed(1) + '" cy="' + gy.toFixed(1) + '" r="5" fill="' + col + '" stroke="var(--bg)" stroke-width="1.4" data-info="' + esc(info) + '"></circle>');
       // score chip: bold score line + "min' scorer" sub-line
       var scoreTxt = g._sh + "–" + g._sa;
       var sub = g.min + "′ " + g.scorer + (g.pen ? " (pen)" : "") + (g.own ? " (OG)" : "");
       var chipW = Math.max(30, sub.length * 5.4 + 12), chipH = 27;
-      var near = (90 - gm) < 5;                         // goal near the endpoint → place left
+      var near = (maxMin - gm) < 5;                     // last goal on the endpoint → place left
       var preferAbove = g.team === "home";              // home above, away below (then step away)
+      // candidate top-left positions, in preference order: (near→left), preferred dir stepped, other dir stepped
       var cands = [];
       if (near) cands.push([gx - chipW - 12, gy - chipH / 2]);
       for (var st = 0; st < 7; st++) { var off = 14 + st * (chipH + 5); cands.push(preferAbove ? [gx - chipW / 2, gy - off - chipH] : [gx - chipW / 2, gy + off]); }
@@ -839,28 +865,39 @@
       }
       placed.push(chosen);
       var cx0 = chosen.x1, cy0 = chosen.y1, midX = cx0 + chipW / 2;
-      var leadY = cy0 + (cy0 + chipH / 2 < gy ? chipH : 0);
+      var leadY = cy0 + (cy0 + chipH / 2 < gy ? chipH : 0);   // connect to the chip edge facing the dot
       svg.push('<line x1="' + gx.toFixed(1) + '" y1="' + gy.toFixed(1) + '" x2="' + midX.toFixed(1) + '" y2="' + leadY.toFixed(1) + '" stroke="' + col + '" stroke-width="1" opacity="0.55"/>');
-      svg.push('<rect x="' + cx0.toFixed(1) + '" y="' + cy0.toFixed(1) + '" width="' + chipW.toFixed(1) + '" height="' + chipH + '" rx="4" fill="#050611" fill-opacity="0.82" stroke="' + col + '" stroke-opacity="0.6"/>');
+      svg.push('<rect x="' + cx0.toFixed(1) + '" y="' + cy0.toFixed(1) + '" width="' + chipW.toFixed(1) + '" height="' + chipH + '" rx="4" fill="var(--bg-2)" fill-opacity="0.88" stroke="' + col + '" stroke-opacity="0.6"/>');
       svg.push('<text x="' + midX.toFixed(1) + '" y="' + (cy0 + 12).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="' + col + '">' + esc(scoreTxt) + '</text>');
-      svg.push('<text x="' + midX.toFixed(1) + '" y="' + (cy0 + 23).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="#d6d9f5">' + esc(sub) + '</text>');
+      svg.push('<text x="' + midX.toFixed(1) + '" y="' + (cy0 + 23).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="var(--text)">' + esc(sub) + '</text>');
     });
-    // crest + final-% endpoints in the right margin (nudge apart if the finals coincide)
-    var yH = sy(finH), yA = sy(finA);
-    if (Math.abs(finH - finA) < 8) { var mid = (yH + yA) / 2; yH = finH >= finA ? mid - 14 : mid + 14; yA = finH >= finA ? mid + 14 : mid - 14; }
+    // crest + final-% endpoints in the right margin (nudge apart when finals coincide)
+    var yH = sy(finH), yA = sy(finA), yD = sy(finD);
+    (function spread() {   // enforce a 15px min gap between the three endpoint labels
+      var e = [{ k: "H", y: yH }, { k: "A", y: yA }, { k: "D", y: yD }];
+      e.sort(function (a, b) { return a.y - b.y; });
+      for (var i = 1; i < e.length; i++) if (e[i].y - e[i - 1].y < 15) e[i].y = e[i - 1].y + 15;
+      // keep the stack inside the plot: clamp the bottom label, then push the others back up
+      for (var j = e.length - 1; j >= 0; j--) {
+        var lim = padT + plotH - 2 - (e.length - 1 - j) * 15;
+        if (e[j].y > lim) e[j].y = lim;
+      }
+      e.forEach(function (o) { if (o.k === "H") yH = o.y; else if (o.k === "A") yA = o.y; else yD = o.y; });
+    })();
     function crest(name, col, y, pct) {
-      var ex = sx(90);
-      return '<image href="' + LOGO + logoFile(name) + '.png" x="' + (ex - 15).toFixed(1) + '" y="' + (y - 15).toFixed(1) + '" width="30" height="30"/>' +
+      var ex = sx(maxMin);
+      return '<image href="' + esc(crestSrc(name)) + '" x="' + (ex - 15).toFixed(1) + '" y="' + (y - 15).toFixed(1) + '" width="30" height="30"/>' +
         '<text x="' + (ex + 18).toFixed(1) + '" y="' + (y + 4.5).toFixed(1) + '" text-anchor="start" font-size="13.5" font-weight="bold" fill="' + col + '">' + fmtPct(pct) + '%</text>';
     }
     svg.push(crest(D.home.name, colH, yH, finH));
     svg.push(crest(D.away.name, colA, yA, finA));
+    svg.push('<text x="' + (sx(maxMin) + 18).toFixed(1) + '" y="' + (yD + 4).toFixed(1) + '" text-anchor="start" font-size="11.5" font-weight="bold" fill="' + colD + '">D ' + fmtPct(finD) + '%</text>');
     // hover crosshair (scrubber) — reads the win % at any minute; moved/shown by JS below
     svg.push('<g id="wpCross" style="display:none" pointer-events="none">' +
-      '<line id="wpCrossLine" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + plotH) + '" stroke="#5b6a8a" stroke-width="1" stroke-dasharray="2 3"/>' +
-      '<circle id="wpCrossH" r="4.2" fill="' + colH + '" stroke="#050611" stroke-width="1.2"/>' +
-      '<circle id="wpCrossA" r="4.2" fill="' + colA + '" stroke="#050611" stroke-width="1.2"/>' +
-      '<circle id="wpCrossD" r="3.6" fill="' + colD + '" stroke="#050611" stroke-width="1.2"/>' +
+      '<line id="wpCrossLine" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + plotH) + '" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"/>' +
+      '<circle id="wpCrossH" r="4.2" fill="' + colH + '" stroke="var(--bg)" stroke-width="1.2"/>' +
+      '<circle id="wpCrossA" r="4.2" fill="' + colA + '" stroke="var(--bg)" stroke-width="1.2"/>' +
+      '<circle id="wpCrossD" r="3.6" fill="' + colD + '" stroke="var(--bg)" stroke-width="1.2"/>' +
       '</g>');
     svg.push("</svg>");
 
@@ -869,20 +906,20 @@
       '<span><i style="background:' + colA + '"></i>' + esc(D.away.name) + " — <b>" + fmtPct(finA) + "%</b> win</span>" +
       '<span><i style="background:' + colD + '"></i>Draw — <b>' + fmtPct(finD) + "%</b></span>" +
       "</div>";
-    host.innerHTML = '<p class="mv-wp-hint">Live <b>win probability</b> — priced at kickoff by a calibrated Poisson model ' +
-      '(team attack/defence strengths + home advantage), then re-estimated each minute from the running score and the last 15 minutes of xG. ' +
-      'The grey dashed line is the draw chance; stoppage-time events fold into the 90th minute. ' +
-      'Each goal is labelled with the score; <b>hover (or drag) across the chart to read the win % at any minute</b>. An estimate, not a betting market.</p>' +
+    host.innerHTML = '<p class="mv-wp-note">Live <b>win probability</b> — seeded at kickoff from calibrated team attack/defence strengths ' +
+      '(Poisson model, home advantage applied), then re-priced every minute from the running score and the last 15&#8242; of xG. ' +
+      'The grey dashed line is the draw chance; stoppage-time goals fold into the 90&#8242; point, which is the actual result. ' +
+      '<b>Hover (or drag) across the chart to read the win % at any minute.</b> An estimate, not a betting market.</p>' +
       '<div class="mv-wp-wrap">' + svg.join("") + "</div>" + legend +
-      '<div class="chart-tip" id="mvWpTip"></div>';
-    var tip = document.getElementById("mvWpTip");
+      '<div class="mv-wp-tip" id="wpTip"></div>';
+    var tip = document.getElementById("wpTip");
     var svgEl = host.querySelector("svg");
     var cross = host.querySelector("#wpCross"), crossLine = host.querySelector("#wpCrossLine");
     var dotH = host.querySelector("#wpCrossH"), dotA = host.querySelector("#wpCrossA"), dotD = host.querySelector("#wpCrossD");
-    function isDot(elm) { return elm && (elm.tagName || "").toLowerCase() === "circle" && elm.hasAttribute("data-info"); }
+    function isDot(n) { return n && (n.tagName || "").toLowerCase() === "circle" && n.hasAttribute("data-info"); }
     function wpHTML(info) {
       var i = info.indexOf(" — "), a = i >= 0 ? info.slice(0, i) : info, bb = i >= 0 ? info.slice(i + 3) : "";
-      return '<div class="t-team">' + esc(a) + "</div>" + (bb ? '<div class="t-line">' + esc(bb) + "</div>" : "");
+      return "<b>" + esc(a) + "</b>" + (bb ? "<br>" + esc(bb) : "");
     }
     // client px → SVG viewBox user units, so we can map back to a minute
     function clientToVB(e) {
@@ -896,13 +933,13 @@
       var vb = clientToVB(e); if (!vb) return null;
       if (vb.x < padL - 6 || vb.x > W - padR + 6 || vb.y < padT - 6 || vb.y > padT + plotH + 6) return null;
       var xv = Math.max(padL, Math.min(W - padR, vb.x));
-      return Math.round((xv - padL) / plotW * 90);
+      return Math.round((xv - padL) / plotW * maxMin);
     }
     function rowHTML(c, nm, v) {
-      return '<div class="t-line"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + c + ';margin-right:6px;vertical-align:middle"></i>' + esc(nm) + ' <b>' + fmtPct(v) + '%</b></div>';
+      return '<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + c + ';margin-right:6px;vertical-align:middle"></span>' + esc(nm) + ' <b>' + fmtPct(v) + '%</b><br>';
     }
     function readoutHTML(mn) {
-      return '<div class="t-team">' + mn + "′</div>" + rowHTML(colH, D.home.name, valAt(ptsH, mn)) +
+      return "<b>" + mn + "&#8242;</b><br>" + rowHTML(colH, D.home.name, valAt(ptsH, mn)) +
         rowHTML(colA, D.away.name, valAt(ptsA, mn)) + rowHTML(colD, "Draw", valAt(ptsD, mn));
     }
     function showCross(mn) {
@@ -1021,6 +1058,20 @@
   }
 
   /* ================= SHOT MAP ================= */
+  // Same real shot, priced by three independent sources — never blended, so a reader
+  // can see where they agree (confidence) or diverge (a genuinely ambiguous chance).
+  // FotMob/Understat are null when that provider had no matching shot for this
+  // match/player/minute (build_match_details.py's best-effort team+surname+minute
+  // matching — not every shot matches). Shared by both shot-map detail panels below.
+  function xgCompareHtml(sh) {
+    var rows = [["Ours", sh.xg], ["FotMob", sh.xg_fotmob], ["Understat", sh.xg_understat]]
+      .filter(function (r) { return r[1] != null; });
+    if (rows.length < 2) return "";
+    return '<div class="sd-xgcmp"><div class="sd-xgcmp-head">xG by source</div>' +
+      rows.map(function (r) {
+        return '<div class="sd-xgcmp-row"><span>' + r[0] + '</span><b>' + r[1].toFixed(2) + "</b></div>";
+      }).join("") + "</div>";
+  }
   function buildShots(D) {
     var host = document.getElementById("mv-shots");
     host.innerHTML =
@@ -1117,7 +1168,7 @@
         "<div><span>Outcome</span><br>" + (sh.goal ? "⚽ Goal" : sh.onTarget ? "On target" : sh.blocked ? "Blocked" : "Off target") + "</div>" +
         "<div><span>Body</span><br>" + esc(sh.body) + "</div>" +
         "<div><span>Situation</span><br>" + esc(sh.sit) + (sh.big ? " · Big chance" : "") + "</div>" +
-        "</div>";
+        "</div>" + xgCompareHtml(sh);
     }
 
     document.getElementById("shHome").addEventListener("click", function () {
@@ -1221,7 +1272,7 @@
         "<div><span>Outcome</span><br>" + (sh.goal ? "⚽ Goal" : "On target (saved)") + "</div>" +
         "<div><span>Body</span><br>" + esc(sh.body) + "</div>" +
         "<div><span>Situation</span><br>" + esc(sh.sit) + (sh.big ? " · Big chance" : "") + "</div>" +
-        "</div>";
+        "</div>" + xgCompareHtml(sh);
     }
 
     document.getElementById("otHome").addEventListener("click", function () {
@@ -1568,38 +1619,72 @@
     var note = document.getElementById("nwNote");
     var NS = "http://www.w3.org/2000/svg";
 
-    // Standard pass network: the starting XI, using passes up to the first
-    // substitution (the window in which all 11 were on the pitch together).
-    function cutoffFor(side) {
-      var subs = D.lineups[side].subs;
-      return (subs && subs.length && subs[0].on != null) ? subs[0].on : (D.maxMin || 90);
-    }
-
+    // Standard pass network: we choose the longest interval during the match in which
+    // the same 11 players were on the pitch together. This prevents early substitutions
+    // (e.g. injuries in the first 5 minutes) from making the network empty and useless.
     function compute() {
+      var maxMin = D.maxMin || 90;
+      var side = state.side;
+      var players = D.lineups[side].starters.concat(D.lineups[side].subs);
+
+      // Collect all transition minutes (subs, etc.)
+      var transitionMins = [0, maxMin];
+      players.forEach(function (p) {
+        if (p.on != null) transitionMins.push(p.on);
+        if (p.off != null) transitionMins.push(p.off);
+      });
+      transitionMins = Array.from(new Set(transitionMins)).sort(function (a, b) { return a - b; });
+
+      // Find the longest interval between substitutions
+      var start = 0;
+      var end = maxMin;
+      var maxDuration = 0;
+      for (var i = 0; i < transitionMins.length - 1; i++) {
+        var s = transitionMins[i];
+        var e = transitionMins[i + 1];
+        var duration = e - s;
+        if (duration > maxDuration) {
+          maxDuration = duration;
+          start = s;
+          end = e;
+        }
+      }
+
+      // Find which players were active at the midpoint of this longest interval
+      var mid = (start + end) / 2;
+      var active = {};
+      players.forEach(function (p) {
+        var playerOn = p.on != null ? p.on : 0;
+        var playerOff = p.off != null ? p.off : maxMin;
+        if (playerOn <= mid && playerOff >= mid) {
+          active[p.name] = true;
+        }
+      });
+
       var nodes = {}; // name -> {sx,sy,n, passes}
       var links = {}; // "a|b" -> count
-      var starter = {};
-      D.lineups[state.side].starters.forEach(function (p) { starter[p.name] = true; });
-      var cutoff = cutoffFor(state.side);
       function node(name) {
         return nodes[name] || (nodes[name] = { name: name, x: 0, y: 0, n: 0, passes: 0 });
       }
+
       D.passes.forEach(function (p) {
-        if (p.team !== state.side || !p.ok || p.min > cutoff) return;
-        if (!starter[p.player]) return;            // passer must be a starter
+        if (p.team !== side || !p.ok || p.min < start || p.min > end) return;
+        if (!active[p.player]) return;            // passer must be active in this interval
         var passer = node(p.player);
         passer.x += p.x; passer.y += p.y; passer.n++; passer.passes++;
-        if (p.recv && starter[p.recv]) {           // receiver must be a starter too
+        if (p.recv && active[p.recv]) {           // receiver must be active too
           var r = node(p.recv);
           r.x += p.ex; r.y += p.ey; r.n++; r.passes++;
           var key = [p.player, p.recv].sort().join("|");
           links[key] = (links[key] || 0) + 1;
         }
       });
+
       Object.keys(nodes).forEach(function (k) {
         var nd = nodes[k]; if (nd.n) { nd.x /= nd.n; nd.y /= nd.n; }
       });
-      return { nodes: nodes, links: links, cutoff: cutoff };
+
+      return { nodes: nodes, links: links, start: start, end: end };
     }
 
     function draw() {
@@ -1647,7 +1732,7 @@
       });
       var teamName = state.side === "home" ? D.home.name : D.away.name;
       note.textContent = teamName + " · " + Object.keys(net.nodes).length + " players · " +
-        nLinks + " passing links (min " + state.minLink + ") · positions up to the first sub (" + net.cutoff + "')";
+        nLinks + " passing links (min " + state.minLink + ") · positions during minutes " + net.start + "–" + net.end + "'";
       document.getElementById("nwDir").textContent =
         (state.side === "home" ? teamName + " attacking →" : "← " + teamName + " attacking");
     }
@@ -1792,10 +1877,13 @@
     var host = document.getElementById("mv-avgpos");
     if (!host) return;
     var maxMin = D.maxMin || 90;
-    var info = { home: {}, away: {} };           // name -> {num, photo, on, off} per side
+    var info = { home: {}, away: {} };           // name -> {num, photo, on, off, starter} per side
     ["home", "away"].forEach(function (sd) {
-      D.lineups[sd].starters.concat(D.lineups[sd].subs).forEach(function (p) {
-        info[sd][p.name] = { num: p.num, photo: p.photo, on: (p.on != null ? p.on : 0), off: (p.off != null ? p.off : maxMin) };
+      D.lineups[sd].starters.forEach(function (p) {
+        info[sd][p.name] = { num: p.num, photo: p.photo, on: (p.on != null ? p.on : 0), off: (p.off != null ? p.off : maxMin), starter: true };
+      });
+      D.lineups[sd].subs.forEach(function (p) {
+        info[sd][p.name] = { num: p.num, photo: p.photo, on: (p.on != null ? p.on : 0), off: (p.off != null ? p.off : maxMin), starter: false };
       });
     });
 
@@ -1843,10 +1931,61 @@
       });
       (D.dribbles || []).forEach(function (d) { if (d.team === side && inWin(d.min)) add(d.player, d.x, d.y); });
       (D.shots || []).forEach(function (s) { if (s.team === side && inWin(s.min)) add(s.player, s.x, s.y); });
+
+      // Build substitution slots to prevent displaying more than 11 players when players sub each other in the current window
+      var activeInWindow = {};
+      if (state.win !== 0) {
+        var starters = D.lineups[side].starters.map(function (p) {
+          var pi = info[side][p.name];
+          return { name: p.name, num: p.num, on: pi.on, off: pi.off };
+        });
+        var subs = D.lineups[side].subs.map(function (p) {
+          var pi = info[side][p.name];
+          return { name: p.name, num: p.num, on: pi.on, off: pi.off };
+        }).sort(function (a, b) { return a.on - b.on; });
+
+        var slots = starters.map(function (p) { return [p]; });
+        subs.forEach(function (s) {
+          var bestSlot = -1;
+          var minDiff = 999;
+          slots.forEach(function (slot, idx) {
+            var lastPlayer = slot[slot.length - 1];
+            var diff = Math.abs(lastPlayer.off - s.on);
+            if (diff < minDiff) {
+              minDiff = diff;
+              bestSlot = idx;
+            }
+          });
+          if (bestSlot !== -1) {
+            slots[bestSlot].push(s);
+          }
+        });
+
+        slots.forEach(function (slot) {
+          var bestPlayer = null;
+          var maxDur = 0;
+          slot.forEach(function (p) {
+            var dur = Math.max(0, Math.min(hi, p.off) - Math.max(lo, p.on));
+            if (dur > maxDur) {
+              maxDur = dur;
+              bestPlayer = p;
+            }
+          });
+          if (bestPlayer) {
+            activeInWindow[bestPlayer.name] = true;
+          }
+        });
+      }
+
       var out = [];
       Object.keys(acc).forEach(function (name) {
         var a = acc[name], pi = info[side][name];
         if (!a.n || !pi || !(pi.on < hi && pi.off > lo)) return;   // must be on the pitch in window
+        if (state.win === 0) {
+          if (!pi.starter) return; // in avg position full display only starting 11
+        } else {
+          if (!activeInWindow[name]) return; // display only the player with more time in current window
+        }
         out.push({ name: name, x: a.x / a.n, y: a.y / a.n, n: a.n, num: pi.num, photo: pi.photo });
       });
       return { players: out, lo: lo, hi: hi };
@@ -1925,14 +2064,16 @@
       if (p.rc) b += ' <span class="cardm rc"></span>';
       return b;
     }
-    function li(p) {
+    function li(p, team) {
       var rt = p.rating != null
         ? '<span class="rt" style="background:' + ratingColor(p.rating) + '">' + p.rating.toFixed(1) + "</span>"
         : '<span class="rt none">–</span>';
       var mins = p.mins != null ? '<span class="mins">' + p.mins + "'</span>" : "";
       return "<li><span class='no'>" + (p.num == null ? "" : p.num) + "</span>" +
         photoImg(p) +
-        "<span class='pname'>" + (p.motm ? "<span class='star'>★</span> " : "") + esc(p.name) +
+        "<span class='pname'>" + (p.motm ? "<span class='star'>★</span> " : "") +
+        (SEASON ? "<a class='plink' href='index.html#" + SEASON + "/playerlab/" +
+          encodeURIComponent(team + " @@ " + p.name) + "'>" + esc(p.name) + "</a>" : esc(p.name)) +
         "<span class='pos'>" + esc(p.pos) + "</span></span>" +
         "<span class='badges'>" + badges(p) + "</span>" + mins + rt + "</li>";
     }
@@ -1940,8 +2081,8 @@
       var name = side === "home" ? D.home.name : D.away.name;
       return '<div class="lineup-card"><h4>' + esc(name) +
         '<span class="lh">Min · G/A · Rating</span></h4><ul>' +
-        data.starters.map(li).join("") +
-        (data.subs.length ? '<li class="subhdr">Substitutes used</li>' + data.subs.map(li).join("") : "") +
+        data.starters.map(function (p) { return li(p, name); }).join("") +
+        (data.subs.length ? '<li class="subhdr">Substitutes used</li>' + data.subs.map(function (p) { return li(p, name); }).join("") : "") +
         "</ul></div>";
     }
     document.getElementById("mv-lineups").innerHTML =
@@ -2585,7 +2726,7 @@
     // goal-mouth view mapping (WhoScored: GoalMouthY across, GoalMouthZ up).
     // Posts sit at GoalMouthY 45.2 / 54.8; crossbar at GoalMouthZ ≈ 38.
     // GoalMouthY and GoalMouthZ use different units, so Z is scaled on its own: the frame
-    // must keep a real goal's 7.32 × 2.44 m shape (3 : 1), not the raw units' ~1.8 : 1.
+    // must keep a real goal's 7.32 x 2.44 m shape (3 : 1), not the raw units' ~1.8 : 1.
     var GW = 100, GROUND = 31, GY0 = 43, GYR = 14, GZTOP = 48;
     var ZK = ((54.8 - 45.2) / GYR * GW / 3) / 38;   // crossbar (Z 38) at a third of the goal's width
     function gxOf(gy) { return (Math.max(GY0, Math.min(GY0 + GYR, gy)) - GY0) / GYR * GW; }

@@ -1,7 +1,9 @@
 /* La Liga dashboard front-end. Consumes window.LL_DATA (data.js) + window.LL_PLAYERS
    (players.js). No build step, no network at view time. One payload per season with a
    season switcher; a round-robin league so we render a single standings table + a
-   remaining-fixtures projection instead of the WC group tables / knockout bracket.
+   remaining-fixtures projection. A cup (html[data-format="cup"], the Champions League) gets
+   its first phase instead (eight group tables to 2023-24, one 36-club league-phase table
+   from 2024-25), the knockout bracket, matches grouped by round, and a league-phase projection.
    The xG analysis lab reuses the WC2026 scatter engine verbatim and lights up as
    matches get deep-scraped (see laliga/backfill.py). */
 (function () {
@@ -67,7 +69,7 @@
     document.body.setAttribute("aria-busy", "true");
     document.body.classList.add("is-loading");
     var st = document.getElementById("standings");
-    if (st && !st.innerHTML.trim()) st.innerHTML = skeletonRows(12);
+    if (st && !st.innerHTML.trim()) st.innerHTML = tableCard(skeletonRows(12));
     // a season loaded in the background (another season's data) leaves the footer alone
     var foot = key === season ? document.getElementById("footNote") : null, footWas = foot && foot.textContent;
     if (foot) foot.textContent = "Loading season " + key.replace("-", "/") + "…";
@@ -90,9 +92,53 @@
   }
   var tooltip = document.getElementById("tooltip");
 
+  /* A cup (the Champions League: make_pages.py writes <html data-format="cup">) has a first phase,
+     then two-legged knockout rounds. D.format says which first phase a season had: "groups" (eight
+     groups of four, to 2023-24) or "league" (one 36-club league phase, from 2024-25). Matches carry
+     m.stage: "group" / "league" for the first phase, "PO", "R16", "QF", "SF", "F" for the knockouts. */
+  var CUP = document.documentElement.getAttribute("data-format") === "cup";
+  function isGroups() { return CUP && D.format === "groups"; }
+  var STAGE = {
+    group: ["Group stage", "שלב הבתים"], league: ["League phase", "שלב הליגה"], first: ["First phase", "שלב ראשון"],
+    PO: ["Knockout playoff", "פלייאוף"], R16: ["Round of 16", "שמינית הגמר"], QF: ["Quarter-finals", "רבע הגמר"],
+    SF: ["Semi-finals", "חצי הגמר"], F: ["Final", "הגמר"], W: ["Winner", "זכתה"]
+  };
+  var STAGE_SHORT = { PO: "PO", R16: "R16", QF: "QF", SF: "SF", F: "Final" };
+  var KO_ORDER = ["PO", "R16", "QF", "SF", "F"];
+  // first phase: every match of a league, the group / league-phase games of a cup
+  function isFirst(m) { return !CUP || m.stage === "group" || m.stage === "league"; }
+  function stageText(st) { return (STAGE[st] || [st])[0]; }
+  function stageHtml(st) {
+    var e = STAGE[st] || [st, st];
+    return '<span data-he="' + esc(e[1]) + '">' + esc(e[0]) + "</span>";
+  }
+  // Round key for grouping / filtering matches: a league's matchday "3"; a cup's first-phase matchday
+  // "md3" and its knockout rounds by stage ("R16").
+  function roundKey(m) { return !CUP ? String(m.matchday) : isFirst(m) ? "md" + m.matchday : (m.stage || "ko"); }
+  function roundOrder(k) { return !CUP ? +k : k.indexOf("md") === 0 ? +k.slice(2) : 100 + KO_ORDER.indexOf(k); }
+  function roundHtml(k) {
+    if (!CUP) return "Matchday " + esc(k);
+    if (k.indexOf("md") === 0) {
+      var n = k.slice(2), pre = isGroups() ? ["Group stage · ", "שלב הבתים · "] : ["League phase · ", "שלב הליגה · "];
+      return '<span data-he="' + esc(pre[1] + "מחזור " + n) + '">' + esc(pre[0] + "Matchday " + n) + "</span>";
+    }
+    return stageHtml(k);
+  }
+  function roundText(k) { return !CUP ? "Matchday " + k : k.indexOf("md") === 0 ? "Matchday " + k.slice(2) : stageText(k); }
+  // how far a club went, once the cup is over: a chip beside the first-phase table
+  function reachChip(team) {
+    var r = (D.reach || {})[team];
+    if (!r || D.status !== "finished") return "";
+    var cls = r === "W" ? "rc rc-w" : r === "F" ? "rc rc-f" : r === "first" ? "rc rc-out" : "rc";
+    return '<span class="' + cls + '">' + stageHtml(r === "first" ? (isGroups() ? "group" : "league") : r) + "</span>";
+  }
+
   /* Table zones: European places and relegation. Each competition's leagues/<key>/league.json "zones" (written in
      here by tools/make_pages.py), else La Liga's: Champions League top 4, Europa 5, Conference play-off 6, bottom 3 down.
-     "from"/"to" are table places; a negative one counts from the bottom (-1 = last). Cosmetic shading + the legend. */
+     "from"/"to" are table places; a negative one counts from the bottom (-1 = last). Cosmetic shading + the legend.
+     A cup's first phase (CUP) keeps its own rule: league phase 1-8 straight to the round of 16, 9-24 to the
+     knockout playoff, 25-36 out; groups: top two through, third into the Europa League, fourth out. The classes
+     reuse the league colours: z-ucl = through, z-uel = second chance, z-rel = out. */
   var ZONES = null || [
     { cls: "z-ucl", from: 1, to: 4, en: "Champions League", he: "ליגת האלופות" },
     { cls: "z-uel", from: 5, to: 5, en: "Europa League", he: "הליגה האירופית" },
@@ -100,6 +146,10 @@
     { cls: "z-rel", from: -3, to: -1, en: "Relegation", he: "ירידה" }];
   function zPlace(n, total) { return n < 0 ? total + 1 + n : n; }
   function zoneOf(rank, total) {
+    if (CUP) {
+      if (isGroups()) return rank <= 2 ? "z-ucl" : rank === 3 ? "z-uel" : "z-rel";
+      return rank <= 8 ? "z-ucl" : rank <= 24 ? "z-uel" : "z-rel";
+    }
     for (var i = 0; i < ZONES.length; i++) {
       var z = ZONES[i];
       if (rank >= zPlace(z.from, total) && rank <= zPlace(z.to, total)) return z.cls;
@@ -274,10 +324,13 @@
     // Teams and current-matchday were dropped: fixed/uninteresting once a season is under
     // way, and "MD 3" reads oddly next to "350 still to come" early on. Three tiles that
     // actually move as the season does.
-    [["v", c.played || 0, "Matches played"],
+    var tiles = [["v", c.played || 0, "Matches played"],
      ["v", (c.total || 0) - (c.played || 0), "Still to come"],
-     ["v", c.with_xg || 0, "Matches with xG"]
-    ].forEach(function (it) {
+     ["v", c.with_xg || 0, "Matches with xG"]];
+    // a cup: how many clubs and which round it is in say where the competition stands
+    if (CUP) tiles.splice(2, 0, ["v", c.teams || 0, "Teams"],
+      ["v", D.stageNow && !isFirst({ stage: D.stageNow }) ? (STAGE_SHORT[D.stageNow] || D.stageNow) : "MD " + (c.current_matchday || 0), "Current stage"]);
+    tiles.forEach(function (it) {
       var s = el("div", "stat");
       s.innerHTML = '<div class="' + it[0] + '">' + it[1] + '</div><div class="k">' + it[2] + "</div>";
       wrap.appendChild(s);
@@ -300,7 +353,24 @@
     }
     function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
     var a = rows[0], b = rows[1], T = function (t) { return "<b>" + esc(t) + "</b>"; };
-    if (b) {
+    if (CUP && D.champion) {
+      var fin = ((D.rounds || {}).F || [])[0], fm = fin && (D.matches || []).filter(function (m) { return m.id === fin.legs[0]; })[0];
+      var sc = fm ? fm.home + " " + fm.hs + "-" + fm.as + " " + fm.away + (fin.pens ? " (" + fin.pens.join("-") + " pens)" : fin.aet ? " (aet)" : "") : "";
+      var scHe = fm ? fm.home + " " + fm.hs + "-" + fm.as + " " + fm.away + (fin.pens ? " (" + fin.pens.join("-") + " בפנדלים)" : fin.aet ? " (בהארכה)" : "") : "";
+      tile("Champions", "אלופה", D.champion,
+        T(D.champion) + " won the final" + (sc ? ": " + esc(sc) : "") + ".",
+        T(D.champion) + " זכתה בגמר" + (scHe ? ": " + esc(scHe) : "") + ".");
+    }
+    if (b && CUP && !isGroups()) {
+      var lgap = a.Pts - b.Pts;
+      var lpDone = (D.matches || []).filter(isFirst).every(function (m) { return m.played; }) && c.matchdays >= 8;
+      tile(lpDone ? "Won the league phase" : "Top of the league phase", lpDone ? "ניצחה בשלב הליגה" : "בראש שלב הליגה", a.team,
+        T(a.team) + (lpDone ? " topped the league phase with " : " lead on ") + a.Pts + " pts, " +
+          (lgap ? lgap + " clear of " + esc(b.team) : "level with " + esc(b.team) + " on points") + ".",
+        T(a.team) + (lpDone ? " סיימה ראשונה בשלב הליגה עם " : " מובילה עם ") + a.Pts + " נק', " +
+          (lgap ? lgap + " לפני " + esc(b.team) : "בשוויון נקודות עם " + esc(b.team)) + ".");
+    }
+    if (b && !CUP) {
       var gap = a.Pts - b.Pts;
       tile(done ? "Champions" : "Top of the table", done ? "אלופה" : "בראש הטבלה", a.team,
         T(a.team) + (done ? " won the league with " : " lead on ") + a.Pts + " pts, " +
@@ -384,10 +454,13 @@
     var pcl = document.getElementById("playerCompareLink");
     if (pcl) pcl.href = "index.html#" + encodeURIComponent(season) + "/playerlab";
     var rows = (D.standings || []).slice();
+    // a cup's group seasons: D.standings is every group table flattened; sort by group then place so
+    // the grid reads A1..A4, B1..
+    if (rows.length && rows[0].group) rows.sort(function (x, y) { return x.group.localeCompare(y.group) || x.grank - y.grank; });
     if (!rows.length) { host.innerHTML = emptyHtml("No clubs yet this season", "", "עדיין אין קבוצות בעונה הזו", ""); return; }
     host.innerHTML = rows.map(function (r) {
       return '<a class="team-card" href="' + teamPageUrl(r.team) + '">' +
-        '<span class="tc-rank">' + r.rank + "</span>" + logoImg(r.team, "tc-crest") +
+        '<span class="tc-rank">' + (r.group ? r.group + r.grank : r.rank) + "</span>" + logoImg(r.team, "tc-crest") +
         '<span class="tc-name">' + esc(r.team) + "</span>" +
         '<span class="tc-line"><b>' + r.Pts + "</b> <span data-he=\"נק׳\">pts</span> · " + r.W + "-" + r.D + "-" + r.L +
         " · " + r.GF + ":" + r.GA + "</span>" +
@@ -395,24 +468,27 @@
     }).join("");
   }
 
-  function renderStandings() {
-    var host = document.getElementById("standings");
-    var rows = D.standings || [];
-    if (!rows.length) { host.innerHTML = emptyHtml("No results yet this season", "Standings appear after the first matchday."); return; }
-    var total = rows.length;
-    var showPpda = rows.filter(function (r) { return r.ppda != null; }).length >= total / 2;   // PPDA needs event data
-    // xG for / against and expected points (xPts) from every played match that has xG
+  // xG for / against and expected points (xPts) per club, from every played first-phase match that has xG
+  function xptsByTeam() {
     var xs = {};
-    D.matches.forEach(function (m) {
-      if (!m.played || m.xg_home == null || m.xg_away == null) return;
+    (D.matches || []).forEach(function (m) {
+      if (!m.played || !isFirst(m) || m.xg_home == null || m.xg_away == null) return;
       var xp = matchXpts(m.xg_home, m.xg_away);
       [[m.home, m.xg_home, m.xg_away, xp[0]], [m.away, m.xg_away, m.xg_home, xp[1]]].forEach(function (q) {
         var o = xs[q[0]] || (xs[q[0]] = { n: 0, f: 0, a: 0, p: 0 });
         o.n++; o.f += q[1]; o.a += q[2]; o.p += q[3];
       });
     });
-    var showX = rows.filter(function (r) { var o = xs[r.team]; return o && o.n >= r.P * 0.8; }).length >= total / 2;
-    var hx = siteHe();
+    return xs;
+  }
+  // one standings table. opts.compact: a cup's group of four (no goals for/against, xG, PPDA or form);
+  // opts.reach: a column with how far each club went (a finished cup)
+  function standingsTable(rows, opts) {
+    opts = opts || {};
+    var total = rows.length;
+    var showPpda = !opts.compact && rows.filter(function (r) { return r.ppda != null; }).length >= total / 2;   // PPDA needs event data
+    var xs = opts.compact ? {} : xptsByTeam(), hx = siteHe();
+    var showX = !opts.compact && rows.filter(function (r) { var o = xs[r.team]; return o && o.n >= r.P * 0.8; }).length >= total / 2;
     function xCells(r) {
       var o = xs[r.team];
       if (!o || !o.n) return "<td class='c-x'>–</td><td class='c-x'>–</td><td class='c-xpts'>–</td>";
@@ -425,29 +501,120 @@
         "<small class='xd" + (d >= 2 ? " up" : d <= -2 ? " dn" : "") + "'>" + sd + "</small></td>";
     }
     var body = rows.map(function (r) {
-      return '<tr class="' + zoneOf(r.rank, total) + '">' +
-        '<td class="pos">' + r.rank + "</td>" +
+      var rk = opts.compact && r.grank ? r.grank : r.rank;
+      return '<tr class="' + zoneOf(rk, total) + '">' +
+        '<td class="pos">' + rk + "</td>" +
         '<td class="team"><a class="team-cell team-link" href="' + teamPageUrl(r.team) + '">' + logoImg(r.team) + '<span class="nm">' + esc(r.team) + "</span></a></td>" +
         "<td>" + r.P + "</td><td>" + r.W + "</td><td>" + r.D + "</td><td>" + r.L + "</td>" +
-        "<td>" + r.GF + "</td><td>" + r.GA + "</td><td>" + (r.GD > 0 ? "+" + r.GD : r.GD) + "</td>" +
+        (opts.compact ? "" : "<td>" + r.GF + "</td><td>" + r.GA + "</td>") + "<td>" + (r.GD > 0 ? "+" + r.GD : r.GD) + "</td>" +
         '<td class="pts">' + r.Pts + "</td>" +
         (showX ? xCells(r) : "") +
         (showPpda ? "<td class='c-ppda'>" + (r.ppda != null ? r.ppda.toFixed(1) : "–") + "</td>" : "") +
-        '<td class="form-cell">' + formDots(r.form) + "</td></tr>";
+        (opts.compact ? "" : '<td class="form-cell">' + formDots(r.form) + "</td>") +
+        (opts.reach ? "<td>" + reachChip(r.team) + "</td>" : "") + "</tr>";
     }).join("");
-    host.innerHTML =
-      "<table class='standings'><thead><tr><th>#</th><th class='team'>Team</th>" +
-      "<th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th>" +
+    return "<table class='standings'><thead><tr><th>#</th><th class='team'>Team</th>" +
+      "<th>P</th><th>W</th><th>D</th><th>L</th>" + (opts.compact ? "" : "<th>GF</th><th>GA</th>") + "<th>GD</th><th>Pts</th>" +
       (showX ? "<th class='c-x' title='" + (hx ? "סך ה-xG שהקבוצה יצרה" : "Expected goals created") + "'>xGF</th>" +
         "<th class='c-x' title='" + (hx ? "סך ה-xG שהקבוצה ספגה" : "Expected goals conceded") + "'>xGA</th>" +
         "<th class='c-xpts' title='" + (hx ? "נקודות צפויות לפי ה-xG בכל משחק; המספר הקטן: נקודות בפועל פחות צפויות"
           : "Expected points from each match's xG; the small number is actual points minus expected") + "'>xPts</th>" : "") +
       (showPpda ? "<th class='c-ppda' title='Passes allowed per defensive action in your defensive two-thirds — season average, lower = more intense pressing'>PPDA</th>" : "") +
-      "<th class='form-cell'>Form</th>" +
-      "</tr></thead><tbody>" + body + "</tbody></table>" +
-      "<div class='zone-legend'>" + ZONES.map(function (z) {
-        return "<span><i class='" + esc(z.cls) + "'></i><span data-he=\"" + esc(z.he || z.en) + "\">" + esc(z.en) + "</span></span>";
+      (opts.compact ? "" : "<th class='form-cell'>Form</th>") +
+      (opts.reach ? "<th><span data-he='הגיעה עד'>Went on to</span></th>" : "") +
+      "</tr></thead><tbody>" + body + "</tbody></table>";
+  }
+  function tableCard(inner) { return '<div class="card" style="padding:0;overflow:hidden"><div class="table-scroll">' + inner + "</div></div>"; }
+  function renderStandings() {
+    var host = document.getElementById("standings");
+    var rows = D.standings || [];
+    if (CUP) renderCupHeads();
+    if (!rows.length) { host.innerHTML = emptyHtml("No results yet this season", "Standings appear after the first matchday."); renderBracket(); return; }
+    if (!CUP) {
+      host.innerHTML = tableCard(standingsTable(rows) +
+        "<div class='zone-legend'>" + ZONES.map(function (z) {
+          return "<span><i class='" + esc(z.cls) + "'></i><span data-he=\"" + esc(z.he || z.en) + "\">" + esc(z.en) + "</span></span>";
+        }).join("") + "</div>");
+      return;
+    }
+    var finished = D.status === "finished", legend;
+    if (isGroups()) {
+      var G = D.groups || {};
+      host.innerHTML = '<div class="cup-groups">' + Object.keys(G).sort().map(function (g) {
+        return '<div class="card cup-group" style="padding:0;overflow:hidden"><h3 class="cup-group-h"><span data-he="' + esc("בית " + g) + '">Group ' + g + "</span></h3>" +
+          '<div class="table-scroll">' + standingsTable(G[g], { compact: true, reach: finished }) + "</div></div>";
       }).join("") + "</div>";
+      legend = "<span><i class='z-ucl'></i><span data-he='1-2: שמינית הגמר'>1-2: round of 16</span></span>" +
+        "<span><i class='z-uel'></i><span data-he='3: ליגה אירופית'>3rd: Europa League</span></span>" +
+        "<span><i class='z-rel'></i><span data-he='4: הודחה'>4th: out</span></span>";
+    } else {
+      host.innerHTML = tableCard(standingsTable(rows, { reach: finished }));
+      legend = "<span><i class='z-ucl'></i><span data-he='1-8: שמינית הגמר'>1-8: round of 16</span></span>" +
+        "<span><i class='z-uel'></i><span data-he='9-24: פלייאוף'>9-24: knockout playoff</span></span>" +
+        "<span><i class='z-rel'></i><span data-he='25-36: הודחה'>25-36: out</span></span>";
+    }
+    host.innerHTML += "<div class='zone-legend'>" + legend + "</div>";
+    renderBracket();
+  }
+  // a cup's Standings tab: the first phase's own title and rules, then the knockout bracket
+  function renderCupHeads() {
+    var title = document.getElementById("standingsTitle"), note = document.getElementById("standingsNote");
+    if (title) title.innerHTML = isGroups() ? '<span data-he="שלב הבתים">Group Stage</span>' : '<span data-he="שלב הליגה">League Phase</span>';
+    if (note) note.innerHTML = isGroups()
+      ? '<span data-he-html="פורמט ישן (עד 2023-24): 32 קבוצות בשמונה בתים של ארבע, שישה משחקים לכל קבוצה. שתי הראשונות עולות לשמינית הגמר, השלישית יורדת לנוקאאוט של הליגה האירופית. שובר שוויון: קודם מפגשים ישירים בין הקבוצות השוות, אחר כך הפרש שערים ושערי זכות.">Old format (to 2023-24): 32 clubs in eight groups of four, six games each. The top two reach the round of 16, third drops into the Europa League knockouts. Tiebreak: head-to-head between the tied clubs first, then goal difference and goals scored.</span>'
+      : '<span data-he-html="פורמט חדש (מ־2024-25): טבלה אחת של 36 קבוצות, שמונה משחקים לכל קבוצה מול שמונה יריבות שונות. מקומות 1 עד 8 עולים ישר לשמינית הגמר, 9 עד 24 משחקים פלייאוף דו־משחקי, 25 עד 36 מודחים. שוברי שוויון: הפרש שערים, שערי זכות, שערי חוץ, ניצחונות, ניצחונות חוץ.">New format (from 2024-25): one table of 36 clubs, eight games each against eight different opponents. 1st to 8th go straight to the round of 16, 9th to 24th play a two-legged playoff, 25th to 36th are out. Tiebreaks: goal difference, goals scored, away goals, wins, away wins.</span>';
+  }
+
+  /* ---- A cup's knockout bracket: one column per round, two-legged ties with the aggregate ---- */
+  function renderBracket() {
+    var host = document.getElementById("bracket");
+    if (!host || !CUP) return;
+    var R = D.rounds || {}, order = KO_ORDER.filter(function (k) { return R[k] && R[k].length; });
+    var hint = document.getElementById("bracketNote");
+    if (hint) hint.innerHTML = isGroups()
+      ? '<span data-he="שני משחקים לכל מפגש עד לגמר החד־פעמי. כלל שערי החוץ בוטל מ־2021-22, אז שוויון בסיכום הולך להארכה ולפנדלים.">Two legs per tie until the one-off final. The away-goals rule was scrapped in 2021-22, so a level aggregate goes to extra time and penalties.</span>'
+      : '<span data-he="הפורמט החדש מוסיף סיבוב פלייאוף (מקומות 9 עד 24) לפני שמינית הגמר. שני משחקים לכל מפגש עד לגמר החד־פעמי.">The new format adds a knockout playoff (9th to 24th) before the round of 16. Two legs per tie until the one-off final.</span>';
+    if (!order.length) {
+      host.innerHTML = D.format === "league"
+        ? emptyHtml("The knockouts haven't started", "The playoff round starts in February, after the league phase ends.",
+            "הנוקאאוט עוד לא התחיל", "סיבוב הפלייאוף מתחיל בפברואר, אחרי ששלב הליגה נגמר.")
+        : emptyHtml("No knockout data", "", "אין נתוני נוקאאוט", "");
+      return;
+    }
+    var byId = {}; (D.matches || []).forEach(function (m) { byId[m.id] = m; });
+    // Line each round up with the next: the two ties feeding a later tie sit side by side,
+    // in the order of that tie's clubs, so the bracket reads like a draw sheet.
+    var sorted = {};
+    order.slice().reverse().forEach(function (k, i, rev) {
+      var next = i ? sorted[rev[i - 1]] : null;
+      if (!next) { sorted[k] = R[k].slice(); return; }
+      var left = R[k].slice(), out = [];
+      next.forEach(function (T) {
+        [T.a, T.b].forEach(function (club) {
+          for (var j = 0; j < left.length; j++) {
+            if (left[j].a === club || left[j].b === club) { out.push(left.splice(j, 1)[0]); return; }
+          }
+        });
+      });
+      sorted[k] = out.concat(left);
+    });
+    host.innerHTML = '<div class="cup-bracket">' + order.map(function (k) {
+      return '<div class="cup-round"><h4>' + stageHtml(k) + '</h4><div class="cup-ties">' + sorted[k].map(function (t) {
+        var row = function (team, g) {
+          return '<div class="ut-row' + (t.winner === team ? " win" : "") + '">' + logoImg(team) + '<span class="nm">' + esc(team) + "</span><b>" + (t.legs.some(function (id) { return byId[id] && byId[id].played; }) ? g : "") + "</b></div>";
+        };
+        var legs = t.legs.map(function (id) {
+          var m = byId[id]; if (!m) return "";
+          var txt = m.played ? esc(m.home) + " " + m.hs + "-" + m.as + " " + esc(m.away) : esc(m.home) + " v " + esc(m.away) + " · " + esc(fmtDate(m.date));
+          return (m.has_events || !m.played) ? '<a href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) + '">' + txt + "</a>" : txt;
+        }).join("<br>");
+        var extra = [];
+        if (t.aet) extra.push("aet");
+        if (t.pens) extra.push("pens " + t.pens.join("-"));
+        return '<div class="cup-tie' + (k === "F" ? " final" : "") + '">' + row(t.a, t.agg[0]) + row(t.b, t.agg[1]) +
+          '<div class="ut-legs">' + legs + (extra.length ? "<br>" + extra.join(" · ") : "") + "</div></div>";
+      }).join("") + "</div></div>";
+    }).join("") + "</div>";
   }
 
   /* ---- Matches (grouped by matchday) ---- */
@@ -457,6 +624,14 @@
     var t = m.kickoff ? new Date(m.kickoff) : null;
     var time = (t && !isNaN(t)) ? t.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : "";
     return '<span class="sc up">' + (time || "vs") + "</span>";
+  }
+  // a cup's match card says which group or leg it was
+  function matchMeta(m) {
+    if (!CUP) return "";
+    var bits = [];
+    if (m.group) bits.push("Group " + m.group);
+    if (m.leg) bits.push(m.leg === 1 ? "1st leg" : "2nd leg");
+    return bits.length ? bits.join(" · ") + " · " : "";
   }
   function matchRow(m) {
     var targetPage = window.location.pathname.includes("classic.html") ? "match_classic.html" : "match.html";
@@ -471,7 +646,8 @@
     var open = link ? '<a class="match-card-link" href="' + link + '">' : "<div class='" + cls + "'>";
     var close = link ? "</a>" : "</div>";
     if (link) open = '<a class="' + cls + '" href="' + link + '">';
-    return open + '<div class="mc-date">' + fmtDate(m.date) + "</div>" + inner + xg + close;
+    var ko = CUP && m.played && (m.aet || m.pens) ? '<div class="mc-xg">' + (m.pens ? "Penalties " + m.pens.join("-") : "After extra time") + "</div>" : "";
+    return open + '<div class="mc-date">' + esc(matchMeta(m)) + fmtDate(m.date) + "</div>" + inner + xg + ko + close;
   }
   function renderMatches() {
     var q = (mSearch.value || "").toLowerCase().trim();
@@ -481,24 +657,40 @@
     var ms = (D.matches || []).filter(function (m) {
       if (mode === "played" && !m.played) return false;
       if (mode === "upcoming" && m.played) return false;
-      if (mdFilter !== "all" && String(m.matchday) !== mdFilter) return false;
+      if (mdFilter !== "all" && roundKey(m) !== mdFilter) return false;
       if (q && (m.home + " " + m.away).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
-    if (!ms.length) { list.innerHTML = emptyHtml("No matches match these filters", "Clear the search or pick another matchday."); return; }
-    // group by matchday
+    if (!ms.length) { list.innerHTML = emptyHtml("No matches match these filters", CUP ? "Clear the search or pick another round." : "Clear the search or pick another matchday."); return; }
+    // group by round: a league's matchday; a cup's first-phase matchday, then each knockout round
     var byMd = {};
-    ms.forEach(function (m) { (byMd[m.matchday] = byMd[m.matchday] || []).push(m); });
-    var out = Object.keys(byMd).map(Number).sort(function (a, b) { return a - b; }).map(function (md) {
-      var group = byMd[md].sort(function (a, b) { return (a.kickoff || a.date).localeCompare(b.kickoff || b.date); });
-      // one matchday on screen: its written round-up (matchday_roundup.js) above the games
-      var ru = (mdFilter !== "all" && !q && window.MD_ROUNDUP) ? window.MD_ROUNDUP(D.matches, md, { stars: starsFor(renderMatches) }) : "";
-      return '<div class="md-block"><h3 class="md-head">Matchday ' + md + "</h3>" + ru +
+    ms.forEach(function (m) { var k = roundKey(m); (byMd[k] = byMd[k] || []).push(m); });
+    var out = Object.keys(byMd).sort(function (a, b) { return roundOrder(a) - roundOrder(b); }).map(function (md) {
+      var group = byMd[md].sort(function (a, b) { return (a.kickoff || a.date).localeCompare(b.kickoff || b.date) || String(a.group || "").localeCompare(String(b.group || "")); });
+      // one round on screen: its written round-up (matchday_roundup.js) above the games; a cup gets the
+      // table line only for league-phase rounds
+      var ruOpts = CUP ? { key: roundKey, table: md.indexOf("md") === 0 && !isGroups(), tableFilter: isFirst, stars: starsFor(renderMatches) }
+                       : { stars: starsFor(renderMatches) };
+      var ru = (mdFilter !== "all" && !q && window.MD_ROUNDUP) ? window.MD_ROUNDUP(D.matches, CUP ? md : +md, ruOpts) : "";
+      return '<div class="md-block"><h3 class="md-head">' + roundHtml(md) + "</h3>" + ru +
         '<div class="match-grid">' + group.map(matchRow).join("") + "</div></div>";
     }).join("");
     list.innerHTML = out;
   }
   function populateMatchdayFilter() {
+    if (CUP) {
+      var keys = {};
+      (D.matches || []).forEach(function (m) { if (m.stage) keys[roundKey(m)] = 1; });
+      mMatchday.innerHTML = ['<option value="all">All rounds</option>'].concat(
+        Object.keys(keys).sort(function (a, b) { return roundOrder(a) - roundOrder(b); }).map(function (k) {
+          return '<option value="' + k + '">' + esc(roundText(k)) + "</option>";
+        })).join("");
+      // land on the latest round with a result
+      var played = (D.matches || []).filter(function (m) { return m.played && m.stage; })
+        .sort(function (a, b) { return roundOrder(roundKey(a)) - roundOrder(roundKey(b)); });
+      if (played.length) mMatchday.value = roundKey(played[played.length - 1]);
+      return;
+    }
     var mds = {};
     (D.matches || []).forEach(function (m) { if (m.matchday) mds[m.matchday] = 1; });
     var opts = ['<option value="all">All matchdays</option>'].concat(
@@ -2214,7 +2406,9 @@
   // shrinkage target is built from instead of flat 1.0. See runProjection() for where the
   // prior itself comes from (last season's carried-over, regressed strength).
   function computeStrengths(Ddata, prior) {
-    var played = (Ddata.matches || []).filter(function (m) { return m.played; });
+    // a cup: strengths from the first phase only (knockout games are between stronger sides and two-legged,
+    // so they would skew a model that only projects the table)
+    var played = (Ddata.matches || []).filter(function (m) { return m.played && isFirst(m); });
     if (played.length < 20) return null;   // too little signal
     var homeG = 0, awayG = 0, n = played.length;
     played.forEach(function (m) { homeG += m.hs; awayG += m.as; });
@@ -2276,7 +2470,8 @@
     return k - 1;
   }
   function runProjection() {
-    var prior = priorSeasonStrengths();
+    // a cup's field changes every season, so it starts from the competition average (no prior)
+    var prior = CUP ? { prevKey: null, str: null } : priorSeasonStrengths();
     if (prior.prevKey && !prior.str && window.LL_PRIORS === undefined && !priorsLoading) {
       priorsLoading = true;
       var ps = document.createElement("script");
@@ -2299,7 +2494,7 @@
     projectionUsedPrior = !!prior.str;
     var S = computeStrengths(D, prior.str);
     if (!S) return null;
-    var remaining = (D.matches || []).filter(function (m) { return !m.played; });
+    var remaining = (D.matches || []).filter(function (m) { return !m.played && isFirst(m); });
     var base = {};
     (D.standings || []).forEach(function (r) { base[r.team] = r.Pts; });
     var teams = Object.keys(base);
@@ -2314,8 +2509,10 @@
       }
       exp[m.home] += 3 * pH + pD; exp[m.away] += 3 * pA + pD;
     });
-    // Monte-Carlo for title / top-4 / European / relegation probabilities.
-    var N = 3000, tally = {}, nRel = relegatedCount(teams.length);
+    // Monte-Carlo for title / top-4 / European / relegation probabilities. A cup's league phase keeps the
+    // same fields: 1st, top 8 (straight to the round of 16), top 24 (at least the playoff), 25th-36th (out).
+    var cut1 = CUP ? 8 : 4, cut2 = CUP ? 24 : 6;
+    var N = 3000, tally = {}, nRel = CUP ? 0 : relegatedCount(teams.length);
     teams.forEach(function (t) { tally[t] = { title: 0, top4: 0, europe: 0, rel: 0, ptsSum: 0 }; });
     var gd0 = {}; (D.standings || []).forEach(function (r) { gd0[r.team] = r.GD; });
     for (var s = 0; s < N; s++) {
@@ -2334,9 +2531,9 @@
         var rk = idx + 1;
         tally[t].ptsSum += pts[t];
         if (rk === 1) tally[t].title++;
-        if (rk <= 4) tally[t].top4++;
-        if (rk <= 6) tally[t].europe++;
-        if (rk > teams.length - nRel) tally[t].rel++;
+        if (rk <= cut1) tally[t].top4++;
+        if (rk <= cut2) tally[t].europe++;
+        if (CUP ? rk > cut2 : rk > teams.length - nRel) tally[t].rel++;
       });
     }
     var proj = teams.map(function (t) {
@@ -2358,15 +2555,30 @@
       host.innerHTML = '<p class="hint">This season has not started yet. Add the fixture schedule and the projection will populate.</p>';
       if (banner) banner.innerHTML = ""; return;
     }
+    // A cup: only the 36-club league phase has a table to project. Old-format groups and a finished league
+    // phase have nothing left to simulate; a league phase whose fixture list isn't complete can't be
+    // simulated honestly either.
+    var left = (D.matches || []).filter(function (m) { return !m.played && isFirst(m); }).length;
+    if (CUP) {
+      var first = (D.matches || []).filter(isFirst);
+      if (isGroups() || !left || first.length < 144) {
+        if (banner) banner.innerHTML = "";
+        host.innerHTML = '<p class="hint" style="padding:14px 18px;margin:0">' + (isGroups()
+          ? '<span data-he="הפורמט הישן של שלב הבתים: אין טבלת ליגה אחת להקרין. ראו את טבלאות הבתים ואת עץ הנוקאאוט בלשונית הטבלה.">Old group-stage format: there is no single league table to project. See the group tables and the knockout bracket under Standings.</span>'
+          : !left ? '<span data-he="שלב הליגה של העונה הזו הסתיים, אז אין מה להקרין. התוצאה הסופית בלשונית הטבלה, יחד עם עץ הנוקאאוט.">This season\'s league phase is over, so there is nothing left to project. The final table and the knockout bracket are under Standings.</span>'
+          : '<span data-he="התחזית צריכה את כל 144 משחקי שלב הליגה, וכרגע ידועים רק ' + first.length + '.">The projection needs all 144 league-phase fixtures; only ' + first.length + " are on file so far.</span>") + "</p>";
+        return;
+      }
+    }
     var P = runProjection();
     if (!P) { host.innerHTML = '<p class="hint">Not enough matches played yet to project.</p>'; if (banner) banner.innerHTML = ""; return; }
     if (banner) {
       var champ = P[0];
       // Broadcast lower-third: lime label tab, crest plate, condensed italic name, tick meter.
-      banner.innerHTML = '<div class="champ-card"><div class="champ-lbl">Projected champion</div>' +
+      banner.innerHTML = '<div class="champ-card"><div class="champ-lbl">' + (CUP ? "Projected league-phase winner" : "Projected champion") + "</div>" +
         '<div class="champ-plate">' + logoImg(champ.team, "champ-crest") + "</div>" +
         '<div><div class="champ-team">' + esc(champ.team) + "</div>" +
-        '<div class="champ-odds">' + pct(champ.title) + ' title chance <span>· ~' + champ.projPts.toFixed(0) + " pts</span></div>" +
+        '<div class="champ-odds">' + pct(champ.title) + (CUP ? " chance of 1st" : " title chance") + ' <span>· ~' + champ.projPts.toFixed(0) + " pts</span></div>" +
         '<div class="champ-meter" style="--pct:' + Math.round(100 * (champ.title || 0)) + '"><i></i></div></div></div>';
     }
     var body = P.map(function (r, i) {
@@ -2380,12 +2592,16 @@
     }).join("");
     host.innerHTML =
       "<table class='proj'><thead><tr><th>#</th><th class='team'>Team</th><th>Pts now</th><th>Proj pts</th>" +
-      "<th>Title</th><th>Top 4</th><th>Top 6</th><th>Relegated</th></tr></thead><tbody>" + body + "</tbody></table>" +
-      "<p class='hint'>Poisson model on this season's goals (home/away attack &amp; defence strengths, " +
+      (CUP ? "<th>1st</th><th>Top 8</th><th>Top 24</th><th>Out</th>" : "<th>Title</th><th>Top 4</th><th>Top 6</th><th>Relegated</th>") +
+      "</tr></thead><tbody>" + body + "</tbody></table>" +
+      (CUP ? "<p class='hint'>Poisson model on this season's league-phase goals (home/away attack &amp; defence strengths, shrunk toward the " +
+        "competition average), Monte-Carlo over the " + left + " remaining league-phase fixtures (3,000 sims). Top 8 = straight to the round of 16, " +
+        "top 24 = at least the playoff.</p>" : "") +
+      (CUP ? "" : "<p class='hint'>Poisson model on this season's goals (home/away attack &amp; defence strengths, " +
       (projectionUsedPrior
         ? "shrunk toward last season's own form early on and fading to this season's results as more are played"
         : "shrunk toward league average") +
-      "), Monte-Carlo over the " + (D.matches.filter(function (m) { return !m.played; }).length) + " remaining fixtures (3,000 sims).</p>";
+      "), Monte-Carlo over the " + (D.matches.filter(function (m) { return !m.played; }).length) + " remaining fixtures (3,000 sims).</p>");
   }
 
   /* ---- Players ---- */
@@ -2449,7 +2665,8 @@
     var ms = (D.matches || []).filter(function (m) { return m.played; })
       .sort(function (a, b) { return (b.kickoff || b.date).localeCompare(a.kickoff || a.date); });
     var body = ms.map(function (m) {
-      return "<tr><td>" + (m.matchday || "") + "</td><td>" + fmtDate(m.date) + "</td>" +
+      var rd = !CUP ? (m.matchday || "") : isFirst(m) ? (m.group ? m.group + " · " : "") + "MD" + m.matchday : (STAGE_SHORT[m.stage] || "") + (m.leg ? " L" + m.leg : "");
+      return "<tr><td>" + rd + "</td><td>" + fmtDate(m.date) + "</td>" +
         "<td class='team'>" + esc(m.home) + "</td><td class='sc'>" + m.hs + "–" + m.as + "</td><td class='team'>" + esc(m.away) + "</td>" +
         "<td>" + xgPair(m.xg_home, m.xg_away) + "</td>" +
         "<td>" + xgPair(m.xg_home_fotmob, m.xg_away_fotmob) + "</td>" +
@@ -2457,7 +2674,7 @@
         "<td>" + (m.has_events ? '<a href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) +
           '" title="Match Centre: maps, lineups and a downloadable image">Match &rarr;</a>' : "–") + "</td></tr>";
     }).join("");
-    host.innerHTML = "<table><thead><tr><th>MD</th><th>Date</th><th>Home</th><th>Score</th><th>Away</th>" +
+    host.innerHTML = "<table><thead><tr><th>" + (CUP ? "Round" : "MD") + "</th><th>Date</th><th>Home</th><th>Score</th><th>Away</th>" +
       "<th title='Our own shot model (v3), H–A'>xG (ours)</th>" +
       "<th title='FotMob official xG stat, H–A — only present for recently-scraped matches'>xG (FotMob)</th>" +
       "<th title='Understat official xG, H–A'>xG (Understat)</th>" +
@@ -2504,7 +2721,8 @@
       upd.title = "When this competition's data was last built";
     }
     var hud = document.getElementById("hudStatus");
-    if (hud) hud.innerHTML = "MD <b>" + (D.counts.current_matchday || 0) + "</b> · <b>" + (D.counts.played || 0) + "</b>/" +
+    if (hud) hud.innerHTML = (CUP && D.stageNow && !isFirst({ stage: D.stageNow }) ? "<b>" + esc(STAGE_SHORT[D.stageNow] || "") + "</b>"
+      : "MD <b>" + (D.counts.current_matchday || 0) + "</b>") + " · <b>" + (D.counts.played || 0) + "</b>/" +
       (D.counts.total || 0) + " played · <b>" + (D.counts.with_xg || 0) + "</b> xG · upd " + esc(String(ALL.generated || "").slice(5, 16));
     var foot = document.getElementById("footNote");
     if (foot) foot.textContent = "Season " + season + " · generated " + ALL.generated + " · " +
@@ -2543,6 +2761,8 @@
   function starsFor(cb) {
     var S = window.LL_STARS && window.LL_STARS[season];
     if (S || _starsLoading[season]) return S || null;
+    // a season without event data (UCL 2022-23) has no ratings, so make_pages wrote no stars file for it
+    if (!(D.matches || []).some(function (m) { return m.has_events; })) return null;
     _starsLoading[season] = true;
     var sc = document.createElement("script"), s0 = season;
     sc.src = "data/stars_" + encodeURIComponent(s0) + ".js?v=" + encodeURIComponent(IDX.v || "");

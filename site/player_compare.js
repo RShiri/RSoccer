@@ -16,6 +16,10 @@
   function setHash(p) { if (!EMBED && p) history.replaceState(null, "", "#" + season + "/" + encodeURIComponent(key(p))); }
   function findKey(k) { return k ? POOL.filter(function (p) { return key(p) === k; })[0] || null : null; }
   function findAll(k) { return k ? ALL.filter(function (p) { return key(p) === k; })[0] || null : null; }
+  // a cup (html[data-format="cup"], UCL): short seasons (6-8 first-phase games, up to ~17 for a finalist), so lower
+  // minute floors, and "the competition" instead of "the league"
+  var CUP = document.documentElement.getAttribute("data-format") === "cup";
+  var LG = CUP ? ["the competition", "בתחרות"] : ["the league", "בליגה"];
   var season, D, TP, ALL = [], POOL = [], group = "all", minsSel = "auto", pcX = "npxg", pcY = "xa", cur = null, vsA = null, vsB = null, vsScale = "auto", simScope = "pos", boardK = null, boardScope = "pos";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -104,7 +108,7 @@
   function floorFor(all) {
     if (minsSel !== "auto") return +minsSel;
     var max = all.reduce(function (a, p) { return Math.max(a, p.mins || 0); }, 0);
-    return Math.max(90, Math.min(900, Math.round(max * 0.3 / 10) * 10));
+    return Math.max(90, Math.min(CUP ? 450 : 900, Math.round(max * 0.3 / 10) * 10));
   }
   function floor() { return floorFor(ALL); }
   // the player pool of any loaded season: position group from team_pages ppos, minutes floor, and percentiles
@@ -148,7 +152,7 @@
   }
   function build() {
     var r = poolFor(season), f = r.f;
-    ALL = r.all; POOL = r.pool;
+    ALL = r.all; POOL = r.pool; setSmall();
     document.getElementById("pcCount").textContent = (he() ? POOL.length + " שחקנים עם " + f + "+ דקות" : POOL.length + " players with " + f + "+ minutes");
     document.getElementById("pcList").innerHTML = POOL.slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
       .map(function (p) { return "<option value='" + esc(p.name + " · " + p.team) + "'>"; }).join("");
@@ -294,7 +298,14 @@
     });
     return "<svg viewBox='0 0 " + W + " " + H + "' class='pc-pizza' role='img' aria-label='" + esc(p.name) + "'>" + g + "</svg>";
   }
-  var SMALL = 900;   // minutes under which a profile is flagged as a small sample
+  // minutes under which a profile is flagged as a small sample: a league's flat 900; a cup's 40% of the season's
+  // most minutes, between 270 (three games) and 600 (most of a league phase)
+  var SMALL = 900;
+  function setSmall() {
+    if (!CUP) return;
+    var max = ALL.reduce(function (a, p) { return Math.max(a, p.mins || 0); }, 0);
+    SMALL = Math.max(270, Math.min(600, Math.round(max * 0.4 / 10) * 10));
+  }
   function kpis(p) {
     var rt = ["rating", p.rating != null ? (+p.rating).toFixed(2) : "–", "WhoScored rating", "ציון WhoScored", "Average WhoScored match rating (0-10), not FotMob's", "ממוצע ציוני המשחק של WhoScored (0-10), לא של FotMob"];
     var L = p.grp === "GK"
@@ -337,7 +348,7 @@
         ? bi("Players from other positions with the closest profile, with every outfield player as the yardstick: a full-back who plays like a midfielder, a midfielder who defends like a centre-back.",
              "שחקנים מעמדות אחרות עם הפרופיל הכי קרוב, כשכל שחקני השדה הם קנה המידה: מגן שמשחק כמו קשר, קשר שמגן כמו בלם.")
         : bi("Similarity = how close the two percentile profiles are (100 = identical).", "דמיון = כמה פרופילי האחוזונים קרובים (100 = זהים).")) + "</p></div></div>" +
-      "<div class='pc-board' id='pcBoard'>" + (boardK ? "" : "<p class='pc-hint'>" + bi("Click any wedge or stat name to see the league's top players in it.", "לחיצה על פלח או על שם מדד מציגה את השחקנים המובילים בליגה במדד הזה.") + "</p>") + "</div>" +
+      "<div class='pc-board' id='pcBoard'>" + (boardK ? "" : "<p class='pc-hint'>" + bi("Click any wedge or stat name to see " + LG[0] + "'s top players in it.", "לחיצה על פלח או על שם מדד מציגה את השחקנים המובילים " + LG[1] + " במדד הזה.") + "</p>") + "</div>" +
       "<div class='pc-extra' id='pcExtra'></div>";
     host.querySelectorAll(".pc-sim").forEach(function (b) { b.addEventListener("click", function () { select(find(b.getAttribute("data-k"))); }); });
     host.querySelectorAll(".pc-scope .seg-btn").forEach(function (b) { b.addEventListener("click", function () { simScope = b.getAttribute("data-s"); renderProfile(); }); });
@@ -582,7 +593,7 @@
         ctx.fillStyle = catCol[c] || CCOL[c]; ctx.fillRect(lx, ly - 8, 16, 16); ctx.fillStyle = "#c9ccd2"; ctx.fillText(CAT[c][0].toUpperCase(), lx + 24, ly); lx += 24 + ctx.measureText(CAT[c][0].toUpperCase()).width + 30;
       });
       ctx.fillStyle = "#6c717b"; ctx.font = font(500, 18, "b"); ctx.textBaseline = "alphabetic";
-      ctx.fillText("Percentile v " + gr[1].toLowerCase() + " with " + floor() + "+ minutes · 99 = best in the league at the position", 56, CH - 40);
+      ctx.fillText("Percentile v " + gr[1].toLowerCase() + " with " + floor() + "+ minutes · 99 = best in " + LG[0] + " at the position", 56, CH - 40);
       ctx.textAlign = "right"; ctx.fillStyle = acc; ctx.font = font(800, 22, "d"); ctx.fillText("RSOCCER", CW - 56, CH - 40);
       cv.toBlob(function (blob) {
         var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -870,12 +881,24 @@
     D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season];
     if (!D) { document.getElementById("pcScatter").innerHTML = "<div class='empty'><b>Missing data for " + esc(season) + "</b></div>"; return; }
     build();
+    if (!ALL.length) {
+      // a season without the deep-scraped layer (e.g. UCL 2022-23) has no player stats at all
+      var s2 = season.replace("-", "/");
+      var msg = "<div class='empty'><b data-he='לעונה הזו עדיין אין נתוני שחקנים'>No player data for this season yet</b><span data-he='" +
+        esc("נתוני השחקנים נבנים מהאירועים של WhoScored, ואלה עוד לא נאספו לעונה " + s2 + ".") + "'>" +
+        esc("Player stats are built from WhoScored's event data, which hasn't been scraped for " + s2 + " yet.") + "</span></div>";
+      ["pcScatter", "pcProfile", "pcVs", "pcBest", "pcCareer", "pcRisers", "pcFinish"].forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = id === "pcRisers" ? "" : msg; });
+      ["pcGroup", "pcPresets"].forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = ""; });
+      cur = vsA = vsB = null;
+      if (!EMBED) history.replaceState(null, "", "#" + season);
+      return;
+    }
     document.getElementById("pcGroup").innerHTML = GROUPS.map(function (g) {
       return "<button class='seg-btn" + (g[0] === group ? " active" : "") + "' data-g='" + g[0] + "' data-he='" + esc(g[2]) + "'>" + esc(g[1]) + "</button>";
     }).join("");
     document.querySelectorAll("#pcGroup .seg-btn").forEach(function (b) { b.addEventListener("click", function () { group = b.getAttribute("data-g"); renderAll(); }); });
     var f = floor(), ms = document.getElementById("pcMins");
-    ms.innerHTML = [["auto", (he() ? "אוטומטי (" : "Auto (") + f + ")"], ["450", "450"], ["900", "900"], ["1350", "1350"]]
+    ms.innerHTML = [["auto", (he() ? "אוטומטי (" : "Auto (") + f + ")"]].concat(CUP ? [["180", "180"], ["450", "450"], ["720", "720"]] : [["450", "450"], ["900", "900"], ["1350", "1350"]])
       .map(function (o) { return "<option value='" + o[0] + "'" + (o[0] === minsSel ? " selected" : "") + ">" + o[1] + "</option>"; }).join("");
     fillSelect(document.getElementById("pcX"), pcX); fillSelect(document.getElementById("pcY"), pcY);
     document.getElementById("pcPresets").innerHTML = PRE.map(function (p) { return "<button class='seg-btn' data-p='" + p[0] + "' data-he='" + esc(p[2]) + "'>" + esc(p[1]) + "</button>"; }).join("");

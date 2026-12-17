@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=09aadb237d" />
-<link rel="stylesheet" href="portfolio-theme.css?v=09aadb237d" />
-<link rel="stylesheet" href="team.css?v=09aadb237d" />
-<script src="portfolio-content.js?v=09aadb237d"></script>
+<link rel="stylesheet" href="styles.css?v=0cac590fb5" />
+<link rel="stylesheet" href="portfolio-theme.css?v=0cac590fb5" />
+<link rel="stylesheet" href="team.css?v=0cac590fb5" />
+<script src="portfolio-content.js?v=0cac590fb5"></script>
 </head>
 <body class="seriea">
 <header class="site">
@@ -55,7 +55,8 @@
   <div class="tp-story" id="tpStory"></div>
 
   <h2 class="tp-h" data-he="דוח סקאוטינג">Scouting report</h2>
-  <p class="hint" data-he-html="נכתב אוטומטית: כל מדד מדורג מול 19 הקבוצות האחרות. <b>חוזקות</b> הן מדדים שבהם הקבוצה בין 3 הטובות בליגה, ו<b>חולשות</b> הן מדדים שבהם היא בין 3 החלשות, או הרחק מתחת לרמה שלה עצמה (5 מקומות ויותר מתחת למקום הטיפוסי שלה, ובחצי התחתון).">Written automatically: every metric is ranked against the other 19 clubs. <b>Strengths</b> are where the club is top 3 in the league, <b>weaknesses</b> where it is bottom 3, or far below its own level (5+ places under its typical rank, and in the bottom half).</p>
+  <p class="league-only hint" data-he-html="נכתב אוטומטית: כל מדד מדורג מול 19 הקבוצות האחרות. <b>חוזקות</b> הן מדדים שבהם הקבוצה בין 3 הטובות בליגה, ו<b>חולשות</b> הן מדדים שבהם היא בין 3 החלשות, או הרחק מתחת לרמה שלה עצמה (5 מקומות ויותר מתחת למקום הטיפוסי שלה, ובחצי התחתון).">Written automatically: every metric is ranked against the other 19 clubs. <b>Strengths</b> are where the club is top 3 in the league, <b>weaknesses</b> where it is bottom 3, or far below its own level (5+ places under its typical rank, and in the bottom half).</p>
+  <p class="cup-only hint" data-he-html="נכתב אוטומטית: כל מדד הוא ממוצע למשחק על פני כל המשחקים שנאספו לעומק (כולל נוקאאוט), מדורג מול כל המועדונים בעונה. <b>חוזקות</b> הן מדדים שבהם הקבוצה בין 3 הטובות, ו<b>חולשות</b> הן מדדים שבהם היא בין 3 החלשות.">Written automatically: every metric is a per-game average over every deep-scraped match (knockouts included), ranked against every club of the season. <b>Strengths</b> are where the club is top 3, <b>weaknesses</b> where it is bottom 3.</p>
   <div class="tp-report" id="tpReport"></div>
 
   <div class="tp-grid2">
@@ -89,7 +90,8 @@
   <div class="tp-grid2" id="tpFlanks"></div>
 
   <h2 class="tp-h" data-he="דקות חזקות וחלשות">Strong and weak minutes</h2>
-  <p class="hint" data-he-html="שערים שכבשה וספגה בכל רבע שעה, בסך הכול לעונה, לצד ממוצע הליגה לקבוצה. הדקות של WhoScored ממשיכות לרוץ בתוספת הזמן (45+2 נרשם כ־47), כך שגבולות המחציות מקורבים.">Goals scored and conceded in each quarter-hour, season totals, against the league average per club. WhoScored minutes run on through stoppage time (45+2 is logged as 47), so the half-time boundary is approximate.</p>
+  <p class="league-only hint" data-he-html="שערים שכבשה וספגה בכל רבע שעה, בסך הכול לעונה, לצד ממוצע הליגה לקבוצה. הדקות של WhoScored ממשיכות לרוץ בתוספת הזמן (45+2 נרשם כ־47), כך שגבולות המחציות מקורבים.">Goals scored and conceded in each quarter-hour, season totals, against the league average per club. WhoScored minutes run on through stoppage time (45+2 is logged as 47), so the half-time boundary is approximate.</p>
+  <p class="cup-only hint" data-he-html="שערים שכבשה וספגה בכל רבע שעה, בסך הכול לעונה, לצד הממוצע של כל המועדונים, לאותו מספר משחקים. שערים בהארכה נספרים בעמודה האחרונה. הדקות של WhoScored ממשיכות לרוץ בתוספת הזמן (45+2 נרשם כ־47), כך שגבולות המחציות מקורבים.">Goals scored and conceded in each quarter-hour, season totals, against the all-club average over the same number of games. Extra-time goals land in the last column. WhoScored minutes run on through stoppage time (45+2 is logged as 47), so the half-time boundary is approximate.</p>
   <div class="card" id="tpTiming"></div>
   <div id="tpState" class="tp-state"></div>
 
@@ -98,9 +100,9 @@
 <footer class="site-foot"><span id="footNote"></span></footer>
 
 <script src="data/index.js?v=98a7a8adb1"></script>
-<script src="team_story.js?v=09aadb237d"></script>
-<script src="match_preview.js?v=09aadb237d"></script>
-<script src="team.js?v=09aadb237d"></script>
-<script src="rsoccer.js?v=09aadb237d"></script>
+<script src="team_story.js?v=0cac590fb5"></script>
+<script src="match_preview.js?v=0cac590fb5"></script>
+<script src="team.js?v=0cac590fb5"></script>
+<script src="rsoccer.js?v=0cac590fb5"></script>
 </body>
 </html>

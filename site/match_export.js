@@ -30,7 +30,9 @@
   function loadImg(src) {
     return new Promise(function (res) {
       if (!src) { res(null); return; }
-      var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src;
+      var i = new Image();
+      if (/^https?:/.test(src)) i.crossOrigin = "anonymous";   // a FotMob crest (data/crests.js) must not taint the canvas
+      i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src;
     });
   }
   function slant(ctx, x, y, w, h, cut) {
@@ -176,7 +178,7 @@
 
       /* ---------- header ---------- */
       var mid = W / 2;
-      var tab = M.tab || ("LaLiga" + (M.matchday ? " · Matchday " + M.matchday : ""));
+      var tab = M.tab || ("LaLiga" + (M.matchday ? " · Matchday " + M.matchday : M.stage ? " · " + M.stage : ""));
       ctx.font = font(700, 15, false, DISP);
       var tabW = 44; for (var ti = 0; ti < tab.length; ti++) tabW += ctx.measureText(tab[ti].toUpperCase()).width + 1.8;
       ctx.fillStyle = C.lime; ctx.beginPath(); ctx.moveTo(mid - tabW / 2, 0); ctx.lineTo(mid + tabW / 2, 0); ctx.lineTo(mid + tabW / 2 - 10, 28); ctx.lineTo(mid - tabW / 2 + 10, 28); ctx.closePath(); ctx.fill();

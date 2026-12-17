@@ -5,6 +5,8 @@
   "use strict";
 
   var LOGO = "../team_logos/laliga/";
+  // a club's crest: team_logos/<key>/<name>.png, or the link in data/crests.js (made by make_pages) for clubs not there
+  function crestSrc(team) { var c = window.LL_CRESTS; return c && Object.prototype.hasOwnProperty.call(c, team) ? c[team] : LOGO + encodeURIComponent(String(team).replace(/\//g, "-")) + ".png"; }
   var PW = 100, PH = 64; // pitch SVG units (length x width)
   var tooltip = document.getElementById("tooltip");
 
@@ -43,7 +45,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function logoImg(team) {
-    return '<img src="' + LOGO + encodeURIComponent(team.replace(/\//g, "-")) + '.png" alt="" width="44" height="44" loading="lazy" ' +
+    return '<img src="' + esc(crestSrc(team)) + '" alt="" width="44" height="44" loading="lazy" ' +
       'onerror="this.style.visibility=\'hidden\'">';
   }
   // Player headshot (FotMob, matched by team+surname at build time — see
@@ -175,6 +177,7 @@
       '</h1><div class="sb-meta">' + parts.map(esc).join(" · ") + "</div></div>" +
       '<section class="mv-block"><h2 class="mv-title">Match preview</h2><div id="mv-preview"></div></section>';
     window.MATCH_PREVIEW_LOGO = LOGO;
+    window.MATCH_PREVIEW_CREST = crestSrc;
     window.MATCH_PREVIEW.render(document.getElementById("mv-preview"), rec, window.WC_DATA);
   }
 
@@ -372,6 +375,7 @@
         home: { name: D.home.name, color: D.home.color, score: D.home.score },
         away: { name: D.away.name, color: D.away.color, score: D.away.score },
         matchday: rec && rec.matchday,
+        stage: koLabel(rec),
         date: dt && !isNaN(dt) ? dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : D.date,
         venue: D.venue || "",
         season: SEASON,
@@ -382,7 +386,7 @@
         shots: D.shots || [],
         passes: D.passes || [],
         lineups: D.lineups || null,
-        crests: { home: LOGO + encodeURIComponent(D.home.name.replace(/\//g, "-")) + ".png", away: LOGO + encodeURIComponent(D.away.name.replace(/\//g, "-")) + ".png" },
+        crests: { home: crestSrc(D.home.name), away: crestSrc(D.away.name) },
         source: "Data: WhoScored · xG: our own shot model"
       };
       var slug = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
@@ -467,9 +471,13 @@
   // "Matchday 3 · Sat 29 Aug 2026 · La Liga 2026/27". The detail files still carry a
   // "Group Stage" label inherited from the World Cup port; the matchday from the season
   // bundle replaces it.
+  // a cup's knockout tie ("Round of 16, leg 2"); its first phase names the group ("Group B · Matchday 3")
+  var KO_STAGE = { PO: "Knockout playoff", R16: "Round of 16", QF: "Quarter-final", SF: "Semi-final", F: "Final" };
+  function koLabel(rec) { return rec && KO_STAGE[rec.stage] ? KO_STAGE[rec.stage] + (rec.leg ? ", leg " + rec.leg : "") : ""; }
   function metaLine(D) {
     var rec = matchRecord(), parts = [];
-    if (rec && rec.matchday) parts.push("Matchday " + rec.matchday);
+    if (koLabel(rec)) parts.push(koLabel(rec));
+    else if (rec && rec.matchday) parts.push((rec.group ? "Group " + rec.group + " · " : "") + "Matchday " + rec.matchday);
     else if (D.stage && !/group stage/i.test(D.stage)) parts.push(D.stage);
     if (D.date) {
       var dt = new Date(D.date + "T00:00:00");
@@ -878,7 +886,7 @@
     })();
     function crest(name, col, y, pct) {
       var ex = sx(maxMin);
-      return '<image href="' + LOGO + encodeURIComponent(name.replace(/\//g, "-")) + '.png" x="' + (ex - 15).toFixed(1) + '" y="' + (y - 15).toFixed(1) + '" width="30" height="30"/>' +
+      return '<image href="' + esc(crestSrc(name)) + '" x="' + (ex - 15).toFixed(1) + '" y="' + (y - 15).toFixed(1) + '" width="30" height="30"/>' +
         '<text x="' + (ex + 18).toFixed(1) + '" y="' + (y + 4.5).toFixed(1) + '" text-anchor="start" font-size="13.5" font-weight="bold" fill="' + col + '">' + fmtPct(pct) + '%</text>';
     }
     svg.push(crest(D.home.name, colH, yH, finH));

@@ -17,7 +17,8 @@
   "format": "cup",
   "accent": "#3b82f6",
   "palette": {
-    "accent": "#3b82f6"
+    "accent": "#3b82f6",
+    "accent_dim": "#1d4ed8"
   },
   "aliases": [],
   "country": "Europe",
@@ -28,25 +29,9 @@
   "png_base": "https://rshiri.github.io/XUCL/ucl_png/",
   "own_files": [
     "portfolio-content.js",
-    "winprob_params.js",
-    "app.js",
-    "index.html",
-    "match.js",
-    "match.html",
-    "match_export.js",
-    "styles.css",
-    "match.css",
-    "team.js",
-    "team.html",
-    "team.css",
-    "compare.js",
-    "compare.html",
-    "compare.css",
-    "player_compare.js",
-    "player_compare.html",
-    "portfolio-theme.css"
+    "winprob_params.js"
   ],
-  "_doc_own": "Cup format: until the stage/knockout views are merged into site/, UCL keeps its own copy of the front-end (copied from XUCL by import_league.py).",
+  "_doc_own": "Cup format: the shared front-end in site/ draws the league phase / group tables, the knockout bracket and the rounds when <html data-format=\"cup\"> (make_pages.py sets it from \"format\"). Only the per-league files are UCL's own.",
   "old_site": "https://rshiri.github.io/XUCL/",
   "pack": true
 }
