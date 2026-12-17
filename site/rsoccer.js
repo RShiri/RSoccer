@@ -37,6 +37,7 @@
     ".rsc-search input{width:190px;max-width:42vw;background:var(--rs-accent-soft,rgba(255,255,255,.05));border:1px solid var(--rs-line,#242830);color:var(--rs-ink,#eceef1);" +
     "font:500 13px/1 var(--rs-body,system-ui,sans-serif);padding:7px 10px;border-radius:2px;outline:none}" +
     ".rsc-search input:focus{border-color:var(--rs-accent,#d7ff3a)}" +
+    "th[data-k]:focus-visible{outline:2px solid var(--rs-accent,#d7ff3a);outline-offset:-2px}" +
     ".rsc-res{position:fixed;z-index:200;min-width:280px;max-width:92vw;max-height:60vh;overflow-y:auto;overflow-x:hidden;background:var(--rs-bg,#0c0d10);border:1px solid var(--rs-line,#242830);box-shadow:0 10px 30px rgba(0,0,0,.5)}" +
     ".rsc-res a{display:flex;align-items:center;gap:10px;padding:8px 12px;text-decoration:none;color:var(--rs-ink,#eceef1);font:500 13.5px/1.3 var(--rs-body,system-ui,sans-serif);border-inline-start:3px solid transparent}" +
     ".rsc-res a.on,.rsc-res a:hover{background:rgba(255,255,255,.06);border-inline-start-color:var(--acc)}" +
@@ -104,18 +105,30 @@
   }
   function show(inp) {
     var q = norm(inp.value).trim();
-    if (!res) { res = document.createElement("div"); res.className = "rsc-res"; res.setAttribute("role", "listbox"); document.body.appendChild(res); }
-    if (q.length < 2) { res.style.display = "none"; return; }
+    if (!res) { res = document.createElement("div"); res.className = "rsc-res"; res.id = "rsc-res"; res.setAttribute("role", "listbox"); document.body.appendChild(res); }
+    if (q.length < 2) { hide(inp); return; }
     hits = entries().map(function (e) { return [score(e, q), e]; }).filter(function (x) { return x[0] >= 0; })
       .sort(function (a, b) { return a[0] - b[0] || a[1].name.length - b[1].name.length; }).slice(0, 14).map(function (x) { return x[1]; });
     sel = 0;
     var heQ = /[\u0590-\u05ff]/.test(q);     // typed in Hebrew: show the clubs' Hebrew names
     res.innerHTML = hits.length ? hits.map(function (e, i) {
-      return '<a href="' + esc(e.url) + '" role="option" style="--acc:' + esc(e.l.acc || "#d7ff3a") + '"' + (i === 0 ? ' class="on"' : "") + ">" +
+      return '<a href="' + esc(e.url) + '" id="rsc-o' + i + '" role="option" aria-selected="' + (i === 0) + '" tabindex="-1" style="--acc:' + esc(e.l.acc || "#d7ff3a") + '"' + (i === 0 ? ' class="on"' : "") + ">" +
         "<i>" + (e.kind === "club" ? (he() ? "מועדון" : "Club") : (he() ? "שחקן" : "Player")) + "</i><span>" + esc((he() || heQ) && e.he ? e.he : e.name) + "</span>" +
         "<em>" + esc((e.kind === "player" ? e.team + " · " : "") + (he() ? e.l.he : e.l.n)) + "</em></a>";
     }).join("") : '<div class="none">' + (window.RS_SEARCH ? (he() ? "לא נמצא מועדון או שחקן" : "No club or player found") : (failed ? (he() ? "החיפוש לא נטען, נסו שוב" : "Search didn't load, try again") : he() ? "טוען…" : "Loading…")) + "</div>";
     res.style.display = "block"; place(inp);
+    inp.setAttribute("aria-expanded", "true");
+    active(inp);
+  }
+  // screen readers: the box is a combobox over the results list; the highlighted result is its active descendant
+  function active(inp) {
+    var as = res ? res.querySelectorAll("a") : [];
+    as.forEach(function (a, i) { a.classList.toggle("on", i === sel); a.setAttribute("aria-selected", String(i === sel)); });
+    if (as[sel]) inp.setAttribute("aria-activedescendant", as[sel].id); else inp.removeAttribute("aria-activedescendant");
+  }
+  function hide(inp) {
+    if (res) res.style.display = "none";
+    inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant");
   }
   function wireSearch(bar) {
     var box = bar.querySelector(".rsc-search");
@@ -125,6 +138,8 @@
       var end = bar.querySelector(".rs-bar__end");
       if (end) bar.insertBefore(box, end); else bar.appendChild(box);
       var inp = box.querySelector("input");
+      inp.setAttribute("role", "combobox"); inp.setAttribute("aria-autocomplete", "list");
+      inp.setAttribute("aria-controls", "rsc-res"); inp.setAttribute("aria-expanded", "false");
       inp.addEventListener("focus", function () { loadIndex(function () { IDXS = null; show(inp); }); });
       inp.addEventListener("input", function () { if (failed) loadIndex(function () { IDXS = null; show(inp); }); show(inp); });
       inp.addEventListener("keydown", function (e) {
@@ -133,11 +148,11 @@
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
           e.preventDefault(); if (!as.length) return;
           sel = (sel + (e.key === "ArrowDown" ? 1 : as.length - 1)) % as.length;
-          as.forEach(function (a, i) { a.classList.toggle("on", i === sel); }); as[sel].scrollIntoView({ block: "nearest" });
-        } else if (e.key === "Enter" && hits[sel]) { e.preventDefault(); location.href = hits[sel].url; res.style.display = "none"; inp.blur(); }
-        else if (e.key === "Escape") { res.style.display = "none"; inp.blur(); }
+          active(inp); as[sel].scrollIntoView({ block: "nearest" });
+        } else if (e.key === "Enter" && hits[sel]) { e.preventDefault(); location.href = hits[sel].url; hide(inp); inp.blur(); }
+        else if (e.key === "Escape") { hide(inp); inp.blur(); }
       });
-      inp.addEventListener("blur", function () { setTimeout(function () { if (res) res.style.display = "none"; }, 180); });
+      inp.addEventListener("blur", function () { setTimeout(function () { hide(inp); }, 180); });
       window.addEventListener("resize", function () { if (res && res.style.display === "block") place(inp); });
       bar.addEventListener("scroll", function () { if (res && res.style.display === "block") place(inp); });
     }
@@ -178,6 +193,32 @@
     if (lb) lb.hidden = false;
     wireSearch(bar);
   }
+  /* ---- sortable tables (th[data-k], built by app.js / compare.js): reachable by keyboard, sort state for screen readers ----
+     Every page loads this file, so one watcher covers all of them: a header gets tabindex, Enter / Space clicks it, and
+     aria-sort follows the arrow the table draws (▼ descending, ▲ ascending) or compare.js's "on" class. */
+  function markSorts() {
+    document.querySelectorAll("th[data-k]").forEach(function (th) {
+      if (!th.hasAttribute("tabindex")) th.tabIndex = 0;
+      var a = th.querySelector(".arr"), s = a ? a.textContent : "";
+      var v = /▼/.test(s) ? "descending" : /▲/.test(s) ? "ascending" : th.classList.contains("on") ? "other" : "none";
+      if (th.getAttribute("aria-sort") !== v) th.setAttribute("aria-sort", v);
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    var th = e.target && e.target.closest && e.target.closest("th[data-k]");
+    if (!th || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault();
+    // the table is redrawn: put the focus back on the same column's new header (same place among the page's headers of that key)
+    var sel = 'th[data-k="' + th.getAttribute("data-k") + '"]', i = [].indexOf.call(document.querySelectorAll(sel), th);
+    th.click();
+    var again = document.querySelectorAll(sel)[i];
+    if (again) { again.tabIndex = 0; again.focus(); markSorts(); }
+  });
+  var sortQueued = false;
+  function queueSorts() { if (sortQueued) return; sortQueued = true; setTimeout(function () { sortQueued = false; markSorts(); }, 30); }
+  function watchSorts() { markSorts(); new MutationObserver(queueSorts).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchSorts); else watchSorts();
+
   // brand.js builds its bar on DOMContentLoaded; this listener is added later, so it runs after it
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
   window.addEventListener("sitelangchange", build);

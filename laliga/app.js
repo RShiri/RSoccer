@@ -634,8 +634,7 @@
     return bits.length ? bits.join(" · ") + " · " : "";
   }
   function matchRow(m) {
-    var targetPage = window.location.pathname.includes("classic.html") ? "match_classic.html" : "match.html";
-    var link = (m.has_events || !m.played) ? (targetPage + "?season=" + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id)) : null;
+    var link = (m.has_events || !m.played) ? ("match.html?season=" + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id)) : null;
     var inner =
       '<div class="mc-side home"><span class="nm">' + esc(m.home) + "</span>" + logoImg(m.home) + "</div>" +
       '<div class="mc-score">' + scoreCell(m) + "</div>" +
@@ -2382,7 +2381,7 @@
     var db = window.WC_DATABASE;
     var wrap = document.getElementById("dataDownloads");
     if (!wrap) return;
-    if (!db) { wrap.innerHTML = '<p class="hint">Run build_database.py to generate the downloads.</p>'; return; }
+    if (!db) { wrap.innerHTML = '<p class="hint"><span data-he="ההורדות של העונה הזו עוד לא מוכנות.">Downloads for this season aren\'t ready yet.</span></p>'; return; }
     wrap.innerHTML = db.tables.filter(function (t) { return t.rows > 0; }).map(function (t) {
       return '<a class="data-card" href="database/' + esc(t.file) + '" download>' +
         '<div class="dc-name">' + esc(t.label) + "</div>" +

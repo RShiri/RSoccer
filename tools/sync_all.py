@@ -329,10 +329,9 @@ def _publish(push, notes):
         log("publish: nothing changed")
         return push_if_ahead(push)
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    with open(os.path.join(ROOT, "PROGRESS.md"), "a", encoding="utf-8") as fh:
-        fh.write(f"- {stamp} sync_all: {'; '.join(notes) or 'imported'}\n")
-    run(["git", "add", "PROGRESS.md"])
-    run(["git", "commit", "-q", "-m", f"[RSoccer] update {stamp}"], check=True)
+    # what the run did goes in the commit message (and update.log), not in a PROGRESS.md line per publish
+    msg = f"[RSoccer] update {stamp}" + (f"\n\n{'; '.join(notes)}" if notes else "")
+    run(["git", "commit", "-q", "-m", msg], check=True)
     return push_if_ahead(push)
 
 

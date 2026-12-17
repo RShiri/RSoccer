@@ -1,29 +1,5 @@
-- 2026-12-08 22:05 sync_all: seriea: weekly_update rc=0
-- 2026-12-08 22:58 sync_all: ucl: weekly_update rc=0
-- 2026-12-09 01:16 sync_all: ucl: weekly_update rc=0
-- 2026-12-09 23:07 sync_all: ucl: weekly_update rc=0
-- 2026-12-10 00:25 sync_all: laliga: weekly_update rc=0
-- 2026-12-10 01:16 sync_all: ucl: weekly_update rc=0
-- 2026-12-12 11:50 sync_all: seriea: weekly_update rc=0; laliga import rc=1
-- 2026-12-12 18:25 sync_all: laliga: weekly_update rc=0
-- 2026-12-12 19:11 sync_all: seriea: weekly_update rc=0
-- 2026-12-12 20:28 sync_all: epl: weekly_update rc=0
-- 2026-12-12 20:56 sync_all: laliga: weekly_update rc=0
-- 2026-12-12 22:13 sync_all: seriea: weekly_update rc=0
-- 2026-12-12 23:18 sync_all: laliga: weekly_update rc=0; epl: weekly_update rc=0
-- 2026-12-13 00:58 sync_all: seriea: weekly_update rc=0
-- 2026-12-13 01:31 sync_all: laliga: weekly_update rc=0
-- 2026-12-13 01:53 sync_all: ucl: weekly_update rc=0
-- 2026-12-13 14:35 sync_all: imported
-- 2026-12-13 20:19 sync_all: seriea: weekly_update rc=0
+# RSoccer progress notes
+
+Milestones only. Routine update runs are in the commit messages (`[RSoccer] update …`) and in `%LOCALAPPDATA%\RSoccer\update.log`.
+
 - 2026-12-15 possession value (tools/possession_value.py, pv/): VAEP-style model, LightGBM, train 2022-23..2024-25, test 2025-26: AUC 0.726 v 0.694 distance-only; PV/90 repeats season to season r=0.73-0.75. PV/90 card + note in Player Lab; sync_all runs it before make_pages.
-- 2026-12-15 21:31 sync_all: fixtures from FotMob: laliga, epl, ucl, seriea
-- 2026-12-16 09:57 sync_all: fixtures from FotMob: seriea
-- 2026-12-17 04:09 sync_all: possession_value rc=1
-- 2026-12-17 13:16 sync_all: fixtures from FotMob: laliga
-- 2026-12-17 15:04 sync_all: imported
-- 2026-12-17 15:24 sync_all: imported
-- 2026-12-17 15:35 sync_all: imported
-- 2026-12-17 15:57 sync_all: imported
-- 2026-12-17 16:23 sync_all: imported
-- 2026-12-17 17:37 sync_all: imported

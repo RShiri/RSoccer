@@ -118,7 +118,7 @@
         "</div>";
       var ups = rows.slice().sort(function (a, b) { return a.p[a.res] - b.p[b.res]; }).slice(0, 5).map(function (r) {
         var m = r.m, d = new Date(when(m)), ds = isNaN(d) ? String(m.date || "") : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-        var what = r.res === 1 ? ["a draw", "תיקו"] : ["a " + (r.res === 0 ? m.home : m.away) + " win", "ניצחון " + (r.res === 0 ? m.home : m.away)];
+        var what = r.res === 1 ? ["a draw", "תיקו"] : [(/^[aeiou]/i.test(r.res === 0 ? m.home : m.away) ? "an " : "a ") + (r.res === 0 ? m.home : m.away) + " win", "ניצחון " + (r.res === 0 ? m.home : m.away)];
         return '<a class="fc-up" href="match.html?season=' + encodeURIComponent(key) + "&id=" + encodeURIComponent(m.id) + '">' +
           '<span class="fc-up-d">' + esc(ds) + "</span>" +
           '<span class="fc-up-m">' + esc(m.home) + " <b>" + m.hs + "–" + m.as + "</b> " + esc(m.away) + "</span>" +

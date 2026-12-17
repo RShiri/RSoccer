@@ -427,7 +427,7 @@ def search_index(all_leagues):
                     pass
         rows.append({"k": key, "s": season, "n": l["name"], "he": l["he"], "acc": l.get("accent"),
                      # player links: the Player Lab tab where app.js hosts it, else the old player page (UCL)
-                     "pp": "index.html#{s}/playerlab/" if "LL_PC" in read(os.path.join(ROOT, key, "app.js")) else "player_compare.html#{s}/",
+                     "pp": "index.html#{s}/playerlab/",     # every competition's player page is the Player Lab tab
                      "t": {t: sorted(set(players.get(t, []))) for t in sorted(teams)},
                      "th": {t: he_names[t] for t in sorted(teams) if t in he_names}})
     missing = sorted({t for r in rows for t in r["t"]} - set(he_names))
@@ -508,7 +508,9 @@ def main():
     print("  leagues.js:", "written" if home(all_l) else "unchanged")
     print("  search.js:", "written" if search_index(all_l) else "unchanged")
     import subprocess
-    subprocess.run(["node", os.path.join(HERE, "build_hub.js")], check=False)   # home page summary (hub.js)
+    hub = subprocess.run(["node", os.path.join(HERE, "build_hub.js")], check=False)   # home page summary (hub.js)
+    if hub.returncode:      # don't fail the whole build, but say so: an old hub.js would go unnoticed
+        print(f"  WARNING hub.js: build_hub.js failed (rc={hub.returncode}), the home page summary is stale", file=sys.stderr)
     # the home page's copy of the shared top bar (rsoccer.js, the same list of competitions)
     bar = read(os.path.join(SITE, "rsoccer.js")).replace("/*LEAGUES*/[]", json.dumps(nav_list(all_l), ensure_ascii=False), 1)
     print("  rsoccer.js (home):", "written" if write_if_changed(os.path.join(ROOT, "rsoccer.js"), bar) else "unchanged")
