@@ -65,10 +65,35 @@
       (l.table || []).forEach(function (r) { clubs[r.t] = 1; });   // a club in its league and the Champions League counts once
     });
     var rows = [[T("Competitions", "תחרויות"), LIVE.length], [T("Matches this season", "משחקים העונה"), played],
-                [T("Fully scraped", "נסרקו במלואם"), full], [T("Clubs", "קבוצות"), Object.keys(clubs).length]];
-    document.getElementById("kpis").innerHTML = rows.map(function (r) {
+                [T("Clubs", "קבוצות"), Object.keys(clubs).length]];
+    var kp = document.getElementById("kpis");
+    kp.innerHTML = rows.map(function (r) {
       return "<div><dt>" + esc(r[0]) + "</dt><dd>" + r[1].toLocaleString("en-US") + "</dd></div>";
     }).join("");
+    health(kp);
+  }
+
+  /* ---------- health: are the analyses up to date? (build_hub.js "wait", also in health.json) ---------- */
+  function health(after) {
+    var box = document.getElementById("hubHealth");
+    if (!box) { box = document.createElement("p"); box.id = "hubHealth"; box.className = "health"; after.parentNode.insertBefore(box, after.nextSibling); }
+    var waitN = 0, waits = [], upd = "";
+    LIVE.forEach(function (l) {
+      waitN += l.waitN || 0;
+      (l.wait || []).forEach(function (m) { waits.push({ l: l, m: m }); });
+      if (l.updated && l.updated > upd) upd = l.updated;
+    });
+    waits.sort(function (x, y) { return String(y.m.d).localeCompare(String(x.m.d)); });
+    var when = upd ? fmtDate(upd.slice(0, 10)) + ", " + upd.slice(11, 16) : "";
+    var html;
+    if (!waitN) html = '<span class="ok"></span>' + esc(T("Every match played is analysed.", "כל המשחקים ששוחקו נותחו.")) +
+      (when ? " " + esc(T("Data updated ", "הנתונים עודכנו ")) + esc(when) + "." : "");
+    else html = '<span class="wait"></span>' + esc(waitN === 1 ? T("1 match has its result but awaits analysis: ", "משחק אחד עם תוצאה ממתין לניתוח: ")
+        : T(waitN + " matches have their result but await analysis: ", waitN + " משחקים עם תוצאה ממתינים לניתוח: ")) +
+      waits.slice(0, 4).map(function (w) { return esc(w.m.h + " v " + w.m.a + " (" + fmtDate(w.m.d) + ")"); }).join(", ") +
+      (waitN > 4 ? esc(T(" and " + (waitN - 4) + " more", " ועוד " + (waitN - 4))) : "") + "." +
+      (when ? " " + esc(T("Data updated ", "הנתונים עודכנו ")) + esc(when) + "." : "");
+    box.innerHTML = html;
   }
 
   /* ---------- result / fixture cards ---------- */

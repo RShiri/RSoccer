@@ -21,7 +21,7 @@ a { color: inherit; }
 .wordmark { margin: 0; font: italic 800 clamp(46px, 8vw, 86px)/.9 var(--cond); text-transform: uppercase; letter-spacing: .01em; }
 .wordmark span { color: var(--lime); }
 .lede { color: var(--muted); max-width: 560px; margin: 12px 0 0; font-size: 16px; }
-.kpis { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 26px; margin: 0; }
+.kpis { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 26px; margin: 0; }
 .kpis div { border-left: 2px solid var(--line); padding-left: 12px; }
 .kpis dt { font: 600 12px/1.2 var(--cond); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 .kpis dd { margin: 2px 0 0; font: 800 34px/1 var(--cond); font-variant-numeric: tabular-nums; }
@@ -211,3 +211,9 @@ html[data-site-style="c"] .focus { box-shadow: inset 0 0 0 1px rgba(77,240,255,.
   .focus button, .seg button { flex: none; }
   .focus button { padding: 8px 11px; font-size: 13px; }
 }
+
+/* health line under the headline numbers: is every played match analysed? (home.js health()) */
+.health { grid-column: 1 / -1; margin: 10px 0 0; font: 500 13px/1.5 var(--body, system-ui, sans-serif); color: var(--muted); }
+.health span { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-inline-end: 8px; vertical-align: 1px; }
+.health .ok { background: #3ddc84; }
+.health .wait { background: #ffb020; }

@@ -68,6 +68,8 @@ function league(lg) {
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = D.matches.filter(m => !m.played && m.date >= today);
   const overdue = D.matches.filter(m => !m.played && m.date < today).length;   // kicked off, no result yet
+  // played but no match file yet (no WhoScored scrape): the result is shown, the analysis waits
+  const waiting = played.filter(m => !m.has_events).sort((a, b) => (b.kickoff || b.date).localeCompare(a.kickoff || a.date));
   const byDate = (a, b) => (a.kickoff || a.date).localeCompare(b.kickoff || b.date);
   const last = played.slice().sort(byDate).reverse().slice(0, 12).map(matchRow);
   const next = upcoming.slice().sort(byDate).slice(0, 12).map(matchRow);
@@ -78,6 +80,8 @@ function league(lg) {
     country_he: lg.country_he || "", season: s, status: D.status || "", stageNow: D.stageNow || null,
     counts: { played: c.played, total: c.total, xg: c.with_xg, full: played.filter(m => !m.sources || m.sources.includes("whoscored")).length, md: Math.max(0, ...(D.standings || []).map(r => r.P || 0)), mds: c.matchdays },
     champion: D.champion || null, overdue,
+    updated: IDX.generated || null,
+    wait: waiting.slice(0, 12).map(m => ({ id: m.id, h: m.home, a: m.away, d: m.date })), waitN: waiting.length,
     crests: Object.fromEntries(Object.entries(D.crests || {}).map(([t, u]) => [t, String(u).replace(/^\.\.\//, "")])),
     table: (D.standings || []).map(r => ({ r: r.rank, t: r.team, p: r.P, w: r.W, d: r.D, l: r.L, gf: r.GF, ga: r.GA,
                                            gd: r.GD, pts: r.Pts, f: (r.form || []).slice(-5) })),
@@ -118,6 +122,11 @@ function main() {
   // ignore the timestamp when deciding whether anything changed
   const strip = t => t.replace(/"generated":"[^"]*"/, "");
   if (strip(old) !== strip(text)) fs.writeFileSync(p, text);
+  // health.json: the same state for a machine (a phone alert, a check from another session)
+  const health = { leagues: out.map(l => ({ key: l.key, season: l.season, played: l.counts.played, analysed: l.counts.played - l.waitN,
+    waiting: l.waitN, oldest_waiting: l.wait.length ? l.wait[l.wait.length - 1].d : null, overdue: l.overdue, data_updated: l.updated })) };
+  const hp = path.join(ROOT, "health.json"), htext = JSON.stringify(health, null, 1) + "\n";
+  if (!fs.existsSync(hp) || fs.readFileSync(hp, "utf8") !== htext) fs.writeFileSync(hp, htext);
   console.log("  hub.js: " + out.length + " competitions, " + Math.round(text.length / 1024) + " KB" +
               (strip(old) !== strip(text) ? "" : " (unchanged)"));
 }
