@@ -72,6 +72,10 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **Packed match files** (`tools/pack.py`): a list of records becomes `{_k, _v}`, player names index `_n`,
   booleans 0/1 for the keys in `_b`. `site/match.js unpack()` restores the exact object (checked on all
   1,671 La Liga files). This is about 3× smaller, so four leagues fit Pages' 1 GB. UCL's own match.js has the same unpack() (XUCL), so UCL is packed too since 2026-12-17.
+  Player Lab files are packed too (`pack.pack_lab`: each row's opponent → index into `_o`; `app.js plUnpack()`, also in XUCL).
+* **Files make_pages writes into `<key>/data/`**: priors.js, h2h.js, stars_<season>.js (each match's best-rated player, for
+  the round-up), and for UCL domestic.js (its clubs' domestic league games: the odds use them, see match_preview.js domPrior).
+  `import_league.py` leaves them alone (MADE_HERE). Old seasons' stars files are written once.
 * **UCL keeps its own front-end** (`leagues/ucl/site/`, copied from XUCL by import_league `own_files`) until
   the cup views (league phase, bracket) are merged into `site/` with a `format` switch.
   Change those files in `XUCL/ucl_dashboard/` first: every `import_league.py ucl` copies them over `leagues/ucl/site/`,
