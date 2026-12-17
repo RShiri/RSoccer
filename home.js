@@ -104,7 +104,7 @@
     var rows;
     if (upcoming) {
       rows = '<div class="row">' + crest(l, m.h, 22) + '<span class="nm">' + esc(m.h) + '</span><span class="ko">' + esc(fmtTime(m.k)) + "</span></div>" +
-             '<div class="row">' + crest(l, m.a, 22) + '<span class="nm">' + esc(m.a) + "</span><span></span></div>";
+             '<div class="row">' + crest(l, m.a, 22) + '<span class="nm">' + esc(m.a) + "</span><span></span></div>" + oddsLine(m);
     } else {
       var hw = m.hs > m.as || (m.pen && m.pen[0] > m.pen[1]), aw = m.as > m.hs || (m.pen && m.pen[1] > m.pen[0]);
       rows = '<div class="row ' + (hw ? "win" : aw ? "lose" : "") + '">' + crest(l, m.h, 22) + '<span class="nm">' + esc(m.h) + '</span><span class="sc">' + m.hs + "</span></div>" +
@@ -113,6 +113,46 @@
     }
     var tag = u ? "a" : "div";
     return "<" + tag + ' class="mcard" style="--acc:' + esc(l.accent) + '"' + (u ? ' href="' + esc(u) + '"' : "") + ">" + head + rows + "</" + tag + ">";
+  }
+  // the preview's odds (build_hub.js): a three-part bar, home | draw | away, with the numbers under it
+  function oddsLine(m) {
+    if (!m.o) return "";
+    var tip = m.h + " " + m.o[0] + "% · " + T("Draw", "תיקו") + " " + m.o[1] + "% · " + m.a + " " + m.o[2] + "%";
+    return '<div class="odds" title="' + esc(tip) + '"><div class="ob"><i class="h" style="flex:' + m.o[0] + '"></i><i class="d" style="flex:' + m.o[1] +
+      '"></i><i class="a" style="flex:' + m.o[2] + '"></i></div><div class="on"><span>' + m.o[0] + "%</span><span>" + T("draw ", "תיקו ") + m.o[1] +
+      "%</span><span>" + m.o[2] + "%</span></div></div>";
+  }
+  // match of the week: in the next 8 days, the closest game between two sides from the top half
+  // (points per game), weighted toward the stronger pair
+  function matchOfWeek() {
+    var box = document.getElementById("motw");
+    if (!box) return;
+    var now = Date.now(), best = null;
+    LIVE.forEach(function (l) {
+      var ppg = {}, n = (l.table || []).length;
+      (l.table || []).forEach(function (r) { ppg[r.t] = { v: r.p ? r.pts / r.p : 0, r: r.r }; });
+      (l.next || []).forEach(function (m) {
+        var t = Date.parse(m.k || m.d);
+        if (!m.o || isNaN(t) || t - now > 8 * 864e5 || t < now - 3 * 36e5) return;
+        var H = ppg[m.h], A = ppg[m.a];
+        if (!H || !A || (n && (H.r > Math.ceil(n / 2) || A.r > Math.ceil(n / 2)))) return;
+        var close = 1 - Math.abs(m.o[0] - m.o[2]) / 100, score = close * (H.v + A.v);
+        if (!best || score > best.s) best = { s: score, l: l, m: m, H: H, A: A };
+      });
+    });
+    if (!best) { box.innerHTML = ""; box.style.display = "none"; return; }
+    var l = best.l, m = best.m, u = matchUrl(l, m, true);
+    var ord = function (r) { return he() ? "מקום " + r : r + (["th", "st", "nd", "rd"][(r % 100 - 20) % 10] || ["th", "st", "nd", "rd"][r % 100] || "th"); };
+    var why = T(ord(best.H.r) + " v " + ord(best.A.r) + ", the closest odds between two top-half sides this week",
+                ord(best.H.r) + " מול " + ord(best.A.r) + ", הסיכויים הכי צמודים בין שתי קבוצות מהחצי העליון השבוע");
+    box.style.display = "";
+    box.innerHTML = '<a class="motw" style="--acc:' + esc(l.accent) + '" href="' + esc(u) + '">' +
+      '<div class="mw-tag">' + esc(T("Match of the week", "משחק השבוע")) + " · " + esc(nm(l)) + " · " + esc(fmtDate(m.d, true)) + " " + esc(fmtTime(m.k)) + "</div>" +
+      '<div class="mw-teams"><span class="mw-t">' + crest(l, m.h, 40) + "<b>" + esc(m.h) + "</b><em>" + m.o[0] + "%</em></span>" +
+      '<span class="mw-d">' + esc(T("draw", "תיקו")) + "<em>" + m.o[1] + "%</em></span>" +
+      '<span class="mw-t a"><em>' + m.o[2] + "%</em><b>" + esc(m.a) + "</b>" + crest(l, m.a, 40) + "</span></div>" +
+      '<div class="ob"><i class="h" style="flex:' + m.o[0] + '"></i><i class="d" style="flex:' + m.o[1] + '"></i><i class="a" style="flex:' + m.o[2] + '"></i></div>' +
+      '<div class="mw-why">' + esc(why) + " · " + esc(T("Preview →", "לתצוגה המקדימה ←")) + "</div></a>";
   }
   function focusBar() {
     var box = document.getElementById("focus");
@@ -140,6 +180,7 @@
     nxt.sort(function (a, b) { return when(a[1]).localeCompare(when(b[1])); });
     document.getElementById("latest").innerHTML = lat.slice(0, 16).map(function (x) { return card(x[0], x[1], false); }).join("") ||
       '<p class="empty">' + T("No results yet.", "אין עדיין תוצאות.") + "</p>";
+    matchOfWeek();
     document.getElementById("next").innerHTML = nxt.slice(0, 16).map(function (x) { return card(x[0], x[1], true); }).join("") ||
       '<p class="empty">' + T("No fixtures scheduled.", "אין משחקים מתוכננים.") + "</p>";
   }

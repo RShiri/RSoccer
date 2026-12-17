@@ -114,6 +114,36 @@
       "</div>";
   }
 
+  /* ---------- the next three matches, each with the preview's odds (match_preview.js) ---------- */
+  function renderNext() {
+    var host = document.getElementById("tpNext");
+    if (!host) return;
+    var MP = window.MATCH_PREVIEW;
+    var up = (D.matches || []).filter(function (m) { return !m.played && (m.home === team || m.away === team); })
+      .sort(function (a, b) { return String(a.kickoff || a.date).localeCompare(String(b.kickoff || b.date)); }).slice(0, 3);
+    if (!up.length) { host.innerHTML = ""; return; }
+    var cards = up.map(function (m) {
+      var home = m.home === team, opp = home ? m.away : m.home, M = null;
+      try { M = MP && MP.odds(m, D); } catch (e) { M = null; }
+      var d = new Date(m.kickoff || m.date), ok = !isNaN(d);
+      var ds = ok ? d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : String(m.date || "");
+      var ts = ok && m.kickoff ? d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : "";
+      var odds = "";
+      if (M) {
+        var w = home ? M.home : M.away, l = home ? M.away : M.home, pc = function (x) { return Math.round(x * 100) + "%"; };
+        var cc = window.RS_CLUB_COLOURS ? window.RS_CLUB_COLOURS.pair(team, opp, host) : { h: ACC, a: BLUE };
+        odds = '<div class="tp-nx-bar"><i style="flex:' + w.toFixed(3) + ";background:" + cc.h + '"></i><i class="d" style="flex:' + M.draw.toFixed(3) +
+          '"></i><i style="flex:' + l.toFixed(3) + ";background:" + cc.a + '"></i></div>' +
+          '<div class="tp-nx-o"><span>' + bi("Win " + pc(w), "ניצחון " + pc(w)) + "</span><span>" + bi("Draw " + pc(M.draw), "תיקו " + pc(M.draw)) +
+          "</span><span>" + bi("Loss " + pc(l), "הפסד " + pc(l)) + "</span></div>";
+      }
+      return '<a class="tp-nx" href="match.html?season=' + encodeURIComponent(season) + "&id=" + encodeURIComponent(m.id) + '">' +
+        '<div class="tp-nx-meta">' + esc(ds) + (ts ? " · " + esc(ts) : "") + (m.matchday ? " · " + bi("MD " + m.matchday, "מחזור " + m.matchday) : "") + "</div>" +
+        '<div class="tp-nx-opp">' + crest(opp, 28) + "<b>" + esc(opp) + "</b>" + (home ? bi("home", "בית", "em") : bi("away", "חוץ", "em")) + "</div>" + odds + "</a>";
+    }).join("");
+    host.innerHTML = '<h2 class="tp-h">' + bi("Next matches", "המשחקים הבאים") + '</h2><div class="tp-nx-row">' + cards + "</div>";
+  }
+
   /* ---------- season story: team_story.js (shared with the UCL team page) ---------- */
   function renderStory() {
     var host = document.getElementById("tpStory");
@@ -431,7 +461,7 @@
     var ts = document.getElementById("teamSel");
     ts.innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     writeHash();
-    renderHero(); renderStory(); renderReport(); renderXI();
+    renderHero(); renderNext(); renderStory(); renderReport(); renderXI();
     if (notFound) document.getElementById("tpHero").insertAdjacentHTML("afterbegin", '<p class="tp-notfound" data-he="' + esc("לא נמצא מועדון בשם \"" + asked + "\" בעונה " + season.replace("-", "/") + ". מוצג " + team + ".") + '">' +
       esc('No club called "' + asked + '" in ' + season.replace("-", "/") + ". Showing " + team + ".") + "</p>");
     var T = TP.teams[team];

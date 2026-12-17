@@ -33,6 +33,17 @@ function leagues() {
 
 const r2 = x => (x == null ? null : Math.round(x * 100) / 100);
 
+// the match preview's odds model (site/match_preview.js), so each upcoming fixture carries its odds
+const PREVIEW = load([path.join(ROOT, "site", "match_preview.js")]).MATCH_PREVIEW;
+function oddsOf(m, D) {
+  try {
+    const M = PREVIEW.odds(m, D);
+    if (!M) return null;
+    const h = Math.round(M.home * 100), a = Math.round(M.away * 100);
+    return [h, 100 - h - a, a];
+  } catch (e) { return null; }
+}
+
 function playerRow(p) {
   return { n: p.name, t: p.team, pos: p.pos, g: p.g || 0, a: p.a || 0, xg: r2(p.xg), xa: r2(p.xa),
            mp: p.mp || 0, min: p.mins || 0, r: p.rating != null ? r2(p.rating) : null, pid: p.pid || null, ph: p.photo || null };
@@ -72,7 +83,7 @@ function league(lg) {
   const waiting = played.filter(m => !m.has_events).sort((a, b) => (b.kickoff || b.date).localeCompare(a.kickoff || a.date));
   const byDate = (a, b) => (a.kickoff || a.date).localeCompare(b.kickoff || b.date);
   const last = played.slice().sort(byDate).reverse().slice(0, 12).map(matchRow);
-  const next = upcoming.slice().sort(byDate).slice(0, 12).map(matchRow);
+  const next = upcoming.slice().sort(byDate).slice(0, 12).map(m => Object.assign(matchRow(m), { o: oddsOf(m, D) }));
   const c = D.counts || {};
   const maxMins = Math.max(0, ...players.map(p => p.mins || 0));
   return {
