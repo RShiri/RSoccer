@@ -52,6 +52,11 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   registered by `tools/register_monday_task.ps1`, 2026-12-17 with the user's OK). `due_matches()` also counts matches saved
   from FotMob alone in the last 21 days, unless `~/.rsoccer/ws_block.json` says WhoScored is cooling down.
   A failed rebuild/push/publish is retried next run (`%LOCALAPPDATA%\RSoccer\fixtures_state.json`); schedules are compared with the committed copy.
+* **Health alert** (2026-12-17, the user's request): every run that scraped writes `run.json` (rc per competition) and then
+  zips the raw scrapes (`backup_raw.py`, ~45 s). `.github/workflows/health.yml` runs `tools/health_check.py` daily at 05:00 UTC
+  and opens one `site-health` issue (GitHub app notification) when an update failed, a match played before the latest
+  Monday is still unanalysed, 3+ matches have no result, or nothing was committed for 4 days; it closes the issue when clear.
+  Manual run with `test` ticked opens a test issue. Splitting the season file was measured and dropped: 0.12 MB gzipped.
 
 ## Gotchas
 - **One player page: the Player Lab tab.** The old comparison page lives inside it: `player_compare.js` runs in an
