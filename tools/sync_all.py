@@ -360,6 +360,29 @@ def push_if_ahead(push):
     return True
 
 
+def write_run(results, now):
+    """run.json at the site root: how the last scraping run went, per competition. It is committed with the
+    publish, and the GitHub Action .github/workflows/health.yml (tools/health_check.py) opens an issue when
+    a competition failed, so a failed Monday reaches the phone without this computer doing anything."""
+    blk = None
+    try:
+        with open(WS_BLOCK_FILE, encoding="utf-8") as fh:
+            blk = json.load(fh).get("until")
+    except (OSError, ValueError, AttributeError):
+        pass
+    out = {"time": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "leagues": results, "whoscored_paused_until": blk}
+    with open(os.path.join(ROOT, "run.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+
+
+def backup():
+    """Zip the raw scrapes outside OneDrive (tools/backup_raw.py, about 45 s; unchanged zips are kept)."""
+    rc, _ = run([PY, os.path.join(HERE, "backup_raw.py")])
+    log(f"backup_raw rc={rc}")
+    return rc
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--auto", action="store_true", help="the scheduled tick: update only what is due")
@@ -374,7 +397,7 @@ def main():
     auto = a.auto or a.match_days
     now = now_utc()
     st = load_state()
-    notes, ran = [], False
+    notes, ran, results = [], False, {}
     busy = [lg["key"] for lg in leagues() if lg.get("source") and os.path.isdir(pipeline(lg)[1]) and lock_held(lg)]
     if busy and not a.check and not a.no_scrape:
         # a scrape started by hand is running: two Chromes at once crash each other, so wait a tick
@@ -401,6 +424,7 @@ def main():
         notes.append(f"{lg['key']}: {note}")
         log(f"{lg['key']}: {note}")
         ran = True
+        results[lg["key"]] = {"rc": rc, "note": note}
         st = load_state()
         st[lg["key"]]["rc"] = rc
         save_state(st)
@@ -410,6 +434,9 @@ def main():
         return
     if auto and not ran and not st.get("_publish_pending"):
         return
+    if ran:
+        write_run(results, now)
+        notes.append(f"backup_raw rc={backup()}")       # what was just scraped can't be rebuilt: zip it now
     st["_publish_pending"] = True
     save_state(st)
     ok = publish(not a.no_push, notes)

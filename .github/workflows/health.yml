@@ -1,0 +1,60 @@
+# Every morning: is the site being kept up to date? (tools/health_check.py)
+# A problem opens one issue labelled site-health (a notification in the GitHub app), later problems add a
+# comment when the report changes, and the issue is closed once everything is fine again.
+# Run it by hand with "test" ticked to check that the notification reaches the phone.
+name: Site health
+
+on:
+  schedule:
+    - cron: "0 5 * * *"          # 07:00 in Israel; the Monday scrape (07:00-19:00) is checked on Tuesday
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Open a test issue (to see that the notification arrives)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/health_check.py
+            health.json
+            run.json
+          sparse-checkout-cone-mode: false
+      - name: Check and open / update / close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST: ${{ inputs.test }}
+        run: |
+          set +e
+          python3 tools/health_check.py > report.md
+          bad=$?
+          set -e
+          if [ "$TEST" = "true" ]; then
+            bad=1
+            printf '\n_זו התראת בדיקה שהופעלה ידנית: ההתראות מגיעות. אפשר לסגור._\n' >> report.md
+          fi
+          cat report.md
+          open=$(gh issue list --label site-health --state open --json number --jq '.[0].number // empty')
+          if [ "$bad" = "1" ]; then
+            gh label create site-health --color d93f0b --description "RSoccer health check" 2>/dev/null || true
+            if [ -z "$open" ]; then
+              gh issue create --title "RSoccer: משהו צריך בדיקה" --label site-health --body-file report.md
+            else
+              last=$(gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body')
+              # the report ends with the time it was made: compare without that line
+              if [ "$(printf '%s' "$last" | grep -v '^_נבדק')" != "$(grep -v '^_נבדק' report.md)" ]; then
+                gh issue comment "$open" --body-file report.md
+              fi
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "הכל תקין שוב ($(date -u '+%Y-%m-%d %H:%M') UTC)."
+          fi
