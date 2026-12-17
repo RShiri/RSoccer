@@ -2721,7 +2721,24 @@
 
   // Event files are keyed by SEASON then team (build_player_lab.py), so a player's maps only
   // sum the season on screen — never every scraped season at once.
-  function plEvents(team, name) { var t = ((window.LL_PLAYERLAB || {})[season] || {})[team] || {}; return t[name] || { shots: [], dribbles: [], passes: [] }; }
+  function plEvents(team, name) { var t = plUnpack(team) || {}; return t[name] || { shots: [], dribbles: [], passes: [] }; }
+  // import_league.py packs these files (tools/pack.py pack_lab): every row's last cell, the opponent, is an
+  // index into "_o". Undone once per team, in place.
+  function plUnpack(team) {
+    var S = (window.LL_PLAYERLAB || {})[season] || {}, t = S[team];
+    if (!t || !t._o) return t;
+    var o = t._o, out = {};
+    Object.keys(t).forEach(function (n) {
+      if (n === "_o") return;
+      var pl = t[n], q = {};
+      Object.keys(pl).forEach(function (k) {
+        var v = pl[k];
+        q[k] = Array.isArray(v) ? v.map(function (r) { var c = r.slice(); c[c.length - 1] = o[c[c.length - 1]]; return c; }) : v;
+      });
+      out[n] = q;
+    });
+    return (S[team] = out);
+  }
   function plDataFor(ev, kind) { return kind === "prog" ? (ev.passes || []).filter(function (q) { return q[5]; }) : (ev[kind] || []); }
   function plLoadTeam(team, cb) {
     if (((window.LL_PLAYERLAB || {})[season] || {})[team]) { cb(); return; }
