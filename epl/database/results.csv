@@ -150,3 +150,6 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 5795558,2026-12-13,,,Crystal Palace,Manchester United,2,1,1.99,2.31,1
 5795560,2026-12-14,,,Hull City,Tottenham Hotspur,2,0,1.28,1.7,1
 5795567,2026-12-19,,,Brentford,Newcastle United,1,4,,,0
+5795565,2026-12-19,,,AFC Bournemouth,Coventry City,1,1,,,0
+5795570,2026-12-19,,,Leeds United,Fulham,3,0,,,0
+5795572,2026-12-19,,,Manchester City,Hull City,2,1,,,0
