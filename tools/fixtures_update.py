@@ -158,6 +158,11 @@ def main():
             S.log("fixtures: another fixtures run is still going, skipped")
             return
 
+    probe = S.take_lock(S.UPDATE_LOCK)      # a scraping run (sync_all.py) refreshes and builds the same folders
+    if probe is None:
+        S.log("fixtures: an update run is going, skipped")
+        return
+    probe.close()
     st = load_state()
     changed = []
     for lg in S.leagues():

@@ -2,6 +2,7 @@
 """THE one update process for every competition on RSoccer: scrape, build, import, publish.
 
     py tools/sync_all.py --auto       # what the scheduled task runs every 15 min (see below)
+    py tools/sync_all.py --catchup    # the daily safety net: only competitions with a match missing
     py tools/sync_all.py --check      # print what each competition has due, change nothing
     py tools/sync_all.py              # update every competition now, then import + publish
     py tools/sync_all.py --only epl   # one competition now
@@ -33,6 +34,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -230,6 +232,27 @@ def lock_held(lg):
         fh.close()
 
 
+FIXTURES_LOCK, UPDATE_LOCK = "rsoccer_fixtures.lock", "rsoccer_update.lock"
+
+
+def take_lock(name, wait_min=0):
+    """The open, locked file (keep it: closing it releases the lock), or None if another process still
+    holds it after wait_min minutes. Windows frees it by itself when the holder dies."""
+    import msvcrt
+    end = time.time() + wait_min * 60
+    while True:
+        fh = open(os.path.join(LOCK_DIR, name), "a+")
+        try:
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+            return fh
+        except OSError:
+            fh.close()
+        if time.time() >= end:
+            return None
+        time.sleep(20)
+
+
 def update_league(lg, season):
     repo, pkg = pipeline(lg)
     script = os.path.join(os.path.basename(pkg), "weekly_update.py")
@@ -385,6 +408,7 @@ def backup():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--auto", action="store_true", help="the scheduled tick: update only what is due")
+    ap.add_argument("--catchup", action="store_true", help="the daily task: update only competitions with a match missing")
     ap.add_argument("--check", action="store_true", help="print what is due, change nothing")
     ap.add_argument("--only", nargs="*", help="competition keys to update (default: all)")
     ap.add_argument("--no-scrape", action="store_true", help="no league update, import + publish only")
@@ -393,7 +417,19 @@ def main():
     a = ap.parse_args()
     if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")          # club names with accents on a cp1255 console
-    auto = a.auto or a.match_days
+    auto = a.auto or a.match_days or a.catchup
+    held = []                                 # locks, kept until this process ends
+    if not a.check and not a.no_scrape:
+        # Tasks missed while the computer was off all start together: one scraping run at a time, and
+        # never while fixtures_update.py is building the same folders (it skips its turn while we run).
+        held.append(take_lock(UPDATE_LOCK))
+        if not held[-1]:
+            log("another update run is still going: skipped")
+            return
+        held.append(take_lock(FIXTURES_LOCK, wait_min=75))
+        if not held[-1]:
+            log("the fixtures run is still going after 75 min: skipped")
+            return
     now = now_utc()
     st = load_state()
     notes, ran, results = [], False, {}
@@ -412,7 +448,10 @@ def main():
         if a.check:
             print(f"{lg['key']:8} {season or '-':8} {what:5} {why}")
             continue
-        if a.no_scrape or (auto and what != "run"):
+        if a.no_scrape or (auto and not a.catchup and what != "run"):
+            continue
+        if a.catchup and not ids:             # nothing missing (once a day, so no back-off and no fixture refresh)
+            log(f"catchup: {lg['key']} {season or '-'}: nothing missing")
             continue
         s = st.get(lg["key"], {})
         st[lg["key"]] = {"ids": ids, "attempts": (s.get("attempts", 0) + 1) if s.get("ids") == ids else 1,

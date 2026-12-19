@@ -51,6 +51,10 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **The weekend's scrape: `\RSoccer\RSoccer_Monday`** (Mondays 07:00, hourly for 12 h, `pythonw tools\sync_all.py --auto`,
   registered by `tools/register_monday_task.ps1`, 2026-12-17 with the user's OK). `due_matches()` also counts matches saved
   from FotMob alone in the last 21 days, unless `~/.rsoccer/ws_block.json` says WhoScored is cooling down.
+* **Daily catch-up: `\RSoccer\RSoccer_Catchup`** (09:00, or when the computer is next on; `pythonw tools\sync_all.py --catchup`,
+  registered by `tools/register_catchup_task.ps1`, 2026-12-19 at the user's request, copied from the World Cup's WC2026_Catchup,
+  which is now disabled). Nothing missing = it ends in seconds; otherwise only the competitions with a missing match run.
+  Scraping runs hold `rsoccer_update.lock` and wait for `rsoccer_fixtures.lock`; the fixtures task skips while one is going.
   A failed rebuild/push/publish is retried next run (`%LOCALAPPDATA%\RSoccer\fixtures_state.json`); schedules are compared with the committed copy.
 * **Health alert** (2026-12-17, the user's request): every run that scraped writes `run.json` (rc per competition) and then
   zips the raw scrapes (`backup_raw.py`, ~45 s). `.github/workflows/health.yml` runs `tools/health_check.py` daily at 05:00 UTC
