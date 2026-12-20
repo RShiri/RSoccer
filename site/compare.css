@@ -328,3 +328,12 @@ a:hover .ha-team { fill: var(--accent); }
 .hint .sw-red { background: #ff2a4d; }
 .hint .sw-pale, .hint .sw-cold { background: #9fd0ff; }
 html[data-format="cup"] .hint .sw-cold { background: #b9bfc9; }
+
+/* 15 · how the chances are made */
+.ch-row { margin: 2px 0; grid-template-columns: 170px minmax(0, 1fr) 120px 170px; }
+.ch-row .dp-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-row.ch-lg { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.ch-avg { color: var(--muted); font-style: italic; }
+.ch-bar { background: transparent; }
+.ch-bar i { border-right: 1px solid #0c0d10; }
+@media (max-width: 640px) { .ch-row .dp-top { display: none; } .ch-row { grid-template-columns: 110px minmax(0, 1fr) 70px; } .ch-row .dp-n { display: block; font-size: 11px; } }

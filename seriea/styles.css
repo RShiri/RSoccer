@@ -861,3 +861,15 @@ html[data-site-lang="he"] .md-roundup { direction: rtl; text-align: right; }
 
 /* when the data was last built, beside the season picker (app.js) */
 .upd-stamp { font: 600 11px/1.2 var(--font-display, inherit); letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #8b929d); margin-inline-end: 12px; white-space: nowrap; }
+
+/* Player Lab: where he adds value (pvZoneMap) */
+.pv-maps-wrap { display: grid; gap: 18px; }
+.pv-maps-wrap.compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pv-who { font: 700 14px var(--font-display); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.pv-maps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.pv-map .pl-map-title b { color: var(--text); margin-inline-start: 4px; }
+.pv-svg { width: 100%; height: auto; display: block; direction: ltr; }
+.pv-svg .pv-pitch { fill: none; stroke: rgba(236, 238, 241, .35); stroke-width: 1.2; }
+.pv-svg .pv-z { fill: #0c0d10; font: 700 13px var(--font-display); text-anchor: middle; pointer-events: none; }
+@media (max-width: 860px) { .pv-maps-wrap.compare { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .pv-maps { grid-template-columns: 1fr; } }

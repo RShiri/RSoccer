@@ -137,5 +137,11 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   from the phone and refreshed in the background. To retire it, replace it with one that calls `self.registration.unregister()`.
 * **Missing Hebrew:** make_pages runs `tools/i18n_check.py` (it mirrors brand.js: data-he, data-he-html, RS_I18N keys, whole-paragraph keys)
   and prints the static page texts with no translation. Site size is printed too; past 750 MB see ARCHIVE_PLAN.md.
+* **Possession value + how chances are made: `tools/possession_value.py`** (run by sync_all on every import). It reads the match
+  files AND the raw WhoScored files (`<repo>/<pkg>/matches/`, cached per match in `%LOCALAPPDATA%\RSoccer\pv_raw`) for the
+  defending: tackles, interceptions, recoveries, blocks, clearances, aerials, keeper actions (VAEP values). `pv/<key>_<season>.js`
+  rows: `[mins, pv_moves, pv_all, n, pv_def, n_def, 24 zones moves, 24 zones defending]` (6 along x 4 across, thousandths):
+  Player Lab "Def PV/90" + "Where he adds value", Standouts board. `pv/chances_<key>_<season>.js` (`LL_CH`, `chance_class()`):
+  compare.html section 15 and the team page; classes and colours in `RS_U.CHANCE` (util.js). `--report` prints AUC, repeatability.
 * Matches saved from FotMob alone (`sources` without "whoscored") show a "Partial data · FotMob" tag (Matches tab, home cards via hub.js `fo`).
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.

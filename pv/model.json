@@ -6,156 +6,156 @@
  ],
  "test_season": "2025-26",
  "horizon_actions": 10,
- "train_actions": 2571603,
- "test_actions": 975911,
+ "train_actions": 3311072,
+ "test_actions": 1256577,
  "test_matches": 949,
  "score": {
-  "rate": 0.02119,
+  "rate": 0.01572,
   "model": {
-   "auc": 0.7258,
-   "brier": 0.017722,
-   "log_loss": 0.08652
+   "auc": 0.7644,
+   "brier": 0.013059,
+   "log_loss": 0.06603
   },
   "zone": {
-   "auc": 0.6928,
-   "brier": 0.020066,
-   "log_loss": 0.09512
+   "auc": 0.7254,
+   "brier": 0.015026,
+   "log_loss": 0.0739
   },
   "distance": {
-   "auc": 0.694,
-   "brier": 0.020057,
-   "log_loss": 0.09514
+   "auc": 0.7259,
+   "brier": 0.015021,
+   "log_loss": 0.07391
   },
   "constant": {
    "auc": 0.5,
-   "brier": 0.020745,
-   "log_loss": 0.10265
+   "brier": 0.015473,
+   "log_loss": 0.08088
   },
   "calibration": [
    {
-    "predicted": 0.0059,
-    "observed": 0.0069,
-    "n": 97592
+    "predicted": 0.0027,
+    "observed": 0.0033,
+    "n": 125658
    },
    {
-    "predicted": 0.0083,
-    "observed": 0.0089,
-    "n": 97591
+    "predicted": 0.0041,
+    "observed": 0.0045,
+    "n": 125658
    },
    {
-    "predicted": 0.0097,
-    "observed": 0.0097,
-    "n": 97591
+    "predicted": 0.0057,
+    "observed": 0.0058,
+    "n": 125658
    },
    {
-    "predicted": 0.0111,
-    "observed": 0.0112,
-    "n": 97591
+    "predicted": 0.0071,
+    "observed": 0.0074,
+    "n": 125658
    },
    {
-    "predicted": 0.0127,
-    "observed": 0.0124,
-    "n": 97591
+    "predicted": 0.0085,
+    "observed": 0.0084,
+    "n": 125658
    },
    {
-    "predicted": 0.0144,
-    "observed": 0.0147,
-    "n": 97591
+    "predicted": 0.0101,
+    "observed": 0.0094,
+    "n": 125658
    },
    {
-    "predicted": 0.0168,
-    "observed": 0.0165,
-    "n": 97591
+    "predicted": 0.0122,
+    "observed": 0.0118,
+    "n": 125658
    },
    {
-    "predicted": 0.0203,
-    "observed": 0.0205,
-    "n": 97591
+    "predicted": 0.0152,
+    "observed": 0.0157,
+    "n": 125657
    },
    {
-    "predicted": 0.0267,
-    "observed": 0.0282,
-    "n": 97591
+    "predicted": 0.0204,
+    "observed": 0.0219,
+    "n": 125657
    },
    {
-    "predicted": 0.0831,
-    "observed": 0.0828,
-    "n": 97591
+    "predicted": 0.0691,
+    "observed": 0.0691,
+    "n": 125657
    }
   ]
  },
  "concede": {
-  "rate": 0.00573,
+  "rate": 0.00525,
   "model": {
-   "auc": 0.6054,
-   "brier": 0.005685,
-   "log_loss": 0.03483
+   "auc": 0.7422,
+   "brier": 0.005143,
+   "log_loss": 0.0298
   },
   "zone": {
-   "auc": 0.5523,
-   "brier": 0.005692,
-   "log_loss": 0.0352
+   "auc": 0.6823,
+   "brier": 0.005204,
+   "log_loss": 0.03151
   },
   "distance": {
-   "auc": 0.5601,
-   "brier": 0.005692,
-   "log_loss": 0.03516
+   "auc": 0.6814,
+   "brier": 0.005206,
+   "log_loss": 0.03155
   },
   "constant": {
    "auc": 0.5,
-   "brier": 0.005693,
-   "log_loss": 0.03527
+   "brier": 0.005222,
+   "log_loss": 0.0328
   },
   "calibration": [
    {
-    "predicted": 0.0025,
-    "observed": 0.0035,
-    "n": 97592
+    "predicted": 0.0012,
+    "observed": 0.0018,
+    "n": 125658
    },
    {
-    "predicted": 0.0031,
-    "observed": 0.0035,
-    "n": 97591
+    "predicted": 0.0016,
+    "observed": 0.0019,
+    "n": 125658
    },
    {
-    "predicted": 0.0035,
-    "observed": 0.0041,
-    "n": 97591
+    "predicted": 0.0019,
+    "observed": 0.0021,
+    "n": 125658
    },
    {
-    "predicted": 0.0039,
-    "observed": 0.0044,
-    "n": 97591
+    "predicted": 0.0023,
+    "observed": 0.0025,
+    "n": 125658
    },
    {
-    "predicted": 0.0043,
-    "observed": 0.0051,
-    "n": 97591
+    "predicted": 0.0027,
+    "observed": 0.0029,
+    "n": 125658
    },
    {
-    "predicted": 0.0048,
-    "observed": 0.0052,
-    "n": 97591
+    "predicted": 0.0032,
+    "observed": 0.0031,
+    "n": 125658
    },
    {
-    "predicted": 0.0055,
-    "observed": 0.0059,
-    "n": 97591
+    "predicted": 0.0038,
+    "observed": 0.0038,
+    "n": 125658
    },
    {
-    "predicted": 0.0063,
-    "observed": 0.0061,
-    "n": 97591
+    "predicted": 0.0047,
+    "observed": 0.0043,
+    "n": 125657
    },
    {
-    "predicted": 0.0077,
-    "observed": 0.0076,
-    "n": 97591
+    "predicted": 0.0069,
+    "observed": 0.0062,
+    "n": 125657
    },
    {
-    "predicted": 0.0137,
-    "observed": 0.0117,
-    "n": 97591
+    "predicted": 0.0231,
+    "observed": 0.0239,
+    "n": 125657
    }
   ]
  },
@@ -163,32 +163,78 @@
   "2023-24->2024-25": {
    "pv_moves": {
     "players": 415,
-    "r": 0.752
+    "r": 0.747
    },
    "pv_all": {
     "players": 415,
-    "r": 0.656
+    "r": 0.581
+   },
+   "pv_def": {
+    "players": 415,
+    "r": 0.635
    }
   },
   "2024-25->2025-26": {
    "pv_moves": {
     "players": 456,
-    "r": 0.734
+    "r": 0.726
    },
    "pv_all": {
     "players": 456,
-    "r": 0.558
+    "r": 0.48
+   },
+   "pv_def": {
+    "players": 456,
+    "r": 0.617
    }
   }
  },
  "top_features_score": [
-  "ok",
-  "dist1",
   "type_shot",
+  "dist1",
+  "ok",
   "dist0",
   "ex",
-  "dx",
   "ang1",
-  "prev_ex"
- ]
+  "prev_ex",
+  "ey"
+ ],
+ "defending_in": {
+  "epl_2022-23": "380/380",
+  "epl_2023-24": "380/380",
+  "epl_2024-25": "380/380",
+  "epl_2025-26": "380/380",
+  "epl_2026-27": "150/150",
+  "laliga_2022-23": "380/380",
+  "laliga_2023-24": "380/380",
+  "laliga_2024-25": "380/380",
+  "laliga_2025-26": "380/380",
+  "laliga_2026-27": "168/168",
+  "seriea_2026-27": "150/150",
+  "ucl_2024-25": "189/189",
+  "ucl_2025-26": "189/189",
+  "ucl_2026-27": "108/108"
+ },
+ "chances": {
+  "pen_f": 0.25,
+  "pen_a": -0.04,
+  "corner_f": 0.63,
+  "corner_a": 0.48,
+  "setpiece_f": 0.47,
+  "setpiece_a": 0.06,
+  "counter_f": 0.53,
+  "counter_a": 0.47,
+  "high_f": 0.57,
+  "high_a": 0.35,
+  "cutback_f": 0.64,
+  "cutback_a": 0.14,
+  "cross_f": 0.5,
+  "cross_a": 0.36,
+  "through_f": 0.72,
+  "through_a": 0.31,
+  "solo_f": 0.26,
+  "solo_a": 0.16,
+  "open_f": 0.82,
+  "open_a": 0.65
+ }
 }

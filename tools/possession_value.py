@@ -8,9 +8,10 @@ Tested here on a season it never saw, the xT surface ranks actions no better tha
 alone (both AUC ~0.70), and a lost ball costs nothing in it. This is the VAEP idea instead:
 
 * Label: for every action, did the acting team score within its next 10 actions, and did it
-  concede within them? (On-ball events from the RSoccer match files: passes, carries / take-ons,
-  shots. Tackles, interceptions and clearances are not in the files, so defending without the
-  ball earns nothing here.)
+  concede within them? Actions: passes, take-ons and shots from the RSoccer match files, plus the
+  defending (tackles, interceptions, recoveries, blocks, clearances, aerials, keeper actions)
+  read from the raw WhoScored files in each competition's own repo (raw_tokens(), cached in
+  %LOCALAPPDATA%/RSoccer/pv_raw). A match without its raw file keeps the on-ball actions only.
 * Features: where the action starts and ends, distance and angle to goal at both ends, pass /
   carry / shot, whether it worked, cross / through ball / progressive, and the action before it
   (same team or not, where it ended, how long ago). No feature looks ahead: key pass and assist
@@ -18,17 +19,25 @@ alone (both AUC ~0.70), and a lost ball costs nothing in it. This is the VAEP id
 * Two LightGBM classifiers, P(score) and P(concede), fitted on 2022-23 to 2024-25 of LaLiga, the
   Premier League and the Champions League (Serie A starts in 2026-27), tested on 2025-26.
 * Value of an action = change in P(score) minus change in P(concede) from the action before
-  (seen from the acting team, so a turnover is charged to whoever lost the ball).
+  (seen from the acting team, so a turnover is charged to whoever lost the ball and the tackle or
+  interception that won it is paid for it).
 
-Per player and season: PV/90 from passes and carries only (shots are left out so the number is
-about moving the ball, not finishing), with minutes from the match line-ups.
+Per player and season: PV/90 from passes and carries (shots are left out so the number is about
+moving the ball, not finishing) and, apart, from defending; minutes from the match line-ups.
+
+Also: how every shot's chance was made (chance_class(): penalty, corner, other set piece, counter,
+high turnover, cutback, cross, through ball, solo / loose ball, other open play), per club for and
+against -> pv/chances_<key>_<season>.js.
 
 Output: pv/model.json (test results, repeatability, calibration) and
-pv/<key>_<season>.js -> window.LL_PV[key][season]["Team @@ Player"] = [mins, pv_moves, pv_all, n_moves].
+pv/<key>_<season>.js -> window.LL_PV[key][season]["Team @@ Player"] =
+    [mins, pv_moves, pv_all, n_moves, pv_def, n_def, moves by zone (24), defending by zone (24)]
+(zones: 6 bands along the pitch x 4 across, in thousandths; pv_all = moves + shots, defending apart).
 """
 from __future__ import annotations
 
 import argparse
+import unicodedata
 import glob
 import json
 import math
@@ -50,7 +59,107 @@ HORIZON = 10
 GX, GY = 16, 12
 
 FEATURES = ["type_pass", "type_carry", "type_shot", "ok", "x", "y", "ex", "ey", "dist0", "ang0", "dist1", "ang1",
-            "dx", "cross", "through", "prog", "prev_none", "prev_same", "prev_type", "prev_ok", "prev_ex", "prev_ey", "dt"]
+            "dx", "cross", "through", "prog", "prev_none", "prev_same", "prev_type", "prev_ok", "prev_ex", "prev_ey", "dt",
+            "type_def", "def_sub", "win"]
+
+# ---------------------------------------------------------------- raw WhoScored files (the defending)
+SHOT_TYPES = {"MissedShots", "SavedShot", "ShotOnPost", "BlockedShot", "Goal"}     # as the builders' xg_model.py
+# defending: event type -> sub-type (Save is a keeper save, or a block with "OutfielderBlock")
+DEF_SUB = {"Tackle": 1, "Interception": 2, "BallRecovery": 3, "BlockedPass": 4, "Clearance": 5, "Aerial": 6,
+           "KeeperPickup": 7, "Claim": 7, "Punch": 7, "KeeperSweeper": 7, "Smother": 7, "Challenge": 8}
+WINS = {1, 2, 3, 7}            # these win the ball when they work (a block or a clearance need not)
+ALWAYS_OK = {2, 3, 4, 7, 9}    # the feed marks them, they have no failed form worth reading
+CACHE = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "RSoccer", "pv_raw")
+RAW_V = 1
+
+
+def raw_dirs():
+    """league key -> folder of the raw scrapes (<repo>/<pkg>/matches), from leagues/<key>/league.json."""
+    out = {}
+    for key in LEAGUES:
+        p = os.path.join(ROOT, "leagues", key, "league.json")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as fh:
+                lg = json.load(fh)
+            if lg.get("source") and lg.get("pkg"):
+                out[key] = os.path.normpath(os.path.join(ROOT, lg["source"], "..", lg["pkg"], "matches"))
+    return out
+
+
+def fold_name(n):
+    return unicodedata.normalize("NFKD", n or "").encode("ASCII", "ignore").decode("ASCII").strip()
+
+
+def raw_tokens(path):
+    """The raw file's events in their own order, as the match file's builder reads them:
+    ["P"|"T"|"S", period, seconds, playerId] for each pass, take-on and shot (the same events, in the same
+    order, as the match file's passes / dribbles / shots), and
+    ["D", period, seconds, playerId, sub, side, x, y, ok] for each defending action.
+    None for a match saved from FotMob alone."""
+    with open(path, encoding="utf-8") as fh:
+        md = json.load(fh)
+    if "whoscored" not in (md.get("_sources") or ["whoscored"]):
+        return None
+    side_of = {md.get("home", {}).get("teamId"): "home", md.get("away", {}).get("teamId"): "away"}
+    names = {}
+    for sd in ("home", "away"):
+        for q in md.get(sd, {}).get("players", []):
+            names[str(q.get("playerId"))] = fold_name(q.get("name"))
+    tok = []
+    for ev in md.get("events", []):
+        side = side_of.get(ev.get("teamId"))
+        per = ev.get("period", {})
+        per = per.get("value") if isinstance(per, dict) else None
+        if side is None or per not in (1, 2, 3, 4):      # 5 = shoot-out, 14/16 = before / after the game
+            continue
+        ty = ev.get("type", {})
+        ty = ty.get("displayName") if isinstance(ty, dict) else ""
+        t = (ev.get("minute") or 0) * 60 + (ev.get("second") or 0)
+        pid = ev.get("playerId")
+        if ty in SHOT_TYPES:
+            quals = {q.get("type", {}).get("displayName", "") for q in ev.get("qualifiers", [])}
+            if ty == "Goal" and (ev.get("isOwnGoal") or "OwnGoal" in quals):
+                continue                    # not in the match file's shots either
+            tok.append(["S", per, t, pid])
+        elif ty == "Pass":
+            tok.append(["P", per, t, pid])
+        elif ty == "TakeOn":
+            tok.append(["T", per, t, pid])
+        elif (ty in DEF_SUB or ty == "Save") and ev.get("x") is not None:
+            sub = DEF_SUB.get(ty)
+            if ty == "Save":
+                quals = {q.get("type", {}).get("displayName", "") for q in ev.get("qualifiers", [])}
+                sub = 9 if "OutfielderBlock" in quals else 7
+            ok = sub in ALWAYS_OK or (sub != 8 and ev.get("outcomeType", {}).get("displayName") == "Successful")
+            tok.append(["D", per, t, pid, sub, side, round(ev["x"], 1), round(ev["y"], 1), int(ok)])
+    return {"v": RAW_V, "tok": tok, "names": names}
+
+
+def cached_tokens(key, mid, raw_index):
+    """raw_tokens() of one match, from the cache when the raw file has not changed since."""
+    src = raw_index.get(mid)
+    if not src:
+        return None
+    st = os.stat(src)
+    cp = os.path.join(CACHE, key, mid + ".json")
+    if os.path.exists(cp):
+        try:
+            with open(cp, encoding="utf-8") as fh:
+                c = json.load(fh)
+            if c.get("v") == RAW_V and c.get("size") == st.st_size and c.get("mtime") == int(st.st_mtime):
+                return c.get("data")
+        except (OSError, ValueError):
+            pass
+    try:
+        data = raw_tokens(src)
+    except (OSError, ValueError):
+        return None
+    os.makedirs(os.path.dirname(cp), exist_ok=True)
+    tmp = cp + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"v": RAW_V, "size": st.st_size, "mtime": int(st.st_mtime), "data": data}, fh, separators=(",", ":"))
+    os.replace(tmp, cp)
+    return data
 
 
 # ---------------------------------------------------------------- loading
@@ -98,15 +207,24 @@ def season_of_matches(key):
 
 
 def load_matches():
+    dirs = raw_dirs()
     for key in LEAGUES:
         seasons = season_of_matches(key)
+        raw_index = {}
+        if key in dirs and os.path.isdir(dirs[key]):
+            for f in glob.glob(os.path.join(dirs[key], "*", "*.json")):
+                b = os.path.splitext(os.path.basename(f))[0]
+                if b.isdigit():
+                    raw_index[b] = f
         for path in sorted(glob.glob(os.path.join(ROOT, key, "matches_detail", "*.js"))):
             mid = os.path.splitext(os.path.basename(path))[0]
             if mid not in seasons:
                 continue
             with open(path, encoding="utf-8") as fh:
                 txt = fh.read()
-            yield key, seasons[mid], mid, unpack(json.loads(txt[txt.index("=") + 1:].strip().rstrip(";")))
+            D = unpack(json.loads(txt[txt.index("=") + 1:].strip().rstrip(";")))
+            D["_raw"] = cached_tokens(key, mid, raw_index)
+            yield key, seasons[mid], mid, D
 
 
 # ---------------------------------------------------------------- actions
@@ -125,38 +243,136 @@ def periods(L):
     return [1 if x < 45 * 60 else 2 for x in t]
 
 
-def actions(D):
-    """Match-ordered on-ball actions as dicts (coordinates in the acting team's own direction).
-    "reset" marks the first action of a period and the first after a goal: no chain runs across those."""
-    ev = []
-    P = {k: periods(D.get(k) or []) for k in ("passes", "dribbles", "shots")}
-    for j, p in enumerate(D.get("passes") or []):
-        if p.get("x") is None or p.get("ex") is None:
-            continue
-        ev.append((P["passes"][j], p["min"] * 60 + (p.get("sec") or 0), 0, 0, {
-            "kind": 0, "team": p["team"], "player": p.get("player"), "x": p["x"], "y": p["y"], "ex": p["ex"], "ey": p["ey"],
-            "ok": bool(p.get("ok")), "cross": bool(p.get("cross")), "through": bool(p.get("through")), "prog": bool(p.get("prog"))}))
-    for j, d in enumerate(D.get("dribbles") or []):
+def _act(kind, team, player, x, y, ex, ey, ok, cross=False, through=False, prog=False, **kw):
+    a = {"kind": kind, "team": team, "player": player, "x": x, "y": y, "ex": ex, "ey": ey, "ok": ok,
+         "cross": cross, "through": through, "prog": prog, "sub": 0, "win": False}
+    a.update(kw)
+    return a
+
+
+def _on_ball(D):
+    """The match file's passes, take-ons and shots as actions (None where the record can't be used)."""
+    P = []
+    for p in D.get("passes") or []:
+        P.append(None if p.get("x") is None or p.get("ex") is None else _act(
+            0, p["team"], p.get("player"), p["x"], p["y"], p["ex"], p["ey"], bool(p.get("ok")),
+            bool(p.get("cross")), bool(p.get("through")), bool(p.get("prog"))))
+    T = []
+    for d in D.get("dribbles") or []:
         if d.get("x") is None:
+            T.append(None)
             continue
         ok = bool(d.get("ok")) and (d.get("ex") is not None) and d["ex"] >= 0
         ex, ey = (d["ex"], d["ey"]) if ok else (d["x"], d["y"])
-        ev.append((P["dribbles"][j], d["min"] * 60 + (d.get("sec") or 0), 0, 1, {
-            "kind": 1, "team": d["team"], "player": d.get("player"), "x": d["x"], "y": d["y"], "ex": ex, "ey": ey,
-            "ok": ok, "cross": False, "through": False, "prog": False}))
-    for j, s in enumerate(D.get("shots") or []):
-        if s.get("x") is None or s.get("sit") == "Own Goal":
-            continue
-        ev.append((P["shots"][j], s["min"] * 60 + (s.get("sec") or 0), 1, 2, {
-            "kind": 2, "team": s["team"], "player": s.get("player"), "x": s["x"], "y": s["y"], "ex": s["x"], "ey": s["y"],
-            "ok": bool(s.get("goal")), "cross": False, "through": False, "prog": False}))
-    ev.sort(key=lambda e: (e[0], e[1], e[2]))
+        T.append(_act(1, d["team"], d.get("player"), d["x"], d["y"], ex, ey, ok))
+    S = []
+    for s in D.get("shots") or []:
+        S.append(None if s.get("x") is None or s.get("sit") == "Own Goal" else _act(
+            2, s["team"], s.get("player"), s["x"], s["y"], s["x"], s["y"], bool(s.get("goal")),
+            xg=s.get("xg") or 0.0, sit=s.get("sit") or "Open Play"))
+    return P, T, S
+
+
+def actions(D):
+    """Match-ordered actions as dicts (coordinates in the acting team's own direction).
+    "reset" marks the first action of a period and the first after a goal: no chain runs across those.
+    With the raw file's tokens (D["_raw"]) the defending is in too ("defended": True); without them, or
+    when they don't line up with the match file, the on-ball actions alone, timed by periods()."""
+    P, T, S = _on_ball(D)
+    R = D.get("_raw") or {}
+    tok = R.get("tok")
+    if tok and [sum(1 for x in tok if x[0] == c) for c in "PTS"] == [len(P), len(T), len(S)]:
+        seq, it, pid_name = [], {"P": iter(P), "T": iter(T), "S": iter(S)}, {}
+        names = R.get("names") or {}
+        for x in tok:                      # the match file's names for the raw ids (its spelling)
+            if x[0] != "D":
+                a = next(it[x[0]])
+                if a is not None and a["player"] and x[3] is not None:
+                    pid_name.setdefault(str(x[3]), a["player"])
+                seq.append((x[1], x[2], a))
+            else:
+                _, per, t, pid, sub, side, xx, yy, ok = x
+                nm = pid_name.get(str(pid)) or names.get(str(pid))
+                seq.append((per, t, _act(3, side, nm, xx, yy, xx, yy, bool(ok), sub=sub, win=bool(ok) and sub in WINS)))
+        for i, (per, t, a) in enumerate(seq):       # names first seen after the defending action
+            if a is not None and a["kind"] == 3 and a["player"] is None:
+                a["player"] = names.get(str(tok[i][3]))
+        ev = sorted([(per, t, i, a) for i, (per, t, a) in enumerate(seq) if a is not None], key=lambda e: (e[0], e[1], e[2]))
+        defended = True
+    else:
+        per_of = {k: periods(D.get(k) or []) for k in ("passes", "dribbles", "shots")}
+        ev = []
+        for lst, k, tie in ((P, "passes", 0), (T, "dribbles", 0), (S, "shots", 1)):
+            for j, a in enumerate(lst):
+                if a is not None:
+                    r = D[k][j]
+                    ev.append((per_of[k][j], r["min"] * 60 + (r.get("sec") or 0), tie, a))
+        ev.sort(key=lambda e: (e[0], e[1], e[2]))
+        defended = False
     out = []
-    for per, t, _, _, a in ev:
-        a["t"], a["period"] = t, per
+    for per, t, _, a in ev:
+        a["t"], a["period"], a["defended"] = t, per, defended
         a["reset"] = not out or out[-1]["period"] != per or (out[-1]["kind"] == 2 and out[-1]["ok"])
         out.append(a)
     return out
+
+
+def possession_starts(acts):
+    """For each action, the index of the action that began its team's current possession. The ball
+    changes hands with an on-ball action of the other side or a defending action that wins it (a block,
+    clearance, aerial or failed challenge does not)."""
+    start, owner, s0 = [], None, 0
+    for i, a in enumerate(acts):
+        if a["reset"]:
+            owner, s0 = None, i
+        if a["team"] != owner and (a["kind"] != 3 or a["win"]):
+            owner, s0 = a["team"], i
+        start.append(s0 if a["team"] == owner else i)
+    return start
+
+
+CLASSES = ["pen", "corner", "setpiece", "counter", "high", "cutback", "cross", "through", "solo", "open"]
+
+
+def chance_class(acts, i, start):
+    """How the chance of shot i was made (CLASSES). Set pieces from the shot's own situation; a counter
+    = the ball won in the team's own half and the shot within 15 s (or WhoScored's "fast break"); a high
+    turnover = won in the opponent's half (x 60+) and the shot within 15 s; otherwise the team's last
+    pass in the 6 s before the shot: a cutback (from the byline area wide of the posts, played back to
+    the middle of the box), a cross, a through ball, another pass ("open"); no such pass = solo / loose ball."""
+    a = acts[i]
+    sit = a.get("sit") or "Open Play"
+    if sit == "Penalty":
+        return "pen"
+    if sit == "Corner":
+        return "corner"
+    if sit in ("Free Kick", "Set Piece"):
+        return "setpiece"
+    s0 = acts[start[i]]
+    quick = s0["period"] == a["period"] and a["t"] - s0["t"] <= 15 and start[i] != i
+    # won = the possession began by taking the ball: a defending action, or the first touch after the other
+    # side's failed pass / take-on (not a throw-in, goal kick or free kick after the ball went dead)
+    before = acts[start[i] - 1] if start[i] > 0 and not s0["reset"] else None
+    won = s0["kind"] == 3 or (before is not None and before["team"] != a["team"] and before["kind"] in (0, 1)
+                              and not before["ok"] and s0["t"] - before["t"] <= 3)
+    if sit == "Fast Break" or (quick and won and s0["x"] < 50):
+        return "counter"
+    if quick and won and s0["x"] >= 60:
+        return "high"
+    for j in range(i - 1, start[i] - 1, -1):
+        b = acts[j]
+        if b["period"] != a["period"] or a["t"] - b["t"] > 6:
+            break
+        if b["team"] == a["team"] and b["kind"] == 0 and b["ok"]:
+            wide = abs(b["y"] - 50)
+            if b["x"] >= 85 and wide >= 9 and b["ex"] <= b["x"] - 2 and b["ex"] >= 83 and abs(b["ey"] - 50) < min(wide, 19):
+                return "cutback"
+            if b["cross"]:
+                return "cross"
+            if b["through"]:
+                return "through"
+            return "open"
+    return "solo"
 
 
 def dist_ang(x, y):
@@ -177,6 +393,7 @@ def match_table(D):
         d1, g1 = dist_ang(a["ex"], a["ey"])
         row = [a["kind"] == 0, a["kind"] == 1, a["kind"] == 2, a["ok"], a["x"], a["y"], a["ex"], a["ey"], d0, g0, d1, g1,
                a["ex"] - a["x"], a["cross"], a["through"], a["prog"]]
+        tail = [a["kind"] == 3, a["sub"], a["win"]]
         if a["reset"]:
             row += [1, 0, -1, 0, 50, 50, 0]
         else:
@@ -184,7 +401,7 @@ def match_table(D):
             same = p["team"] == a["team"]
             pex, pey = (p["ex"], p["ey"]) if same else (100 - p["ex"], 100 - p["ey"])
             row += [0, same, p["kind"], p["ok"], pex, pey, min(a["t"] - p["t"], 120)]
-        X[i] = row
+        X[i] = row + tail
         for gi, gt in goals:
             if i <= gi < i + HORIZON and acts[gi]["period"] == a["period"]:
                 if gt == a["team"]:
@@ -242,11 +459,33 @@ def action_values(acts, ps, pc, start_value):
     for i, a in enumerate(acts):
         if a["reset"]:
             continue                      # a kick-off: nothing before it to compare with
-        if acts[i - 1]["team"] == a["team"]:
+        p = acts[i - 1]
+        if a["defended"] and fresh(acts, i):
+            # the first touch after winning the ball (a keeper's throw after a save, a pass after a tackle):
+            # the winning is paid to the defending action; the move is measured from where a possession
+            # there usually stands, as without the defending (else a keeper's kick earns the save's danger)
+            v[i] = (ps[i] - pc[i]) - start_value(a["x"], a["y"])
+        elif p["team"] == a["team"]:
             v[i] = (ps[i] - ps[i - 1]) - (pc[i] - pc[i - 1])
+        elif a["defended"]:
+            # the other side acted last: its chance to score is ours to concede, and the other way round (VAEP)
+            v[i] = (ps[i] - pc[i - 1]) - (pc[i] - ps[i - 1])
         else:
             v[i] = (ps[i] - pc[i]) - start_value(a["x"], a["y"])
     return v
+
+
+def fresh(acts, i):
+    """Is action i the first on-ball action of a possession that start_value() measures from? After the other
+    side's action in a match without the defending; after the team's own ball-winning action in one with it."""
+    a = acts[i]
+    if not i or a["reset"] or a["kind"] == 3:
+        return False
+    p = acts[i - 1]
+    if a["defended"]:
+        # also the restart after the other side's shot (goal kick, keeper's throw): its miss is not ours to earn
+        return (p["team"] == a["team"] and p["kind"] == 3 and p["win"]) or (p["team"] != a["team"] and p["kind"] == 2)
+    return p["team"] != a["team"]
 
 
 def start_values(tables, preds):
@@ -255,7 +494,7 @@ def start_values(tables, preds):
     for t, (ps, pc) in zip(tables, preds):
         acts = t[7]
         for i, a in enumerate(acts):
-            if i and not a["reset"] and acts[i - 1]["team"] != a["team"]:
+            if fresh(acts, i):
                 z = zone(a["x"], a["y"])
                 num[z] += ps[i] - pc[i]
                 den[z] += 1
@@ -284,6 +523,32 @@ def repeatability(tab, a, b, idx, floor=900):
     if len(pairs) < 30:
         return None
     return {"players": int(len(pairs)), "r": round(float(np.corrcoef(pairs[:, 0], pairs[:, 1])[0, 1]), 3)}
+
+
+def chance_reliability(ch, seasons=("2022-23", "2023-24", "2024-25", "2025-26")):
+    """Per class: how repeatable a club's xG per game from it is, for and against. Each club's games are split
+    in two halves by opponent; the correlation of the halves, stepped up to a whole season (Spearman-Brown)."""
+    import zlib
+    out = {}
+    for c in CLASSES:
+        for side in ("f", "a"):
+            pairs = []
+            for (key, season), C in ch.items():
+                if season not in seasons or key == "ucl":
+                    continue
+                acc = defaultdict(lambda: [[0.0, set()], [0.0, set()]])
+                for own, opp, mid, cl, xg in C["half"]:
+                    team, other = (own, opp) if side == "f" else (opp, own)
+                    h = zlib.crc32((season + min(team, other) + max(team, other)).encode()) % 2
+                    acc[team][h][1].add(mid)
+                    if cl == c:
+                        acc[team][h][0] += xg
+                pairs += [[x[0][0] / len(x[0][1]), x[1][0] / len(x[1][1])] for x in acc.values() if x[0][1] and x[1][1]]
+            if len(pairs) > 30:
+                p = np.array(pairs)
+                r = float(np.corrcoef(p[:, 0], p[:, 1])[0, 1])
+                out[f"{c}_{side}"] = round(2 * r / (1 + r), 2) if r > -1 else None
+    return out
 
 
 # ---------------------------------------------------------------- main
@@ -334,11 +599,16 @@ def main():
     # player values: one model scores every season (train seasons are in-sample, said so in model.json)
     preds = [(m_s.predict_proba(t[4])[:, 1], m_c.predict_proba(t[4])[:, 1]) for t in tables]
     sv = start_values([t for t in tables if t[1] in TRAIN], [p for t, p in zip(tables, preds) if t[1] in TRAIN])
-    tab = defaultdict(lambda: [0, 0.0, 0.0, 0])
+    tab = defaultdict(lambda: [0, 0.0, 0.0, 0, 0.0, 0, [0.0] * 24, [0.0] * 24])
+    ch = defaultdict(lambda: {"m": defaultdict(int), "f": defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0])),
+                              "a": defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0])), "half": []})
+    defended = defaultdict(lambda: [0, 0])
     for (key, season, mid, D, X, ys, yc, acts), (ps, pc) in zip(tables, preds):
         v = action_values(acts, ps, pc, sv)
         mins = minutes(D)
         side = {"home": D["home"]["name"], "away": D["away"]["name"]}
+        defended[(key, season)][0] += 1
+        defended[(key, season)][1] += bool(acts and acts[0]["defended"])
         seen = set()
         for a, val in zip(acts, v):
             if not a["player"]:
@@ -348,21 +618,49 @@ def main():
             if k not in seen:
                 seen.add(k)
                 r[0] += mins.get((side[a["team"]], a["player"]), 0)
-            r[2] += val
+            z = min(5, int(max(a["x"], 0) / 100 * 6)) + 6 * min(3, int(max(a["y"], 0) / 100 * 4))
+            if a["kind"] == 3:
+                r[4] += val
+                r[5] += 1
+                r[7][z] += val
+            else:
+                r[2] += val
+                if a["kind"] != 2:
+                    r[1] += val
+                    r[3] += 1
+                    r[6][z] += val
+        # how each chance was made, per club, for and against
+        C = ch[(key, season)]
+        for t in ("home", "away"):
+            C["m"][side[t]] += 1
+        st = possession_starts(acts)
+        for i, a in enumerate(acts):
             if a["kind"] != 2:
-                r[1] += val
-                r[3] += 1
-    res["repeatability"] = {f"{a}->{b}": {"pv_moves": repeatability(tab, a, b, 1), "pv_all": repeatability(tab, a, b, 2)}
+                continue
+            c = chance_class(acts, i, st)
+            own, opp = side[a["team"]], side["away" if a["team"] == "home" else "home"]
+            for row in (C["f"][own][c], C["a"][opp][c]):
+                row[0] += 1
+                row[1] += a.get("xg") or 0.0
+                row[2] += int(a["ok"])
+            C["half"].append((own, opp, mid, c, a.get("xg") or 0.0))
+    res["repeatability"] = {f"{a}->{b}": {"pv_moves": repeatability(tab, a, b, 1), "pv_all": repeatability(tab, a, b, 2),
+                                          "pv_def": repeatability(tab, a, b, 4)}
                             for a, b in (("2023-24", "2024-25"), ("2024-25", "2025-26"))}
     print("repeatability", json.dumps(res["repeatability"]))
     imp = sorted(zip(FEATURES, m_s.booster_.feature_importance("gain")), key=lambda t: -t[1])
     res["top_features_score"] = [f for f, _ in imp[:8]]
     print("top features", res["top_features_score"])
 
-    rows = [(k, r[0], r[1] / r[0] * 90) for k, r in tab.items() if r[0] >= 900 and k[1] == TEST and k[0] != "ucl"]
-    print("top PV/90 (moves), 2025-26 league, 900+ min:")
-    for k, mins, v in sorted(rows, key=lambda t: -t[2])[:15]:
-        print(f"   {k[3]:<26}{k[2]:<24}{v:.3f}")
+    res["defending_in"] = {f"{k}_{s}": f"{d[1]}/{d[0]}" for (k, s), d in sorted(defended.items())}
+    print("matches with the defending:", json.dumps(res["defending_in"]))
+    for idx, lab in ((1, "moves"), (4, "defending")):
+        rows = [(k, r[0], r[idx] / r[0] * 90) for k, r in tab.items() if r[0] >= 900 and k[1] == TEST and k[0] != "ucl"]
+        print(f"top PV/90 ({lab}), {TEST} league, 900+ min:")
+        for k, mins, v in sorted(rows, key=lambda t: -t[2])[:12]:
+            print(f"   {k[3]:<26}{k[2]:<24}{v:.3f}")
+    res["chances"] = chance_reliability(ch)
+    print("chances, how much of a club's season figure is repeatable (split-half, Spearman-Brown):", json.dumps(res["chances"]))
     if args.report:
         return
 
@@ -371,14 +669,28 @@ def main():
     with open(os.path.join(out_dir, "model.json"), "w", encoding="utf-8") as fh:
         json.dump(res, fh, indent=1)
     by_file = defaultdict(dict)
-    for (key, season, team, name), (mins, mv, al, n) in tab.items():
-        by_file[(key, season)][team + " @@ " + name] = [mins, round(mv, 3), round(al, 3), n]
+    for (key, season, team, name), (mins, mv, al, n, df, ndf, gm, gd) in tab.items():
+        by_file[(key, season)][team + " @@ " + name] = [mins, round(mv, 3), round(al, 3), n, round(df, 3), ndf,
+                                                        [round(x * 1000) for x in gm], [round(x * 1000) for x in gd]]
     for (key, season), d in sorted(by_file.items()):
         with open(os.path.join(out_dir, f"{key}_{season}.js"), "w", encoding="utf-8") as fh:
             fh.write("window.LL_PV=window.LL_PV||{};window.LL_PV[%s]=window.LL_PV[%s]||{};window.LL_PV[%s][%s]=%s;\n" % (
                 json.dumps(key), json.dumps(key), json.dumps(key), json.dumps(season),
                 json.dumps(d, separators=(",", ":"), ensure_ascii=False)))
-    print(f"wrote pv/model.json and {len(by_file)} season files")
+    for (key, season), C in sorted(ch.items()):
+        lg = defaultdict(lambda: [0, 0.0, 0])
+        for team in C["f"]:
+            for c, r in C["f"][team].items():
+                for j in range(3):
+                    lg[c][j] += r[j]
+        rnd = lambda d: {c: [r[0], round(r[1], 2), r[2]] for c, r in d.items()}
+        out = {"c": CLASSES, "games": sum(C["m"].values()) // 2, "lg": rnd(lg),
+               "t": {team: {"m": C["m"][team], "f": rnd(C["f"][team]), "a": rnd(C["a"][team])} for team in sorted(C["m"])}}
+        with open(os.path.join(out_dir, f"chances_{key}_{season}.js"), "w", encoding="utf-8") as fh:
+            fh.write("window.LL_CH=window.LL_CH||{};window.LL_CH[%s]=window.LL_CH[%s]||{};window.LL_CH[%s][%s]=%s;\n" % (
+                json.dumps(key), json.dumps(key), json.dumps(key), json.dumps(season),
+                json.dumps(out, separators=(",", ":"), ensure_ascii=False)))
+    print(f"wrote pv/model.json, {len(by_file)} season files and {len(ch)} chance files")
 
 
 if __name__ == "__main__":

@@ -155,3 +155,15 @@ html[data-site-lang="he"] .tp-story { direction: rtl; text-align: right; }
   header.site .header-right .season-pick select { max-width: 100%; min-width: 0; }
   header.site .header-right .season-pick:has(#teamSel) select { width: 100%; }
 }
+
+/* how the chances are made */
+.tp-ch h3 { margin: 0 0 10px; font-size: var(--fs-small); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.tp-ch-row { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 44px; gap: 10px; align-items: center; padding: 3px 0; font-size: var(--fs-small); }
+.tp-ch-k { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-ch-k i { flex: 0 0 auto; width: 10px; height: 10px; }
+.tp-ch-bar { position: relative; height: 12px; background: var(--plate-2); }
+.tp-ch-bar b { position: absolute; inset-block: 0; inset-inline-start: 0; }
+.tp-ch-bar em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); opacity: .8; }
+.tp-ch-v { text-align: end; font-family: var(--font-display); font-weight: 700; }
+.tp-ch-v.up { color: var(--positive); } .tp-ch-v.dn { color: var(--negative); }
+@media (max-width: 520px) { .tp-ch-row { grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 40px; } }

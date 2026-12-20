@@ -1209,6 +1209,16 @@
     var chancesPer90 = per90(function (p) { return p.mins >= floor && p.keyPasses > 0; }, function (p) { return p.keyPasses / p.mins * 90; });
     var passersPer90 = per90(function (p) { return p.mins >= floor && p.passes > 0; }, function (p) { return p.passes / p.mins * 90; });
     var tacklersPer90 = per90(function (p) { return p.mins >= floor && p.tackles > 0; }, function (p) { return p.tackles / p.mins * 90; });
+    // defending value per 90 (../pv/, loaded on first use: the board waits for it)
+    var pvT = pvTable(), defBoard;
+    if (pvT) {
+      var defRows = PLAYERS.filter(function (p) { return p.mins >= Math.max(floor, 900) && soPosGroup(p.pos) !== "GK" && pvDefOf(pvT, p) != null; })
+        .map(function (p) { return Object.assign({}, p, { _r: pvDefOf(pvT, p) }); }).sort(function (a, b) { return b._r - a._r; });
+      defBoard = rows(defRows, function (p) { return plSgn3(p._r); }, function (p) { var r = pvT[p.team + " @@ " + p.name]; return r[5] + (siteHe() ? " פעולות" : " actions"); }, "pos");
+    } else {
+      pvLoad(renderPlayerBoards);
+      defBoard = emptyHtml("Loading…");
+    }
     var boards = [
       card("Top scorers", "Goals scored.", rows(desc("g"), function (p) { return p.g; }, function (p) { return p.team; })),
       card("Goals per 90'", "Goals per 90 minutes, min. 450 mins.", rows(goalsPer90, function (p) { return p._r.toFixed(2); }, function (p) { return p.g + "G"; })),
@@ -1229,6 +1239,7 @@
       card("Most shots taken", "Total attempts.", rows(desc("shots"), function (p) { return p.shots; }, function (p) { return p.team; })),
       card("Passes per 90'", "Passes per 90, min. 450 mins.", rows(passersPer90, function (p) { return Math.round(p._r); }, function (p) { return p.pass_pct + "%"; })),
       card("Tackles per 90'", "Tackles per 90, min. 450 mins.", rows(tacklersPer90, function (p) { return p._r.toFixed(1); }, function (p) { return p.tackles + " total"; })),
+      card('<span data-he="ערך הגנה ל־90 דקות">Defending value per 90\'</span>', '<span data-he="כמה התיקולים, החטיפות, החסימות וההרחקות שינו את הסיכוי לספוג פחות את הסיכוי להבקיע, ל־90 דקות (מינימום 900 דקות, בלי שוערים: אצלם זה בעיקר הצלות). מעבדת השחקנים מראה איפה.">How much his tackles, interceptions, blocks and clearances changed the chance of conceding minus the chance of scoring, per 90 (min. 900 mins, keepers left out: theirs is mostly saves). The Player Lab shows where.</span>', defBoard),
     ];
     host.innerHTML = boards.join("");
   }
@@ -2792,10 +2803,29 @@
   function plN2(x) { return (Math.round((x || 0) * 100) / 100).toFixed(2); }
   function plN3(x) { return (Math.round((x || 0) * 1000) / 1000).toFixed(3); }
   function plSgn3(x) { return (x > 0 ? "+" : "") + plN3(x); }
-  /* possession value files: ../pv/<league key>_<season>.js -> LL_PV[key][season]["Team @@ Player"] = [mins, pv_moves, pv_all, n] */
+  /* possession value files: ../pv/<league key>_<season>.js -> LL_PV[key][season]["Team @@ Player"] =
+     [mins, pv_moves, pv_all, n, pv_def, n_def, moves by zone (24), defending by zone (24)] (zones in thousandths) */
   var PV_KEY = location.pathname.split("/").slice(-2)[0], _pvLoading = {};
   function pvTable() { return ((window.LL_PV || {})[PV_KEY] || {})[season] || null; }
   function pvOf(t, q) { var r = t[q.team + " @@ " + q.name]; return r && r[0] >= 90 ? r[1] / r[0] * 90 : null; }
+  function pvDefOf(t, q) { var r = t[q.team + " @@ " + q.name]; return r && r[0] >= 90 && r[4] != null ? r[4] / r[0] * 90 : null; }
+  // where a player's value came from: a pitch of 6 x 4 zones (attacking to the right), one for passes and carries,
+  // one for defending, each cell's value per 90 minutes (lime = added, red = cost)
+  function pvZoneMap(row, idx, title, color) {
+    if (!row || !row[idx] || !row[0]) return "";
+    var W = 300, H = 200, cw = W / 6, chh = H / 4, per = 90 / row[0], vals = row[idx].map(function (v) { return v / 1000 * per; });
+    var mx = Math.max.apply(null, vals.map(Math.abs)) || 1, tot = vals.reduce(function (a, b) { return a + b; }, 0), g = "";
+    vals.forEach(function (v, z) {
+      var cx = (z % 6) * cw, cy = (3 - Math.floor(z / 6)) * chh, a = Math.min(1, Math.abs(v) / mx);
+      g += "<rect x='" + cx + "' y='" + cy + "' width='" + cw + "' height='" + chh + "' fill='" + (v >= 0 ? color : "#ff2a4d") + "' fill-opacity='" + (0.08 + 0.72 * a).toFixed(2) + "'>" +
+        "<title>" + (v >= 0 ? "+" : "") + v.toFixed(3) + (siteHe() ? " ל־90 דקות" : " per 90") + "</title></rect>";
+      if (a > 0.35) g += "<text x='" + (cx + cw / 2) + "' y='" + (cy + chh / 2 + 4) + "' class='pv-z'>" + (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + "</text>";
+    });
+    g += "<rect x='0' y='0' width='" + W + "' height='" + H + "' class='pv-pitch'/><line x1='150' y1='0' x2='150' y2='" + H + "' class='pv-pitch'/>" +
+      "<rect x='" + (W - 47) + "' y='" + (H / 2 - 58) + "' width='47' height='116' class='pv-pitch'/><rect x='0' y='" + (H / 2 - 58) + "' width='47' height='116' class='pv-pitch'/>";
+    return "<div class='pv-map'><div class='pl-map-title'>" + title + " <b>" + (tot >= 0 ? "+" : "") + tot.toFixed(3) + "</b></div>" +
+      "<svg viewBox='-2 -2 " + (W + 4) + " " + (H + 4) + "' class='pv-svg'>" + g + "</svg></div>";
+  }
   // data/stars_<season>.js (make_pages.py): each match's best-rated player, for the round-up's player of the round.
   // Loaded the first time a single matchday is shown; cb redraws once it is in.
   var _starsLoading = {};
@@ -3093,7 +3123,29 @@
         siteHe() ? "ערך החזקה ל־90 דקות: כמה המסירות וההובלות שלו שינו את הסיכוי של הקבוצה להבקיע פחות את הסיכוי לספוג, בעשר הפעולות הבאות. איבוד כדור נספר כמינוס. מודל שנבחן על עונה שלא ראה."
           : "Possession value per 90: how much his passes and carries changed the team's chance of scoring minus its chance of conceding over the next 10 actions. Losing the ball counts against him. Tested on a season the model never saw.",
         pvP(pvA), pc && pvP(pvB));
+      // keepers against keepers, everyone else against outfield players: a keeper's value is mostly his saves
+      var isGK = function (q) { return soPosGroup(q.pos) === "GK"; };
+      var dA = pvDefOf(pvT, main), dB = pc ? pvDefOf(pvT, pc) : null;
+      var dP = function (v, q) {
+        if (v == null) return null;
+        var dPool = pool.filter(function (x) { return pvDefOf(pvT, x) != null && isGK(x) === isGK(q); });
+        return plPct(dPool, v, function (x) { return pvDefOf(pvT, x); });
+      };
+      if (dA != null || dB != null) s += plCard(dA == null ? "&ndash;" : plSgn3(dA), pc ? (dB == null ? "&ndash;" : plSgn3(dB)) : null, "Def PV/90", "accent",
+        siteHe() ? "ערך ההגנה ל־90 דקות: כמה התיקולים, החטיפות, ההחזרות, החסימות, ההרחקות, דו־הקרבות באוויר ופעולות השוער שינו את הסיכוי לספוג פחות את הסיכוי להבקיע. תיקול שנכשל נספר כמינוס."
+          : "Defending value per 90: how much his tackles, interceptions, recoveries, blocks, clearances, aerials and keeper actions changed the chance of conceding minus the chance of scoring. A failed tackle counts against him.",
+        dP(dA, main), pc && dP(dB, pc));
     } else pvLoad(function () { if (PL.main) plRender(); });
+    var vm = document.getElementById("plValueMaps");
+    if (vm) {
+      var rowOf = function (q) { return pvT && q ? pvT[q.team + " @@ " + q.name] : null; }, ra = rowOf(main), rb = rowOf(pc);
+      var side = function (q, r, col) {
+        return r ? "<div class='pv-side'><div class='pv-who' style='color:" + col + "'>" + esc(q.name) + "</div><div class='pv-maps'>" +
+          pvZoneMap(r, 6, siteHe() ? "מסירות והובלות" : "Passes and carries", col) + pvZoneMap(r, 7, siteHe() ? "הגנה" : "Defending", col) + "</div></div>" : "";
+      };
+      vm.innerHTML = pvT ? (side(main, ra, PL_ACC) + (pc ? side(pc, rb, PL_BLUE) : "")) || "<div class='empty'>" + (siteHe() ? "אין עדיין ערך לשחקן הזה" : "No value for this player yet") + "</div>" : "";
+      vm.classList.toggle("compare", !!pc);
+    }
 
     document.getElementById("plStats").innerHTML = s;
     var activeTab = document.querySelector("nav.tabs button.active");

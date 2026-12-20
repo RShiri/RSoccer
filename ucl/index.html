@@ -26,12 +26,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=04a4704857" />
-<link rel="stylesheet" href="team.css?v=04a4704857" />
-<link rel="stylesheet" href="compare.css?v=04a4704857" />
-<link rel="stylesheet" href="portfolio-theme.css?v=04a4704857" />
-<script src="portfolio-content.js?v=04a4704857"></script>
-<script src="util.js?v=04a4704857"></script>
+<link rel="stylesheet" href="styles.css?v=ef4b8d73bb" />
+<link rel="stylesheet" href="team.css?v=ef4b8d73bb" />
+<link rel="stylesheet" href="compare.css?v=ef4b8d73bb" />
+<link rel="stylesheet" href="portfolio-theme.css?v=ef4b8d73bb" />
+<script src="portfolio-content.js?v=ef4b8d73bb"></script>
+<script src="util.js?v=ef4b8d73bb"></script>
 </head>
 <body class="ucl">
 <header class="site">
@@ -546,12 +546,13 @@
     <div class="pl-selected-head" id="plSelectedHead"></div>
     <label class="pl-pctl-toggle"><input type="checkbox" id="plPctlToggle"> Show league percentile per stat (450+ min)</label>
     <div class="stats-strip pl-stats" id="plStats"></div>
-    <p class="hint pl-pv-note" data-he-html="<b>PV/90</b> (ערך החזקה) נותן ערך גם לקשרים ולבלמים, לא רק למי שבועט: כל מסירה והובלה נמדדת לפי כמה שינתה את הסיכוי להבקיע פחות הסיכוי לספוג, ואיבוד כדור נספר כמינוס. המודל אומן על 2022-23 עד 2024-25 ונבחן על 2025-26, שלא ראה: הוא מנבא שער טוב יותר ממרחק מהשער לבד (AUC ‏0.73 מול 0.69), והמספר של שחקן חוזר על עצמו מעונה לעונה (מתאם 0.73). מה שחסר: תיקולים, חטיפות ושמירה בלי כדור לא נמצאים בנתונים.">
+    <p class="hint pl-pv-note" data-he-html="<b>PV/90</b> (ערך החזקה) נותן ערך גם לקשרים ולבלמים, לא רק למי שבועט: כל מסירה והובלה נמדדת לפי כמה שינתה את הסיכוי להבקיע פחות הסיכוי לספוג, ואיבוד כדור נספר נגד השחקן. <b>Def PV/90</b> עושה אותו דבר להגנה: תיקולים, חטיפות, החזרות כדור, חסימות, הרחקות, דו־קרבות באוויר ופעולות שוער (בסגנון VAEP). המודל אומן על 2022-23 עד 2024-25 ונבדק על 2025-26, שלא ראה: הוא חוזה שערים טוב יותר ממרחק מהשער לבד (AUC של 0.76 מול 0.73), והמספרים של שחקן חוזרים מעונה לעונה (מתאם 0.73 במסירות ובהובלות, 0.62 בהגנה).">
       <b>PV/90</b> (possession value) gives credit to midfielders and defenders, not only to whoever shoots: every pass and carry is
       valued by how much it changed the chance of scoring minus the chance of conceding, and losing the ball counts against the player.
-      Trained on 2022-23 to 2024-25 and tested on 2025-26, which it never saw: it predicts goals better than distance to goal alone
-      (AUC 0.73 v 0.69), and a player's number repeats from one season to the next (correlation 0.73). Not in it: tackles,
-      interceptions and defending without the ball are not in the data.</p>
+      <b>Def PV/90</b> does the same for defending: tackles, interceptions, recoveries, blocks, clearances, aerials and keeper actions
+      (VAEP style). Trained on 2022-23 to 2024-25 and tested on 2025-26, which it never saw: it predicts goals better than distance
+      to goal alone (AUC 0.76 v 0.73), and a player's numbers repeat from one season to the next (correlation 0.73 for passes and
+      carries, 0.62 for defending).</p>
 
     <!-- the player comparison page, now part of this tab (player_compare.js, embedded mode) -->
     <div class="tp pl-pc">
@@ -570,6 +571,13 @@
         <div class="card cmp-card"><div id="pcVs"></div></div>
       </div>
     </div>
+
+    <h2 class="tp-h" data-he="איפה הוא מוסיף ערך">Where he adds value</h2>
+    <p class="hint" data-he-html="המגרש מחולק ל־24 אזורים, וההתקפה ימינה. כל אזור צבוע לפי הערך שהשחקן הוסיף בו ל־90 דקות: ירוק = הוסיף, אדום = עלה לקבוצה. המספרים הם נקודות אחוז בסיכוי להבקיע פחות הסיכוי לספוג. משמאל המסירות וההובלות, מימין ההגנה.">
+      The pitch in 24 zones, attacking to the right. Each zone is shaded by the value the player added there per 90 minutes:
+      lime = added, red = cost his team. Numbers are percentage points of the chance to score minus the chance to concede.
+      Passes and carries on one map, defending on the other.</p>
+    <div class="card"><div class="pv-maps-wrap" id="plValueMaps"></div></div>
 
     <h2 class="tp-h pl-maps-h" data-he="מפות">Shots, take-ons and passes</h2>
     <div class="card">
@@ -652,10 +660,10 @@
 <script src="data/index.js?v=a3d48d999e"></script>
 <script src="database/manifest.js?v=edbd1fc72c"></script>
 <script src="data/domestic.js?v=1b0f4e40df"></script>   <!-- a cup's clubs' domestic league form, for the odds (make_pages.py domestic(); dropped where there is none) -->
-<script src="match_preview.js?v=04a4704857"></script>
-<script src="forecast_check.js?v=04a4704857"></script>
-<script src="matchday_roundup.js?v=04a4704857"></script>
-<script src="app.js?v=04a4704857"></script>
-<script src="rsoccer.js?v=04a4704857"></script>
+<script src="match_preview.js?v=ef4b8d73bb"></script>
+<script src="forecast_check.js?v=ef4b8d73bb"></script>
+<script src="matchday_roundup.js?v=ef4b8d73bb"></script>
+<script src="app.js?v=ef4b8d73bb"></script>
+<script src="rsoccer.js?v=ef4b8d73bb"></script>
 </body>
 </html>

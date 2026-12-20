@@ -651,6 +651,55 @@
       "<p class='tp-note'>" + bi("Ordered by the gap between home and away. Hover a club for its record, goals and xG on each side.", "מסודר לפי הפער בין בית לחוץ. ריחוף מעל קבוצה מציג מאזן, שערים ו־xG בכל צד.") + "</p>";
   }
 
+  /* ---------- 15 · how the chances are made (../pv/chances_<key>_<season>.js, tools/possession_value.py) ---------- */
+  var chSide = "f";
+  function renderChances() {
+    var host = document.getElementById("cmpChances");
+    if (!host) return;
+    var C = window.RS_U.chances(season, renderChances);
+    if (!C) { host.innerHTML = "<div class='empty'>" + bi("Loading…", "טוען…") + "</div>"; return; }
+    var K = window.RS_U.CHANCE, games = C.games || 1;
+    function per(r, k) { return r && r[k] ? r[k][1] : 0; }
+    var list = Object.keys(C.t).filter(function (t) { return C.t[t].m; }).map(function (t) {
+      var o = C.t[t], d = o[chSide], tot = 0;
+      K.forEach(function (c) { tot += per(d, c[0]); });
+      return { t: t, m: o.m, d: d, tot: tot / o.m };
+    }).sort(function (a, b) { return b.tot - a.tot; });
+    if (!list.length) { host.innerHTML = "<div class='empty'>" + bi("No shot data for this season", "אין נתוני בעיטות לעונה הזו") + "</div>"; return; }
+    var lgTot = 0; K.forEach(function (c) { lgTot += per(C.lg, c[0]); });
+    var lgRow = { t: null, m: games * 2, d: C.lg, tot: lgTot / (games * 2) };
+    var mx = Math.max.apply(null, list.map(function (r) { return r.tot; }).concat([lgRow.tot])) || 1;
+    function row(r) {
+      var segs = K.map(function (c) {
+        var x = r.d && r.d[c[0]];
+        if (!x || !x[1]) return "";
+        var pg = x[1] / r.m, share = r.tot ? pg / r.tot * 100 : 0;
+        var tip = (he() ? c[2] + ": " + c[5] : c[1] + ": " + c[4]) + " · " + x[0] + (he() ? " בעיטות, " : " shots, ") + x[1].toFixed(1) + " xG, " +
+          x[2] + (he() ? " שערים · " : " goals · ") + pg.toFixed(2) + (he() ? " xG למשחק (" : " xG per game (") + Math.round(share) + "%)";
+        return "<i style='width:" + (pg / mx * 100).toFixed(2) + "%;background:" + c[3] + "' data-tip='" + esc(tip) + "'></i>";
+      }).join("");
+      var best = K.filter(function (c) { return c[0] !== "pen" && c[0] !== "open"; })
+        .map(function (c) { return [c, per(r.d, c[0]) / r.m]; }).sort(function (a, b) { return b[1] - a[1]; })[0];
+      var name = r.t ? "<a class='gs-team' href='" + teamUrl(r.t) + "'>" + (crestUrl(r.t) ? "<img src='" + esc(crestUrl(r.t)) + "' width='16' height='16' alt=''>" : "") + esc(r.t) + "</a>"
+        : "<span class='gs-team ch-avg'>" + (he() ? (CUP ? "ממוצע המועדונים" : "ממוצע הליגה") : (CUP ? "All-club average" : "League average")) + "</span>";
+      return "<div class='dp-row ch-row" + (r.t ? "" : " ch-lg") + "'>" + name + "<div class='dp-bar ch-bar'>" + segs + "</div>" +
+        "<span class='dp-top'><b>" + r.tot.toFixed(2) + "</b> " + (he() ? "xG למשחק" : "xG / game") + "</span>" +
+        "<span class='dp-n'>" + (best && best[1] ? esc(he() ? best[0][2] : best[0][1]) + " " + Math.round(best[1] / r.tot * 100) + "%" : "") + "</span></div>";
+    }
+    var seg = "<div class='seg' role='group' id='chSide'>" + [["f", "Created", "יצרה"], ["a", "Conceded", "ספגה"]].map(function (o) {
+      return "<button class='seg-btn" + (chSide === o[0] ? " active" : "") + "' data-s='" + o[0] + "'>" + bi(o[1], o[2]) + "</button>"; }).join("") + "</div>";
+    var legend = "<div class='tp-legend'>" + K.map(function (c) {
+      return "<span data-tip='" + esc(he() ? c[5] : c[4]) + "'><i style='background:" + c[3] + "'></i>" + bi(c[1], c[2]) + "</span>"; }).join("") + "</div>";
+    host.innerHTML = "<div class='cmp-controls'>" + seg + "</div>" + legend + row(lgRow) + list.map(row).join("") +
+      "<p class='tp-note'>" + bi("Right column: the biggest source besides penalties and other passing moves. Built from every shot and the move before it (WhoScored events). " +
+        "How repeatable is it? Split each club's games in two halves: for the xG a club creates, other passing moves, through balls, cutbacks and corners hold up best; " +
+        "for what it concedes the halves agree less, and a few games of one kind say little.",
+        "העמודה הימנית: המקור הגדול ביותר מלבד פנדלים ומהלכי מסירות אחרים. נבנה מכל בעיטה ומהמהלך שלפניה (אירועים של WhoScored). " +
+        "כמה זה חוזר על עצמו? כשמחלקים את המשחקים של כל קבוצה לשני חצאים, ב־xG שקבוצה מייצרת מהלכי המסירות האחרים, כדורי העומק, המסירות לאחור מהקו והקרנות יציבים ביותר; " +
+        "במה שהיא סופגת החצאים מסכימים פחות, וכמה משחקים מסוג אחד אומרים מעט.", "span") + "</p>";
+    host.querySelectorAll("#chSide .seg-btn").forEach(function (b) { b.addEventListener("click", function () { chSide = b.getAttribute("data-s"); renderChances(); }); });
+  }
+
   /* ---------- wiring ---------- */
   function renderAll() {
     D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season];
@@ -669,7 +718,7 @@
       var msg = "<div class='empty'><b data-he='לעונה הזו עדיין אין נתוני אירועים'>No event data for this season yet</b><span data-he='" +
         esc("הגרף הזה נבנה מהאירועים של WhoScored, ואלה עוד לא נאספו לעונה " + s2 + ". המרוץ ובית מול חוץ למטה צריכים רק את התוצאות.") + "'>" +
         esc("This graphic is built from WhoScored's event data, which hasn't been scraped for " + s2 + " yet. The race and home v away below only need the results.") + "</span></div>";
-      ["cmpGrid", "cmpStrip", "cmpMap", "cmpVs", "cmpWins", "cmpNets", "cmpForm", "cmpState", "cmpLosses", "cmpSonar", "cmpDepend", "cmpSet"]
+      ["cmpGrid", "cmpStrip", "cmpMap", "cmpVs", "cmpWins", "cmpNets", "cmpForm", "cmpState", "cmpLosses", "cmpSonar", "cmpDepend", "cmpSet", "cmpChances"]
         .forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = msg; });
       ["stripSel", "mapX", "mapY", "vsA", "vsB"].forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = ""; });
       document.getElementById("mapPresets").innerHTML = "";
@@ -692,7 +741,7 @@
       });
     });
     renderGrid(); renderStrip(); renderMap(); renderRace(); renderVs(); renderWins(); renderNets(); renderForm();
-    renderState(); renderLosses(); renderSonar(); renderDepend(); renderSetPieces(); renderHomeAway();
+    renderState(); renderLosses(); renderSonar(); renderDepend(); renderSetPieces(); renderHomeAway(); renderChances();
   }
   function start() {
     var h = location.hash.replace(/^#/, "");

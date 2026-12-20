@@ -453,6 +453,32 @@
   }
 
   /* ---------- wiring ---------- */
+  // how the chances are made, for and against (../pv/chances_<key>_<season>.js), against the league per team-game
+  function renderChances() {
+    var he = window.RS_U.he, host = document.getElementById("tpChances");
+    if (!host) return;
+    var C = window.RS_U.chances(season, renderChances), K = window.RS_U.CHANCE;
+    var o = C && C.t[team];
+    if (!o || !o.m) { host.innerHTML = C ? "" : "<div class='empty'>" + bi("Loading…", "טוען…") + "</div>"; return; }
+    var per2 = (C.games || 1) * 2;
+    function card(side, en, heb) {
+      var rows = K.map(function (c) {
+        var x = (o[side] || {})[c[0]] || [0, 0, 0], lg = (C.lg[c[0]] || [0, 0, 0])[1] / per2;
+        return { c: c, x: x, v: x[1] / o.m, lg: lg };
+      });
+      var mx = Math.max.apply(null, rows.map(function (r) { return Math.max(r.v, r.lg); })) || 1;
+      return "<div class='card tp-ch'><h3>" + bi(en, heb) + "</h3>" + rows.map(function (r) {
+        var d = r.v - r.lg, good = side === "f" ? d > 0.02 : d < -0.02, bad = side === "f" ? d < -0.02 : d > 0.02;
+        var tip = (he() ? r.c[5] : r.c[4]) + " · " + r.x[0] + (he() ? " בעיטות, " : " shots, ") + r.x[1].toFixed(1) + " xG, " + r.x[2] + (he() ? " שערים" : " goals") +
+          (he() ? " · ממוצע הליגה " : " · league average ") + r.lg.toFixed(2);
+        return "<div class='tp-ch-row' data-tip='" + esc(tip) + "'><span class='tp-ch-k'><i style='background:" + r.c[3] + "'></i>" + bi(r.c[1], r.c[2]) + "</span>" +
+          "<span class='tp-ch-bar'><b style='width:" + (r.v / mx * 100).toFixed(1) + "%;background:" + r.c[3] + "'></b><em style='inset-inline-start:" + (r.lg / mx * 100).toFixed(1) + "%'></em></span>" +
+          "<span class='tp-ch-v" + (good ? " up" : bad ? " dn" : "") + "'>" + r.v.toFixed(2) + "</span></div>";
+      }).join("") + "</div>";
+    }
+    host.innerHTML = card("f", "Created, xG per game", "יצרה, xG למשחק") + card("a", "Allowed, xG per game", "אפשרה, xG למשחק");
+  }
+
   function renderAll() {
     D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season];
     if (D && (!TP || !Object.keys(TP.teams || {}).length) && (D.standings || []).length) { TP = { league: {}, teams: {}, n: 0 }; renderNoRich(); return; }
@@ -477,7 +503,7 @@
     sumBlock("tpConcededSum", T.concededSum, T.conceded.length, leagueShares("concededSum"), true);
     goalMap("tpScoredMap", T.scored, null, false);
     sumBlock("tpScoredSum", T.scoredSum, T.scored.length, leagueShares("scoredSum"), false);
-    renderFlanks(); renderTiming();
+    renderFlanks(); renderTiming(); renderChances();
     document.getElementById("tpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
     document.getElementById("tpCompare").href = "compare.html#" + encodeURIComponent(season);
     document.getElementById("footNote").textContent = "Team page · season " + season + " · " + T.mp + " matches with event data · generated " + (IDX.generated || "");
@@ -494,7 +520,7 @@
     var msg = '<div class="empty"><b data-he="לעונה הזו עדיין אין נתוני אירועים">No event data for this season yet</b>' +
       '<span data-he="' + esc("החלק הזה נבנה מהאירועים של WhoScored (הרכבים, בעיטות, מסירות), ואלה עוד לא נאספו לעונה " + s + ".") + '">' +
       esc("This part is built from WhoScored's event data (line-ups, shots, passes), which hasn't been scraped for " + s + " yet.") + "</span></div>";
-    ["tpReport", "tpXI", "tpShapes", "tpStarters", "tpConcededMap", "tpConcededSum", "tpScoredMap", "tpScoredSum", "tpFlanks", "tpTiming", "tpState"]
+    ["tpReport", "tpXI", "tpShapes", "tpStarters", "tpConcededMap", "tpConcededSum", "tpScoredMap", "tpScoredSum", "tpFlanks", "tpTiming", "tpState", "tpChances"]
       .forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = /^tp(Report|XI|ConcededMap|ScoredMap|Flanks|Timing)$/.test(id) ? msg : ""; });
     document.getElementById("tpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
     document.getElementById("tpCompare").href = "compare.html#" + encodeURIComponent(season);

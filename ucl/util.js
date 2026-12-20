@@ -39,6 +39,34 @@
       }
       return rows;
     },
+    // How a chance was made (tools/possession_value.py chance_class), in the order the bars stack:
+    // [key, English, Hebrew, colour, English definition, Hebrew definition]
+    CHANCE: [
+      ["counter", "Counter-attack", "מתפרצת", "#ffb020", "ball won in its own half, shot within 15 seconds", "כדור שנחטף בחצי שלה ובעיטה תוך 15 שניות"],
+      ["high", "Won high", "חטיפה גבוהה", "#ff6b3d", "ball won in the opponent's half, shot within 15 seconds", "כדור שנחטף בחצי של היריבה ובעיטה תוך 15 שניות"],
+      ["cutback", "Cutback", "מסירה לאחור מהקו", "#3b82f6", "pass from the byline area, wide of the posts, played back into the middle of the box", "מסירה מאזור קו השער, מחוץ לקורות, אחורה למרכז הרחבה"],
+      ["cross", "Cross", "הרמה", "#9fd0ff", "the last pass was a cross", "המסירה האחרונה הייתה הרמה"],
+      ["through", "Through ball", "כדור עומק", "#c58cff", "the last pass was a through ball", "המסירה האחרונה הייתה כדור עומק"],
+      ["open", "Other passing move", "מהלך מסירות אחר", "#7ad8c8", "any other pass in the 6 seconds before the shot", "כל מסירה אחרת ב־6 השניות שלפני הבעיטה"],
+      ["solo", "Solo or loose ball", "אישי או כדור חופשי", "#e0a3c8", "no team-mate's pass in the 6 seconds before: a dribble, a rebound, a loose ball", "בלי מסירה של חבר לקבוצה ב־6 השניות שלפני: דריבל, ריבאונד, כדור חופשי"],
+      ["corner", "Corner", "קרן", "#8b929d", "from a corner", "מקרן"],
+      ["setpiece", "Free kick or other set play", "בעיטה חופשית או מצב נייח אחר", "#5d6470", "direct free kicks, and moves from free kicks and throw-ins", "בעיטות חופשיות ישירות, ומהלכים מבעיטות חופשיות ומחלבונים"],
+      ["pen", "Penalty", "פנדל", "#3a3f48", "penalties", "פנדלים"]
+    ],
+    // ../pv/chances_<key>_<season>.js (possession_value.py): window.LL_CH[key][season]; cb() once it is in
+    // (at once when it is already there; not at all when there is no file)
+    chances: function (season, cb) {
+      var key = location.pathname.split("/").slice(-2)[0], C = window.LL_CH && window.LL_CH[key] && window.LL_CH[key][season];
+      if (C) return C;
+      var id = "rs-ch-" + key + "-" + season;
+      if (document.getElementById(id)) return null;
+      var sc = document.createElement("script"), v = (window.LL_INDEX && window.LL_INDEX.v) || "";
+      sc.id = id;
+      sc.src = "../pv/chances_" + encodeURIComponent(key) + "_" + encodeURIComponent(season) + ".js?v=" + encodeURIComponent(v);
+      sc.onload = function () { if (window.LL_CH && window.LL_CH[key] && window.LL_CH[key][season]) cb(); };
+      document.head.appendChild(sc);
+      return null;
+    },
     // text for innerHTML / attributes
     esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ENT[c]; }); },
     // Hebrew mode on? (brand.js sets data-site-lang)

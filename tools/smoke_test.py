@@ -49,7 +49,7 @@ READY = {
     "standouts": "document.querySelectorAll('#playerBoards .fin-row').length > 0",
     "match": "document.querySelectorAll('main svg').length > 2",
     "team": "document.querySelector('main').innerText.length > 500",
-    "compare": "document.querySelectorAll('#cmpGrid tbody tr').length > 0",
+    "compare": "document.querySelectorAll('#cmpGrid tbody tr').length > 0 && document.querySelectorAll('#cmpChances .ch-row').length > 1",
     "home": "document.querySelectorAll('a[href*=\"match.html\"]').length > 0",
 }
 
