@@ -3,22 +3,22 @@
   {
    "key": "laliga",
    "season": "2026-27",
-   "played": 168,
+   "played": 171,
    "analysed": 168,
-   "waiting": 0,
-   "oldest_waiting": null,
+   "waiting": 3,
+   "oldest_waiting": "2026-12-20",
    "overdue": 0,
-   "data_updated": "2026-12-20 21:56"
+   "data_updated": "2026-12-21 00:58"
   },
   {
    "key": "epl",
    "season": "2026-27",
-   "played": 155,
+   "played": 159,
    "analysed": 150,
-   "waiting": 5,
+   "waiting": 9,
    "oldest_waiting": "2026-12-19",
    "overdue": 0,
-   "data_updated": "2026-12-20 01:23"
+   "data_updated": "2026-12-21 01:23"
   },
   {
    "key": "ucl",
