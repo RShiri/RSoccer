@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   var IDX = window.LL_INDEX;
+  window.RS_U.bare(IDX.seasons);
   window.LL_DATA = window.LL_DATA || { seasons: {} };
   window.LL_TEAMPAGE = window.LL_TEAMPAGE || {};
   var ACC = "#d7ff3a", RED = "#ff2a4d", BLUE = "#9fd0ff", MUTED = "#b9bfc9";
@@ -456,10 +457,11 @@
     D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season];
     if (D && (!TP || !Object.keys(TP.teams || {}).length) && (D.standings || []).length) { TP = { league: {}, teams: {}, n: 0 }; renderNoRich(); return; }
     if (!D || !TP) { document.getElementById("tpHero").innerHTML = '<div class="empty"><b>No team data for ' + esc(season.replace("-", "/")) + " yet.</b><span>Pick another season above.</span></div>"; return; }
+    window.RS_U.bare(TP.teams);
     var teams = Object.keys(TP.teams).sort();
     var asked = team, notFound = false;
     if (team && !TP.teams[team]) {   // "sevilla", "Atletico Madrid" for "Atlético Madrid": match without case and accents
-      var fold = function (x) { return String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); };
+      var fold = window.RS_U.fold;
       team = teams.filter(function (t) { return fold(t) === fold(asked); })[0] || teams.filter(function (t) { return fold(t).indexOf(fold(asked)) >= 0; })[0] || "";
       notFound = !team;
     }

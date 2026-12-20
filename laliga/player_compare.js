@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   var IDX = window.LL_INDEX;
+  window.RS_U.bare(IDX.seasons);
   window.LL_DATA = window.LL_DATA || { seasons: {} };
   window.LL_TEAMPAGE = window.LL_TEAMPAGE || {};
   var tooltip = document.getElementById("tooltip");

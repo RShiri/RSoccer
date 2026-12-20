@@ -13,6 +13,7 @@
      seasons plus a cache version; data/<season>.js is fetched on demand by loadSeason(), so a
      visit downloads one season, not all of them. */
   var IDX = window.LL_INDEX;
+  window.RS_U.bare(IDX.seasons);
   if (!IDX || !IDX.seasons) {
     document.body.innerHTML = "<p style='padding:40px'>The league data didn't load. Check your connection and reload the page. " +
       "<span dir='rtl' lang='he'>הנתונים לא נטענו. בדקו את החיבור וטענו את הדף מחדש.</span></p>";
@@ -2516,8 +2517,8 @@
     teams.forEach(function (t) { tally[t] = { title: 0, top4: 0, europe: 0, rel: 0, ptsSum: 0 }; });
     var gd0 = {}; (D.standings || []).forEach(function (r) { gd0[r.team] = r.GD; });
     for (var s = 0; s < N; s++) {
-      var pts = {}, gd = {};
-      teams.forEach(function (t) { pts[t] = base[t]; gd[t] = gd0[t]; });
+      var pts = {}, gd = {}, lot = {};   // lot: one random draw per club and season, for clubs level on points and goal difference
+      teams.forEach(function (t) { pts[t] = base[t]; gd[t] = gd0[t]; lot[t] = Math.random(); });
       remaining.forEach(function (m) {
         var L = matchLambdas(S, m.home, m.away); if (!L) return;
         var hg = samplePoisson(L[0]), ag = samplePoisson(L[1]);
@@ -2525,7 +2526,7 @@
         if (hg > ag) pts[m.home] += 3; else if (hg < ag) pts[m.away] += 3; else { pts[m.home]++; pts[m.away]++; }
       });
       var order = teams.slice().sort(function (a, b) {
-        return (pts[b] - pts[a]) || (gd[b] - gd[a]) || (Math.random() - 0.5);
+        return (pts[b] - pts[a]) || (gd[b] - gd[a]) || (lot[b] - lot[a]);
       });
       order.forEach(function (t, idx) {
         var rk = idx + 1;

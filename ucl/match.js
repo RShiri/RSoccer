@@ -14,9 +14,10 @@
   // version; the season's bundle data/<season>.js is fetched on demand and aliased into
   // window.WC_DATA, which the rest of this file reads for head-to-head context.
   var IDX = window.LL_INDEX || { seasons: {}, defaultSeason: "", v: "", teamColors: {} };
+  window.RS_U.bare(IDX.seasons);
   var SEASON = (function () {
     var s = (location.search.match(/[?&]season=([^&]+)/) || [])[1];
-    s = s ? decodeURIComponent(s) : "";
+    s = window.RS_U.dec(s);
     return (s && IDX.seasons[s]) ? s : (IDX.defaultSeason || "");
   })();
   var VER = "?v=" + encodeURIComponent(IDX.v || "");
@@ -57,7 +58,7 @@
   }
   function qid() {
     var m = location.search.match(/[?&]id=([^&]+)/);
-    return m ? decodeURIComponent(m[1]) : null;
+    return m ? window.RS_U.dec(m[1]) : null;
   }
 
   /* Shared "faces instead of numbers" node renderer for the pitch SVG maps (Pass
@@ -724,7 +725,11 @@
 
     /* ---- the calibrated model ---- */
     var mu = P.mu, hfa = P.hfa, w = P.w, G = P.maxGoals, lamFloor = P.lamFloor;
-    function tp(name) { return P.teams[name] || { att: mu, def: mu }; }  // promoted/unseen → league average
+    // the same club can be spelled with and without its accent in two seasons (Alavés): match either;
+    // promoted/unseen → league average
+    var byFold = {};
+    Object.keys(P.teams).forEach(function (n) { byFold[window.RS_U.fold(n)] = P.teams[n]; });
+    function tp(name) { return P.teams[name] || byFold[window.RS_U.fold(name)] || { att: mu, def: mu }; }
     var th = tp(D.home.name), ta = tp(D.away.name);
     // League venue: home-field advantage multiplies the home rate, divides the away rate.
     var lamHpre = th.att * ta.def / mu * hfa;

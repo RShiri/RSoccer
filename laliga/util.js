@@ -6,6 +6,12 @@
   "use strict";
   var ENT = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   window.RS_U = {
+    // part of a URL, decoded; "" when it is malformed (a cut-off link like ?id=%E0%A4%A throws in decodeURIComponent)
+    dec: function (s) { try { return decodeURIComponent(s || ""); } catch (e) { return ""; } },
+    // a lookup table keyed by names from the URL, without Object's own keys ("constructor" is not a club or a season)
+    bare: function (o) { return o && Object.setPrototypeOf ? Object.setPrototypeOf(o, null) : o; },
+    // a club name without case and accents: "Deportivo Alavés" = "Deportivo Alaves"
+    fold: function (s) { return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); },
     // text for innerHTML / attributes
     esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ENT[c]; }); },
     // Hebrew mode on? (brand.js sets data-site-lang)

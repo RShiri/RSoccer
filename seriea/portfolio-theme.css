@@ -194,6 +194,9 @@ html[data-site-style="c"] [style*="background:#9fd0ff"] { background: #b49bff !i
 html[data-site-style="c"] [style*="color:#3fa9f5"] { color: var(--rs-accent) !important; }
 
 /* ---------------- Hebrew mode (brand kit sets dir="auto" on swapped text) ---------------- */
+/* dir="auto" follows the first letter, so a Hebrew sentence that opens with a club's Latin name was laid out left to
+   right and its clubs changed places. Swapped text is always Hebrew: right to left (:where = any own rule still wins). */
+:where(html[data-site-lang="he"] [dir="auto"]:not(svg *)) { direction: rtl; }
 html[data-site-lang="he"] [dir="auto"] { letter-spacing: 0 !important; text-transform: none; font-family: "IBM Plex Sans Hebrew", var(--rs-text); }
 html[data-site-lang="he"] :is(h1, h2, h3)[dir="auto"], html[data-site-lang="he"] nav.tabs button[dir="auto"] { font-weight: 600; }
 html[data-site-lang="he"] .section-head h2[dir="auto"], html[data-site-lang="he"] .mv-title[dir="auto"] { font-size: 30px; }
