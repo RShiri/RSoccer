@@ -1,0 +1,1 @@
+window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN["3901177"]={"n":["Timothy Castagne","Gabriel Magalhaes","Leandro Trossard","Gabriel Martinelli"],"s":[{"j":7,"c":"counter","a":[[0,0,0,57,95,43,74,0,-206,0,11],[0,1,1,36,76,74,97,1,-164,0,9],[3,1,2,75,95,75,95,1,-25,3,5],[0,1,2,78,93,86,77,1,25,0,4],[2,1,3,92,68,92,68,1,948,0,0]]}]};

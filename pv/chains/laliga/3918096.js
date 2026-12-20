@@ -1,0 +1,1 @@
+window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN["3918096"]={"n":["Ilaix Moriba","Luis Hernandez","Ruben Sobrino","Ruben Alcaraz"],"s":[{"j":2,"c":"counter","a":[[0,0,0,32,12,10,19,0,-10,0,18],[3,1,1,11,20,11,20,1,3,3,14],[0,1,1,11,20,51,5,1,52,0,14],[0,1,2,98,32,86,47,1,216,0,1],[2,1,3,86,47,86,47,1,719,0,0]]}]};

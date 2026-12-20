@@ -341,3 +341,23 @@ html[data-site-lang="he"] .mp-card h4, html[data-site-lang="he"] .mp-cap, html[d
   .match-top .png-btn { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); padding: 5px 10px; font-size: 12px; clip-path: none; }
   .match-top .png-btn:hover { background: transparent; color: var(--accent); }
 }
+
+/* the move before the shot */
+.ch-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.ch-chip { background: var(--plate-2); border: 1px solid var(--line-strong); border-inline-start: 4px solid var(--tc); color: var(--text); padding: 5px 10px; font-size: 13px; cursor: pointer; }
+.ch-chip em { font-style: normal; color: var(--muted); margin-inline-start: 4px; }
+.ch-chip.goal em { color: #ffb020; }
+.ch-chip.on { background: var(--text); color: var(--bg); }
+.ch-chip.on em { color: var(--bg); }
+.ch-ctrl { margin: 10px 0 0; }
+.ch-ctrl input[type=range] { flex: 1 1 160px; max-width: 240px; }
+.pitch-svg .ch-num { font: 700 1.3px var(--font-display); fill: #fff; text-anchor: middle; pointer-events: none; }
+.pitch-svg .ch-num.dark { fill: #0b0e16; }
+.ch-steps { margin-top: 12px; display: grid; gap: 2px; }
+.ch-step { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr) 54px; gap: 8px; align-items: center; padding: 4px 8px; background: var(--well); font-size: 13px; }
+.ch-step.later { opacity: .35; }
+.ch-k { font-family: var(--font-display); color: var(--muted); }
+.ch-who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-who small { color: var(--muted); }
+.ch-what { color: var(--muted); }
+.ch-v { text-align: end; font-family: var(--font-display); font-weight: 700; }

@@ -330,7 +330,8 @@
     nav.setAttribute("aria-label", "Match sections");
     nav.innerHTML = '<div class="mv-nav-inner">' + blocks.map(function (b) {
       var host = b.querySelector("[id]"), t = b.querySelector(".mv-title");
-      return '<a href="#' + host.id + '">' + esc(t.textContent) + "</a>";
+      var hs = t.querySelector("[data-he]");   // a title with its own Hebrew keeps it in the nav
+      return '<a href="#' + host.id + '">' + (hs ? '<span data-he="' + esc(hs.getAttribute("data-he")) + '">' + esc(t.textContent) + "</span>" : esc(t.textContent)) + "</a>";
     }).join("") + "</div>";
     root.insertBefore(nav, blocks[0]);
     wireScrollFade(nav.querySelector(".mv-nav-inner"));
@@ -476,6 +477,8 @@
       (hasShotTimes ? block("xG momentum", "mv-momentum") : "") +
       (hasWinProb ? block("Win probability", "mv-winprob") : "") +
       block("Shot map", "mv-shots") +
+      // the move before each shot, valued action by action (../pv/chains/<key>/<id>.js, possession_value.py)
+      (hasPasses ? block('<span data-he="המהלך שלפני הבעיטה">The move before the shot</span>', "mv-chain") : "") +
       // On-target shot map sits directly under the xG shot map.
       block("On-target shots", "mv-shots-ot") +
       (hasPasses ? block("Pass explorer", "mv-passes") : "") +
@@ -499,6 +502,7 @@
     if (hasShotTimes) buildMomentum(D);
     if (hasWinProb) buildWinProb(D);
     buildShots(D);
+    if (hasPasses) buildChain(D);
     buildOnTargetShots(D);
     if (hasPasses) buildPasses(D);
     if (hasDribbles) buildDribbles(D);
@@ -1193,7 +1197,7 @@
         c.setAttribute("r", r.toFixed(2));
         c.setAttribute("fill", fill); c.setAttribute("fill-opacity", op);
         if (stroke !== "none") { c.setAttribute("stroke", stroke); c.setAttribute("stroke-width", fill === "none" ? 0.5 : 0.3); }
-        c.addEventListener("click", function () { select(sh, c); });
+        c.addEventListener("click", function () { select(sh, c); if (window.LL_CHAIN_SHOW) window.LL_CHAIN_SHOW(i, false); });
         c.addEventListener("mousemove", function (e) {
           showTip(e, "<b>" + esc(sh.player) + "</b> " + sh.min + "'<br>xG " + sh.xg.toFixed(2) +
             " · " + (sh.goal ? "GOAL" : sh.onTarget ? "On target" : sh.blocked ? "Blocked" : "Off target"));
@@ -1228,6 +1232,136 @@
     document.getElementById("shMinXg").addEventListener("input", function () {
       state.minXg = parseFloat(this.value) || 0; draw(); });
     draw();
+  }
+
+  /* ================= THE MOVE BEFORE THE SHOT =================
+     ../pv/chains/<key>/<id>.js (tools/possession_value.py chain_of): for every shot, its possession's last
+     actions, each [kind 0 pass / 1 take-on / 2 shot / 3 defending, own side 1/0, player index, x, y, ex, ey,
+     ok, value x1000, sub-type, seconds before the shot], all in the shooting team's direction. Drawn on the
+     match's own pitch (home attacks right); each action coloured by the value it added (chance to score
+     minus chance to concede), with a step-by-step replay. */
+  var CH_CLASS = { pen: ["Penalty", "פנדל"], corner: ["Corner", "קרן"], setpiece: ["Free kick or set play", "בעיטה חופשית או מצב נייח"],
+    counter: ["Counter-attack", "מתפרצת"], high: ["Won high", "חטיפה גבוהה"], cutback: ["Cutback", "מסירה לאחור מהקו"],
+    cross: ["Cross", "הרמה"], through: ["Through ball", "כדור עומק"], open: ["Passing move", "מהלך מסירות"], solo: ["Solo or loose ball", "אישי או כדור חופשי"] };
+  var CH_DEF = { 1: ["tackle", "תיקול"], 2: ["interception", "חטיפה"], 3: ["ball recovery", "החזרת כדור"], 4: ["block", "חסימה"],
+    5: ["clearance", "הרחקה"], 6: ["aerial", "דו־קרב אווירי"], 7: ["keeper", "שוער"], 8: ["challenge", "ניסיון תיקול"], 9: ["block", "חסימה"] };
+  function buildChain(D) {
+    var host = document.getElementById("mv-chain");
+    var he = function () { return window.RS_U.he && window.RS_U.he(); };
+    var bi = function (en, h) { return '<span data-he="' + esc(h) + '">' + esc(en) + "</span>"; };
+    var key = location.pathname.split("/").slice(-2)[0];
+    host.innerHTML = '<div class="empty">' + bi("Loading…", "טוען…") + "</div>";
+    loadScript("../pv/chains/" + encodeURIComponent(key) + "/" + encodeURIComponent(D.id || qid()) + ".js" + VER, ready, function () {
+      host.innerHTML = '<p class="stat-note">' + bi("The move before each shot appears after the next site update.", "המהלך שלפני כל בעיטה יופיע אחרי העדכון הבא של האתר.") + "</p>";
+    });
+    var C, cur = null, step = 0, timer = null;
+    function ready() {
+      C = (window.LL_CHAIN || {})[String(D.id || qid())];
+      if (!C || !C.s.length) { host.innerHTML = '<p class="stat-note">' + bi("No moves for this match.", "אין מהלכים למשחק הזה.") + "</p>"; return; }
+      var byJ = {};
+      C.s.forEach(function (c) { if (c.j != null) byJ[c.j] = c; });
+      // the chips: every goal, then the chances of 0.1 xG or more, in match order
+      var list = D.shots.map(function (sh, j) { return { sh: sh, j: j, c: byJ[j] }; })
+        .filter(function (o) { return o.c && (o.sh.goal || o.sh.xg >= 0.1); });
+      host.innerHTML =
+        '<p class="stat-note">' + bi("Pick a goal or a chance: the passes, runs and tackles that led to it, each coloured by how much it raised (lime) or lowered (red) the chance of scoring minus the chance of conceding. Any dot on the shot map above opens its move too.",
+          "בחרו שער או הזדמנות: המסירות, ההובלות והתיקולים שהובילו אליה, כל אחד צבוע לפי כמה העלה (ירוק) או הוריד (אדום) את הסיכוי להבקיע פחות הסיכוי לספוג. גם לחיצה על נקודה במפת הבעיטות למעלה פותחת את המהלך שלה.") + "</p>" +
+        '<div class="ch-chips" id="chChips">' + list.map(function (o) {
+          var col = o.sh.team === "home" ? D.home.color : D.away.color;
+          return '<button type="button" class="ch-chip' + (o.sh.goal ? " goal" : "") + '" data-j="' + o.j + '" style="--tc:' + col + '">' +
+            "<b>" + o.sh.min + "'</b> " + esc(o.sh.player || "") + " <em>" + (o.sh.goal ? "⚽" : o.sh.xg.toFixed(2)) + "</em></button>";
+        }).join("") + "</div>" +
+        '<div class="pitch-wrap"><svg class="pitch-svg" viewBox="-2 -2 ' + (PW + 4) + " " + (PH + 8) + '">' + pitchMarkup() +
+          '<defs><marker id="chArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>' +
+          '<text class="dir-label" x="3" y="' + (PH + 4) + '">◀ ' + esc(D.away.name) + "</text>" +
+          '<text class="dir-label" x="' + (PW - 3) + '" y="' + (PH + 4) + '" text-anchor="end">' + esc(D.home.name) + " ▶</text>" +
+          '<g id="chLayer"></g></svg></div>' +
+        '<div class="controls-bar ch-ctrl"><button class="play-btn" id="chPlay" aria-label="Replay the move">▶</button>' +
+          '<input type="range" id="chStep" min="0" max="1" value="1" aria-label="Step"><span class="minlab" id="chHead"></span></div>' +
+        '<div class="legend-row"><span><i class="ln-swatch" style="border-top-color:#a855f7;opacity:1"></i>' + bi("pass", "מסירה") + "</span>" +
+          '<span><i class="ln-swatch" style="border-top:2px dashed #a855f7;opacity:1"></i>' + bi("take-on", "דריבל") + "</span>" +
+          '<span><i class="dot" style="background:#9aa3b2;border-radius:0;transform:rotate(45deg);width:9px;height:9px"></i>' + bi("tackle, interception, block", "תיקול, חטיפה, חסימה") + "</span>" +
+          '<span><i class="dot" style="background:#a855f7"></i>' + bi("added value", "הוסיף ערך") + "</span>" +
+          '<span><i class="dot" style="background:#ff2a4d"></i>' + bi("cost value", "הוריד ערך") + "</span></div>" +
+        '<div class="ch-steps" id="chSteps"></div>';
+      host.querySelectorAll(".ch-chip").forEach(function (b) { b.addEventListener("click", function () { show(+b.getAttribute("data-j"), true); }); });
+      document.getElementById("chPlay").addEventListener("click", function () { play(); });
+      document.getElementById("chStep").addEventListener("input", function () { stop(); step = +this.value; draw(); });
+      window.LL_CHAIN_SHOW = function (j) { if (byJ[j]) show(j, false); };
+      var first = list.filter(function (o) { return o.sh.goal; })[0] || list[0];
+      if (first) show(first.j, false);
+    }
+    function colour(v) {   // value x1000 -> lime / red / grey
+      if (v > 4) return "#a855f7";
+      if (v < -4) return "#ff2a4d";
+      return "#9aa3b2";
+    }
+    function show(j, scroll) {
+      var c = null;
+      C.s.forEach(function (x) { if (x.j === j) c = x; });
+      if (!c) return;
+      stop();
+      cur = { c: c, sh: D.shots[j], j: j };
+      step = c.a.length;
+      var r = document.getElementById("chStep");
+      r.max = c.a.length; r.value = step;
+      host.querySelectorAll(".ch-chip").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-j") === j); });
+      draw();
+      if (scroll) host.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; document.getElementById("chPlay").textContent = "▶"; } }
+    function play() {
+      if (!cur) return;
+      if (timer) { stop(); return; }
+      step = 0; draw();
+      document.getElementById("chPlay").textContent = "❚❚";
+      timer = setInterval(function () {
+        step++; document.getElementById("chStep").value = step; draw();
+        if (step >= cur.c.a.length) stop();
+      }, 700);
+    }
+    function draw() {
+      if (!cur) return;
+      var side = cur.sh.team, other = side === "home" ? "away" : "home", L = document.getElementById("chLayer"), g = "";
+      var X = function (x) { return tx(side, x).toFixed(2); }, Y = function (y) { return ty(side, y).toFixed(2); };
+      var acts = cur.c.a, n = Math.min(step, acts.length);
+      acts.slice(0, n).forEach(function (a, k) {
+        var col = colour(a[8]), last = k === n - 1, op = last ? 1 : 0.85, nm = C.n[a[2]] || "";
+        var tip = esc((k + 1) + ". " + nm + " · " + label(a) + " · " + (a[8] >= 0 ? "+" : "") + (a[8] / 10).toFixed(1) + (he() ? " נק' אחוז" : " pts"));
+        if (a[0] === 0 || a[0] === 1) {
+          g += "<line x1='" + X(a[3]) + "' y1='" + Y(a[4]) + "' x2='" + X(a[5]) + "' y2='" + Y(a[6]) + "' stroke='" + col + "' stroke-width='" + (last ? 0.7 : 0.5) +
+            "' stroke-opacity='" + op + "'" + (a[0] === 1 ? " stroke-dasharray='1.2 0.9'" : "") + (a[0] === 0 ? " marker-end='url(#chArrow)'" : "") + (a[7] ? "" : " stroke-linecap='butt'") + "><title>" + tip + "</title></line>";
+          g += "<circle cx='" + X(a[3]) + "' cy='" + Y(a[4]) + "' r='1.25' fill='" + (a[1] ? "var(--c-" + side + ")" : "var(--c-" + other + ")") + "' stroke='#0b0e16' stroke-width='0.2'><title>" + tip + "</title></circle>" +
+            "<text x='" + X(a[3]) + "' y='" + (+Y(a[4]) + 0.55).toFixed(2) + "' class='ch-num'>" + (k + 1) + "</text>";
+        } else if (a[0] === 3) {
+          var cx = +X(a[3]), cy = +Y(a[4]);
+          g += "<rect x='" + (cx - 1).toFixed(2) + "' y='" + (cy - 1).toFixed(2) + "' width='2' height='2' transform='rotate(45 " + cx + " " + cy + ")' fill='" + (a[1] ? col : "#9aa3b2") + "' stroke='#0b0e16' stroke-width='0.2'><title>" + tip + "</title></rect>" +
+            "<text x='" + cx + "' y='" + (cy + 0.55).toFixed(2) + "' class='ch-num dark'>" + (k + 1) + "</text>";
+        } else if (a[0] === 2) {
+          var sh = cur.sh, gx = tx(side, 100), gy = ty(side, sh.gy != null ? sh.gy : 50);
+          g += "<line x1='" + X(a[3]) + "' y1='" + Y(a[4]) + "' x2='" + gx.toFixed(2) + "' y2='" + gy.toFixed(2) + "' stroke='" + (sh.goal ? "#ffb020" : "#ffffff") + "' stroke-width='0.45' stroke-opacity='0.85'/>" +
+            "<circle cx='" + X(a[3]) + "' cy='" + Y(a[4]) + "' r='" + (0.9 + Math.sqrt(sh.xg) * 2).toFixed(2) + "' fill='var(--c-" + side + ")' stroke='" + (sh.goal ? "#ffb020" : "#ffffff") + "' stroke-width='0.45'><title>" + tip + "</title></circle>";
+        }
+      });
+      L.innerHTML = g;
+      var sh = cur.sh, cl = CH_CLASS[cur.c.c] || ["", ""], secs = acts.length ? acts[0][10] : 0;
+      document.getElementById("chHead").innerHTML = esc(sh.min + "' " + (sh.player || "")) + " · " + bi(cl[0], cl[1]) + " · " +
+        acts.length + (he() ? " פעולות, " : " actions, ") + secs + (he() ? " שניות" : " s") + " · xG " + sh.xg.toFixed(2);
+      // the steps, with the biggest contributions marked
+      document.getElementById("chSteps").innerHTML = acts.map(function (a, k) {
+        return '<div class="ch-step' + (k < n ? "" : " later") + '"><span class="ch-k">' + (k + 1) + "</span><span class='ch-who'>" + esc(C.n[a[2]] || "") +
+          (a[1] ? "" : " <small>(" + esc(side === "home" ? D.away.name : D.home.name) + ")</small>") + "</span><span class='ch-what'>" + label(a) + "</span>" +
+          "<span class='ch-v' style='color:" + colour(a[8]) + "'>" + (a[8] >= 0 ? "+" : "−") + Math.abs(a[8] / 10).toFixed(1) + "</span></div>";
+      }).join("") + '<p class="stat-note">' + bi("Numbers: percentage points of the chance to score minus the chance to concede that each action added.", "המספרים: נקודות אחוז בסיכוי להבקיע פחות הסיכוי לספוג שכל פעולה הוסיפה.") + "</p>";
+    }
+    function label(a) {
+      var h = he();
+      if (a[0] === 0) return a[7] ? (h ? "מסירה" : "pass") : (h ? "מסירה שלא הגיעה" : "pass, missed");
+      if (a[0] === 1) return a[7] ? (h ? "דריבל" : "take-on") : (h ? "דריבל שנכשל" : "take-on, lost");
+      if (a[0] === 2) return cur && cur.sh.goal ? (h ? "שער" : "goal") : (h ? "בעיטה" : "shot");
+      var d = CH_DEF[a[9]] || ["defending", "הגנה"];
+      return h ? d[1] : d[0];
+    }
   }
 
   /* ================= ON-TARGET SHOT MAP (goal-mouth view) ================= */

@@ -1,0 +1,1 @@
+window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN["4205571"]={"n":["Raul Albiol","Gonzalo Escalante","Lucas Pires","Chris Ramos"],"s":[{"j":12,"c":"high","a":[[0,0,0,79,57,66,50,0,10,0,6],[0,1,1,68,54,70,66,0,-3,0,5],[0,1,2,69,68,86,61,1,52,0,3],[2,1,3,87,63,87,63,0,-33,0,0]]}]};

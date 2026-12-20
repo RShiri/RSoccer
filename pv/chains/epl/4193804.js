@@ -1,0 +1,1 @@
+window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN["4193804"]={"n":["Morgan Gibbs-White","Divock Origi"],"s":[{"j":8,"c":"counter","a":[[3,1,0,44,67,44,67,1,25,3,7],[0,1,0,44,67,78,27,1,46,0,5],[2,1,1,89,36,89,36,0,-25,0,0]]}]};

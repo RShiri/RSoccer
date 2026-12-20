@@ -1,0 +1,1 @@
+window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN["4837178"]={"n":["Carlos Romero","Portu","Tyrhys Dolan","Vladyslav Vanat"],"s":[{"j":17,"c":"counter","a":[[0,0,0,38,70,39,64,0,-3,0,8],[3,1,1,54,62,54,62,1,16,3,8],[3,0,2,74,55,74,55,0,-10,1,3],[2,1,3,88,54,88,54,0,5,0,0]]}]};

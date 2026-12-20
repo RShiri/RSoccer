@@ -26,12 +26,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=8d52810512" />
-<link rel="stylesheet" href="team.css?v=8d52810512" />
-<link rel="stylesheet" href="compare.css?v=8d52810512" />
-<link rel="stylesheet" href="portfolio-theme.css?v=8d52810512" />
-<script src="portfolio-content.js?v=8d52810512"></script>
-<script src="util.js?v=8d52810512"></script>
+<link rel="stylesheet" href="styles.css?v=2f7fa11c04" />
+<link rel="stylesheet" href="team.css?v=2f7fa11c04" />
+<link rel="stylesheet" href="compare.css?v=2f7fa11c04" />
+<link rel="stylesheet" href="portfolio-theme.css?v=2f7fa11c04" />
+<script src="portfolio-content.js?v=2f7fa11c04"></script>
+<script src="util.js?v=2f7fa11c04"></script>
 </head>
 <body class="seriea">
 <header class="site">
@@ -572,11 +572,17 @@
       </div>
     </div>
 
+    <h2 class="tp-h" data-he="מול השחקנים בעמדה שלו">Against his position</h2>
+    <p class="hint" data-he-html="כל שורה היא מדד, וכל נקודה היא שחקן באותה עמדה. כך רואים אם הוא חריג באמת או רק קצת מעל הממוצע, ומה הפיזור בליגה. ריחוף מעל נקודה מראה מי זה. שחקן מושווה מופיע בכחול כשהוא באותה עמדה.">
+      Each row is a stat and each dot a player in the same position, so you see whether he is a true outlier or just above
+      average, and how spread out the league is. Hover a dot to see who it is. A compared player shows in blue when he plays the same position.</p>
+    <div class="card"><div class="st-wrap" id="plStrips"></div></div>
+
     <h2 class="tp-h" data-he="איפה הוא מוסיף ערך">Where he adds value</h2>
-    <p class="hint" data-he-html="המגרש מחולק ל־24 אזורים, וההתקפה ימינה. כל אזור צבוע לפי הערך שהשחקן הוסיף בו ל־90 דקות: ירוק = הוסיף, אדום = עלה לקבוצה. המספרים הם נקודות אחוז בסיכוי להבקיע פחות הסיכוי לספוג. משמאל המסירות וההובלות, מימין ההגנה.">
+    <p class="hint" data-he-html="המגרש מחולק ל־24 אזורים, וההתקפה ימינה. כל אזור צבוע לפי הערך שהשחקן הוסיף בו ל־90 דקות: ירוק = הוסיף, אדום = עלה לקבוצה. המספרים הם נקודות אחוז בסיכוי להבקיע פחות הסיכוי לספוג. משמאל המסירות וההובלות, מימין ההגנה. &quot;מול העמדה שלו&quot; מחסר את מה ששחקן ממוצע בעמדה שלו מוסיף בכל אזור.">
       The pitch in 24 zones, attacking to the right. Each zone is shaded by the value the player added there per 90 minutes:
       lime = added, red = cost his team. Numbers are percentage points of the chance to score minus the chance to concede.
-      Passes and carries on one map, defending on the other.</p>
+      Passes and carries on one map, defending on the other. "v his position" subtracts what an average player in his position adds in each zone.</p>
     <div class="card"><div class="pv-maps-wrap" id="plValueMaps"></div></div>
 
     <h2 class="tp-h pl-maps-h" data-he="מפות">Shots, take-ons and passes</h2>
@@ -659,10 +665,10 @@
      bundle data/<season>.js is fetched on demand by app.js (build_split.py writes both). -->
 <script src="data/index.js?v=73d09393d0"></script>
 <script src="database/manifest.js?v=ff80b2b312"></script>
-<script src="match_preview.js?v=8d52810512"></script>
-<script src="forecast_check.js?v=8d52810512"></script>
-<script src="matchday_roundup.js?v=8d52810512"></script>
-<script src="app.js?v=8d52810512"></script>
-<script src="rsoccer.js?v=8d52810512"></script>
+<script src="match_preview.js?v=2f7fa11c04"></script>
+<script src="forecast_check.js?v=2f7fa11c04"></script>
+<script src="matchday_roundup.js?v=2f7fa11c04"></script>
+<script src="app.js?v=2f7fa11c04"></script>
+<script src="rsoccer.js?v=2f7fa11c04"></script>
 </body>
 </html>

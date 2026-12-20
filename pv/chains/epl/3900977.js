@@ -1,0 +1,1 @@
+window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN["3900977"]={"n":["Hugo Lloris","Vladimir Coufal","Michail Antonio","Tomas Soucek","Jarrod Bowen"],"s":[{"j":14,"c":"open","a":[[0,0,0,92,48,76,0,0,-11,0,12],[0,1,1,77,0,86,25,1,13,0,5],[0,1,2,86,30,90,40,1,90,0,2],[2,1,3,95,40,95,40,1,874,0,0]]},{"j":25,"c":"solo","a":[[2,1,4,97,60,97,60,0,12,0,0]]}]};

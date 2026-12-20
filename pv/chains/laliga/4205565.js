@@ -1,0 +1,1 @@
+window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN["4205565"]={"n":["Yan Couto","Valery Fernandez"],"s":[{"j":19,"c":"high","a":[[3,1,0,95,25,95,25,1,52,3,2],[0,1,0,95,30,87,53,1,139,0,1],[2,1,1,91,52,91,52,0,-168,0,0]]}]};

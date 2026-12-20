@@ -479,6 +479,64 @@
     host.innerHTML = card("f", "Created, xG per game", "יצרה, xG למשחק") + card("a", "Allowed, xG per game", "אפשרה, xG למשחק");
   }
 
+  // where the club wins the ball (12 x 8 zones, ../pv/chances_<key>_<season>.js "w"), against the league's share
+  function renderWins() {
+    var he = window.RS_U.he, host = document.getElementById("tpWins");
+    if (!host) return;
+    var C = window.RS_U.chances(season, renderWins), o = C && C.t[team];
+    if (!o || !o.w) { host.innerHTML = C ? "<div class='empty'>" + bi("No ball-win data for this club yet", "עדיין אין נתוני זכייה בכדור לקבוצה הזו") + "</div>" : "<div class='empty'>" + bi("Loading…", "טוען…") + "</div>"; return; }
+    var lg = new Array(96).fill(0), lgN = 0, lgOp = 0, lgM = 0, lgX = 0, teams = 0;
+    Object.keys(C.t).forEach(function (t) {
+      var r = C.t[t]; if (!r.w) return;
+      var n = r.w.reduce(function (a, b) { return a + b; }, 0);
+      r.w.forEach(function (v, i) { lg[i] += v; });
+      lgN += n; lgOp += r.op; lgM += r.wm; lgX += r.wx * n; teams++;
+    });
+    var n = o.w.reduce(function (a, b) { return a + b; }, 0);
+    // smoothed shares: each zone with its neighbours (3 x 3), so one busy corner does not decide the picture
+    function smooth(w, tot) {
+      var out = [];
+      for (var y = 0; y < 8; y++) for (var x = 0; x < 12; x++) {
+        var s = 0, k = 0;
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+          var xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx > 11 || yy > 7) continue;
+          var wt = dx === 0 && dy === 0 ? 2 : 1; s += w[xx + 12 * yy] * wt; k += wt;
+        }
+        out.push(s / k / tot);
+      }
+      return out;
+    }
+    var ts = smooth(o.w, n), ls = smooth(lg, lgN), diff = ts.map(function (v, i) { return ls[i] ? v / ls[i] - 1 : 0; });
+    var W = 300, H = 200, cw = W / 12, chh = H / 8, g = "";
+    diff.forEach(function (d, i) {
+      var x = (i % 12) * cw, y = (7 - Math.floor(i / 12)) * chh, a = Math.min(1, Math.abs(d) / 0.6);
+      g += "<rect x='" + x.toFixed(1) + "' y='" + y.toFixed(1) + "' width='" + (cw + 0.3).toFixed(1) + "' height='" + (chh + 0.3).toFixed(1) + "' fill='" + (d >= 0 ? "#d7ff3a" : "#ff2a4d") +
+        "' fill-opacity='" + (0.04 + 0.66 * a).toFixed(2) + "'><title>" + (d >= 0 ? "+" : "") + Math.round(d * 100) + (he() ? "% מול הליגה" : "% v league") + "</title></rect>";
+    });
+    var pitch = "<rect x='0' y='0' width='300' height='200' class='pv-line'/><line x1='150' y1='0' x2='150' y2='200' class='pv-line'/><circle cx='150' cy='100' r='26' class='pv-line'/>" +
+      "<rect x='0' y='42' width='47' height='116' class='pv-line'/><rect x='253' y='42' width='47' height='116' class='pv-line'/>" +
+      "<line x1='100' y1='0' x2='100' y2='200' class='pv-third'/><line x1='200' y1='0' x2='200' y2='200' class='pv-third'/>";
+    var map = "<div class='card tp-pitch-card'><svg viewBox='-2 -2 304 214' class='tp-wins-svg'><defs><filter id='twBlur'><feGaussianBlur stdDeviation='6'/></filter><clipPath id='twClip'><rect x='0' y='0' width='300' height='200'/></clipPath></defs>" +
+      "<g clip-path='url(#twClip)'><g filter='url(#twBlur)'>" + g + "</g></g>" + pitch +
+      "<text x='150' y='211' class='tp-wins-dir'>" + (he() ? "כיוון ההתקפה ←" : "attacking direction →") + "</text></svg>" +
+      "<div class='tp-wins-key'><span><i style='background:#ff2a4d'></i>" + bi("less than the league", "פחות מהליגה") + "</span><span><i style='background:#d7ff3a'></i>" + bi("more than the league", "יותר מהליגה") + "</span></div></div>";
+    function third(w, tot, a, b) { var s = 0; for (var i = 0; i < 96; i++) { var x = i % 12; if (x >= a && x < b) s += w[i]; } return s / tot * 100; }
+    var per100 = n / o.op * 100, lg100 = lgN / lgOp * 100, hgt = o.wx * 1.05, lgH = lgX / lgN * 1.05;
+    function row(en, h, v, l, unit, good) {
+      var d = v - l, cls = Math.abs(d) < 0.03 * l ? "" : (good ? d > 0 : d < 0) ? " up" : " dn";
+      return "<div class='tp-win-row'><span>" + bi(en, h) + "</span><b class='" + cls + "'>" + v.toFixed(1) + unit + "</b><small>" + (he() ? "ליגה " : "league ") + l.toFixed(1) + unit + "</small></div>";
+    }
+    var side = "<div class='card tp-wins-side'>" +
+      row("Ball wins per game", "זכיות בכדור למשחק", n / o.wm, lgN / lgM, "", true) +
+      row("Per 100 opponent passes", "ל־100 מסירות של היריבה", per100, lg100, "", true) +
+      row("Average height, metres from own goal", "גובה ממוצע, מטרים מהשער שלה", hgt, lgH, (he() ? " מ'" : " m"), true) +
+      row("Won in the final third", "בשליש האחרון", third(o.w, n, 8, 12), third(lg, lgN, 8, 12), "%", true) +
+      row("Won in its own third", "בשליש שלה", third(o.w, n, 0, 4), third(lg, lgN, 0, 4), "%", false) +
+      "<p class='tp-note'>" + bi("Per 100 opponent passes rises with pressing and falls for a side that lets the opponent pass. Height and thirds say where it chooses to win the ball.",
+        "ל־100 מסירות של היריבה עולה כשהקבוצה לוחצת ויורד כשהיא נותנת ליריבה למסור. הגובה והשלישים אומרים איפה היא בוחרת לזכות בכדור.") + "</p></div>";
+    host.innerHTML = map + side;
+  }
+
   function renderAll() {
     D = window.LL_DATA.seasons[season]; TP = window.LL_TEAMPAGE[season];
     if (D && (!TP || !Object.keys(TP.teams || {}).length) && (D.standings || []).length) { TP = { league: {}, teams: {}, n: 0 }; renderNoRich(); return; }
@@ -503,7 +561,7 @@
     sumBlock("tpConcededSum", T.concededSum, T.conceded.length, leagueShares("concededSum"), true);
     goalMap("tpScoredMap", T.scored, null, false);
     sumBlock("tpScoredSum", T.scoredSum, T.scored.length, leagueShares("scoredSum"), false);
-    renderFlanks(); renderTiming(); renderChances();
+    renderFlanks(); renderTiming(); renderChances(); renderWins();
     document.getElementById("tpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
     document.getElementById("tpCompare").href = "compare.html#" + encodeURIComponent(season);
     document.getElementById("footNote").textContent = "Team page · season " + season + " · " + T.mp + " matches with event data · generated " + (IDX.generated || "");
@@ -520,7 +578,7 @@
     var msg = '<div class="empty"><b data-he="לעונה הזו עדיין אין נתוני אירועים">No event data for this season yet</b>' +
       '<span data-he="' + esc("החלק הזה נבנה מהאירועים של WhoScored (הרכבים, בעיטות, מסירות), ואלה עוד לא נאספו לעונה " + s + ".") + '">' +
       esc("This part is built from WhoScored's event data (line-ups, shots, passes), which hasn't been scraped for " + s + " yet.") + "</span></div>";
-    ["tpReport", "tpXI", "tpShapes", "tpStarters", "tpConcededMap", "tpConcededSum", "tpScoredMap", "tpScoredSum", "tpFlanks", "tpTiming", "tpState", "tpChances"]
+    ["tpReport", "tpXI", "tpShapes", "tpStarters", "tpConcededMap", "tpConcededSum", "tpScoredMap", "tpScoredSum", "tpFlanks", "tpTiming", "tpState", "tpChances", "tpWins"]
       .forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = /^tp(Report|XI|ConcededMap|ScoredMap|Flanks|Timing)$/.test(id) ? msg : ""; });
     document.getElementById("tpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
     document.getElementById("tpCompare").href = "compare.html#" + encodeURIComponent(season);

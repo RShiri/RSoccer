@@ -2811,21 +2811,88 @@
   function pvDefOf(t, q) { var r = t[q.team + " @@ " + q.name]; return r && r[0] >= 90 && r[4] != null ? r[4] / r[0] * 90 : null; }
   // where a player's value came from: a pitch of 6 x 4 zones (attacking to the right), one for passes and carries,
   // one for defending, each cell's value per 90 minutes (lime = added, red = cost)
-  function pvZoneMap(row, idx, title, color) {
+  function pvZoneMap(row, idx, title, color, base, uid) {
+    // base: the position's average per zone per 90 (the "v position" mode shows the difference)
     if (!row || !row[idx] || !row[0]) return "";
-    var W = 300, H = 200, cw = W / 6, chh = H / 4, per = 90 / row[0], vals = row[idx].map(function (v) { return v / 1000 * per; });
-    var mx = Math.max.apply(null, vals.map(Math.abs)) || 1, tot = vals.reduce(function (a, b) { return a + b; }, 0), g = "";
+    var W = 300, H = 200, cw = W / 6, chh = H / 4, per = 90 / row[0], vals = row[idx].map(function (v, z) { return v / 1000 * per - (base ? base[z] : 0); });
+    var mx = Math.max.apply(null, vals.map(Math.abs)) || 1, tot = vals.reduce(function (a, b) { return a + b; }, 0), g = "", t = "";
     vals.forEach(function (v, z) {
       var cx = (z % 6) * cw, cy = (3 - Math.floor(z / 6)) * chh, a = Math.min(1, Math.abs(v) / mx);
-      g += "<rect x='" + cx + "' y='" + cy + "' width='" + cw + "' height='" + chh + "' fill='" + (v >= 0 ? color : "#ff2a4d") + "' fill-opacity='" + (0.08 + 0.72 * a).toFixed(2) + "'>" +
-        "<title>" + (v >= 0 ? "+" : "") + v.toFixed(3) + (siteHe() ? " ל־90 דקות" : " per 90") + "</title></rect>";
-      if (a > 0.35) g += "<text x='" + (cx + cw / 2) + "' y='" + (cy + chh / 2 + 4) + "' class='pv-z'>" + (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + "</text>";
+      g += "<rect x='" + (cx - 0.5) + "' y='" + (cy - 0.5) + "' width='" + (cw + 1) + "' height='" + (chh + 1) + "' fill='" + (v >= 0 ? color : "#ff2a4d") + "' fill-opacity='" + (0.06 + 0.8 * a).toFixed(2) + "'/>";
+      t += "<rect x='" + cx + "' y='" + cy + "' width='" + cw + "' height='" + chh + "' fill='transparent'><title>" + (v >= 0 ? "+" : "") + v.toFixed(3) +
+        (base ? (siteHe() ? " ל־90 דקות מול העמדה" : " per 90 v position") : (siteHe() ? " ל־90 דקות" : " per 90")) + "</title></rect>";
+      if (a > 0.4) t += "<text x='" + (cx + cw / 2) + "' y='" + (cy + chh / 2 + 4) + "' class='pv-z'>" + (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + "</text>";
     });
-    g += "<rect x='0' y='0' width='" + W + "' height='" + H + "' class='pv-pitch'/><line x1='150' y1='0' x2='150' y2='" + H + "' class='pv-pitch'/>" +
+    var pitch = "<rect x='0' y='0' width='" + W + "' height='" + H + "' class='pv-pitch'/><line x1='150' y1='0' x2='150' y2='" + H + "' class='pv-pitch'/>" +
+      "<circle cx='150' cy='100' r='26' class='pv-pitch'/>" +
       "<rect x='" + (W - 47) + "' y='" + (H / 2 - 58) + "' width='47' height='116' class='pv-pitch'/><rect x='0' y='" + (H / 2 - 58) + "' width='47' height='116' class='pv-pitch'/>";
+    // the zones blurred into a surface (clipped to the pitch); the sharp grid stays for the hover values
     return "<div class='pv-map'><div class='pl-map-title'>" + title + " <b>" + (tot >= 0 ? "+" : "") + tot.toFixed(3) + "</b></div>" +
-      "<svg viewBox='-2 -2 " + (W + 4) + " " + (H + 4) + "' class='pv-svg'>" + g + "</svg></div>";
+      "<svg viewBox='-2 -2 " + (W + 4) + " " + (H + 4) + "' class='pv-svg'><defs><filter id='pvBlur" + uid + "' x='-10%' y='-10%' width='120%' height='120%'><feGaussianBlur stdDeviation='14'/></filter>" +
+      "<clipPath id='pvClip" + uid + "'><rect x='0' y='0' width='" + W + "' height='" + H + "'/></clipPath></defs>" +
+      "<g clip-path='url(#pvClip" + uid + ")'><g filter='url(#pvBlur" + uid + ")'>" + g + "</g></g>" + pitch + t + "</svg></div>";
   }
+  // the position's average value per zone per 90 (players of the same group with 450+ minutes)
+  function pvPosBase(pvT, q, idx) {
+    var grp = soPosGroup(q.pos), sum = new Array(24).fill(0), n = 0;
+    PLAYERS.forEach(function (x) {
+      var r = pvT[x.team + " @@ " + x.name];
+      if (!r || !r[idx] || r[0] < 450 || soPosGroup(x.pos) !== grp) return;
+      r[idx].forEach(function (v, z) { sum[z] += v / 1000 * 90 / r[0]; });
+      n++;
+    });
+    return n ? sum.map(function (v) { return v / n; }) : null;
+  }
+  // "against his position": each stat as a strip of every player of the same position group (450+ min),
+  // the player in lime (the compared one in blue), the median as a tick
+  var PL_STRIPS = [
+    ["npxg", "Non-penalty xG", "xG בלי פנדלים", 1], ["xa", "xA", "xA", 1], ["shots", "Shots", "בעיטות", 1], ["keyPasses", "Key passes", "מסירות מפתח", 1],
+    ["prog_passes", "Progressive passes", "מסירות מתקדמות", 1], ["prog_carries", "Progressive carries", "הובלות מתקדמות", 1], ["dribbles", "Take-ons", "דריבלים", 1],
+    ["passes", "Passes", "מסירות", 1], ["pass_pct", "Pass completion %", "דיוק מסירות %", 0], ["tklint", "Tackles + interceptions", "תיקולים + חטיפות", 1],
+    ["clearances", "Clearances", "הרחקות", 1], ["aerials", "Aerials won", "דו־קרבות אוויר", 1], ["xt_added_p90", "xT added", "xT שנוסף", 0],
+    ["_pv", "PV (passes, carries)", "PV (מסירות, הובלות)", 0], ["_pvd", "Def PV", "Def PV (הגנה)", 0]
+  ];
+  var PL_STRIPS_GK = [["saves", "Saves", "הצלות", 1], ["gk_goals_prevented", "Goals prevented", "שערים שנמנעו", 0], ["passes", "Passes", "מסירות", 1],
+    ["pass_pct", "Pass completion %", "דיוק מסירות %", 0], ["prog_passes", "Progressive passes", "מסירות מתקדמות", 1], ["_pv", "PV (passes, carries)", "PV (מסירות, הובלות)", 0], ["_pvd", "Def PV", "Def PV (הגנה)", 0]];
+  function plStripVal(q, k, per90, pvT) {
+    if (k === "_pv") return pvT ? pvOf(pvT, q) : null;
+    if (k === "_pvd") return pvT ? pvDefOf(pvT, q) : null;
+    var v = k === "tklint" ? (q.tackles || 0) + (q.interceptions || 0) : q[k];
+    if (v == null) return null;
+    return per90 ? (q.mins ? v / q.mins * 90 : null) : v;
+  }
+  function plStrips(main, pc, pvT) {
+    var grp = soPosGroup(main.pos), list = grp === "GK" ? PL_STRIPS_GK : PL_STRIPS;
+    var peers = PLAYERS.filter(function (q) { return (q.mins || 0) >= 450 && soPosGroup(q.pos) === grp; });
+    var GRP = { GK: ["keepers", "שוערים"], DEF: ["defenders", "שחקני הגנה"], MID: ["midfielders", "קשרים"], FWD: ["forwards", "חלוצים"], OTH: ["players", "שחקנים"] }[grp] || ["players", "שחקנים"];
+    var W = 400, H = 26, rows = "";
+    list.forEach(function (m) {
+      var vals = peers.map(function (q) { return [q, plStripVal(q, m[0], m[3], pvT)]; }).filter(function (x) { return x[1] != null; });
+      var va = plStripVal(main, m[0], m[3], pvT), vb = pc ? plStripVal(pc, m[0], m[3], pvT) : null;
+      if (vals.length < 5 || va == null) return;
+      var arr = vals.map(function (x) { return x[1]; }).sort(function (a, b) { return a - b; });
+      // the scale: 2nd to 98th percentile, so one extreme player does not squash the rest
+      var lo = Math.min(arr[Math.floor(arr.length * 0.02)], va, vb == null ? va : vb), hi = Math.max(arr[Math.ceil(arr.length * 0.98) - 1], va, vb == null ? va : vb);
+      if (hi <= lo) hi = lo + 1;
+      var X = function (v) { return 8 + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - 16); };
+      var med = arr[Math.floor(arr.length / 2)], g = "";
+      vals.forEach(function (x, i) {
+        var jit = ((i * 7919) % 13) / 12 - 0.5;   // fixed jitter: the same picture on every load
+        g += "<circle cx='" + X(x[1]).toFixed(1) + "' cy='" + (H / 2 + jit * 12).toFixed(1) + "' r='2.3' class='st-dot'><title>" + esc(x[0].name + " · " + x[0].team + " · " + plFmt(x[1])) + "</title></circle>";
+      });
+      g += "<line x1='" + X(med).toFixed(1) + "' x2='" + X(med).toFixed(1) + "' y1='2' y2='" + (H - 2) + "' class='st-med'/>";
+      if (vb != null) g += "<circle cx='" + X(vb).toFixed(1) + "' cy='" + H / 2 + "' r='5.5' fill='" + PL_BLUE + "' stroke='#0b0e16' stroke-width='1.2'><title>" + esc(pc.name + " · " + plFmt(vb)) + "</title></circle>";
+      g += "<circle cx='" + X(va).toFixed(1) + "' cy='" + H / 2 + "' r='6' fill='" + PL_ACC + "' stroke='#0b0e16' stroke-width='1.2'><title>" + esc(main.name + " · " + plFmt(va)) + "</title></circle>";
+      var pct = plPct(vals, va, function (x) { return x[1]; }), pctB = vb != null ? plPct(vals, vb, function (x) { return x[1]; }) : null;
+      rows += "<div class='st-row'><span class='st-k'>" + (siteHe() ? m[2] : m[1]) + (m[3] ? "<small>" + (siteHe() ? " ל־90" : " /90") + "</small>" : "") + "</span>" +
+        "<svg viewBox='0 0 " + W + " " + H + "' class='st-svg'>" + g + "</svg>" +
+        "<span class='st-v'><b style='color:" + PL_ACC + "'>" + plFmt(va) + "</b><small>" + plOrdinal(pct) + "</small>" +
+        (vb != null ? "<b style='color:" + PL_BLUE + "'>" + plFmt(vb) + "</b><small>" + plOrdinal(pctB) + "</small>" : "") + "</span></div>";
+    });
+    return rows ? "<div class='st-head'>" + (siteHe() ? "מול " + peers.length + " " + GRP[1] + " עם 450 דקות ומעלה. כל נקודה היא שחקן, הקו הוא החציון." :
+      "Against " + peers.length + " " + GRP[0] + " with 450+ minutes. Each dot is a player, the line is the median.") + "</div>" + rows : "";
+  }
+  function plFmt(v) { var a = Math.abs(v); return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : v.toFixed(3); }
   // data/stars_<season>.js (make_pages.py): each match's best-rated player, for the round-up's player of the round.
   // Loaded the first time a single matchday is shown; cb redraws once it is in.
   var _starsLoading = {};
@@ -3139,13 +3206,21 @@
     var vm = document.getElementById("plValueMaps");
     if (vm) {
       var rowOf = function (q) { return pvT && q ? pvT[q.team + " @@ " + q.name] : null; }, ra = rowOf(main), rb = rowOf(pc);
-      var side = function (q, r, col) {
+      var vsPos = PL.pvMode === "pos";
+      var side = function (q, r, col, u) {
         return r ? "<div class='pv-side'><div class='pv-who' style='color:" + col + "'>" + esc(q.name) + "</div><div class='pv-maps'>" +
-          pvZoneMap(r, 6, siteHe() ? "מסירות והובלות" : "Passes and carries", col) + pvZoneMap(r, 7, siteHe() ? "הגנה" : "Defending", col) + "</div></div>" : "";
+          pvZoneMap(r, 6, siteHe() ? "מסירות והובלות" : "Passes and carries", col, vsPos ? pvPosBase(pvT, q, 6) : null, u + "m") +
+          pvZoneMap(r, 7, siteHe() ? "הגנה" : "Defending", col, vsPos ? pvPosBase(pvT, q, 7) : null, u + "d") + "</div></div>" : "";
       };
-      vm.innerHTML = pvT ? (side(main, ra, PL_ACC) + (pc ? side(pc, rb, PL_BLUE) : "")) || "<div class='empty'>" + (siteHe() ? "אין עדיין ערך לשחקן הזה" : "No value for this player yet") + "</div>" : "";
+      var seg = "<div class='seg pv-mode' role='group'>" + [["total", "Value added", "הערך שהוסיף"], ["pos", "v his position", "מול העמדה שלו"]].map(function (o) {
+        return "<button type='button' class='seg-btn" + ((PL.pvMode || "total") === o[0] ? " active" : "") + "' data-m='" + o[0] + "'>" + (siteHe() ? o[2] : o[1]) + "</button>"; }).join("") + "</div>";
+      vm.innerHTML = pvT ? seg + (side(main, ra, PL_ACC, "a") + (pc ? side(pc, rb, PL_BLUE, "b") : "")) || "<div class='empty'>" + (siteHe() ? "אין עדיין ערך לשחקן הזה" : "No value for this player yet") + "</div>" : "";
       vm.classList.toggle("compare", !!pc);
+      vm.querySelectorAll(".pv-mode .seg-btn").forEach(function (b) { b.addEventListener("click", function () { PL.pvMode = b.getAttribute("data-m"); plRender(); }); });
     }
+    var st = document.getElementById("plStrips");
+    if (st) st.innerHTML = plStrips(main, pc && soPosGroup(pc.pos) === soPosGroup(main.pos) ? pc : null, pvT) ||
+      "<div class='empty'>" + (siteHe() ? "אין מספיק שחקנים בעמדה הזו" : "Not enough players in this position") + "</div>";
 
     document.getElementById("plStats").innerHTML = s;
     var activeTab = document.querySelector("nav.tabs button.active");

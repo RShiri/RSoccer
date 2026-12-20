@@ -266,10 +266,10 @@ def _on_ball(D):
         ex, ey = (d["ex"], d["ey"]) if ok else (d["x"], d["y"])
         T.append(_act(1, d["team"], d.get("player"), d["x"], d["y"], ex, ey, ok))
     S = []
-    for s in D.get("shots") or []:
+    for j, s in enumerate(D.get("shots") or []):
         S.append(None if s.get("x") is None or s.get("sit") == "Own Goal" else _act(
             2, s["team"], s.get("player"), s["x"], s["y"], s["x"], s["y"], bool(s.get("goal")),
-            xg=s.get("xg") or 0.0, sit=s.get("sit") or "Open Play"))
+            xg=s.get("xg") or 0.0, sit=s.get("sit") or "Open Play", j=j))
     return P, T, S
 
 
@@ -525,6 +525,28 @@ def repeatability(tab, a, b, idx, floor=900):
     return {"players": int(len(pairs)), "r": round(float(np.corrcoef(pairs[:, 0], pairs[:, 1])[0, 1]), 3)}
 
 
+CHAIN_MAX = 12
+
+
+def chain_of(acts, i, start, v, cls):
+    """The move before shot i (a goal or a chance of 0.1 xG or more): its possession's actions (the last CHAIN_MAX), in the shooting team's direction.
+    Each action: [kind, own side 1/0, player, x, y, ex, ey, ok, value x1000, sub-type, seconds before the shot]."""
+    a = acts[i]
+    lo = max(start[i], i - CHAIN_MAX + 1)
+    # a defending action of the other side just before the possession (the ball lost), for context
+    if start[i] > 0 and acts[start[i] - 1]["team"] != a["team"] and lo == start[i] and acts[start[i] - 1]["period"] == a["period"]:
+        lo = start[i] - 1
+    out = []
+    for b in acts[lo:i + 1]:
+        own = b["team"] == a["team"]
+        f = (lambda q: int(round(q))) if own else (lambda q: int(round(100 - q)))
+        out.append([b["kind"], int(own), b["player"] or "", f(b["x"]), f(b["y"]), f(b["ex"]), f(b["ey"]), int(bool(b["ok"])),
+                    0, b["sub"], a["t"] - b["t"]])
+    for k, idx in enumerate(range(lo, i + 1)):
+        out[k][8] = int(round(float(v[idx]) * 1000))
+    return {"j": a.get("j"), "c": cls, "a": out}
+
+
 def chance_reliability(ch, seasons=("2022-23", "2023-24", "2024-25", "2025-26")):
     """Per class: how repeatable a club's xG per game from it is, for and against. Each club's games are split
     in two halves by opponent; the correlation of the halves, stepped up to a whole season (Spearman-Brown)."""
@@ -601,8 +623,10 @@ def main():
     sv = start_values([t for t in tables if t[1] in TRAIN], [p for t, p in zip(tables, preds) if t[1] in TRAIN])
     tab = defaultdict(lambda: [0, 0.0, 0.0, 0, 0.0, 0, [0.0] * 24, [0.0] * 24])
     ch = defaultdict(lambda: {"m": defaultdict(int), "f": defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0])),
-                              "a": defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0])), "half": []})
+                              "a": defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0])), "half": [],
+                              "w": {}, "wx": defaultdict(float), "op": defaultdict(int), "wm": defaultdict(int)})
     defended = defaultdict(lambda: [0, 0])
+    chains = defaultdict(list)
     for (key, season, mid, D, X, ys, yc, acts), (ps, pc) in zip(tables, preds):
         v = action_values(acts, ps, pc, sv)
         mins = minutes(D)
@@ -631,6 +655,18 @@ def main():
                     r[6][z] += val
         # how each chance was made, per club, for and against
         C = ch[(key, season)]
+        # where each club wins the ball (12 x 8 zones in its own direction) and how many passes the other side made
+        if acts and acts[0]["defended"]:
+            for a in acts:
+                t = side[a["team"]]
+                if a["kind"] == 3 and a["win"] and a["sub"] in (1, 2, 3):
+                    w = C["w"].setdefault(t, [0] * 96)
+                    w[min(11, int(max(a["x"], 0) / 100 * 12)) + 12 * min(7, int(max(a["y"], 0) / 100 * 8))] += 1
+                    C["wx"][t] += a["x"]
+                elif a["kind"] == 0:
+                    C["op"][side["away" if a["team"] == "home" else "home"]] += 1
+            for t in ("home", "away"):
+                C["wm"][side[t]] += 1
         for t in ("home", "away"):
             C["m"][side[t]] += 1
         st = possession_starts(acts)
@@ -644,6 +680,8 @@ def main():
                 row[1] += a.get("xg") or 0.0
                 row[2] += int(a["ok"])
             C["half"].append((own, opp, mid, c, a.get("xg") or 0.0))
+            if a["ok"] or (a.get("xg") or 0) >= 0.1:     # goals and real chances: what the Match Centre lists
+                chains[(key, mid)].append(chain_of(acts, i, st, v, c))
     res["repeatability"] = {f"{a}->{b}": {"pv_moves": repeatability(tab, a, b, 1), "pv_all": repeatability(tab, a, b, 2),
                                           "pv_def": repeatability(tab, a, b, 4)}
                             for a, b in (("2023-24", "2024-25"), ("2024-25", "2025-26"))}
@@ -686,11 +724,38 @@ def main():
         rnd = lambda d: {c: [r[0], round(r[1], 2), r[2]] for c, r in d.items()}
         out = {"c": CLASSES, "games": sum(C["m"].values()) // 2, "lg": rnd(lg),
                "t": {team: {"m": C["m"][team], "f": rnd(C["f"][team]), "a": rnd(C["a"][team])} for team in sorted(C["m"])}}
+        # ball wins: per club the 96 zones, its mean height (0-100) and the other side's passes, over wm games
+        for team, w in C["w"].items():
+            if team in out["t"] and sum(w):
+                out["t"][team].update({"w": w, "wx": round(C["wx"][team] / sum(w), 1), "op": C["op"][team], "wm": C["wm"][team]})
         with open(os.path.join(out_dir, f"chances_{key}_{season}.js"), "w", encoding="utf-8") as fh:
             fh.write("window.LL_CH=window.LL_CH||{};window.LL_CH[%s]=window.LL_CH[%s]||{};window.LL_CH[%s][%s]=%s;\n" % (
                 json.dumps(key), json.dumps(key), json.dumps(key), json.dumps(season),
                 json.dumps(out, separators=(",", ":"), ensure_ascii=False)))
-    print(f"wrote pv/model.json, {len(by_file)} season files and {len(ch)} chance files")
+    # the move before every shot, one file per match (written only when it changed)
+    n_ch = 0
+    for (key, mid), lst in chains.items():
+        names = []
+        for c in lst:
+            for a in c["a"]:
+                nm = a[2]
+                if nm not in names:
+                    names.append(nm)
+                a[2] = names.index(nm)
+        d = os.path.join(out_dir, "chains", key)
+        os.makedirs(d, exist_ok=True)
+        txt = "window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN[%s]=%s;\n" % (
+            json.dumps(mid), json.dumps({"n": names, "s": lst}, separators=(",", ":"), ensure_ascii=False))
+        fp = os.path.join(d, mid + ".js")
+        old = None
+        if os.path.exists(fp):
+            with open(fp, encoding="utf-8") as fh:
+                old = fh.read()
+        if old != txt:
+            with open(fp, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(txt)
+            n_ch += 1
+    print(f"wrote pv/model.json, {len(by_file)} season files, {len(ch)} chance files, {n_ch} of {len(chains)} chain files changed")
 
 
 if __name__ == "__main__":

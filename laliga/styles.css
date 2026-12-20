@@ -873,3 +873,20 @@ html[data-site-lang="he"] .md-roundup { direction: rtl; text-align: right; }
 .pv-svg .pv-z { fill: #0c0d10; font: 700 13px var(--font-display); text-anchor: middle; pointer-events: none; }
 @media (max-width: 860px) { .pv-maps-wrap.compare { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .pv-maps { grid-template-columns: 1fr; } }
+
+/* Player Lab: against his position (plStrips) */
+.st-head { color: var(--muted); font-size: var(--fs-micro); margin-bottom: 8px; }
+.st-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 150px; gap: 12px; align-items: center; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.st-k { font-size: var(--fs-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-k small { color: var(--muted); }
+.st-svg { width: 100%; height: auto; max-height: 40px; display: block; direction: ltr; overflow: visible; }
+.st-svg .st-dot { fill: rgba(185, 191, 201, .38); }
+.st-svg .st-dot:hover { fill: var(--text); }
+.st-svg .st-med { stroke: rgba(236, 238, 241, .55); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.st-v { display: flex; gap: 6px; align-items: baseline; justify-content: flex-end; white-space: nowrap; }
+.st-v b { font: 700 15px var(--font-display); }
+.st-v small { color: var(--muted); font-size: 11px; margin-inline-end: 4px; }
+.pv-mode { margin-bottom: 10px; }
+.pv-maps-wrap { grid-template-rows: auto; }
+.pv-maps-wrap.compare .pv-mode { grid-column: 1 / -1; }
+@media (max-width: 640px) { .st-row { grid-template-columns: 110px minmax(0, 1fr) 70px; gap: 6px; } .st-v small { display: none; } .st-v b + small + b { display: none; } }

@@ -167,3 +167,15 @@ html[data-site-lang="he"] .tp-story { direction: rtl; text-align: right; }
 .tp-ch-v { text-align: end; font-family: var(--font-display); font-weight: 700; }
 .tp-ch-v.up { color: var(--positive); } .tp-ch-v.dn { color: var(--negative); }
 @media (max-width: 520px) { .tp-ch-row { grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 40px; } }
+
+/* where they win the ball */
+.tp-wins-svg { width: 100%; height: auto; display: block; direction: ltr; }
+.tp-wins-svg .pv-line { fill: none; stroke: rgba(236, 238, 241, .4); stroke-width: 1.2; }
+.tp-wins-svg .pv-third { stroke: rgba(236, 238, 241, .18); stroke-width: 1; stroke-dasharray: 3 4; }
+.tp-wins-svg .tp-wins-dir { fill: var(--muted); font: 600 9px var(--font-label); text-anchor: middle; letter-spacing: .05em; text-transform: uppercase; }
+.tp-wins-key { display: flex; gap: 16px; justify-content: center; margin-top: 8px; font-size: var(--fs-micro); color: var(--muted); }
+.tp-wins-key i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 5px; vertical-align: -1px; }
+.tp-win-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 90px; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); }
+.tp-win-row b { font: 700 18px var(--font-display); }
+.tp-win-row b.up { color: var(--positive); } .tp-win-row b.dn { color: var(--negative); }
+.tp-win-row small { color: var(--muted); text-align: end; }

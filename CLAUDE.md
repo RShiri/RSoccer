@@ -143,5 +143,8 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   rows: `[mins, pv_moves, pv_all, n, pv_def, n_def, 24 zones moves, 24 zones defending]` (6 along x 4 across, thousandths):
   Player Lab "Def PV/90" + "Where he adds value", Standouts board. `pv/chances_<key>_<season>.js` (`LL_CH`, `chance_class()`):
   compare.html section 15 and the team page; classes and colours in `RS_U.CHANCE` (util.js). `--report` prints AUC, repeatability.
+  Also `pv/chains/<key>/<id>.js` (`LL_CHAIN`, `chain_of()`): the move before each goal / 0.1+ xG chance, valued action by action, for
+  the Match Centre block "The move before the shot" (match.js `buildChain`); the chances file's `w` (12x8 ball wins per club, `op`
+  opponent passes, `wx` mean height) feeds the team page "Where they win the ball". Player Lab "Against his position" = `plStrips()`.
 * Matches saved from FotMob alone (`sources` without "whoscored") show a "Partial data · FotMob" tag (Matches tab, home cards via hub.js `fo`).
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.

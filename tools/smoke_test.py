@@ -47,8 +47,8 @@ READY = {
     "xg": "(document.getElementById('view-xg')||document.querySelector('main')).innerText.length > 300",
     "projection": "document.querySelectorAll('table.proj .prange').length > 0",
     "standouts": "document.querySelectorAll('#playerBoards .fin-row').length > 0",
-    "match": "document.querySelectorAll('main svg').length > 2",
-    "team": "document.querySelector('main').innerText.length > 500",
+    "match": "document.querySelectorAll('main svg').length > 2 && (!document.getElementById('mv-chain') || document.querySelectorAll('#mv-chain .ch-chip, #mv-chain .stat-note').length > 0)",
+    "team": "document.querySelector('main').innerText.length > 500 && !/Loading/.test((document.getElementById('tpWins') || {innerText: ''}).innerText)",
     "compare": "document.querySelectorAll('#cmpGrid tbody tr').length > 0 && document.querySelectorAll('#cmpChances .ch-row').length > 1",
     "home": "document.querySelectorAll('a[href*=\"match.html\"]').length > 0",
 }

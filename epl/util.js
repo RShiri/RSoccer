@@ -58,12 +58,14 @@
     chances: function (season, cb) {
       var key = location.pathname.split("/").slice(-2)[0], C = window.LL_CH && window.LL_CH[key] && window.LL_CH[key][season];
       if (C) return C;
-      var id = "rs-ch-" + key + "-" + season;
-      if (document.getElementById(id)) return null;
+      // every caller waiting for the same file is called back once it is in
+      var id = key + "/" + season, W = (RS_U._chWait = RS_U._chWait || {});
+      if (W[id]) { if (W[id].indexOf(cb) < 0) W[id].push(cb); return null; }
+      W[id] = [cb];
       var sc = document.createElement("script"), v = (window.LL_INDEX && window.LL_INDEX.v) || "";
-      sc.id = id;
       sc.src = "../pv/chances_" + encodeURIComponent(key) + "_" + encodeURIComponent(season) + ".js?v=" + encodeURIComponent(v);
-      sc.onload = function () { if (window.LL_CH && window.LL_CH[key] && window.LL_CH[key][season]) cb(); };
+      sc.onload = function () { var l = W[id]; W[id] = null; if (window.LL_CH && window.LL_CH[key] && window.LL_CH[key][season]) l.forEach(function (f) { f(); }); };
+      sc.onerror = function () { W[id] = null; };
       document.head.appendChild(sc);
       return null;
     },

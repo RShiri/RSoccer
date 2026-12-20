@@ -1,0 +1,1 @@
+window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN["5795505"]={"n":["Konstantinos Tzolakis","Martin Odegaard"],"s":[{"j":21,"c":"solo","a":[[3,0,0,98,46,98,46,1,-16,7,1],[2,1,1,96,44,96,44,1,954,0,0]]}]};
