@@ -476,7 +476,13 @@
           "<span class='tp-ch-v" + (good ? " up" : bad ? " dn" : "") + "'>" + r.v.toFixed(2) + "</span></div>";
       }).join("") + "</div>";
     }
-    host.innerHTML = card("f", "Created, xG per game", "יצרה, xG למשחק") + card("a", "Allowed, xG per game", "אפשרה, xG למשחק");
+    // the style in one line: the types it leans on and avoids most, as shares of its xG against the league's
+    var st = window.RS_U.chanceStyle(C, team, "f").slice().sort(function (a, b) { return b[1] - a[1]; });
+    function nm(x) { return esc(he() ? x[0][2] : x[0][1].toLowerCase()) + " (" + (x[1] >= 0 ? "+" : "−") + Math.abs(x[1]).toFixed(0) + ")"; }
+    var line = "<p class='tp-ch-style'>" + (he() ? "הסגנון: נשענת יותר מהליגה על " : "Style: leans more than the league on ") + "<b>" + nm(st[0]) + "</b>" +
+      (st[1][1] > 1.5 ? (he() ? " ועל " : " and ") + "<b>" + nm(st[1]) + "</b>" : "") + (he() ? ", ופחות על " : ", less on ") + "<b>" + nm(st[st.length - 1]) + "</b>" +
+      (he() ? ". נקודות אחוז מה־xG שלה, בלי פנדלים." : ". Points of its non-penalty xG share.") + "</p>";
+    host.innerHTML = line + card("f", "Created, xG per game", "יצרה, xG למשחק") + card("a", "Allowed, xG per game", "אפשרה, xG למשחק");
   }
 
   // where the club wins the ball (12 x 8 zones, ../pv/chances_<key>_<season>.js "w"), against the league's share

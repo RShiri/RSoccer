@@ -179,3 +179,6 @@ html[data-site-lang="he"] .tp-story { direction: rtl; text-align: right; }
 .tp-win-row b { font: 700 18px var(--font-display); }
 .tp-win-row b.up { color: var(--positive); } .tp-win-row b.dn { color: var(--negative); }
 .tp-win-row small { color: var(--muted); text-align: end; }
+
+.tp-ch-style { grid-column: 1 / -1; margin: 0; font-size: var(--fs-small); color: var(--muted); }
+.tp-ch-style b { color: var(--text); }

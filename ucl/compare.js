@@ -652,12 +652,60 @@
   }
 
   /* ---------- 15 · how the chances are made (../pv/chances_<key>_<season>.js, tools/possession_value.py) ---------- */
-  var chSide = "f";
+  var chSide = "f", chView = "xg", chSort = "name";
+  // the controls shared by both views: created / conceded, and xG per game / style
+  function chControls() {
+    function segOf(id, cur, opts) {
+      return "<div class='seg' role='group' id='" + id + "'>" + opts.map(function (o) {
+        return "<button class='seg-btn" + (cur === o[0] ? " active" : "") + "' data-s='" + o[0] + "'>" + bi(o[1], o[2]) + "</button>"; }).join("") + "</div>";
+    }
+    return segOf("chView", chView, [["xg", "xG per game", "xG למשחק"], ["style", "Style", "סגנון"]]) +
+      segOf("chSide", chSide, [["f", "Created", "יצרה"], ["a", "Conceded", "ספגה"]]);
+  }
+  function chWire() {
+    var host = document.getElementById("cmpChances");
+    host.querySelectorAll("#chSide .seg-btn").forEach(function (b) { b.addEventListener("click", function () { chSide = b.getAttribute("data-s"); renderChances(); }); });
+    host.querySelectorAll("#chView .seg-btn").forEach(function (b) { b.addEventListener("click", function () { chView = b.getAttribute("data-s"); renderChances(); }); });
+    var srt = document.getElementById("chSort");
+    if (srt) srt.addEventListener("change", function () { chSort = srt.value; renderChances(); });
+  }
+  // style: a small card per club, each chance type as a bar of its share of the club's xG against the league's
+  function renderChanceStyle(C, host) {
+    var K = window.RS_U.CHANCE.filter(function (c) { return c[0] !== "pen"; });
+    var teams = Object.keys(C.t).filter(function (t) { return C.t[t].m; }), S = {};
+    teams.forEach(function (t) { S[t] = window.RS_U.chanceStyle(C, t, chSide); });
+    var ix = K.map(function (c) { return c[0]; }).indexOf(chSort);
+    if (ix < 0) teams.sort(function (a, b) { return a.localeCompare(b); });
+    else teams.sort(function (a, b) { return S[b][ix][1] - S[a][ix][1]; });
+    var mx = 12;   // percentage points at a full half-bar
+    var cards = teams.map(function (t) {
+      var d = S[t], best = d.slice().sort(function (a, b) { return b[1] - a[1]; })[0], W = 200, rh = 15, mid = 116, half = 80, g = "";
+      d.forEach(function (x, i) {
+        var y = i * rh, v = x[1], w = Math.min(half, Math.abs(v) / mx * half), on = ix === i;
+        g += "<text x='0' y='" + (y + 11) + "' class='cs-lab" + (on ? " on" : "") + "'>" + esc(he() ? x[0][2] : x[0][1]) + "</text>" +
+          "<rect x='" + (v >= 0 ? mid : mid - w).toFixed(1) + "' y='" + (y + 3) + "' width='" + Math.max(1, w).toFixed(1) + "' height='9' fill='" + (v >= 0 ? "#3b82f6" : "#ff2a4d") +
+          "' data-tip='" + esc((he() ? x[0][2] : x[0][1]) + ": " + (v >= 0 ? "+" : "") + v.toFixed(1) + (he() ? " נקודות אחוז מה־xG שלה מול הליגה" : " points of its xG share v the league")) + "'/>";
+      });
+      g += "<line x1='" + mid + "' x2='" + mid + "' y1='0' y2='" + d.length * rh + "' class='cs-mid'/>";
+      return "<div class='cs-card'><a class='gs-team' href='" + teamUrl(t) + "'>" + (crestUrl(t) ? "<img src='" + esc(crestUrl(t)) + "' width='16' height='16' alt=''>" : "") + esc(t) + "</a>" +
+        "<div class='cs-lean'>" + (best[1] > 1 ? (he() ? "נשענת על: " : "leans on: ") + "<b>" + esc(he() ? best[0][2] : best[0][1].toLowerCase()) + "</b>" : (he() ? "מאוזנת" : "balanced")) + "</div>" +
+        "<svg viewBox='0 0 " + W + " " + d.length * rh + "' class='cs-svg'>" + g + "</svg></div>";
+    }).join("");
+    var sel = "<label class='cs-sort'>" + bi("Sort", "מיון") + " <select id='chSort'><option value='name'>" + (he() ? "שם" : "Club") + "</option>" +
+      K.map(function (c) { return "<option value='" + c[0] + "'" + (chSort === c[0] ? " selected" : "") + ">" + esc(he() ? c[2] : c[1]) + "</option>"; }).join("") + "</select></label>";
+    host.innerHTML = "<div class='cmp-controls'>" + chControls() + sel + "</div>" +
+      "<div class='tp-legend'><span><i style='background:#3b82f6'></i>" + bi("more of its xG from this than the league", "יותר מה־xG שלה מזה מאשר בליגה") + "</span><span><i style='background:#ff2a4d'></i>" + bi("less", "פחות") + "</span></div>" +
+      "<div class='cs-grid'>" + cards + "</div>" +
+      "<p class='tp-note'>" + bi("Each bar: the share of the club's non-penalty xG that came from this kind of chance, minus the league's share, in percentage points. Shares, not amounts, so a strong side does not lead everything: it shows how a club plays, not how well. Sort by a type to see who leans on it most.",
+        "כל פס: החלק של ה־xG של הקבוצה (בלי פנדלים) שהגיע מסוג ההזדמנות הזה, פחות החלק בליגה, בנקודות אחוז. חלקים ולא כמויות, כך שקבוצה חזקה לא מובילה בהכול: רואים איך קבוצה משחקת, לא כמה טוב. מיון לפי סוג מראה מי נשענת עליו הכי הרבה.") + "</p>";
+    chWire();
+  }
   function renderChances() {
     var host = document.getElementById("cmpChances");
     if (!host) return;
     var C = window.RS_U.chances(season, renderChances);
     if (!C) { host.innerHTML = "<div class='empty'>" + bi("Loading…", "טוען…") + "</div>"; return; }
+    if (chView === "style") return renderChanceStyle(C, host);
     var K = window.RS_U.CHANCE, games = C.games || 1;
     function per(r, k) { return r && r[k] ? r[k][1] : 0; }
     var list = Object.keys(C.t).filter(function (t) { return C.t[t].m; }).map(function (t) {
@@ -686,8 +734,7 @@
         "<span class='dp-top'><b>" + r.tot.toFixed(2) + "</b> " + (he() ? "xG למשחק" : "xG / game") + "</span>" +
         "<span class='dp-n'>" + (best && best[1] ? esc(he() ? best[0][2] : best[0][1]) + " " + Math.round(best[1] / r.tot * 100) + "%" : "") + "</span></div>";
     }
-    var seg = "<div class='seg' role='group' id='chSide'>" + [["f", "Created", "יצרה"], ["a", "Conceded", "ספגה"]].map(function (o) {
-      return "<button class='seg-btn" + (chSide === o[0] ? " active" : "") + "' data-s='" + o[0] + "'>" + bi(o[1], o[2]) + "</button>"; }).join("") + "</div>";
+    var seg = chControls();
     var legend = "<div class='tp-legend'>" + K.map(function (c) {
       return "<span data-tip='" + esc(he() ? c[5] : c[4]) + "'><i style='background:" + c[3] + "'></i>" + bi(c[1], c[2]) + "</span>"; }).join("") + "</div>";
     host.innerHTML = "<div class='cmp-controls'>" + seg + "</div>" + legend + row(lgRow) + list.map(row).join("") +
@@ -697,7 +744,7 @@
         "העמודה הימנית: המקור הגדול ביותר מלבד פנדלים ומהלכי מסירות אחרים. נבנה מכל בעיטה ומהמהלך שלפניה (אירועים של WhoScored). " +
         "כמה זה חוזר על עצמו? כשמחלקים את המשחקים של כל קבוצה לשני חצאים, ב־xG שקבוצה מייצרת מהלכי המסירות האחרים, כדורי העומק, המסירות לאחור מהקו והקרנות יציבים ביותר; " +
         "במה שהיא סופגת החצאים מסכימים פחות, וכמה משחקים מסוג אחד אומרים מעט.", "span") + "</p>";
-    host.querySelectorAll("#chSide .seg-btn").forEach(function (b) { b.addEventListener("click", function () { chSide = b.getAttribute("data-s"); renderChances(); }); });
+    chWire();
   }
 
   /* ---------- wiring ---------- */

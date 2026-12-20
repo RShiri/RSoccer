@@ -337,3 +337,17 @@ html[data-format="cup"] .hint .sw-cold { background: #b9bfc9; }
 .ch-bar { background: transparent; }
 .ch-bar i { border-right: 1px solid #0c0d10; }
 @media (max-width: 640px) { .ch-row .dp-top { display: none; } .ch-row { grid-template-columns: 110px minmax(0, 1fr) 70px; } .ch-row .dp-n { display: block; font-size: 11px; } }
+
+/* 15 · style fingerprint */
+.cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
+.cs-card { background: var(--well); padding: 8px 10px; }
+.cs-card .gs-team { font-weight: 700; }
+.cs-lean { color: var(--muted); font-size: 11.5px; margin: 2px 0 4px; }
+.cs-lean b { color: var(--text); font-weight: 600; }
+.cs-svg { width: 100%; height: auto; display: block; direction: ltr; }
+.cs-svg .cs-lab { fill: var(--muted); font: 10px var(--font-body, sans-serif); }
+.cs-svg .cs-lab.on { fill: var(--text); font-weight: 700; }
+.cs-svg .cs-mid { stroke: rgba(236, 238, 241, .4); stroke-width: 1; }
+.cs-svg rect { cursor: help; }
+.cs-sort { font-size: var(--fs-small); color: var(--muted); }
+.cs-sort select { margin-inline-start: 6px; }

@@ -69,6 +69,18 @@
       document.head.appendChild(sc);
       return null;
     },
+    // A club's style: for each chance type (penalties left out), its share of the club's xG minus the league's share,
+    // in percentage points ([[CHANCE entry, diff], ...]). Shares, not amounts: a strong side does not lead every type.
+    chanceStyle: function (C, team, side) {
+      var K = RS_U.CHANCE.filter(function (c) { return c[0] !== "pen"; }), o = C.t[team];
+      if (!o || !o[side]) return null;
+      function shares(d) {
+        var v = K.map(function (c) { return d[c[0]] ? d[c[0]][1] : 0; }), s = v.reduce(function (a, b) { return a + b; }, 0);
+        return v.map(function (x) { return s ? x / s * 100 : 0; });
+      }
+      var t = shares(o[side]), l = shares(C.lg);
+      return K.map(function (c, i) { return [c, t[i] - l[i]]; });
+    },
     // text for innerHTML / attributes
     esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ENT[c]; }); },
     // Hebrew mode on? (brand.js sets data-site-lang)
