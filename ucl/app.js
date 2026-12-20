@@ -3239,6 +3239,11 @@
     });
   }
   var _plRenderSeq = 0;
+  // Player Lab and Standouts draw some labels in JS (siteHe): redraw them when the language changes
+  new MutationObserver(function () {
+    if (PL.main) plRender();
+    if (document.getElementById("playerBoards")) renderPlayerBoards();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
 
   /* The player comparison page lives in this tab now: player_compare.js is loaded the first time the tab
      renders and driven with the tab's own picks (window.LL_PC.show). A click inside it on another player

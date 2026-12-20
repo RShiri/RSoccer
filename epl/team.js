@@ -611,6 +611,9 @@
       team = h.team;
       loadSeason(season, function () { renderAll(); window.scrollTo({ top: 0 }); });
     });
+    // labels drawn in JS (ball wins, chance types, style line) follow the language toggle
+    new MutationObserver(function () { if (D && TP) renderAll(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
     loadSeason(season, renderAll);
   }
   // Share (phones): this team page's link into the phone's share sheet

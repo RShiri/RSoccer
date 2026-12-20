@@ -1309,6 +1309,9 @@
       draw();
       if (scroll) host.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
+    // the head line, the steps and the tooltips are drawn in JS: redraw them when the language changes
+    new MutationObserver(function () { if (cur) draw(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
     function stop() { if (timer) { clearInterval(timer); timer = null; document.getElementById("chPlay").textContent = "▶"; } }
     function play() {
       if (!cur) return;
