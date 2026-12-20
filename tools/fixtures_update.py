@@ -118,7 +118,8 @@ def update(lg, push, st):
         return False
     retry = st.setdefault("retry", [])
     base = committed(repo, sched)
-    if content_hash(read_bytes(sched)) == content_hash(base if base is not None else old) and lg["key"] not in retry:
+    if content_hash(read_bytes(sched)) == content_hash(base if base is not None else old) \
+            and lg["key"] not in retry and not S.rebuild_pending(lg):
         if old is not None and content_hash(old) == content_hash(read_bytes(sched)):
             with open(sched, "wb") as fh:   # only the fetch stamp moved: put the file back, so git sees no change
                 fh.write(old)
@@ -132,6 +133,9 @@ def update(lg, push, st):
     if rc:
         S.log(f"fixtures: {lg['key']}: build_site rc={rc}, will retry next run")
         return False
+    mark = os.path.join(pkg, "matches", ".rebuild_pending")     # a scrape's build that was cut off is whole again
+    if os.path.exists(mark):
+        os.remove(mark)
     ok, note = git_push(repo, [os.path.join(name, "schedules"), dash], f"[{name.upper()}] fixtures and results from FotMob ({season})", push)
     S.log(f"fixtures: {lg['key']} {season}: schedule changed, rebuilt, {note}")
     if ok:

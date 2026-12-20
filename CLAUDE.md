@@ -97,7 +97,17 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   RANGE: `py seriea/scrape_range.py` (in XSERIEA) ` 2026-27 <lo> <hi>`. It records each id in `ws_range_<season>.json`
   (saved / other / nodata) and uses a fresh Chrome per 25 ids, because Chrome dies every 20–40 loads.
   2026/27: season 11126, stage 25518; MD14 ≈ 1980951.
-* **WhoScored: one polite shared session** (`<pkg>/ws_session.py` in every league repo): one reused Chrome, persistent profile `~/.rsoccer/ws_chrome`, 60–120 s pauses, 8 match pages per run and 40 per day for ALL leagues, and a Cloudflare page pauses every league 6 h → 48 h (`~/.rsoccer/ws_block.json`). While it cools down matches are saved from FotMob alone. Ids: `<pkg>/whoscored_ids.json` cache or one competition-page load per run; no calendar paging.
+* **`<pkg>/ws_session.py` (polite shared WhoScored session) is NOT used by the live scrapers** (XLALIGA, XEPL, XUCL, XSERIEA open their own Chrome per match); the
+  user chose to leave it so (2026-12-20). Only the planned XBUNDESLIGA / XLIGUE1 scrapers call it. Don't connect it without asking.
+* **Scrape limits live in `tools/sync_all.py`** (2026-12-20, the user's choice): 40 matches a day from WhoScored for all leagues together;
+  a block (two Cloudflare pages in a row, or three matches in a row without WhoScored) stops asking it for 24 h, and until then new matches are saved from
+  FotMob alone and completed later; no league starts after 100 min, scraping stops at 115, a league run is ended at 145, so the publish fits the task's 3 h.
+  Passed to each `<pkg>/backfill.py` as `RSOCCER_MAX_MATCHES` / `RSOCCER_STOP_AT` / `RSOCCER_FOTMOB_ONLY`; it answers through `RSOCCER_REPORT`.
+  `--check` shows today's count and the pause. State: `_ws_day`, `_ws_pause_until` in `update_state.json`. Tests: `tests/test_sync_limits.py`.
+* **A build cut off by a shutdown** leaves `<pkg>/matches/.rebuild_pending`: the next scraping or fixtures run finishes it, and `publish()` keeps the
+  competition's last good copy until then.
+* **Club names change accents between seasons** ("Deportivo Alaves" → "Alavés"): look clubs up through `RS_U.fold` (JS) / `fold()` (make_pages).
+  Names and seasons from a URL: `RS_U.dec` + `RS_U.bare` tables. Hebrew: brand.js sets `dir="auto"`, portfolio-theme.css forces it to right-to-left.
 * **FotMob's JSON API is 401 without x-mas** since 30 Nov 2026: `seriea/fotmob_pages.py` (every pipeline has a copy) reads the
   public page's `__NEXT_DATA__` instead (season fixtures and match details).
 * Raw scrapes are git-ignored in each source repo (`<pkg>/matches/`). Backup: `py tools/backup_raw.py` writes one zip per

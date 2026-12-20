@@ -26,6 +26,15 @@ RSoccer_Sync). Every tick:
 3. If any competition ran (or an earlier publish is still pending), import_league.py for each,
    make_pages.py, then commit + push RSoccer (never force; a rejected push merges and retries).
 
+Limits of a run (2026-12-20, the user's choice; WhoScored's own ws_session.py stays unconnected):
+   * at most WS_DAILY_CAP matches a day are asked from WhoScored, all competitions together;
+   * WhoScored blocking (backfill.py's report) stops asking it for WS_PAUSE: until then new matches
+     are saved from FotMob alone, and the first run after that completes them;
+   * no competition starts after START_BEFORE, scraping stops at STOP_SCRAPING and a league run is ended
+     at LEAGUE_END, so import + publish fit in the Monday task's 3 h. The rest waits for the next run.
+   * a build cut off in the middle (shutdown) leaves <pkg>/matches/.rebuild_pending: it is finished by the
+     next run, and publish() keeps the last good copy of that competition until then.
+
 State and the long log live outside the repo: %LOCALAPPDATA%\\RSoccer\\update_state.json, update.log.
 """
 import argparse
@@ -53,6 +62,9 @@ STALE_AFTER = datetime.timedelta(days=7)        # still not finished after this 
 REFRESH_EVERY = datetime.timedelta(days=3)      # run a quiet competition anyway, for fixture changes
 PARTIAL_WINDOW = datetime.timedelta(days=21)    # a match saved from FotMob alone this recently is retried
 WS_BLOCK_FILE = os.path.join(os.path.expanduser("~"), ".rsoccer", "ws_block.json")   # ws_session.py's cool-down
+WS_DAILY_CAP = 40                               # matches asked from WhoScored per day, all leagues together
+WS_PAUSE = datetime.timedelta(hours=24)         # after WhoScored blocked: no attempts for this long
+START_BEFORE, STOP_SCRAPING, LEAGUE_END = 100 * 60, 115 * 60, 145 * 60     # seconds from the start of the run
 BACKOFF_FIRST = datetime.timedelta(minutes=30)
 BACKOFF_MAX = datetime.timedelta(hours=24)
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -88,11 +100,19 @@ def run(args, cwd=ROOT, check=False):
     return r.returncode, r.stdout
 
 
-def run_logged(args, cwd):
-    """A long pipeline run: everything it prints goes to update.log."""
+def run_logged(args, cwd, env=None, timeout=None):
+    """A long pipeline run: everything it prints goes to update.log. One still going after `timeout` seconds
+    is ended together with the processes it started (its Chrome too); then the return code is 124."""
     log(f"$ {' '.join(args)}   (in {cwd})")
     with open(LOG_FILE, "a", encoding="utf-8") as fh:
-        return subprocess.run(args, cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, creationflags=NO_WINDOW).returncode
+        p = subprocess.Popen(args, cwd=cwd, env=env, stdout=fh, stderr=subprocess.STDOUT, creationflags=NO_WINDOW)
+        try:
+            return p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], stdout=fh, stderr=subprocess.STDOUT,
+                           creationflags=NO_WINDOW)
+            p.wait()
+            return 124
 
 
 def leagues():
@@ -130,17 +150,38 @@ def ws_blocked(now):
         return False
 
 
-def partial(path):
-    """Saved, but from FotMob alone (no WhoScored event stream): backfill.py --redo-partial finishes it."""
+def raw_state(path):
+    """As backfill.py's _scrape_state: "none" (missing, no events, or cut off by a shutdown), "partial" (saved
+    from FotMob alone, no WhoScored event stream: backfill.py --redo-partial finishes it) or "full"."""
     try:
         with open(path, encoding="utf-8") as fh:
             d = json.load(fh)
     except (OSError, ValueError):
-        return False
-    return bool(d.get("events")) and "whoscored" not in (d.get("_sources") or [])
+        return "none"
+    if not d.get("events"):
+        return "none"
+    return "full" if "whoscored" in (d.get("_sources") or []) else "partial"
 
 
-def due_matches(lg, now):
+def rebuild_pending(lg):
+    """The last build of this competition was cut off: its dashboard folder is half new, half old."""
+    return os.path.exists(os.path.join(pipeline(lg)[1], "matches", ".rebuild_pending"))
+
+
+def ws_left(st):
+    """Matches that may still be asked from WhoScored today."""
+    d = st.get("_ws_day") or {}
+    return WS_DAILY_CAP - (d.get("asked", 0) if d.get("date") == f"{datetime.date.today()}" else 0)
+
+
+def ws_paused(st, now):
+    """The end of our own pause after a block, or None."""
+    until = st.get("_ws_pause_until")
+    until = datetime.datetime.fromisoformat(until) if until else None
+    return until if until and now < until else None
+
+
+def due_matches(lg, now, paused=False):
     """(season, [match ...]) over and not scraped yet, oldest first; also, unless WhoScored is
     cooling down, recent matches saved from FotMob alone (the pipeline's --redo-partial completes them)."""
     repo, pkg = pipeline(lg)
@@ -150,7 +191,7 @@ def due_matches(lg, now):
     with open(os.path.join(pkg, "schedules", f"SCHEDULE_{season}.json"), encoding="utf-8") as fh:
         matches = json.load(fh).get("matches", [])
     mdir = os.environ.get(f"{lg.get('env', lg['key']).upper()}_MATCH_DIR") or os.path.join(pkg, "matches")
-    due, retry = [], not ws_blocked(now)
+    due, retry = [], not (paused or ws_blocked(now))
     for m in matches:
         fid = m.get("fotmob_id")
         if fid is None or str(fid).startswith("of-"):
@@ -161,8 +202,10 @@ def due_matches(lg, now):
                 age = now - datetime.datetime.fromisoformat(str(m["kickoff_utc"]).replace("Z", "+00:00"))
             except (KeyError, TypeError, ValueError):
                 continue
-            if retry and datetime.timedelta(0) <= age <= PARTIAL_WINDOW and partial(raw):
-                due.append(m)
+            if datetime.timedelta(0) <= age <= PARTIAL_WINDOW:
+                state = raw_state(raw)
+                if state == "none" and m.get("finished") or state == "partial" and retry:
+                    due.append(m)
             continue
         if m.get("finished"):
             due.append(m)
@@ -193,12 +236,16 @@ def save_state(st):
 
 def decide(lg, st, now):
     """('run' | 'wait' | 'idle', reason, season, due ids)."""
-    season, due = due_matches(lg, now)
+    season, due = due_matches(lg, now, bool(ws_paused(st, now)))
     if not season:
         return "idle", "no schedule", None, []
     ids = [m["fotmob_id"] for m in due]
     s = st.get(lg["key"], {})
     last = datetime.datetime.fromisoformat(s["last_run"]) if s.get("last_run") else None
+    if rebuild_pending(lg) and not (s.get("rc") and last and now - last < BACKOFF_FIRST):
+        return "run", f"{len(ids)} due, unfinished build", season, ids
+    if ids and ws_left(st) <= 0 and not ws_paused(st, now):
+        return "wait", f"{len(ids)} due, today's {WS_DAILY_CAP} WhoScored matches are used up", season, ids
     if not ids:
         if last is None or now - last >= REFRESH_EVERY:
             return "run", "fixture refresh", season, ids
@@ -253,11 +300,37 @@ def take_lock(name, wait_min=0):
         time.sleep(20)
 
 
-def update_league(lg, season):
+def update_league(lg, season, started, now):
+    """Run one competition's pipeline inside the limits, then count what it asked from WhoScored."""
     repo, pkg = pipeline(lg)
+    st = load_state()
+    paused = ws_paused(st, now)
+    report = os.path.join(STATE_DIR, "scrape_report.json")
+    if os.path.exists(report):
+        os.remove(report)
+    env = {**os.environ, "RSOCCER_REPORT": report, "RSOCCER_STOP_AT": str(started + STOP_SCRAPING)}
+    if paused:
+        env["RSOCCER_FOTMOB_ONLY"] = "1"
+    else:
+        env["RSOCCER_MAX_MATCHES"] = str(max(0, ws_left(st)))
     script = os.path.join(os.path.basename(pkg), "weekly_update.py")
-    rc = run_logged([PY_CON, "-u", script, "--season", season], cwd=repo)
-    return rc, f"weekly_update rc={rc}"
+    rc = run_logged([PY_CON, "-u", script, "--season", season], cwd=repo, env=env,
+                    timeout=max(60, started + LEAGUE_END - time.time()))
+    note = f"weekly_update rc={rc}" + (" (out of time, ended)" if rc == 124 else "")
+    try:
+        with open(report, encoding="utf-8") as fh:
+            rep = json.load(fh)
+    except (OSError, ValueError):             # nothing to scrape
+        rep = {}
+    if rep.get("asked"):
+        st["_ws_day"] = {"date": f"{datetime.date.today()}", "asked": WS_DAILY_CAP - ws_left(st) + rep["asked"]}
+        note += f", {rep['ok']} saved, {rep['failed']} failed, WhoScored today {st['_ws_day']['asked']}/{WS_DAILY_CAP}"
+    if rep.get("blocked"):
+        until = now_utc() + WS_PAUSE
+        st["_ws_pause_until"] = until.isoformat()
+        note += f", WhoScored blocked: FotMob only until {until.astimezone():%a %H:%M}"
+    save_state(st)
+    return rc, note
 
 
 def on_main():
@@ -336,6 +409,10 @@ def _publish(push, notes):
         if lock_held(lg):        # a scrape by hand is writing that build: keep the copy already here
             notes.append(f"{lg['key']} skipped (scrape running)")
             continue
+        if rebuild_pending(lg):
+            notes.append(f"{lg['key']} skipped (its build was cut off; the next run finishes it)")
+            log(f"publish: {lg['key']}: unfinished build, keeping the copy already here")
+            continue
         rc, _ = run([PY, os.path.join(HERE, "import_league.py"), lg["key"]])
         if rc:
             notes.append(f"{lg['key']} import rc={rc}")
@@ -392,6 +469,8 @@ def write_run(results, now):
             blk = json.load(fh).get("until")
     except (OSError, ValueError, AttributeError):
         pass
+    pause = ws_paused(load_state(), now_utc())
+    blk = pause.strftime("%Y-%m-%dT%H:%M:%SZ") if pause else blk
     out = {"time": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "leagues": results, "whoscored_paused_until": blk}
     with open(os.path.join(ROOT, "run.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
@@ -417,6 +496,7 @@ def main():
     a = ap.parse_args()
     if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")          # club names with accents on a cp1255 console
+    started = time.time()                     # before the waits below: the task's own time limit counts them
     auto = a.auto or a.match_days or a.catchup
     held = []                                 # locks, kept until this process ends
     if not a.check and not a.no_scrape:
@@ -450,24 +530,34 @@ def main():
             continue
         if a.no_scrape or (auto and not a.catchup and what != "run"):
             continue
-        if a.catchup and not ids:             # nothing missing (once a day, so no back-off and no fixture refresh)
+        if a.catchup and not ids and not rebuild_pending(lg):             # nothing missing (once a day, so no back-off and no fixture refresh)
             log(f"catchup: {lg['key']} {season or '-'}: nothing missing")
+            continue
+        if not season or (auto and what == "wait" and ws_left(st) <= 0):
+            log(f"{lg['key']}: {why}")
+            continue
+        if time.time() - started > START_BEFORE:
+            log(f"{lg['key']}: {why}: left for the next run, this one has no time for another competition")
             continue
         s = st.get(lg["key"], {})
         st[lg["key"]] = {"ids": ids, "attempts": (s.get("attempts", 0) + 1) if s.get("ids") == ids else 1,
                          "last_run": now.isoformat()}
         save_state(st)                        # before the run: a killed run still counts as an attempt
         log(f"{lg['key']}: {why} -> updating {season}")
-        rc, note = update_league(lg, season)
+        rc, note = update_league(lg, season, started, now)
         notes.append(f"{lg['key']}: {note}")
         log(f"{lg['key']}: {note}")
         ran = True
         results[lg["key"]] = {"rc": rc, "note": note}
         st = load_state()
         st[lg["key"]]["rc"] = rc
+        st["_publish_pending"] = True         # cut off before the publish below: the next run does it
         save_state(st)
 
     if a.check:
+        pause = ws_paused(st, now)
+        print(f"WhoScored: {WS_DAILY_CAP - ws_left(st)}/{WS_DAILY_CAP} asked today"
+              + (f", paused until {pause.astimezone():%a %H:%M}" if pause else ""))
         print("publish pending" if st.get("_publish_pending") else "publish: up to date")
         return
     if auto and not ran and not st.get("_publish_pending"):
