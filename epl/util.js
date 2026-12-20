@@ -12,6 +12,33 @@
     bare: function (o) { return o && Object.setPrototypeOf ? Object.setPrototypeOf(o, null) : o; },
     // a club name without case and accents: "Deportivo Alavés" = "Deportivo Alaves"
     fold: function (s) { return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); },
+    // does this competition split clubs level on points by the games between them? (league.json "tiebreak")
+    h2h: function () { return document.documentElement.getAttribute("data-tiebreak") === "h2h"; },
+    // A league table in order. rows: [{t, p, gd, gf}], games: every game counted in them [{home, away, hs, as}].
+    // Spain and Italy: level clubs are ordered by their own games (points, then goal difference) once all of
+    // those are played; until then, and everywhere else, goal difference and goals scored decide.
+    // lot(t): the last resort, default the club's name. Same rule as rank_rows() in the pipelines' build_data.py.
+    rank: function (rows, games, h2h, lot) {
+      var cmp = function (a, b) { return b.gd - a.gd || b.gf - a.gf || (lot ? lot(a.t) - lot(b.t) : a.t < b.t ? -1 : 1); };
+      rows = rows.slice().sort(function (a, b) { return b.p - a.p || cmp(a, b); });
+      for (var i = 0; h2h && i < rows.length; i = j) {
+        var j = i + 1;
+        while (j < rows.length && rows[j].p === rows[i].p) j++;
+        var n = j - i, T = {}, seen = 0;
+        if (n < 2) continue;
+        rows.slice(i, j).forEach(function (r) { T[r.t] = { p: 0, gd: 0 }; });
+        for (var k = 0; k < games.length; k++) {
+          var g = games[k], H = T[g.home], A = T[g.away], d = g.hs - g.as;
+          if (!H || !A) continue;
+          seen++; H.gd += d; A.gd -= d;
+          if (d > 0) H.p += 3; else if (d < 0) A.p += 3; else { H.p++; A.p++; }
+        }
+        if (seen < n * (n - 1)) continue;
+        rows.slice(i, j).sort(function (a, b) { return T[b.t].p - T[a.t].p || T[b.t].gd - T[a.t].gd || cmp(a, b); })
+          .forEach(function (r, x) { rows[i + x] = r; });
+      }
+      return rows;
+    },
     // text for innerHTML / attributes
     esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ENT[c]; }); },
     // Hebrew mode on? (brand.js sets data-site-lang)

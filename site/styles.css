@@ -406,8 +406,9 @@ input::placeholder { color: var(--muted-2); }
 .fin-row .fin-stat .delta { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
 .fin-row .fin-stat .delta.pos { color: var(--positive); }
 .fin-row .fin-stat .delta.neg { color: var(--negative); }
+.fin-row .sub .luck { display: block; font-size: 11.5px; text-align: end; }
 .fin-row .lb-val { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text); flex: 0 0 auto; }
-.fin-row .lb-val.pos { color: var(--positive); }
+.fin-row .lb-val.pos { color: var(--positive); width: auto; }   /* .pos alone is the 16px rank column */
 .fin-row .lb-val.neg { color: var(--negative); }
 .lboards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
 .lboard h3 { margin: 0 0 2px; font-size: 18px; }
@@ -796,6 +797,9 @@ body.is-loading main > *:not(.footer-note) { opacity: 0.55; pointer-events: none
 
 /* ---- A cup (html[data-format="cup"], app.js CUP): group tables + knockout bracket ---- */
 html:not([data-format="cup"]) .cup-only, html[data-format="cup"] .league-only { display: none !important; }
+html:not([data-tiebreak="h2h"]) .tb-h2h, html[data-tiebreak="h2h"] .tb-gd { display: none !important; }
+table.proj .prange { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.src-credit a { color: inherit; text-decoration: underline; }
 .cup-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 14px; }
 .cup-group-h { margin: 0; padding: 12px 14px 4px; font-size: 15px; font-weight: 800; font-style: italic; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
 .cup-group table.standings td, .cup-group table.standings th { padding-top: 7px; padding-bottom: 7px; }

@@ -117,6 +117,13 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   bottom; classes z-ucl, z-uclq, z-uel, z-uecl, z-po, z-rel) is written into app.js (`/*ZONES*/`) by make_pages; without it
   La Liga's are used. The projection's "relegated" column uses the z-rel places.
 * **Search in Hebrew**: `leagues/teams_he.json` (club → Hebrew name or list of names). make_pages prints any club missing from it.
+* **Clubs level on points** (2026-12-20): league.json `"tiebreak": "h2h"` (La Liga, Serie A) puts `data-tiebreak="h2h"` on `<html>`; `RS_U.rank()`
+  (site/util.js: projection, position race, round-up) then uses the games between them once all are played. The table itself is ordered by
+  `rank_rows()` in `XLALIGA` / `XSERIEA` `build_data.py`: keep both the same. `tests/test_rank.py`. Texts: classes `tb-h2h` / `tb-gd`.
+* **Projection** (app.js `runProjection`): 60% xG + 40% goals, the same blend in make_pages `strengths()` (priors.js). The odds come from 3,000 plain
+  simulations; the "Likely range" from 2,000 more with 12% noise on each strength (backtest, six seasons: holds 79%; the noise made the odds worse).
+* **Match links**: make_pages `stubs()` writes `<key>/m/<id>.html` (own title + summary for link previews, then opens match.html); the Share / Copy link
+  button gives it. `sitemap()` writes `sitemap.xml` (only on a full run). Data credit: class `src-credit` on every competition page and the Data tab.
 * **Link previews, icon, phone manifest**: make_pages puts one `<!--rs-meta-->` block into every page's head (description,
   og:*, icons, manifest); the pictures are in `assets/`, drawn by `py tools/make_icons.py`.
 * **Smoke test** (`.github/workflows/smoke.yml`, `tools/smoke_test.py`, 2026-12-17): after every Pages build and daily

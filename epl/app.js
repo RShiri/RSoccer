@@ -1183,7 +1183,20 @@
     }
     var fin = PLAYERS.filter(function (p) { return p.xg >= 1.0; });
     var rated = PLAYERS.filter(function (p) { return p.mp >= 2 && p.rating != null; }).sort(function (a, b) { return b.rating - a.rating; });
-    var xgSub = function (p) { return p.g + "G vs " + p.xg.toFixed(2) + " xG"; };
+    // How often would an average finisher with the same chances do at least this well (or this badly)? Poisson on the
+    // player's xG. Ranked by that: +3 goals from 20 xG is ordinary luck, +3 from 4 xG is not.
+    function luck(p) {
+      var up = p.g >= p.xg, t = Math.exp(-p.xg), below = 0, k;
+      for (k = 0; k < p.g; k++) { below += t; t *= p.xg / (k + 1); }      // below = P(fewer than g), t = P(exactly g)
+      return Math.min(1, Math.max(0, up ? 1 - below : below + t));
+    }
+    var xgSub = function (p) {
+      var q = luck(p), w = q < 0.01 ? "under 1%" : Math.round(q * 100) + "%", hw = q < 0.01 ? "פחות מ־1%" : Math.round(q * 100) + "%";
+      return p.g + "G vs " + p.xg.toFixed(1) + " xG<small class='luck' data-he='" + hw + " במזל בלבד'>" + w + " by luck alone</small>";
+    };
+    function byLuck(dir) {
+      return fin.filter(function (p) { return (p.g - p.xg) * dir > 0; }).sort(function (a, b) { return luck(a) - luck(b); });
+    }
     var shooters = PLAYERS.filter(function (p) { return p.shots >= 5; })
       .map(function (p) { return Object.assign({}, p, { conv: Math.round(p.g / p.shots * 100) }); })
       .sort(function (a, b) { return b.conv - a.conv; });
@@ -1204,10 +1217,10 @@
       card("Most assists", "Assists provided.", rows(desc("a"), function (p) { return p.a; }, function (p) { return p.team; })),
       card("Goal involvements", "Goals + assists combined.", rows(desc("ga"), function (p) { return p.g + p.a; }, function (p) { return p.g + "G " + p.a + "A"; })),
       card("Highest average rating", "Match rating, min. 2 games.", rows(rated, function (p) { return p.rating.toFixed(2); }, function (p) { return p.mp + " gms"; })),
-      card("Most clinical finishers", "Goals above shot xG (min. 1.0 xG faced).",
-        rows(fin.slice().sort(function (a, b) { return b.xg_diff - a.xg_diff; }), function (p) { return (p.xg_diff > 0 ? "+" : "") + p.xg_diff.toFixed(2); }, xgSub, "pos")),
-      card("Wasteful in front of goal", "Goals below shot xG (min. 1.0 xG faced).",
-        rows(fin.slice().sort(function (a, b) { return a.xg_diff - b.xg_diff; }), function (p) { return p.xg_diff.toFixed(2); }, xgSub, "neg")),
+      card("Most clinical finishers", '<span data-he="שערים מעל ה־xG, בסדר לפי הסיכוי שמסיים ממוצע יגיע לזה במזל (מינימום 1.0 xG). ככל שהאחוז נמוך יותר, קשה יותר להסביר את זה במזל. בין מאות שחקנים, כמה יגיעו ל־1–2% גם במקרה.">Goals above xG, ranked by how often an average finisher would match it by luck (min. 1.0 xG). The lower the %, the harder it is to call it luck; among hundreds of players a few reach 1–2% by chance.</span>',
+        rows(byLuck(1), function (p) { return (p.xg_diff > 0 ? "+" : "") + p.xg_diff.toFixed(2); }, xgSub, "pos")),
+      card("Wasteful in front of goal", '<span data-he="שערים מתחת ל־xG, בסדר לפי הסיכוי שמסיים ממוצע יסיים כך בגלל חוסר מזל (מינימום 1.0 xG).">Goals below xG, ranked by how often an average finisher would do as badly by bad luck (min. 1.0 xG).</span>',
+        rows(byLuck(-1), function (p) { return p.xg_diff.toFixed(2); }, xgSub, "neg")),
       card("Forward efficiency", "Non-penalty goals ÷ (npxG + xG of missed big chances), min. " + floor + " mins, 1.0 combined xG.",
         rows(fwdEff, function (p) { return p.fwd_eff.toFixed(2); },
           function (p) { return p.npg + " npG, " + p.bc_missed + " BC missed"; })),
@@ -2411,7 +2424,11 @@
     // so they would skew a model that only projects the table)
     var played = (Ddata.matches || []).filter(function (m) { return m.played && isFirst(m); });
     if (played.length < 20) return null;   // too little signal
+    // 60% xG + 40% goals (match_preview.js's blend): on six past seasons (Premier League, Premier League 2023-26, from 25%,
+    // 45% and 70% of the season) the final points were off by 5.39 on average, against 5.58 with goals alone
+    function mix(xg, g) { return xg == null ? g : 0.6 * xg + 0.4 * g; }
     var homeG = 0, awayG = 0, n = played.length;
+    played = played.map(function (m) { return { home: m.home, away: m.away, hs: mix(m.xg_home, m.hs), as: mix(m.xg_away, m.as) }; });
     played.forEach(function (m) { homeG += m.hs; awayG += m.as; });
     var lgHome = homeG / n, lgAway = awayG / n;
     var t = {};
@@ -2513,21 +2530,24 @@
     // Monte-Carlo for title / top-4 / European / relegation probabilities. A cup's league phase keeps the
     // same fields: 1st, top 8 (straight to the round of 16), top 24 (at least the playoff), 25th-36th (out).
     var cut1 = CUP ? 8 : 4, cut2 = CUP ? 24 : 6;
-    var N = 3000, tally = {}, nRel = CUP ? 0 : relegatedCount(teams.length);
+    var N = 3000, N2 = 2000, SPREAD = 0.12, tally = {}, nRel = CUP ? 0 : relegatedCount(teams.length);
     teams.forEach(function (t) { tally[t] = { title: 0, top4: 0, europe: 0, rel: 0, ptsSum: 0 }; });
     var gd0 = {}; (D.standings || []).forEach(function (r) { gd0[r.team] = r.GD; });
+    var gf0 = {}; (D.standings || []).forEach(function (r) { gf0[r.team] = r.GF; });
+    var left = remaining.map(function (m) { return { m: m, L: matchLambdas(S, m.home, m.away) }; }).filter(function (x) { return x.L; });
+    var h2h = !CUP && window.RS_U.h2h();
+    var done = h2h ? (D.matches || []).filter(function (m) { return m.played && isFirst(m); }) : [];
     for (var s = 0; s < N; s++) {
-      var pts = {}, gd = {}, lot = {};   // lot: one random draw per club and season, for clubs level on points and goal difference
-      teams.forEach(function (t) { pts[t] = base[t]; gd[t] = gd0[t]; lot[t] = Math.random(); });
-      remaining.forEach(function (m) {
-        var L = matchLambdas(S, m.home, m.away); if (!L) return;
-        var hg = samplePoisson(L[0]), ag = samplePoisson(L[1]);
-        gd[m.home] += hg - ag; gd[m.away] += ag - hg;
+      var pts = {}, gd = {}, gf = {}, lot = {};   // lot: one random draw per club and season, when everything else is level
+      teams.forEach(function (t) { pts[t] = base[t]; gd[t] = gd0[t]; gf[t] = gf0[t]; lot[t] = Math.random(); });
+      var sim = left.map(function (x) {
+        var m = x.m, hg = samplePoisson(x.L[0]), ag = samplePoisson(x.L[1]);
+        gd[m.home] += hg - ag; gd[m.away] += ag - hg; gf[m.home] += hg; gf[m.away] += ag;
         if (hg > ag) pts[m.home] += 3; else if (hg < ag) pts[m.away] += 3; else { pts[m.home]++; pts[m.away]++; }
+        return { home: m.home, away: m.away, hs: hg, as: ag };
       });
-      var order = teams.slice().sort(function (a, b) {
-        return (pts[b] - pts[a]) || (gd[b] - gd[a]) || (lot[b] - lot[a]);
-      });
+      var order = window.RS_U.rank(teams.map(function (t) { return { t: t, p: pts[t], gd: gd[t], gf: gf[t] }; }),
+        h2h ? done.concat(sim) : [], h2h, function (t) { return lot[t]; }).map(function (r) { return r.t; });
       order.forEach(function (t, idx) {
         var rk = idx + 1;
         tally[t].ptsSum += pts[t];
@@ -2537,8 +2557,24 @@
         if (CUP ? rk > cut2 : rk > teams.length - nRel) tally[t].rel++;
       });
     }
+    // The likely range of points (8 seasons in 10). A club's real strength is not known exactly, so here every
+    // simulated season also moves each attack and defence by about 12%: on the six past seasons the range then held
+    // the final points 79% of the time, against 73% without it. The odds above are better without it.
+    var runs = {}; teams.forEach(function (t) { runs[t] = []; });
+    function gauss() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); }
+    for (s = 0; s < N2; s++) {
+      var a = {}, d = {}, p2 = {};
+      teams.forEach(function (t) { p2[t] = base[t]; a[t] = Math.exp(SPREAD * gauss()); d[t] = Math.exp(SPREAD * gauss()); });
+      left.forEach(function (x) {
+        var m = x.m, hg = samplePoisson(x.L[0] * a[m.home] * d[m.away]), ag = samplePoisson(x.L[1] * a[m.away] * d[m.home]);
+        if (hg > ag) p2[m.home] += 3; else if (hg < ag) p2[m.away] += 3; else { p2[m.home]++; p2[m.away]++; }
+      });
+      teams.forEach(function (t) { runs[t].push(p2[t]); });
+    }
+    teams.forEach(function (t) { runs[t].sort(function (x, y) { return x - y; }); });
     var proj = teams.map(function (t) {
       return {
+        lo: runs[t][Math.floor(N2 * 0.1)], hi: runs[t][Math.floor(N2 * 0.9)],
         team: t, curPts: base[t], expPts: exp[t], projPts: tally[t].ptsSum / N,
         title: tally[t].title / N, top4: tally[t].top4 / N, europe: tally[t].europe / N, rel: tally[t].rel / N
       };
@@ -2586,23 +2622,27 @@
       return "<tr><td class='pos'>" + (i + 1) + "</td>" +
         "<td class='team'><div class='team-cell'>" + logoImg(r.team) + "<span class='nm'>" + esc(r.team) + "</span></div></td>" +
         "<td>" + r.curPts + "</td><td class='pts'>" + r.projPts.toFixed(1) + "</td>" +
+        "<td class='prange'>" + (r.lo === r.hi ? r.lo : r.lo + "–" + r.hi) + "</td>" +
         "<td>" + bar(r.title, "b-title") + "</td>" +
         "<td>" + bar(r.top4, "b-top4") + "</td>" +
         "<td>" + bar(r.europe, "b-eu") + "</td>" +
         "<td>" + bar(r.rel, "b-rel") + "</td></tr>";
     }).join("");
     host.innerHTML =
-      "<table class='proj'><thead><tr><th>#</th><th class='team'>Team</th><th>Pts now</th><th>Proj pts</th>" +
+      "<table class='proj'><thead><tr><th>#</th><th class='team'>Team</th><th>Pts now</th><th>Proj pts</th><th title='8 simulated seasons in 10 finish inside this range'><span data-he='טווח סביר'>Likely range</span></th>" +
       (CUP ? "<th>1st</th><th>Top 8</th><th>Top 24</th><th>Out</th>" : "<th>Title</th><th>Top 4</th><th>Top 6</th><th>Relegated</th>") +
       "</tr></thead><tbody>" + body + "</tbody></table>" +
-      (CUP ? "<p class='hint'>Poisson model on this season's league-phase goals (home/away attack &amp; defence strengths, shrunk toward the " +
+      (CUP ? "<p class='hint'>Poisson model on this season's league-phase xG (60%) and goals (40%) (home/away attack &amp; defence strengths, shrunk toward the " +
         "competition average), Monte-Carlo over the " + left + " remaining league-phase fixtures (3,000 sims). Top 8 = straight to the round of 16, " +
         "top 24 = at least the playoff.</p>" : "") +
-      (CUP ? "" : "<p class='hint'>Poisson model on this season's goals (home/away attack &amp; defence strengths, " +
+      (CUP ? "" : "<p class='hint'>Poisson model on this season's xG (60%) and goals (40%) (home/away attack &amp; defence strengths, " +
       (projectionUsedPrior
         ? "shrunk toward last season's own form early on and fading to this season's results as more are played"
         : "shrunk toward league average") +
-      "), Monte-Carlo over the " + (D.matches.filter(function (m) { return !m.played; }).length) + " remaining fixtures (3,000 sims).</p>");
+      "), Monte-Carlo over the " + (D.matches.filter(function (m) { return !m.played; }).length) + " remaining fixtures (3,000 sims).</p>") +
+      "<p class='hint'><span data-he='טווח סביר: ב־8 מתוך 10 עונות מדומות הקבוצה מסיימת בתוכו.'>Likely range: 8 simulated seasons in 10 finish inside it.</span>" +
+      (CUP ? "" : " <span data-he='בבדיקה על שש עונות עבר של הליגה הספרדית והפרמייר ליג, הנקודות הסופיות נפלו בטווח כזה ב־79% מהמקרים.'>Checked on six past " +
+        "seasons in Spain and England, the final points fell inside such a range 79% of the time.</span>") + "</p>";
   }
 
   /* ---- Players ---- */

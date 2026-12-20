@@ -19,7 +19,7 @@
         r.p += s[1] > s[2] ? 3 : s[1] === s[2] ? 1 : 0; r.gd += s[1] - s[2]; r.gf += s[1];
       });
     });
-    return Object.keys(T).map(function (k) { return T[k]; }).sort(function (a, b) { return b.p - a.p || b.gd - a.gd || b.gf - a.gf; });
+    return window.RS_U.rank(Object.keys(T).map(function (k) { return T[k]; }), matches, window.RS_U.h2h());
   }
 
   // opts.key(m): the round a match belongs to (default its matchday; UCL passes "md3" / a knockout stage);

@@ -245,18 +245,20 @@
      (top 2 through, 3rd → Europa League). Knockout ties never count. */
   function raceTable(ms, teamsList, maxMd) {
     var acc = {}; teamsList.forEach(function (t) { acc[t] = { p: 0, gd: 0, gf: 0, agf: 0, w: 0, aw: 0 }; });
-    var pos = {}; teamsList.forEach(function (t) { pos[t] = []; });
+    var pos = {}, done = [], h2h = !CUP && window.RS_U.h2h(); teamsList.forEach(function (t) { pos[t] = []; });
     for (var md = 1; md <= maxMd; md++) {
       ms.forEach(function (m) {
         if ((md < maxMd ? m.matchday !== md : m.matchday < maxMd) || !acc[m.home] || !acc[m.away]) return;
         var h = acc[m.home], a = acc[m.away];
+        done.push(m);
         h.gf += m.hs; a.gf += m.as; a.agf += m.as; h.gd += m.hs - m.as; a.gd += m.as - m.hs;
         if (m.hs > m.as) { h.p += 3; h.w++; } else if (m.hs < m.as) { a.p += 3; a.w++; a.aw++; } else { h.p++; a.p++; }
       });
-      teamsList.slice().sort(function (x, y) {
+      (h2h ? window.RS_U.rank(teamsList.map(function (t) { return { t: t, p: acc[t].p, gd: acc[t].gd, gf: acc[t].gf }; }), done, true)
+        .map(function (r) { return r.t; }) : teamsList.slice().sort(function (x, y) {
         var X = acc[x], Y = acc[y];
         return Y.p - X.p || Y.gd - X.gd || Y.gf - X.gf || (CUP ? Y.agf - X.agf || Y.w - X.w || Y.aw - X.aw : 0) || x.localeCompare(y);
-      }).forEach(function (t, i) { pos[t].push(i + 1); });
+      })).forEach(function (t, i) { pos[t].push(i + 1); });
     }
     return pos;
   }

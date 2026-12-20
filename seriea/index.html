@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-league="seriea">
+<html lang="en" data-league="seriea" data-tiebreak="h2h">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,12 +26,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=1801158403" />
-<link rel="stylesheet" href="team.css?v=1801158403" />
-<link rel="stylesheet" href="compare.css?v=1801158403" />
-<link rel="stylesheet" href="portfolio-theme.css?v=1801158403" />
-<script src="portfolio-content.js?v=1801158403"></script>
-<script src="util.js?v=1801158403"></script>
+<link rel="stylesheet" href="styles.css?v=ef9c7c3398" />
+<link rel="stylesheet" href="team.css?v=ef9c7c3398" />
+<link rel="stylesheet" href="compare.css?v=ef9c7c3398" />
+<link rel="stylesheet" href="portfolio-theme.css?v=ef9c7c3398" />
+<script src="portfolio-content.js?v=ef9c7c3398"></script>
+<script src="util.js?v=ef9c7c3398"></script>
 </head>
 <body class="seriea">
 <header class="site">
@@ -64,8 +64,11 @@
   <section id="view-standings" class="view active" role="tabpanel" aria-labelledby="tab-standings">
     <div class="section-head">
       <h2 id="standingsTitle">League Table</h2>
-      <p id="standingsNote">Live standings built from played matches — ranked by points, then goal difference, then goals for.
+      <p id="standingsNote" class="tb-gd">Live standings built from played matches — ranked by points, then goal difference, then goals for.
          European and relegation zones are shaded; recent form shows the last five results.</p>
+      <p class="tb-h2h" data-he="הטבלה נבנית מהמשחקים ששוחקו, ומסודרת לפי נקודות. קבוצות שוות בנקודות מסודרות לפי המשחקים ביניהן (נקודות ואז הפרש שערים) אחרי ששוחקו כולם, ועד אז לפי הפרש השערים הכללי. מקומות אירופה והירידה צבועים; הכושר הוא חמשת המשחקים האחרונים.">Built from played matches and ranked by points. Clubs level on points are split by the games between them (points, then
+         goal difference) once all of those are played; until then, overall goal difference. European and relegation
+         zones are shaded; recent form shows the last five results.</p>
     </div>
     <div class="stats-strip" id="overviewStats"></div>
     <section class="insights" id="seasonInsights" aria-label="Season story" hidden></section>
@@ -499,6 +502,9 @@
          from the scraped sources (FotMob schedule + WhoScored events). Download the tables as CSV, the whole thing
          as a SQLite database, or browse every result below.</p>
     </div>
+    <p class="hint src-credit" data-he-html="<b>קרדיט:</b> נתוני האירועים מ־<a href=&quot;https://www.whoscored.com&quot; rel=&quot;noopener&quot;>WhoScored.com</a> (נתוני Opta), לוח המשחקים, התוצאות וחלק מהסטטיסטיקה מ־<a href=&quot;https://www.fotmob.com&quot; rel=&quot;noopener&quot;>FotMob</a>, וחלק מנתוני ה־xG להשוואה מ־<a href=&quot;https://understat.com&quot; rel=&quot;noopener&quot;>Understat</a>. הניתוח, המודלים והגרפים של RSoccer. אם אתם משתמשים בקבצים, ציינו גם את המקורות."><b>Credit:</b> event data from <a href="https://www.whoscored.com" rel="noopener">WhoScored.com</a> (Opta data); fixtures, results and some
+      stats from <a href="https://www.fotmob.com" rel="noopener">FotMob</a>; some xG for comparison from <a href="https://understat.com" rel="noopener">Understat</a>. Analysis, models and charts by
+      RSoccer. If you use the files, please credit the sources too.</p>
     <div class="data-grid" id="dataDownloads"></div>
     <div class="card full-card" style="margin-top:18px">
       <h3>SQLite database</h3>
@@ -619,9 +625,10 @@
   <section id="view-projection" class="view" role="tabpanel" aria-labelledby="tab-projection">
     <div class="section-head">
       <h2 class="league-only">Season Projection</h2>
-      <p class="league-only">Where does the table finish? A Poisson model built from this season's goals (home/away attack &amp; defence
-         strengths) simulates the remaining fixtures thousands of times to estimate final points and the odds of the
-         title, a top-four/European finish, and relegation.</p>
+      <p class="league-only" data-he="איפה תיגמר הטבלה? לכל קבוצה עוצמת התקפה והגנה, בבית ובחוץ, לפי 60% xG ו־40% שערים מהעונה (ועוד משקל לעונה הקודמת בתחילתה). המחשב מדמה את המשחקים שנותרו אלפי פעמים ומעריך את הנקודות בסוף העונה, את הטווח הסביר ואת הסיכויים לאליפות, לאירופה ולירידה.">Where does the table finish? Every club gets an attack and a defence strength, home and away, from 60% xG and 40%
+         goals this season (last season counts too, early on). The remaining fixtures are then simulated thousands of
+         times to estimate final points, the likely range, and the odds of the title, a top-four/European finish, and
+         relegation.</p>
       <h2 class="cup-only" data-he="תחזית שלב הליגה">League Phase Projection</h2>
       <p class="cup-only" data-he-html="איפה תיגמר טבלת שלב הליגה? מודל Poisson שנבנה משערי שלב הליגה העונה (עוצמות התקפה והגנה בבית ובחוץ) מדמה את המשחקים שנותרו אלפי פעמים, כדי להעריך את הנקודות בסוף השלב ואת הסיכויים לסיים ראשונה, בשמינייה הראשונה (ישר לשמינית הגמר), בין 24 הראשונות (לפחות פלייאוף) או מחוץ להן.">Where does the league-phase table finish? A Poisson model built from this season's league-phase goals
          (home/away attack &amp; defence strengths) simulates the remaining fixtures thousands of times to estimate final
@@ -636,6 +643,7 @@
 
   <div class="footer-note" id="footNote" aria-live="polite"></div>
 </main>
+<p class="footer-note src-credit" data-he="נתונים: WhoScored.com (Opta)‏, FotMob ו־Understat. ניתוח, מודלים וגרפים: RSoccer.">Data: WhoScored.com (Opta), FotMob and Understat. Analysis, models and charts: RSoccer.</p>
 
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
@@ -643,10 +651,10 @@
      bundle data/<season>.js is fetched on demand by app.js (build_split.py writes both). -->
 <script src="data/index.js?v=73d09393d0"></script>
 <script src="database/manifest.js?v=ff80b2b312"></script>
-<script src="match_preview.js?v=1801158403"></script>
-<script src="forecast_check.js?v=1801158403"></script>
-<script src="matchday_roundup.js?v=1801158403"></script>
-<script src="app.js?v=1801158403"></script>
-<script src="rsoccer.js?v=1801158403"></script>
+<script src="match_preview.js?v=ef9c7c3398"></script>
+<script src="forecast_check.js?v=ef9c7c3398"></script>
+<script src="matchday_roundup.js?v=ef9c7c3398"></script>
+<script src="app.js?v=ef9c7c3398"></script>
+<script src="rsoccer.js?v=ef9c7c3398"></script>
 </body>
 </html>

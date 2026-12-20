@@ -402,14 +402,28 @@
     // Share (phones): the image goes into the phone's share sheet with a link to this page. The first tap draws
     // it; if the browser no longer counts that as a tap by the time the image is ready, the button asks for one more.
     var sb = document.getElementById("sharePng");
-    if (!sb || !window.RS_U.canShare()) return;
+    if (!sb) return;
+    // m/<id>.html (make_pages.py stubs()): a small page with this match's own title and summary for the link
+    // preview, which then opens this one. Social apps don't run scripts, so this page's own tags are general.
+    var link = new URL("m/" + encodeURIComponent(qid()) + ".html", location.href.split("#")[0]).href;
+    if (!window.RS_U.canShare()) {
+      if (!navigator.clipboard) return;
+      var was = '<span data-he="העתקת קישור">Copy link</span>';
+      sb.innerHTML = was; sb.hidden = false;
+      sb.addEventListener("click", function () {
+        navigator.clipboard.writeText(link).then(function () {
+          sb.innerHTML = '<span data-he="הועתק">Copied</span>'; setTimeout(function () { sb.innerHTML = was; }, 1400);
+        }, function () {});
+      });
+      return;
+    }
     var file = null, label = sb.innerHTML;
     var score = (D.home.score == null ? " v " : " " + D.home.score + "-" + D.away.score + " ");
     function go() {
-      return window.RS_U.share({ title: document.title, text: D.home.name + score + D.away.name, file: file })
+      return window.RS_U.share({ title: document.title, text: D.home.name + score + D.away.name, file: file, url: link })
         .then(function () { sb.innerHTML = label; }, function (e) {
           if (e && e.name === "NotAllowedError") { sb.innerHTML = '<span data-he="מוכן: הקישו לשיתוף">Ready: tap to share</span>'; return; }
-          return window.RS_U.share({ title: document.title, text: D.home.name + score + D.away.name }).catch(function () {});
+          return window.RS_U.share({ title: document.title, text: D.home.name + score + D.away.name, url: link }).catch(function () {});
         });
     }
     sb.hidden = false;

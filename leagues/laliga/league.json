@@ -16,6 +16,7 @@
   "xg_league": "LaLiga",
   "fotmob_id": 87,
   "format": "round_robin",
+  "tiebreak": "h2h",
   "accent": "#d7ff3a",
   "palette": {
     "accent": "#d7ff3a",

@@ -15,6 +15,7 @@
   "xg_league": "SerieA",
   "fotmob_id": 55,
   "format": "round_robin",
+  "tiebreak": "h2h",
   "accent": "#3fa9f5",
   "palette": {
     "accent": "#3fa9f5",

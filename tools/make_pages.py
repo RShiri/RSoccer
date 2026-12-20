@@ -156,7 +156,10 @@ def render(lg, base, all_leagues):
             t = ASSET.sub(ver, t)
             # data-format="cup" switches the shared code to the cup views (league phase / groups, bracket, rounds)
             fmt = ' data-format="cup"' if lg.get("format") == "cup" else ""
-            t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-(league|format)="[^"]*"', "", m.group(1)) +
+            # data-tiebreak="h2h": clubs level on points are split by the games between them (RS_U.rank)
+            if lg.get("tiebreak"):
+                fmt += f' data-tiebreak="{lg["tiebreak"]}"'
+            t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-(league|format|tiebreak)="[^"]*"', "", m.group(1)) +
                        f' data-league="{key}"{fmt}>', t, count=1)
             for opt in ("domestic", "crests"):   # written only where needed (domestic(), crests())
                 if not os.path.exists(os.path.join(ROOT, key, "data", opt + ".js")):
@@ -210,6 +213,9 @@ def strengths(sd):
     if len(played) < 20:
         return None
     n = len(played)
+    mix = lambda xg, g: g if xg is None else 0.6 * xg + 0.4 * g          # the same 60% xG + 40% goals as app.js
+    played = [{"home": m["home"], "away": m["away"], "hs": mix(m.get("xg_home"), m["hs"]),
+               "as": mix(m.get("xg_away"), m["as"])} for m in played]
     lg_h = sum(m["hs"] for m in played) / n
     lg_a = sum(m["as"] for m in played) / n
     t = {r["team"]: dict(gfH=0, gaH=0, nH=0, gfA=0, gaA=0, nA=0) for r in sd.get("standings") or [] if r.get("team")}
@@ -506,8 +512,86 @@ def crests(key):
     return write_if_changed(out, txt)
 
 
+STUB = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content="{desc}" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="RSoccer" />
+<meta property="og:title" content="{title}" />
+<meta property="og:description" content="{desc}" />
+<meta property="og:url" content="{url}" />
+<meta property="og:image" content="{site}assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script>location.replace("{to}" + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0;url={to_attr}" /></noscript>
+</head>
+<body><p><a href="{to_attr}">{title}</a></p><p>{desc}</p></body>
+</html>
+"""
+
+
+def stubs(lg):
+    """<key>/m/<id>.html: one small page per match with its own title and summary, which then opens the Match Centre.
+    WhatsApp, X and the rest read the HTML and never run the page's scripts, so a link to match.html?id= shows the
+    same general card for every match; the Share button gives this link instead.
+    -> (pages written, the Match Centre addresses for sitemap.xml)"""
+    key, name = lg["key"], lg["name"]
+    d = os.path.join(ROOT, key, "data")
+    seasons = sorted(f[:-3] for f in os.listdir(d) if re.fullmatch(r"\d{4}-\d{2}\.js", f)) if os.path.isdir(d) else []
+    out = os.path.join(ROOT, key, "m")
+    os.makedirs(out, exist_ok=True)
+    want, urls, wrote, complete = set(), [], 0, True
+    a = lambda s: html.escape(s, quote=True)
+    for s in seasons:
+        sd = season_json(d, s)
+        if not sd:
+            complete = False
+            continue
+        for m in sd.get("matches") or []:
+            mid = str(m.get("id") or "")
+            if not re.fullmatch(r"\d+", mid) or not (m.get("has_events") or not m.get("played")):
+                continue                                # no Match Centre page for it (the same rule as app.js's links)
+            day = str(m.get("date") or "")[:10]
+            if m.get("played"):
+                title = f"{m['home']} {m['hs']}-{m['as']} {m['away']}"
+                xg = (f"xG {m['xg_home']:.2f}-{m['xg_away']:.2f}. "
+                      if m.get("xg_home") is not None and m.get("xg_away") is not None else "")
+                desc = f"{name} {s.replace('-', '/')}, {day}. {xg}Shot and pass maps, win probability and player ratings."
+            else:
+                title = f"{m['home']} v {m['away']}"
+                desc = f"{name} {s.replace('-', '/')}, {day}. Match odds, form and head-to-head before kick-off."
+            to = f"../match.html?season={s}&id={mid}"
+            txt = STUB.format(title=a(f"{title} · {name}"), desc=a(desc), url=f"{SITE_URL}{key}/m/{mid}.html",
+                              site=SITE_URL, to=to, to_attr=a(to))
+            f = mid + ".html"
+            want.add(f)
+            wrote += write_if_changed(os.path.join(out, f), txt)
+            urls.append(f"{SITE_URL}{key}/match.html?season={s}&id={mid}")
+    if want and complete:              # a season file that could not be read must not cost its matches their pages
+        for f in os.listdir(out):
+            if f.endswith(".html") and f not in want:
+                os.remove(os.path.join(out, f))
+    return wrote, urls
+
+
+def sitemap(all_leagues, match_urls):
+    """sitemap.xml at the site root: the home page, every competition's pages and every match (limit 50,000)."""
+    urls = [SITE_URL]
+    for l in nav_list(all_leagues):
+        base = SITE_URL + l["key"] + "/"
+        urls += [base, base + "compare.html"] + match_urls.get(l["key"], [])
+    txt = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+           "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
+    return write_if_changed(os.path.join(ROOT, "sitemap.xml"), txt)
+
+
 def main():
     only = set(sys.argv[1:])
+    match_urls = {}
     all_l = leagues()
     base = next(l for l in all_l if l["key"] == BASE)
     for lg in all_l:
@@ -523,6 +607,10 @@ def main():
         print(f"  {lg['key']} priors.js:", "written" if priors(lg["key"]) else "unchanged")
         print(f"  {lg['key']} h2h.js:", "written" if h2h(lg["key"]) else "unchanged")
         print(f"  {lg['key']} stars:", stars(lg["key"]), "file(s) written")
+        n, match_urls[lg["key"]] = stubs(lg)
+        print(f"  {lg['key']} m/:", n, "match page(s) written")
+    if not only:                       # a partial run knows only its own matches
+        print("  sitemap.xml:", "written" if sitemap(all_l, match_urls) else "unchanged")
     print("  leagues.js:", "written" if home(all_l) else "unchanged")
     print("  search.js:", "written" if search_index(all_l) else "unchanged")
     import subprocess

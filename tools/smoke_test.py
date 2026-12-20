@@ -45,6 +45,8 @@ READY = {
     "playerlab": "(document.getElementById('view-playerlab')||{innerText:''}).innerText.length > 300",
     "teamlab": "document.querySelectorAll('th[data-k]').length > 0",
     "xg": "(document.getElementById('view-xg')||document.querySelector('main')).innerText.length > 300",
+    "projection": "document.querySelectorAll('table.proj .prange').length > 0",
+    "standouts": "document.querySelectorAll('#playerBoards .fin-row').length > 0",
     "match": "document.querySelectorAll('main svg').length > 2",
     "team": "document.querySelector('main').innerText.length > 500",
     "compare": "document.querySelectorAll('#cmpGrid tbody tr').length > 0",
@@ -129,13 +131,15 @@ def main():
             if not info:
                 continue
             s = info["s"]
-            for tab, he in (("standings", "טבלה"), ("matches", "משחקים"), ("playerlab", "Player Lab"), ("teamlab", "Team Lab"), ("xg", "xG")):
+            for tab, he in (("standings", "טבלה"), ("matches", "משחקים"), ("playerlab", "Player Lab"), ("teamlab", "Team Lab"), ("xg", "xG"),
+                            ("projection", "תחזית"), ("standouts", "בולטים")):
                 run(f"{nm} · {he}", f"{BASE}{key}/index.html?smoke={BUST}#{s}/{tab}", tab)
             run(f"{nm} · טבלה (טלפון)", f"{BASE}{key}/index.html?smoke={BUST}#{s}/standings", "standings", phone=True)
             if info.get("id"):
                 u = f"{BASE}{key}/match.html?season={s}&id={info['id']}&smoke={BUST}"
                 run(f"{nm} · עמוד משחק", u, "match")
                 run(f"{nm} · עמוד משחק (טלפון)", u, "match", phone=True)
+                run(f"{nm} · קישור לשיתוף משחק", f"{BASE}{key}/m/{info['id']}.html?smoke={BUST}", "match")
             if info.get("team"):
                 u = f"{BASE}{key}/team.html?smoke={BUST}#{s}/{info['team']}"
                 run(f"{nm} · עמוד קבוצה", u, "team")
