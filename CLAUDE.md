@@ -119,7 +119,8 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **Search in Hebrew**: `leagues/teams_he.json` (club → Hebrew name or list of names). make_pages prints any club missing from it.
 * **Clubs level on points** (2026-12-20): league.json `"tiebreak": "h2h"` (La Liga, Serie A) puts `data-tiebreak="h2h"` on `<html>`; `RS_U.rank()`
   (site/util.js: projection, position race, round-up) then uses the games between them once all are played. The table itself is ordered by
-  `rank_rows()` in `XLALIGA` / `XSERIEA` `build_data.py`: keep both the same. `tests/test_rank.py`. Texts: classes `tb-h2h` / `tb-gd`.
+  `rank_rows()` in `XLALIGA` / `XSERIEA` `build_data.py`: keep both the same. `tests/test_rank.py`. new_league.py copies XSERIEA: take
+  `rank_rows()` out of a league that uses goal difference (Germany, England). Texts: classes `tb-h2h` / `tb-gd`.
 * **Projection** (app.js `runProjection`): 60% xG + 40% goals, the same blend in make_pages `strengths()` (priors.js). The odds come from 3,000 plain
   simulations; the "Likely range" from 2,000 more with 12% noise on each strength (backtest, six seasons: holds 79%; the noise made the odds worse).
 * **Match links**: make_pages `stubs()` writes `<key>/m/<id>.html` (own title + summary for link previews, then opens match.html); the Share / Copy link
