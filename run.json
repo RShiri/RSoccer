@@ -1,0 +1,10 @@
+{
+ "time": "2026-12-20T19:18:54Z",
+ "leagues": {
+  "laliga": {
+   "rc": 0,
+   "note": "weekly_update rc=0, 3 saved, 0 failed, WhoScored today 3/40"
+  }
+ },
+ "whoscored_paused_until": "2026-12-20T11:59:53.958524+00:00"
+}
