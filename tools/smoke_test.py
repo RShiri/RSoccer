@@ -38,6 +38,12 @@ def leagues():
     return out
 
 
+def live_seasons(key):
+    """The seasons whose match pages offer the live pitch view (league.json "live_pitch")."""
+    with open(os.path.join(ROOT, "leagues", key, "league.json"), encoding="utf-8") as fh:
+        return json.load(fh).get("live_pitch") or []
+
+
 # what a page must show once it has loaded (a JS expression returning true / a short reason)
 READY = {
     "standings": "document.querySelectorAll('table.standings tbody tr').length > 0",
@@ -48,6 +54,7 @@ READY = {
     "projection": "document.querySelectorAll('table.proj .prange').length > 0",
     "standouts": "document.querySelectorAll('#playerBoards .fin-row').length > 0",
     "match": "document.querySelectorAll('main svg').length > 2 && (!document.getElementById('mv-chain') || document.querySelectorAll('#mv-chain .ch-chip, #mv-chain .stat-note').length > 0)",
+    "live": "document.querySelectorAll('.lp-chips button').length > 0 && document.querySelector('.lp canvas').height > 200 && document.querySelectorAll('.lp-tl svg path').length > 2",
     "team": "document.querySelector('main').innerText.length > 500 && !/Loading/.test((document.getElementById('tpWins') || {innerText: ''}).innerText)",
     "compare": "document.querySelectorAll('#cmpGrid tbody tr').length > 0 && document.querySelectorAll('#cmpChances .ch-row').length > 1",
     "home": "document.querySelectorAll('a[href*=\"match.html\"]').length > 0",
@@ -171,6 +178,10 @@ def main():
                 u = f"{BASE}{key}/match.html?season={s}&id={info['id']}&smoke={BUST}"
                 run(f"{nm} · עמוד משחק", u, "match")
                 run(f"{nm} · עמוד משחק (טלפון)", u, "match", phone=True)
+                if s in live_seasons(key):
+                    run(f"{nm} · מגרש חי", u + "&view=live", "live")
+                    run(f"{nm} · מגרש חי (טלפון)", u + "&view=live", "live", phone=True)
+                    run(f"{nm} · מגרש חי (מעברית לאנגלית)", u + "&view=live&lang=he", "live", lang=True)
                 run(f"{nm} · קישור לשיתוף משחק", f"{BASE}{key}/m/{info['id']}.html?smoke={BUST}", "match")
             if info.get("team"):
                 u = f"{BASE}{key}/team.html?smoke={BUST}#{s}/{info['team']}"

@@ -17,6 +17,9 @@
   "fotmob_id": 87,
   "format": "round_robin",
   "tiebreak": "h2h",
+  "live_pitch": [
+    "2026-27"
+  ],
   "accent": "#d7ff3a",
   "palette": {
     "accent": "#d7ff3a",

@@ -164,3 +164,6 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   opponent passes, `wx` mean height) feeds the team page "Where they win the ball". Player Lab "Against his position" = `plStrips()`.
 * Matches saved from FotMob alone (`sources` without "whoscored") show a "Partial data · FotMob" tag (Matches tab, home cards via hub.js `fo`).
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.
+* **Live pitch** (2026-12-21, `site/live_pitch.js`, canvas): an optional view of the Match Centre ("Classic view | Live pitch", kept in `ll-match-view`, `?view=live` opens it), 
+  only for the seasons in league.json `"live_pitch"` (the user's choice: La Liga 2026-27 only; ask before adding more). It uses the match file and `pv/chains` and no files of its own;
+  match.js `wireLive()` loads it on demand and hides the sections it stands in for (`LIVE_DUP`). The smoke test opens it where it is on.

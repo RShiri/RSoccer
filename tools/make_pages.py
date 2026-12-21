@@ -159,7 +159,10 @@ def render(lg, base, all_leagues):
             # data-tiebreak="h2h": clubs level on points are split by the games between them (RS_U.rank)
             if lg.get("tiebreak"):
                 fmt += f' data-tiebreak="{lg["tiebreak"]}"'
-            t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-(league|format|tiebreak)="[^"]*"', "", m.group(1)) +
+            # data-live-pitch="2026-27": the seasons whose match pages offer the live pitch view (match.js wireLive)
+            if f == "match.html" and lg.get("live_pitch"):
+                fmt += f' data-live-pitch="{" ".join(lg["live_pitch"])}"'
+            t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-(league|format|tiebreak|live-pitch)="[^"]*"', "", m.group(1)) +
                        f' data-league="{key}"{fmt}>', t, count=1)
             for opt in ("domestic", "crests"):   # written only where needed (domestic(), crests())
                 if not os.path.exists(os.path.join(ROOT, key, "data", opt + ".js")):
