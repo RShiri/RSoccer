@@ -1,9 +1,25 @@
 {
- "time": "2026-12-20T19:18:54Z",
+ "time": "2026-12-21T05:00:00Z",
  "leagues": {
-  "laliga": {
+  "epl": {
    "rc": 0,
-   "note": "weekly_update rc=0, 3 saved, 0 failed, WhoScored today 3/40"
+   "note": "weekly_update rc=0"
+  },
+  "ucl": {
+   "rc": 0,
+   "note": "weekly_update rc=0"
+  },
+  "seriea": {
+   "rc": 0,
+   "note": "weekly_update rc=0"
+  },
+  "bundesliga": {
+   "rc": 1,
+   "note": "weekly_update rc=1"
+  },
+  "ligue1": {
+   "rc": 1,
+   "note": "weekly_update rc=1"
   }
  },
  "whoscored_paused_until": "2026-12-20T11:59:53.958524+00:00"

@@ -1,0 +1,1 @@
+window.LL_CHAIN=window.LL_CHAIN||{};window.LL_CHAIN["4947209"]={"n":["Rodrigo Bentancur","Alberto Moleiro","Nicolas Pepe"],"s":[{"j":17,"c":"setpiece","a":[[3,0,0,53,24,53,24,1,1,2,142],[0,1,1,54,41,80,37,1,281,0,140],[2,1,2,81,38,81,38,0,-245,0,0]]}]};
