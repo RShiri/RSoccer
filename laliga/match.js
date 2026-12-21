@@ -484,15 +484,12 @@
       block("On-target shots", "mv-shots-ot") +
       (hasPasses ? block("Pass explorer", "mv-passes") : "") +
       (hasDribbles ? block("Dribbles", "mv-dribbles") : "") +
-      (hasPasses ? block("Pass network", "mv-network") : "") +
-      (hasPasses ? block("Average position", "mv-avgpos") : "") +
+      (hasPasses ? block('<span data-he="מבנה הקבוצה ורשת מסירות">Team shape and pass network</span>', "mv-network") : "") +
       (hasPasses && D.heat ? block("Player heatmaps", "mv-heatmap") : "") +
       (hasPasses ? "" : '<p class="mv-nopass">' + NOPASS + "</p>") +
       block("Line-ups", "mv-lineups") +
-      // All Goals Map sits below every stats section.
-      (hasGoals ? block("All goals map", "mv-goals") : "") +
-      // Animated "movie" replays of each goal sit directly below the static map.
-      (hasGoals ? block("Goal replays", "mv-goals-anim") : "") +
+      // Each goal's move: the full map at rest, and the same map played as a replay.
+      (hasGoals ? block("Goal replays", "mv-goals") : "") +
       // Penalty shootout (goal-mouth placement) is the last block — below all graphs.
       (hasShootout ? block("Penalty shootout", "mv-shootout") : "");
     buildSectionNav(root);
@@ -507,9 +504,8 @@
     buildOnTargetShots(D);
     if (hasPasses) buildPasses(D);
     if (hasDribbles) buildDribbles(D);
-    if (hasPasses) { buildNetwork(D); buildAvgPos(D); buildHeatmap(D); }
+    if (hasPasses) { buildShape(D); buildHeatmap(D); }
     buildLineups(D);
-    if (hasGoals) buildAllGoals(D);
     if (hasGoals) buildGoalReplays(D);
     if (hasShootout) buildShootout(D);
     wireLive(D, hasWinProb);
@@ -518,7 +514,7 @@
   /* ---- the live pitch (live_pitch.js): an optional view, off until the reader picks it ----
      Offered for the seasons in <html data-live-pitch> (league.json "live_pitch"). It stands in for the sections
      that show the same data (LIVE_DUP); the rest of the page stays. The choice is kept in the browser; ?view=live opens it. */
-  var LIVE_DUP = ["mv-momentum", "mv-winprob", "mv-shots", "mv-chain", "mv-passes", "mv-dribbles", "mv-network", "mv-avgpos", "mv-goals", "mv-goals-anim"];
+  var LIVE_DUP = ["mv-momentum", "mv-winprob", "mv-shots", "mv-chain", "mv-passes", "mv-dribbles", "mv-network", "mv-goals"];
   function wireLive(D, hasWinProb) {
     var on = (document.documentElement.getAttribute("data-live-pitch") || "").split(" ");
     var top = document.querySelector("#matchRoot .scoreboard");
@@ -746,7 +742,7 @@
         [names[0], names[1]].filter(Boolean).map(esc).join(" · ") + "</div>";
     }
     return '<div class="sc-label" style="text-align:center;font-weight:600;margin:18px 0 6px">More match stats</div>' +
-      rows + fastest +
+      '<div class="stat-cols">' + rows + "</div>" + fastest +
       '<div class="stat-src" style="text-align:center;font-size:.78em;opacity:.6;margin-top:8px">Source: FotMob</div>';
   }
 
@@ -785,7 +781,7 @@
       : "";
     host.innerHTML = '<div class="stat-panel" style="border-top:none">' +
       '<div class="sp-head"><span>' + esc(D.home.name) + "</span><span>" + esc(D.away.name) + "</span></div>" +
-      fairHtml(rec, D) + rows + cap + extraStatsHtml(D) + "</div>";
+      fairHtml(rec, D) + '<div class="stat-cols">' + rows + "</div>" + cap + extraStatsHtml(D) + "</div>";
   }
 
   /* ================= WIN PROBABILITY (calibrated Poisson model) ================= */
@@ -1199,7 +1195,7 @@
         '<button type="button" class="chip-toggle on home" id="shHome" aria-pressed="true">' + esc(D.home.name) + "</button>" +
         '<button type="button" class="chip-toggle on away" id="shAway" aria-pressed="true">' + esc(D.away.name) + "</button>" +
         '<button type="button" class="chip-toggle" id="shGoals" aria-pressed="false">Goals only</button>' +
-        '<button type="button" class="chip-toggle on" id="shLines" aria-pressed="true">Shot paths</button>' +
+        '<button type="button" class="chip-toggle" id="shLines" aria-pressed="false"><span data-he="מסלולי כל הבעיטות">All shot paths</span></button>' +
         '<span class="grp">Min xG <input type="text" id="shMinXg" value="0" size="3" style="width:42px"></span>' +
       "</div>" +
       '<div class="pitch-wrap"><svg class="pitch-svg" viewBox="-2 -2 ' + (PW + 4) + " " + (PH + 8) + '">' +
@@ -1213,31 +1209,34 @@
         '<span><i class="dot" style="background:var(--c-home)"></i>On target</span>' +
         '<span><i class="dot" style="background:transparent;border:1px solid var(--muted)"></i>Off target</span>' +
         '<span><i class="dot" style="background:#7a869f"></i>Blocked</span>' +
-        '<span><i class="ln-swatch"></i>Shot path → goal</span>' +
-        '<span>● size = xG</span>' +
+        '<span data-he="שטח העיגול = xG. שמות: שערים והחמצות גדולות (xG של 0.30 ומעלה)">Circle area = xG. Names: goals and big misses (xG 0.30 or more)</span>' +
       "</div>" +
       '<div class="shot-detail empty" id="shotDetail">Click any shot to see who took it, when, and its xG.</div>';
 
-    var state = { home: true, away: true, goalsOnly: false, lines: true, minXg: 0, sel: null };
+    var state = { home: true, away: true, goalsOnly: false, lines: false, minXg: 0, sel: null };
     var layer = document.getElementById("shotLayer");
     var detail = document.getElementById("shotDetail");
 
     function draw() {
       layer.innerHTML = "";
+      var NS = "http://www.w3.org/2000/svg", marks = [];
       D.shots.forEach(function (sh, i) {
         if (!state[sh.team]) return;
         if (state.goalsOnly && !sh.goal) return;
         if (sh.xg < state.minXg) return;
-        var cx = tx(sh.team, sh.x), cy = ty(sh.team, sh.y);
-        // dot radius scaled to the pitch (viewBox 100×64) so dots don't overlap
-        var r = 0.55 + Math.sqrt(sh.xg) * 2.0;
+        // the circle's AREA is the xG (a 0.40 chance covers four times a 0.10 one); a floor keeps tiny ones tappable
+        marks.push({ sh: sh, i: i, cx: tx(sh.team, sh.x), cy: ty(sh.team, sh.y), r: Math.max(0.65, Math.sqrt(sh.xg) * 3) });
+      });
+      marks.sort(function (a, b) { return b.sh.xg - a.sh.xg; });      // big ones first, so a small one is never covered
+      marks.forEach(function (m) {
+        var sh = m.sh, i = m.i, cx = m.cx, cy = m.cy, r = m.r;
         var col = sh.team === "home" ? D.home.color : D.away.color;
-        var NS = "http://www.w3.org/2000/svg";
         var fill, stroke = "none", op = 0.85;
         // Shot path: a line from the shot spot to where it crossed the goal line
         // (raw x=100, y=GoalMouthY), drawn under the dot; off-target lines point wide
-        // of the posts. Blocked shots never reached the goal line, so they get none.
-        if (state.lines && sh.gy != null && !sh.blocked) {
+        // of the posts. Blocked shots never reached the goal line, so they get none. Goals always
+        // show theirs; the rest wait for the "All shot paths" button.
+        if ((state.lines || sh.goal) && sh.gy != null && !sh.blocked) {
           var ln = document.createElementNS(NS, "line");
           ln.setAttribute("x1", cx.toFixed(2)); ln.setAttribute("y1", cy.toFixed(2));
           ln.setAttribute("x2", tx(sh.team, 100).toFixed(2)); ln.setAttribute("y2", ty(sh.team, sh.gy).toFixed(2));
@@ -1274,6 +1273,31 @@
         });
         c.addEventListener("mouseleave", hideTip);
         layer.appendChild(c);
+      });
+      nameShots(marks, NS);
+    }
+    // names beside the goals and the big misses only, each in the first spot that covers no other name or shot
+    function nameShots(marks, NS) {
+      var used = [];
+      marks.forEach(function (m) {
+        if (!m.sh.goal && m.sh.xg < 0.3) return;
+        var n = m.sh.player.split(" ").pop() + " " + m.sh.min + "'", w = n.length * 1.02, spots = [], d;
+        for (d = 0; d < 9; d += 1.5) {
+          spots.push([m.cx, m.cy + m.r + 2.4 + d], [m.cx, m.cy - m.r - 1.2 - d], [m.cx - m.r - 1 - w / 2 - d, m.cy + 0.6], [m.cx + m.r + 1 + w / 2 + d, m.cy + 0.6]);
+        }
+        for (var q = 0; q < spots.length; q++) {
+          var x = spots[q][0], y = spots[q][1];
+          if (x - w / 2 < 0.5 || x + w / 2 > PW - 0.5 || y < 2 || y > PH - 0.5) continue;
+          if (used.some(function (u) { return Math.abs(u[0] - x) < (u[2] + w) / 2 + 0.6 && Math.abs(u[1] - y) < 2.2; })) continue;
+          if (marks.some(function (o) { return o !== m && Math.abs(o.cx - x) < w / 2 + o.r && Math.abs(o.cy - y + 0.6) < o.r + 0.9; })) continue;
+          used.push([x, y, w]);
+          var tEl = document.createElementNS(NS, "text");
+          tEl.setAttribute("class", "shot-name"); tEl.setAttribute("text-anchor", "middle");
+          tEl.setAttribute("x", x.toFixed(2)); tEl.setAttribute("y", y.toFixed(2));
+          tEl.textContent = n;
+          layer.appendChild(tEl);
+          return;
+        }
       });
     }
     function select(sh, node) {
@@ -1550,7 +1574,7 @@
     host.innerHTML =
       '<div class="controls-bar">' +
         '<button type="button" class="chip-toggle on home" id="paHome" aria-pressed="true">' + esc(D.home.name) + "</button>" +
-        '<button type="button" class="chip-toggle on away" id="paAway" aria-pressed="true">' + esc(D.away.name) + "</button>" +
+        '<button type="button" class="chip-toggle away" id="paAway" aria-pressed="false">' + esc(D.away.name) + "</button>" +
         '<span class="grp">Player <select id="paPlayer"><option value="">All players</option>' +
           '<optgroup label="' + esc(D.home.name) + '" data-side="home">' + opts("home") + "</optgroup>" +
           '<optgroup label="' + esc(D.away.name) + '" data-side="away">' + opts("away") + "</optgroup></select></span>" +
@@ -1583,7 +1607,10 @@
       "</div>" +
       '<div class="stat-note" id="paCount"></div>';
 
-    var state = { home: true, away: true, player: "", type: "all", third: false, windowMode: false, upper: D.maxMin || 90 };
+    // opens on one team's progressive passes: both teams' 1,200 at once is a tangle nobody can read
+    var first = D.passes.some(function (p) { return p.team === "home" && p.prog; }) ? "prog" : "all";
+    document.getElementById("paType").value = first;
+    var state = { home: true, away: false, player: "", type: first, third: false, windowMode: false, upper: D.maxMin || 90 };
     var layer = document.getElementById("passLayer");
     var minLab = document.getElementById("paMinLab");
     var countEl = document.getElementById("paCount");
@@ -1609,11 +1636,11 @@
 
     function draw() {
       layer.innerHTML = "";
-      var shown = 0;
+      var shown = 0, done = 0;
       var frag = document.createDocumentFragment();
       D.passes.forEach(function (p) {
         if (!pass_passes_filter(p)) return;
-        shown++;
+        shown++; if (p.ok) done++;
         var x1 = tx(p.team, p.x), y1 = ty(p.team, p.y);
         var x2 = tx(p.team, p.ex), y2 = ty(p.team, p.ey);
         // Two greens for completed (bright = progressive/key/assist, dim = normal);
@@ -1644,7 +1671,9 @@
         frag.appendChild(d0);
       });
       layer.appendChild(frag);
-      countEl.textContent = shown + " passes shown" + (state.windowMode ? " (minutes " + Math.max(0, state.upper - 5) + "–" + state.upper + ")" : " (up to " + state.upper + "')");
+      var lo = Math.max(0, state.upper - 5);
+      countEl.innerHTML = '<span data-he="' + shown + " מסירות, " + done + " הושלמו (" + (state.windowMode ? "דקות " + lo + " עד " : "עד דקה ") + state.upper + ')">' +
+        shown + " passes, " + done + " completed " + (state.windowMode ? "(minutes " + lo + "–" + state.upper + ")" : "(up to " + state.upper + "')") + "</span>";
     }
     function setUpper(v) {
       state.upper = v;
@@ -1652,9 +1681,19 @@
       draw();
     }
 
-    document.getElementById("paHome").addEventListener("click", function () { state.home = !state.home; this.classList.toggle("on"); draw(); });
-    document.getElementById("paAway").addEventListener("click", function () { state.away = !state.away; this.classList.toggle("on"); draw(); });
-    document.getElementById("paPlayer").addEventListener("change", function () { state.player = this.value; draw(); });
+    function team(side, on) {
+      state[side] = on;
+      var b = document.getElementById(side === "home" ? "paHome" : "paAway");
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    }
+    document.getElementById("paHome").addEventListener("click", function () { team("home", !state.home); draw(); });
+    document.getElementById("paAway").addEventListener("click", function () { team("away", !state.away); draw(); });
+    document.getElementById("paPlayer").addEventListener("change", function () {
+      state.player = this.value;
+      var g = this.value && this.options[this.selectedIndex].parentNode.getAttribute("data-side");
+      if (g && !state[g]) team(g, true);        // a player of the hidden team brings that team in
+      draw();
+    });
     document.getElementById("paType").addEventListener("change", function () { state.type = this.value; draw(); });
     document.getElementById("paThird").addEventListener("click", function () { state.third = !state.third; this.classList.toggle("on"); draw(); });
     document.getElementById("paWindow").addEventListener("click", function () { state.windowMode = !state.windowMode; this.classList.toggle("on"); setUpper(state.upper); });
@@ -1834,190 +1873,13 @@
     setUpper(state.upper);
   }
 
-  /* ================= PASS NETWORK (avg position + links) ================= */
-  function buildNetwork(D) {
-    var host = document.getElementById("mv-network");
-    // name -> shirt number / photo, per side, from the line-ups
-    var numMap = { home: {}, away: {} };
-    var photoMap = { home: {}, away: {} };
-    ["home", "away"].forEach(function (sd) {
-      (D.lineups[sd].starters.concat(D.lineups[sd].subs)).forEach(function (p) {
-        numMap[sd][p.name] = p.num;
-        photoMap[sd][p.name] = p.photo;
-      });
-    });
-
-    host.innerHTML =
-      '<div class="controls-bar">' +
-        '<button type="button" class="chip-toggle on home" id="nwHome" aria-pressed="true">' + esc(D.home.name) + "</button>" +
-        '<button type="button" class="chip-toggle away" id="nwAway" aria-pressed="false">' + esc(D.away.name) + "</button>" +
-        '<span class="grp">Min. combined passes <input type="range" id="nwMin" aria-label="Minimum combined passes" min="1" max="10" value="3" style="width:90px"> <b id="nwMinLab">3</b></span>' +
-        facesToggleHtml("nwFaces", false) +
-      "</div>" +
-      '<div class="pitch-wrap"><svg class="pitch-svg" viewBox="-2 -2 ' + (PW + 4) + " " + (PH + 8) + '">' +
-        pitchMarkup() +
-        '<text class="dir-label" x="' + (PW / 2) + '" y="' + (PH + 4) + '" text-anchor="middle" id="nwDir">attacking →</text>' +
-        '<g id="nwLinks"></g><g id="nwNodes"></g>' +
-      "</svg></div>" +
-      '<div class="legend-row">' +
-        '<span>● node = player at average position · size = passes involved</span>' +
-        '<span>line thickness = passes between the pair</span>' +
-        '<span>starting XI, until the first substitution</span>' +
-      "</div>" +
-      '<div class="stat-note" id="nwNote"></div>';
-
-    var state = { side: "home", minLink: 3, showFaces: false };
-    var linkG = document.getElementById("nwLinks");
-    var nodeG = document.getElementById("nwNodes");
-    var note = document.getElementById("nwNote");
-    var NS = "http://www.w3.org/2000/svg";
-
-    // Standard pass network: we choose the longest interval during the match in which
-    // the same 11 players were on the pitch together. This prevents early substitutions
-    // (e.g. injuries in the first 5 minutes) from making the network empty and useless.
-    function compute() {
-      var maxMin = D.maxMin || 90;
-      var side = state.side;
-      var players = D.lineups[side].starters.concat(D.lineups[side].subs);
-
-      // Collect all transition minutes (subs, etc.)
-      var transitionMins = [0, maxMin];
-      players.forEach(function (p) {
-        if (p.on != null) transitionMins.push(p.on);
-        if (p.off != null) transitionMins.push(p.off);
-      });
-      transitionMins = Array.from(new Set(transitionMins)).sort(function (a, b) { return a - b; });
-
-      // Find the longest interval between substitutions
-      var start = 0;
-      var end = maxMin;
-      var maxDuration = 0;
-      for (var i = 0; i < transitionMins.length - 1; i++) {
-        var s = transitionMins[i];
-        var e = transitionMins[i + 1];
-        var duration = e - s;
-        if (duration > maxDuration) {
-          maxDuration = duration;
-          start = s;
-          end = e;
-        }
-      }
-
-      // Find which players were active at the midpoint of this longest interval
-      var mid = (start + end) / 2;
-      var active = {};
-      players.forEach(function (p) {
-        var playerOn = p.on != null ? p.on : 0;
-        var playerOff = p.off != null ? p.off : maxMin;
-        if (playerOn <= mid && playerOff >= mid) {
-          active[p.name] = true;
-        }
-      });
-
-      var nodes = {}; // name -> {sx,sy,n, passes}
-      var links = {}; // "a|b" -> count
-      function node(name) {
-        return nodes[name] || (nodes[name] = { name: name, x: 0, y: 0, n: 0, passes: 0 });
-      }
-
-      D.passes.forEach(function (p) {
-        if (p.team !== side || !p.ok || p.min < start || p.min > end) return;
-        if (!active[p.player]) return;            // passer must be active in this interval
-        var passer = node(p.player);
-        passer.x += p.x; passer.y += p.y; passer.n++; passer.passes++;
-        if (p.recv && active[p.recv]) {           // receiver must be active too
-          var r = node(p.recv);
-          r.x += p.ex; r.y += p.ey; r.n++; r.passes++;
-          var key = [p.player, p.recv].sort().join("|");
-          links[key] = (links[key] || 0) + 1;
-        }
-      });
-
-      Object.keys(nodes).forEach(function (k) {
-        var nd = nodes[k]; if (nd.n) { nd.x /= nd.n; nd.y /= nd.n; }
-      });
-
-      return { nodes: nodes, links: links, start: start, end: end };
-    }
-
-    function draw() {
-      var net = compute();
-      var col = state.side === "home" ? D.home.color : D.away.color;
-      linkG.innerHTML = ""; nodeG.innerHTML = "";
-      var maxPasses = 1;
-      Object.keys(net.nodes).forEach(function (k) { maxPasses = Math.max(maxPasses, net.nodes[k].passes); });
-      var maxLink = 1;
-      Object.keys(net.links).forEach(function (k) { maxLink = Math.max(maxLink, net.links[k]); });
-
-      var nLinks = 0;
-      Object.keys(net.links).forEach(function (key) {
-        var count = net.links[key];
-        if (count < state.minLink) return;
-        var parts = key.split("|");
-        var a = net.nodes[parts[0]], b = net.nodes[parts[1]];
-        if (!a || !b) return;
-        nLinks++;
-        var ln = document.createElementNS(NS, "line");
-        ln.setAttribute("x1", tx(state.side, a.x).toFixed(2)); ln.setAttribute("y1", ty(state.side, a.y).toFixed(2));
-        ln.setAttribute("x2", tx(state.side, b.x).toFixed(2)); ln.setAttribute("y2", ty(state.side, b.y).toFixed(2));
-        ln.setAttribute("stroke", col);
-        ln.setAttribute("stroke-opacity", (0.25 + 0.6 * count / maxLink).toFixed(2));
-        ln.setAttribute("stroke-width", (0.3 + 1.5 * count / maxLink).toFixed(2));
-        ln.setAttribute("stroke-linecap", "round");
-        ln.addEventListener("mousemove", function (e) {
-          showTip(e, "<b>" + esc(parts[0]) + " ↔ " + esc(parts[1]) + "</b><br>" + count + " passes");
-        });
-        ln.addEventListener("mouseleave", hideTip);
-        linkG.appendChild(ln);
-      });
-
-      Object.keys(net.nodes).forEach(function (k) {
-        var nd = net.nodes[k];
-        var cx = tx(state.side, nd.x), cy = ty(state.side, nd.y);
-        var r = 1.6 + 2.6 * nd.passes / maxPasses;
-        var num = numMap[state.side][nd.name];
-        var photo = photoMap[state.side][nd.name];
-        var c = drawPitchNode(nodeG, cx, cy, r, col, num, photo, state.showFaces);
-        c.addEventListener("mousemove", function (e) {
-          showTip(e, "<b>" + esc(nd.name) + "</b><br>" + nd.passes + " passes involved");
-        });
-        c.addEventListener("mouseleave", hideTip);
-      });
-      var teamName = state.side === "home" ? D.home.name : D.away.name;
-      note.textContent = teamName + " · " + Object.keys(net.nodes).length + " players · " +
-        nLinks + " passing links (min " + state.minLink + ") · positions during minutes " + net.start + "–" + net.end + "'";
-      document.getElementById("nwDir").textContent =
-        (state.side === "home" ? teamName + " attacking →" : "← " + teamName + " attacking");
-    }
-
-    function setSide(side) {
-      state.side = side;
-      document.getElementById("nwHome").classList.toggle("on", side === "home");
-      document.getElementById("nwAway").classList.toggle("on", side === "away");
-      draw();
-    }
-    document.getElementById("nwHome").addEventListener("click", function () { setSide("home"); });
-    document.getElementById("nwAway").addEventListener("click", function () { setSide("away"); });
-    document.getElementById("nwMin").addEventListener("input", function () {
-      state.minLink = parseInt(this.value, 10); document.getElementById("nwMinLab").textContent = this.value; draw();
-    });
-    document.getElementById("nwFaces").addEventListener("change", function () {
-      state.showFaces = this.checked; draw();
-    });
-    draw();
-  }
-
-  /* ================= AVERAGE POSITION (windowed, scrubbable) =================
-     Like the pass network but it averages each player's touch positions over a sliding
-     time window the user scrubs (or plays). Players appear/disappear as they're subbed
-     on/off, so you can watch a team's shape shift across the game. */
   /* ================= PLAYER HEATMAPS ================= */
   function buildHeatmap(D) {
     var host = document.getElementById("mv-heatmap");
     if (!host || !D.heat) return;
     var SCALE = 2, GW = PW * SCALE, GH = PH * SCALE, SIGMA = 4.2 * SCALE;
-    var STOPS = [[0, 47, 107, 255, 0], [0.1, 47, 107, 255, 0], [0.24, 47, 107, 255, 125], [0.42, 47, 191, 113, 175],
-                 [0.68, 255, 209, 102, 215], [1, 255, 77, 77, 240]];
+    // one hue that only gets stronger: a rainbow puts edges where the data has none
+    var STOPS = [[0, 255, 150, 30, 0], [0.06, 255, 150, 30, 0], [0.3, 255, 158, 40, 95], [0.65, 255, 176, 66, 190], [1, 255, 222, 150, 250]];
 
     function roster(side) {
       var seen = D.lineups[side].starters.concat(D.lineups[side].subs).filter(function (p) {
@@ -2054,8 +1916,8 @@
         pm.slice(cut) +
         '<text class="dir-label" x="' + (PW / 2) + '" y="' + (PH + 4) + '" text-anchor="middle" id="hmDir"></text>' +
       "</svg></div>" +
-      '<div class="legend-row"><span>colour runs from blue (few touches) to red (the player\'s busiest area)</span>' +
-        "<span>each player is scaled to their own match</span></div>" +
+      '<div class="legend-row"><span><i class="heat-swatch"></i><span data-he="ככל שהצבע חזק יותר, היו שם יותר נגיעות">the stronger the colour, the more touches</span></span>' +
+        '<span data-he="כל שחקן נמדד מול המשחק שלו">each player is scaled to their own match</span></div>' +
       '<div class="stat-note" id="hmNote"></div>';
 
     var canvas = document.createElement("canvas");
@@ -2126,68 +1988,78 @@
     setSide("home");
   }
 
-  function buildAvgPos(D) {
-    var host = document.getElementById("mv-avgpos");
+  /* ================= TEAM SHAPE: average positions and the passes between them =================
+     One view of what used to be two (pass network, average position). It opens on the longest spell the same
+     eleven were on the pitch together, so an early change doesn't empty the network; a window (10 / 15 / 20 min
+     or everything so far) follows the minute slider, and players come and go as they are subbed. */
+  function buildShape(D) {
+    var host = document.getElementById("mv-network");
     if (!host) return;
     var maxMin = D.maxMin || 90;
     var info = { home: {}, away: {} };           // name -> {num, photo, on, off, starter} per side
     ["home", "away"].forEach(function (sd) {
-      D.lineups[sd].starters.forEach(function (p) {
-        info[sd][p.name] = { num: p.num, photo: p.photo, on: (p.on != null ? p.on : 0), off: (p.off != null ? p.off : maxMin), starter: true };
-      });
-      D.lineups[sd].subs.forEach(function (p) {
-        info[sd][p.name] = { num: p.num, photo: p.photo, on: (p.on != null ? p.on : 0), off: (p.off != null ? p.off : maxMin), starter: false };
+      ["starters", "subs"].forEach(function (k) {
+        D.lineups[sd][k].forEach(function (p) {
+          info[sd][p.name] = { num: p.num, photo: p.photo, on: p.on != null ? p.on : 0, off: p.off != null ? p.off : maxMin, starter: k === "starters" };
+        });
       });
     });
+    var hasPhotos = ["home", "away"].some(function (s) { return D.lineups[s].starters.some(function (p) { return p.photo; }); });
 
     host.innerHTML =
       '<div class="controls-bar">' +
-        '<button type="button" class="chip-toggle on home" id="apHome" aria-pressed="true">' + esc(D.home.name) + "</button>" +
-        '<button type="button" class="chip-toggle away" id="apAway" aria-pressed="false">' + esc(D.away.name) + "</button>" +
-        '<span class="grp">Window <select id="apWin">' +
-          '<option value="10">10 min</option><option value="15" selected>15 min</option>' +
-          '<option value="20">20 min</option><option value="0">Full (0→now)</option></select></span>' +
-        facesToggleHtml("apFaces", false) +
+        '<button type="button" class="chip-toggle on home" id="nwHome" aria-pressed="true">' + esc(D.home.name) + "</button>" +
+        '<button type="button" class="chip-toggle away" id="nwAway" aria-pressed="false">' + esc(D.away.name) + "</button>" +
+        '<label class="grp">Window <select id="nwWin">' +
+          '<option value="xi" selected data-he="אותו הרכב, הרצף הארוך">Same eleven, longest spell</option>' +
+          '<option value="10">10 min</option><option value="15">15 min</option>' +
+          '<option value="20">20 min</option><option value="0">Full (0→now)</option></select></label>' +
+        '<span class="grp">Min. combined passes <input type="range" id="nwMin" aria-label="Minimum combined passes" min="1" max="10" value="3" style="width:90px"> <b id="nwMinLab">3</b></span>' +
+        (hasPhotos ? facesToggleHtml("nwFaces", true) : "") +
       "</div>" +
       '<div class="timeline-scrub">' +
-        '<button class="play-btn" id="apPlay">▶</button>' +
-        '<input type="range" id="apRange" min="0" max="' + maxMin + '" value="' + maxMin + '">' +
-        '<span class="minlab" id="apMinLab"></span>' +
+        '<button type="button" class="play-btn" id="nwPlay" aria-label="Play or pause the team shape">▶</button>' +
+        '<input type="range" id="nwRange" aria-label="Minute" min="0" max="' + maxMin + '" value="' + maxMin + '">' +
+        '<span class="minlab" id="nwMinute"></span>' +
       "</div>" +
       '<div class="pitch-wrap"><svg class="pitch-svg" viewBox="-2 -2 ' + (PW + 4) + " " + (PH + 8) + '">' +
         pitchMarkup() +
-        '<text class="dir-label" x="' + (PW / 2) + '" y="' + (PH + 4) + '" text-anchor="middle" id="apDir">attacking →</text>' +
-        '<g id="apNodes"></g>' +
+        '<text class="dir-label" x="' + (PW / 2) + '" y="' + (PH + 4) + '" text-anchor="middle" id="nwDir"></text>' +
+        '<g id="nwLinks"></g><g id="nwNodes"></g>' +
       "</svg></div>" +
       '<div class="legend-row">' +
-        "<span>● node = player's average position in the window · size = touches</span>" +
-        "<span>players appear/disappear as they're subbed on and off</span>" +
-        "<span>scrub or press ▶ to watch the shape change</span>" +
+        '<span data-he="כל שחקן עומד במיקום הממוצע שלו. עיגול גדול = יותר מעורבות">Each player stands at their average position. Bigger circle = more involved</span>' +
+        '<span data-he="קו עבה = יותר מסירות בין השניים">Thicker line = more passes between the two</span>' +
       "</div>" +
-      '<div class="stat-note" id="apNote"></div>';
+      '<div class="stat-note" id="nwNote"></div>';
 
-    var state = { side: "home", win: 15, upper: maxMin, showFaces: false };
-    var nodeG = document.getElementById("apNodes");
-    var minLab = document.getElementById("apMinLab");
-    var note = document.getElementById("apNote");
-    var NS = "http://www.w3.org/2000/svg";
+    var state = { side: "home", win: "xi", upper: maxMin, minLink: 3, picked: false, faces: hasPhotos };
+    var $ = function (i) { return document.getElementById(i); };
+    var linkG = $("nwLinks"), nodeG = $("nwNodes"), range = $("nwRange"), playBtn = $("nwPlay");
 
-    function compute() {
-      var lo = state.win === 0 ? 0 : Math.max(0, state.upper - state.win), hi = state.upper, side = state.side;
-      var acc = {};
-      function inWin(m) { return m >= lo && m <= hi; }
-      function add(name, x, y) { if (!info[side][name]) return; var a = acc[name] || (acc[name] = { x: 0, y: 0, n: 0 }); a.x += x; a.y += y; a.n++; }
-      D.passes.forEach(function (p) {
-        if (p.team !== side || !inWin(p.min)) return;
-        add(p.player, p.x, p.y);
-        if (p.recv) add(p.recv, p.ex, p.ey);     // receiver counts at where the ball arrived
-      });
-      (D.dribbles || []).forEach(function (d) { if (d.team === side && inWin(d.min)) add(d.player, d.x, d.y); });
-      (D.shots || []).forEach(function (s) { if (s.team === side && inWin(s.min)) add(s.player, s.x, s.y); });
-
+    // the longest spell between two substitutions
+    function longestSpell(side) {
+      var cuts = [0, maxMin];
+      Object.keys(info[side]).forEach(function (n) { cuts.push(info[side][n].on, info[side][n].off); });
+      cuts.sort(function (a, b) { return a - b; });
+      var best = [0, maxMin], d = 0;
+      for (var i = 1; i < cuts.length; i++) if (cuts[i] - cuts[i - 1] > d) { d = cuts[i] - cuts[i - 1]; best = [cuts[i - 1], cuts[i]]; }
+      return best;
+    }
+    // who is drawn: the eleven of that spell, the starters (everything so far), or each shirt's longest-serving man in the window
+    function active(side, lo, hi) {
+      var on = {};
+      if (state.win === "xi" || state.win === "0") {
+        var mid = (lo + hi) / 2;
+        Object.keys(info[side]).forEach(function (n) {
+          var p = info[side][n];
+          if (state.win === "0" ? p.starter : p.on <= mid && p.off >= mid) on[n] = true;
+        });
+        return on;
+      }
+      var activeInWindow = on;
       // Build substitution slots to prevent displaying more than 11 players when players sub each other in the current window
-      var activeInWindow = {};
-      if (state.win !== 0) {
+      {
         var starters = D.lineups[side].starters.map(function (p) {
           var pi = info[side][p.name];
           return { name: p.name, num: p.num, on: pi.on, off: pi.off };
@@ -2230,78 +2102,125 @@
         });
       }
 
-      var out = [];
-      Object.keys(acc).forEach(function (name) {
-        var a = acc[name], pi = info[side][name];
-        if (!a.n || !pi || !(pi.on < hi && pi.off > lo)) return;   // must be on the pitch in window
-        if (state.win === 0) {
-          if (!pi.starter) return; // in avg position full display only starting 11
-        } else {
-          if (!activeInWindow[name]) return; // display only the player with more time in current window
-        }
-        out.push({ name: name, x: a.x / a.n, y: a.y / a.n, n: a.n, num: pi.num, photo: pi.photo });
-      });
-      return { players: out, lo: lo, hi: hi };
+
+      return on;
     }
 
+    function compute() {
+      var side = state.side, w = state.win === "xi" ? longestSpell(side) : [state.win === "0" ? 0 : Math.max(0, state.upper - +state.win), state.upper];
+      var lo = w[0], hi = w[1], on = active(side, lo, hi), nodes = {}, links = {};
+      function inWin(m) { return m >= lo && m <= hi; }
+      function add(name, x, y) { if (!on[name]) return; var a = nodes[name] || (nodes[name] = { name: name, x: 0, y: 0, n: 0 }); a.x += x; a.y += y; a.n++; }
+      D.passes.forEach(function (p) {
+        if (p.team !== side || !inWin(p.min)) return;
+        add(p.player, p.x, p.y);
+        if (!p.ok || !p.recv) return;
+        add(p.recv, p.ex, p.ey);                 // the receiver counts where the ball arrived
+        if (on[p.player] && on[p.recv] && p.player !== p.recv) { var k = [p.player, p.recv].sort().join("|"); links[k] = (links[k] || 0) + 1; }
+      });
+      (D.dribbles || []).concat(D.shots || []).forEach(function (d) { if (d.team === side && inWin(d.min)) add(d.player, d.x, d.y); });
+      var list = Object.keys(nodes).map(function (k) { return nodes[k]; }), max = Math.max.apply(null, [1].concat(list.map(function (a) { return a.n; })));
+      list.forEach(function (a) {
+        a.cx = tx(side, a.x / a.n); a.cy = ty(side, a.y / a.n);
+        a.r = (state.faces ? 2 : 1.7) + (state.faces ? 1.6 : 2) * Math.sqrt(a.n / max);
+      });
+      // average spots that nearly coincide are moved apart just enough to read both
+      for (var z = 0; z < 20; z++) list.forEach(function (a) {
+        list.forEach(function (b) {
+          if (a === b) return;
+          var dx = b.cx - a.cx, dy = b.cy - a.cy, d = Math.hypot(dx, dy) || 1, k = (a.r + b.r + 0.5 - d) / 2;
+          if (k > 0) { a.cx -= dx / d * k; a.cy -= dy / d * k; b.cx += dx / d * k; b.cy += dy / d * k; }
+        });
+      });
+      return { nodes: nodes, list: list, links: links, lo: lo, hi: hi };
+    }
+
+    function hover(node, html) {
+      node.addEventListener("mousemove", function (e) { showTip(e, html); });
+      node.addEventListener("mouseleave", hideTip);
+    }
     function draw() {
-      var net = compute();
-      var col = state.side === "home" ? D.home.color : D.away.color;
-      nodeG.innerHTML = "";
-      var maxN = 1; net.players.forEach(function (p) { maxN = Math.max(maxN, p.n); });
-      net.players.forEach(function (p) {
-        var cx = tx(state.side, p.x), cy = ty(state.side, p.y);
-        var r = 1.6 + 2.4 * p.n / maxN;
-        var c = drawPitchNode(nodeG, cx, cy, r, col, p.num, p.photo, state.showFaces);
-        (function (pl) {
-          c.addEventListener("mousemove", function (e) {
-            var pi = info[state.side][pl.name] || {};
-            showTip(e, "<b>" + esc(pl.name) + "</b><br>" + pl.n + " touches · on pitch " + pi.on + "–" + pi.off + "'");
-          });
-          c.addEventListener("mouseleave", hideTip);
-        })(p);
+      var side = state.side, net = compute(), col = side === "home" ? D.home.color : D.away.color, name = side === "home" ? D.home.name : D.away.name;
+      var keys = Object.keys(net.links), maxLink = Math.max.apply(null, [1].concat(keys.map(function (k) { return net.links[k]; }))), shown = 0, used = [];
+      linkG.innerHTML = ""; nodeG.innerHTML = "";
+      keys.forEach(function (key) {
+        var n = net.links[key], ab = key.split("|"), a = net.nodes[ab[0]], b = net.nodes[ab[1]];
+        if (n < state.minLink || !a || !b) return;
+        shown++;
+        var ln = document.createElementNS(NS_SVG, "line");
+        [["x1", a.cx], ["y1", a.cy], ["x2", b.cx], ["y2", b.cy]].forEach(function (q) { ln.setAttribute(q[0], q[1].toFixed(2)); });
+        ln.setAttribute("stroke", col); ln.setAttribute("stroke-linecap", "round");
+        ln.setAttribute("stroke-opacity", (0.25 + 0.6 * n / maxLink).toFixed(2));
+        ln.setAttribute("stroke-width", (0.3 + 1.5 * n / maxLink).toFixed(2));
+        hover(ln, "<b>" + esc(ab[0]) + " ↔ " + esc(ab[1]) + "</b><br>" + n + ' <span data-he="מסירות">passes</span>');
+        linkG.appendChild(ln);
       });
-      var teamName = state.side === "home" ? D.home.name : D.away.name;
-      note.textContent = teamName + " · " + net.players.length + " players on pitch · average positions, minutes " +
-        net.lo + "–" + net.hi + (state.win === 0 ? " (full)" : "");
-      document.getElementById("apDir").textContent =
-        (state.side === "home" ? teamName + " attacking →" : "← " + teamName + " attacking");
+      net.list.forEach(function (p) {
+        var pi = info[side][p.name];
+        var c = drawPitchNode(nodeG, p.cx, p.cy, p.r, col, pi.num, pi.photo, state.faces);
+        if (state.faces && pi.photo) {
+          var ring = document.createElementNS(NS_SVG, "circle");
+          [["cx", p.cx.toFixed(2)], ["cy", p.cy.toFixed(2)], ["r", p.r.toFixed(2)], ["fill", "none"], ["stroke", col], ["stroke-width", "0.5"], ["pointer-events", "none"]]
+            .forEach(function (q) { ring.setAttribute(q[0], q[1]); });
+          nodeG.appendChild(ring);
+        }
+        hover(c, "<b>" + esc(p.name) + "</b><br>" + p.n + ' <span data-he="פעולות עם הכדור">actions on the ball</span> · ' + pi.on + "–" + pi.off + "'");
+      });
+      net.list.slice().sort(function (a, b) { return b.n - a.n; }).forEach(function (p) {
+        var s = p.name.split(" ").pop(), w = s.length * 1.1;
+        var spot = [[p.cx, p.cy + p.r + 2.1], [p.cx, p.cy - p.r - 0.9], [p.cx + p.r + 0.8 + w / 2, p.cy + 0.6], [p.cx - p.r - 0.8 - w / 2, p.cy + 0.6]].filter(function (q) {
+          return q[0] - w / 2 > 0.3 && q[0] + w / 2 < PW - 0.3 && q[1] > 1.6 && q[1] < PH - 0.3 &&
+            !used.some(function (u) { return Math.abs(u[0] - q[0]) < (u[2] + w) / 2 + 0.4 && Math.abs(u[1] - q[1]) < 2; }) &&
+            !net.list.some(function (o) { return o !== p && Math.abs(o.cx - q[0]) < w / 2 + o.r && Math.abs(o.cy - q[1] + 0.6) < o.r + 0.8; });
+        })[0];
+        if (!spot) return;                       // no free spot: the tooltip still names him
+        used.push([spot[0], spot[1], w]);
+        var t = document.createElementNS(NS_SVG, "text");
+        t.setAttribute("class", "node-name"); t.setAttribute("text-anchor", "middle");
+        t.setAttribute("x", spot[0].toFixed(2)); t.setAttribute("y", spot[1].toFixed(2)); t.textContent = s;
+        nodeG.appendChild(t);
+      });
+      $("nwMinute").textContent = net.lo + "–" + net.hi + "'";
+      $("nwNote").innerHTML = '<span data-he="' + esc(name) + ": " + net.list.length + " שחקנים, " + shown + " חיבורים של " + state.minLink + " מסירות ומעלה, דקות " + net.lo + " עד " + net.hi + '">' +
+        esc(name) + ": " + net.list.length + " players, " + shown + " links of " + state.minLink + "+ passes, minutes " + net.lo + "–" + net.hi + "</span>";
+      $("nwDir").textContent = side === "home" ? name + " attacking →" : "← " + name + " attacking";
     }
 
-    function setUpper(v) {
-      state.upper = v;
-      var lo = state.win === 0 ? 0 : Math.max(0, v - state.win);
-      minLab.textContent = lo + "–" + v + "'";
-      draw();
+    function setMin(n) { state.minLink = n; $("nwMin").value = n; $("nwMinLab").textContent = n; }
+    function setWin(v) {
+      state.win = v; $("nwWin").value = v;
+      if (!state.picked) setMin(v === "xi" || v === "0" ? 3 : 2);      // a short window has fewer passes per pair
+      if (v === "xi") { state.upper = maxMin; range.value = maxMin; }
     }
     function setSide(side) {
       state.side = side;
-      document.getElementById("apHome").classList.toggle("on", side === "home");
-      document.getElementById("apAway").classList.toggle("on", side === "away");
+      [["nwHome", "home"], ["nwAway", "away"]].forEach(function (q) { $(q[0]).classList.toggle("on", q[1] === side); $(q[0]).setAttribute("aria-pressed", q[1] === side); });
       draw();
     }
-    document.getElementById("apHome").addEventListener("click", function () { setSide("home"); });
-    document.getElementById("apAway").addEventListener("click", function () { setSide("away"); });
-    document.getElementById("apWin").addEventListener("change", function () { state.win = parseInt(this.value, 10); setUpper(state.upper); });
-    document.getElementById("apFaces").addEventListener("change", function () { state.showFaces = this.checked; draw(); });
-    var range = document.getElementById("apRange");
-    range.addEventListener("input", function () { stopPlay(); setUpper(parseInt(this.value, 10)); });
-
+    $("nwHome").addEventListener("click", function () { setSide("home"); });
+    $("nwAway").addEventListener("click", function () { setSide("away"); });
+    $("nwWin").addEventListener("change", function () { if (this.value === "xi") stopPlay(); setWin(this.value); draw(); });
+    $("nwMin").addEventListener("input", function () { state.picked = true; setMin(parseInt(this.value, 10)); draw(); });
+    if (hasPhotos) $("nwFaces").addEventListener("change", function () { state.faces = this.checked; draw(); });
+    range.addEventListener("input", function () {
+      stopPlay();
+      var v = parseInt(this.value, 10);
+      if (state.win === "xi") setWin("15");      // moving the minute asks for a window
+      range.value = v; state.upper = v; draw();
+    });
     var timer = null;
-    var playBtn = document.getElementById("apPlay");
     function stopPlay() { if (timer) { clearInterval(timer); timer = null; playBtn.classList.remove("playing"); playBtn.textContent = "▶"; } }
     playBtn.addEventListener("click", function () {
       if (timer) { stopPlay(); return; }
-      if (state.upper >= maxMin) { range.value = 0; setUpper(0); }
+      if (state.win === "xi") setWin("15");
+      if (state.upper >= maxMin) { state.upper = 5; range.value = 5; draw(); }
       playBtn.classList.add("playing"); playBtn.textContent = "❚❚";
       timer = setInterval(function () {
-        var v = state.upper + 1;
-        if (v > maxMin) { stopPlay(); return; }
-        range.value = v; setUpper(v);
+        if (state.upper >= maxMin) { stopPlay(); return; }
+        range.value = ++state.upper; draw();
       }, 180);
     });
-
-    setUpper(state.upper);
+    draw();
   }
 
   /* ================= LINE-UPS ================= */
@@ -2587,81 +2506,6 @@
       img.src = url;
     } catch (e) { if (btn) btn.textContent = "Export failed"; }
   }
-  function buildAllGoals(D) {
-    var host = document.getElementById("mv-goals");
-    if (!host) return;
-    var seqs = buildGoalSequences(D);
-    if (!seqs.length) { if (host.parentNode) host.parentNode.style.display = "none"; return; }  // 0–0 etc → render nothing
-    var numMap = agmNumMap(D);
-    function meta(g) {
-      if (g.own) {
-        var ohas = (g.passes + g.dribbles) > 0;
-        var olead = ohas
-          ? g.players + " player" + (g.players === 1 ? "" : "s") + " · " + g.passes + " pass" + (g.passes === 1 ? "" : "es") +
-            (g.dribbles ? " · " + g.dribbles + " dribble" + (g.dribbles === 1 ? "" : "s") : "")
-          : "Own goal";
-        return '<div class="agm-meta"><span class="agm-pill lead">' + olead + "</span>" +
-          (g.crosses ? '<span class="agm-pill">' + g.crosses + " cross" + (g.crosses === 1 ? "" : "es") + "</span>" : "") +
-          '<span class="agm-pill">forced own goal by <b>' + esc(g.ogBy || "") + "</b></span></div>";
-      }
-      var counts = g.players + " player" + (g.players === 1 ? "" : "s") + " · " + g.passes + " pass" + (g.passes === 1 ? "" : "es") +
-        " · " + g.dribbles + " dribble" + (g.dribbles === 1 ? "" : "s");
-      var assist = g.assist ? '<span class="agm-pill">assist <b>' + esc(g.assist) + "</b></span>" : '<span class="agm-pill">unassisted</span>';
-      var reb = g.rebound ? '<span class="agm-pill">rebound</span>' : "";
-      var crs = g.crosses ? '<span class="agm-pill">' + g.crosses + " cross" + (g.crosses === 1 ? "" : "es") + "</span>" : "";
-      return '<div class="agm-meta"><span class="agm-pill lead">' + counts + '</span><span class="agm-pill">xG <b>' +
-        (g.xg != null ? g.xg.toFixed(2) : "—") + "</b></span>" + crs + assist + reb + "</div>";
-    }
-    function roster(g) {
-      if (g.own) {
-        var oseen = [], onum = {};
-        g.steps.forEach(function (st) { if (!st.og && st.k !== "save" && st.player && oseen.indexOf(st.player) < 0) { oseen.push(st.player); onum[st.player] = numMap[agmNorm(st.player)]; } });
-        var obuild = oseen.length
-          ? "<b>Build-up:</b> " + oseen.map(function (n) { return esc(n) + (onum[n] != null ? " (#" + onum[n] + ")" : ""); }).join(" · ") + " · "
-          : "";
-        return '<div class="agm-roster">' + obuild + "<b>Own goal</b> by " + esc(g.ogBy || "") + "</div>";
-      }
-      var seen = [], num = {};
-      g.steps.forEach(function (st) { if (st.k !== "save" && st.player && seen.indexOf(st.player) < 0) { seen.push(st.player); num[st.player] = numMap[agmNorm(st.player)]; } });
-      var sv = null; g.steps.forEach(function (s) { if (s.k === "save") sv = s; });
-      var sx = sv ? " · saved by " + esc(sv.player) : "";
-      return '<div class="agm-roster"><b>Players in move:</b> ' +
-        seen.map(function (n) { return esc(n) + (num[n] != null ? " (#" + num[n] + ")" : ""); }).join(" · ") + sx + "</div>";
-    }
-    var legend = '<div class="agm-legend">' +
-      '<span class="it"><span class="agm-lz">7</span>Touch (shirt #)</span>' +
-      '<span class="it"><span class="agm-lz start"></span>Move start</span>' +
-      '<span class="it"><span class="agm-lz save"></span>Keeper save</span>' +
-      '<span class="it"><span class="agm-lz shot"></span>Shot (xG)</span>' +
-      '<span class="it"><span class="agm-lln"></span>Pass</span>' +
-      '<span class="it"><svg class="agm-crosslg" width="20" height="9" viewBox="0 0 20 9"><path d="M1,7 Q10,0 19,7"/></svg>Cross</span>' +
-      '<span class="it"><span class="agm-lln carry"></span>Carry / dribble</span>' +
-      '<span class="it"><span class="agm-lln shot"></span>Shot</span></div>';
-    var tabs = '<div class="agm-tabs">' + seqs.map(function (g, i) {
-      var col = g.side === "home" ? D.home.color : D.away.color;
-      return '<button class="agm-tab" data-i="' + i + '"><span class="sw" style="background:' + col + '"></span><span class="mm">' +
-        g.min + "'</span> " + esc(g.scorer) + "</button>";
-    }).join("") + "</div>";
-    host.innerHTML = tabs + '<div id="agm-feat"></div>';
-    var feat = document.getElementById("agm-feat");
-    function sel(i) {
-      [].forEach.call(host.querySelectorAll(".agm-tab"), function (b, j) { b.classList.toggle("active", j === i); });
-      var g = seqs[i];
-      feat.innerHTML = meta(g) +
-        '<div class="agm-actions"><button type="button" class="agm-dl">⤓ Download PNG</button></div>' +
-        roster(g) + '<div class="pitch-wrap">' + agmSeqSVG(g, numMap, D) + "</div>" + legend;
-      var btn = feat.querySelector(".agm-dl");
-      if (btn) btn.addEventListener("click", function () {
-        exportGoalPNG(feat.querySelector("svg.pitch-svg"), g, D, btn);
-      });
-    }
-    host.querySelector(".agm-tabs").addEventListener("click", function (e) {
-      var b = e.target.closest(".agm-tab"); if (!b) return; sel(+b.getAttribute("data-i"));
-    });
-    var def = 0; seqs.forEach(function (g, i) { if (g.players > seqs[def].players) def = i; });  // open on the richest move
-    sel(def);
-  }
-
   /* ================= ANIMATED GOAL REPLAYS ================= */
   // A "movie" version of the All Goals Map: the ball physically travels the build-up —
   // gliding along passes, curving on crosses, carrying on dribbles, then firing the shot
@@ -2904,26 +2748,55 @@
     } catch (e) { if (btn) btn.textContent = "Export failed"; }
   }
   function buildGoalReplays(D) {
-    var host = document.getElementById("mv-goals-anim");
+    var host = document.getElementById("mv-goals");
     if (!host) return;
     var seqs = buildGoalSequences(D);
     if (!seqs.length) { if (host.parentNode) host.parentNode.style.display = "none"; return; }
     var numMap = agmNumMap(D);
+    function meta(g) {
+      if (g.own) {
+        var ohas = (g.passes + g.dribbles) > 0;
+        var olead = ohas
+          ? g.players + " player" + (g.players === 1 ? "" : "s") + " · " + g.passes + " pass" + (g.passes === 1 ? "" : "es") +
+            (g.dribbles ? " · " + g.dribbles + " dribble" + (g.dribbles === 1 ? "" : "s") : "")
+          : "Own goal";
+        return '<div class="agm-meta"><span class="agm-pill lead">' + olead + "</span>" +
+          (g.crosses ? '<span class="agm-pill">' + g.crosses + " cross" + (g.crosses === 1 ? "" : "es") + "</span>" : "") +
+          '<span class="agm-pill">forced own goal by <b>' + esc(g.ogBy || "") + "</b></span></div>";
+      }
+      var counts = g.players + " player" + (g.players === 1 ? "" : "s") + " · " + g.passes + " pass" + (g.passes === 1 ? "" : "es") +
+        " · " + g.dribbles + " dribble" + (g.dribbles === 1 ? "" : "s");
+      var assist = g.assist ? '<span class="agm-pill">assist <b>' + esc(g.assist) + "</b></span>" : '<span class="agm-pill">unassisted</span>';
+      var reb = g.rebound ? '<span class="agm-pill">rebound</span>' : "";
+      var crs = g.crosses ? '<span class="agm-pill">' + g.crosses + " cross" + (g.crosses === 1 ? "" : "es") + "</span>" : "";
+      return '<div class="agm-meta"><span class="agm-pill lead">' + counts + '</span><span class="agm-pill">xG <b>' +
+        (g.xg != null ? g.xg.toFixed(2) : "—") + "</b></span>" + crs + assist + reb + "</div>";
+    }
+    function roster(g) {
+      if (g.own) {
+        var oseen = [], onum = {};
+        g.steps.forEach(function (st) { if (!st.og && st.k !== "save" && st.player && oseen.indexOf(st.player) < 0) { oseen.push(st.player); onum[st.player] = numMap[agmNorm(st.player)]; } });
+        var obuild = oseen.length
+          ? "<b>Build-up:</b> " + oseen.map(function (n) { return esc(n) + (onum[n] != null ? " (#" + onum[n] + ")" : ""); }).join(" · ") + " · "
+          : "";
+        return '<div class="agm-roster">' + obuild + "<b>Own goal</b> by " + esc(g.ogBy || "") + "</div>";
+      }
+      var seen = [], num = {};
+      g.steps.forEach(function (st) { if (st.k !== "save" && st.player && seen.indexOf(st.player) < 0) { seen.push(st.player); num[st.player] = numMap[agmNorm(st.player)]; } });
+      var sv = null; g.steps.forEach(function (s) { if (s.k === "save") sv = s; });
+      var sx = sv ? " · saved by " + esc(sv.player) : "";
+      return '<div class="agm-roster"><b>Players in move:</b> ' +
+        seen.map(function (n) { return esc(n) + (num[n] != null ? " (#" + num[n] + ")" : ""); }).join(" · ") + sx + "</div>";
+    }
     var legend = '<div class="agm-legend">' +
       '<span class="it"><span class="agm-lz">7</span>Touch (shirt #)</span>' +
       '<span class="it"><span class="agm-lz start"></span>Move start</span>' +
+      '<span class="it"><span class="agm-lz save"></span>Keeper save</span>' +
       '<span class="it"><span class="agm-lz shot"></span>Shot (xG)</span>' +
       '<span class="it"><span class="agm-lln"></span>Pass</span>' +
       '<span class="it"><svg class="agm-crosslg" width="20" height="9" viewBox="0 0 20 9"><path d="M1,7 Q10,0 19,7"/></svg>Cross</span>' +
       '<span class="it"><span class="agm-lln carry"></span>Carry / dribble</span>' +
       '<span class="it"><span class="agm-lln shot"></span>Shot</span></div>';
-    function metaLine(g) {
-      var counts = g.players + " player" + (g.players === 1 ? "" : "s") + " · " + g.passes + " pass" + (g.passes === 1 ? "" : "es") +
-        " · " + g.dribbles + " dribble" + (g.dribbles === 1 ? "" : "s");
-      return '<div class="agm-meta"><span class="agm-pill lead">' + counts + '</span>' +
-        (g.xg != null ? '<span class="agm-pill">xG <b>' + g.xg.toFixed(2) + "</b></span>" : "") +
-        (g.assist ? '<span class="agm-pill">assist <b>' + esc(g.assist) + "</b></span>" : "") + "</div>";
-    }
     var tabs = '<div class="agm-tabs">' + seqs.map(function (g, i) {
       var col = g.side === "home" ? D.home.color : D.away.color;
       return '<button class="agm-tab" data-i="' + i + '"><span class="sw" style="background:' + col + '"></span><span class="mm">' +
@@ -2936,11 +2809,12 @@
       [].forEach.call(host.querySelectorAll(".agm-tab"), function (b, j) { b.classList.toggle("active", j === i); });
       if (current) current.stop();
       var g = seqs[i];
-      feat.innerHTML = metaLine(g) +
+      feat.innerHTML = meta(g) + roster(g) +
         '<div class="agm-anim-bar">' +
           '<button type="button" class="agm-dl agm-play">▶ Play</button>' +
           '<span class="spd">Speed <input type="range" class="agm-spd" aria-label="Replay speed" min="0.5" max="2" step="0.5" value="1"><b class="agm-spdv">1×</b></span>' +
           '<button type="button" class="agm-dl agm-vid">⤓ Download video</button>' +
+          '<button type="button" class="agm-dl agm-png">⤓ Download PNG</button>' +
           '<span class="agm-action">Press play</span>' +
         "</div>" +
         '<div class="pitch-wrap"></div>' + legend;
@@ -2957,6 +2831,11 @@
       playBtn.addEventListener("click", function () { playBtn.textContent = "↻ Replay"; anim.play(speed); });
       var vidBtn = feat.querySelector(".agm-vid");
       vidBtn.addEventListener("click", function () { exportGoalVideo(anim, g, g, D, numMap, vidBtn, speed); });
+      var pngBtn = feat.querySelector(".agm-png");
+      pngBtn.addEventListener("click", function () {      // the still map, whatever point the replay is at
+        var w = document.createElement("div"); w.innerHTML = agmSeqSVG(g, numMap, D);
+        exportGoalPNG(w.firstChild, g, D, pngBtn);
+      });
     }
     host.querySelector(".agm-tabs").addEventListener("click", function (e) {
       var b = e.target.closest(".agm-tab"); if (!b) return; sel(+b.getAttribute("data-i"));
