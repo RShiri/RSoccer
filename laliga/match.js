@@ -177,6 +177,12 @@
         '<div class="sb-team away">' + logoImg(rec.away) + '<span class="nm">' + esc(rec.away) + "</span></div>" +
       '</h1><div class="sb-meta">' + parts.map(esc).join(" · ") + "</div></div>" +
       '<section class="mv-block"><h2 class="mv-title">Match preview</h2><div id="mv-preview"></div></section>';
+    if (window.RS_U.day()) {      // design D: a field in each club's colour, as on a played match
+      var tc = IDX.teamColors || {}, kit = function (t) { for (var k in tc) if (window.RS_U.fold(k) === window.RS_U.fold(t)) return tc[k]; return []; };
+      var kh = kit(rec.home)[0], ka = kit(rec.away), css = function (k, v) { document.documentElement.style.setProperty(k, v); };
+      var kw = kh && deltaE(kh, ka[0]) < 28 ? ka[1] || "#e6e9f2" : ka[0];
+      if (kh && kw) { css("--c-home-f", kh); css("--c-home-fi", inkFor(kh)); css("--c-away-f", kw); css("--c-away-fi", inkFor(kw)); }
+    }
     window.MATCH_PREVIEW_LOGO = LOGO;
     window.MATCH_PREVIEW_CREST = crestSrc;
     window.MATCH_PREVIEW.render(document.getElementById("mv-preview"), rec, window.WC_DATA);

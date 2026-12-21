@@ -287,8 +287,16 @@ html[data-site-style="d"] main .so-chart circle[fill="#ffffff"] { stroke: #11140
 html[data-site-style="d"] main table.ph td { font-size: 12px; background: #e3e7dc; } html[data-site-style="d"] main .pr-track .pr-rng, html[data-site-style="d"] main .pr-key .k-rng { opacity: .35; }
 html[data-site-style="d"] .src-credit { color: #5c6356; }
 
+/* Hebrew has no italics: upright headings and tabs (club names in Latin letters keep the slant) */
+html[data-site-style="d"][data-site-lang="he"] :is(h1, h2, h3, button, a, span, div)[dir="auto"] { font-style: normal; }
+html[data-site-style="d"] :is(h2, h3) { text-wrap: balance; }
+html[data-site-style="d"] :is(button, a, select, summary) { touch-action: manipulation; -webkit-tap-highlight-color: rgba(17, 20, 15, .12); }
+
 /* ---------------- 8. layout: columns that end together ---------------- */
 html[data-site-style="d"] main :is(select, .back-link, .pl-share) { clip-path: none; }
+html[data-site-style="d"] main .mv-preview { max-width: none; }
+html[data-site-style="d"] main :has(> .mp-g-c) { background: #11140f; padding: 8px; --muted-2: #d3d8cc; --muted: #d3d8cc; --text: #fff; --accent: #d7ff3b; color: #fff; }   /* "lighter = likelier" needs a dark ground */
+html[data-site-style="d"] main .mp-g-c { color: #fff !important; text-shadow: 0 0 3px #11140f, 0 0 2px #11140f; }
 html[data-site-style="d"] main .tp-story { columns: 2; column-gap: 44px; max-width: none; }
 html[data-site-style="d"] main .tp-story > * { break-inside: avoid; max-width: none; }
 html[data-site-style="d"] main .tp-sw-wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }
