@@ -23,14 +23,17 @@
 <!--/rs-meta-->
 <link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
 <script src="https://rshiri.github.io/assets/brand/brand.js"></script>
+<script>/* design D (daylight.css): brand.js knows only A and C, so this site keeps the third choice itself; before the first paint */
+(function () { try { var q = /[?&]style=([acd])\b/.exec(location.search), k = "rsoccer-style"; if (q) localStorage.setItem(k, q[1]); if ((q ? q[1] : localStorage.getItem(k)) === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) { if (/[?&]style=d\b/.test(location.search)) document.documentElement.setAttribute("data-site-style", "d"); } })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=21a090e1dc" />
-<link rel="stylesheet" href="match.css?v=21a090e1dc" />
-<link rel="stylesheet" href="portfolio-theme.css?v=21a090e1dc" />
-<script src="portfolio-content.js?v=21a090e1dc"></script>
-<script src="util.js?v=21a090e1dc"></script>
+<link rel="stylesheet" href="styles.css?v=4b71e91627" />
+<link rel="stylesheet" href="match.css?v=4b71e91627" />
+<link rel="stylesheet" href="portfolio-theme.css?v=4b71e91627" />
+<link rel="stylesheet" href="daylight.css?v=4b71e91627" />
+<script src="portfolio-content.js?v=4b71e91627"></script>
+<script src="util.js?v=4b71e91627"></script>
 </head>
 <body class="match">
 <header class="site">
@@ -57,13 +60,13 @@
 <!-- data/index.js lists the seasons; match.js fetches the season bundle (head-to-head
      team stats) and the match's own matches_detail/<id>.js based on ?season= and ?id= -->
 <script src="data/index.js?v=668d86129c"></script>
-<script src="winprob_params.js?v=21a090e1dc"></script>
-<script src="match_export.js?v=21a090e1dc"></script>
-<script src="data/crests.js?v=05142cde61"></script>   <!-- crests that are not in team_logos/ (make_pages.py crests(); dropped where there is none) -->
-<script src="data/domestic.js?v=ff9122cbe3"></script>   <!-- a cup's clubs' domestic league form, for the odds (make_pages.py domestic(); dropped where there is none) -->
-<script src="match_preview.js?v=21a090e1dc"></script>
-<script src="match_story.js?v=21a090e1dc"></script>
-<script src="match.js?v=21a090e1dc"></script>
-<script src="rsoccer.js?v=21a090e1dc"></script>
+<script src="winprob_params.js?v=4b71e91627"></script>
+<script src="match_export.js?v=4b71e91627"></script>
+<script src="data/crests.js?v=ae33d3419b"></script>   <!-- crests that are not in team_logos/ (make_pages.py crests(); dropped where there is none) -->
+<script src="data/domestic.js?v=9dfb24f1c1"></script>   <!-- a cup's clubs' domestic league form, for the odds (make_pages.py domestic(); dropped where there is none) -->
+<script src="match_preview.js?v=4b71e91627"></script>
+<script src="match_story.js?v=4b71e91627"></script>
+<script src="match.js?v=4b71e91627"></script>
+<script src="rsoccer.js?v=4b71e91627"></script>
 </body>
 </html>

@@ -7,6 +7,8 @@
 <title>Club comparison · La Liga Dashboard</title>
 <link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
 <script src="https://rshiri.github.io/assets/brand/brand.js"></script>
+<script>/* design D (daylight.css): brand.js knows only A and C, so this site keeps the third choice itself; before the first paint */
+(function () { try { var q = /[?&]style=([acd])\b/.exec(location.search), k = "rsoccer-style"; if (q) localStorage.setItem(k, q[1]); if ((q ? q[1] : localStorage.getItem(k)) === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) { if (/[?&]style=d\b/.test(location.search)) document.documentElement.setAttribute("data-site-style", "d"); } })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
@@ -14,6 +16,7 @@
 <link rel="stylesheet" href="portfolio-theme.css?v=2d0d06fa09" />
 <link rel="stylesheet" href="team.css?v=2d0d06fa09" />
 <link rel="stylesheet" href="compare.css?v=2d0d06fa09" />
+<link rel="stylesheet" href="daylight.css" />
 <script src="portfolio-content.js?v=2d0d06fa09"></script>
 <script src="util.js"></script>
 </head>

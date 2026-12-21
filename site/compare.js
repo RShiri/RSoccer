@@ -31,6 +31,7 @@
   function plain(t) { return String(t).normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function teamColour(t) {
     var c = (IDX.teamColors || {})[t] || (IDX.teamColors || {})[plain(t)] || ["#b9bfc9"];
+    if (window.RS_U.day()) return window.RS_U.onPage(c[0]);   // on white: the pale kits are darkened instead
     var hex = c[0].replace("#", ""), r = parseInt(hex.substr(0, 2), 16), g = parseInt(hex.substr(2, 2), 16), b = parseInt(hex.substr(4, 2), 16);
     // dark kit colours vanish on the carbon ground: lift them toward white
     var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;

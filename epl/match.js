@@ -441,12 +441,26 @@
   }
 
   /* ================= BOOT ================= */
+  var pageH, pageA;   // the two clubs' colours for lines and bars on the page (boot)
   function boot(D) {
     document.title = D.home.name + " " + D.home.score + "-" + D.away.score + " " + D.away.name + " · Premier League";   // the display name (make_pages renames it per league)
     var cols = teamColours(D);
     D.home.color = cols.home; D.away.color = cols.away;   // every downstream mark reads these
     document.documentElement.style.setProperty("--c-home", cols.home);
     document.documentElement.style.setProperty("--c-away", cols.away);
+    // design D (daylight.css): the kits as they are for the scoreboard's two fields (-f), dark enough for bars and lines on
+    // the white page (-p, pageH / pageA), and light enough for marks on the grass (every mark below reads D.*.color)
+    var css = function (k, v) { document.documentElement.style.setProperty(k, v); };
+    css("--c-home-f", cols.home); css("--c-home-fi", inkFor(cols.home)); css("--c-away-f", cols.away); css("--c-away-fi", inkFor(cols.away));
+    pageH = window.RS_U.onPage(cols.home); pageA = window.RS_U.onPage(cols.away);
+    if (window.RS_U.day()) {
+      if (deltaE(pageA, pageH) < 28) pageA = [window.RS_U.onPage((IDX.teamColors || {})[D.away.name] && IDX.teamColors[D.away.name][1]), "#b45f06", "#1f5fae"].filter(function (c) { return c && deltaE(c, pageH) >= 28; })[0];
+      cols.home = D.home.color = window.RS_U.onGrass(cols.home);
+      cols.away = D.away.color = [window.RS_U.onGrass(cols.away), "#e6e9f2", "#f0b64a", "#6fb3ff"].filter(function (c) { return deltaE(c, cols.home) >= 28; })[0] || "#e6e9f2";
+      document.documentElement.style.setProperty("--c-home", cols.home); document.documentElement.style.setProperty("--c-away", cols.away);
+    }
+    document.documentElement.style.setProperty("--c-home-p", pageH);   // the same colours for bars and lines on the page (design D is white)
+    document.documentElement.style.setProperty("--c-away-p", pageA);
     document.documentElement.style.setProperty("--c-home-ink", inkFor(cols.home));
     document.documentElement.style.setProperty("--c-away-ink", inkFor(cols.away));
 
@@ -877,7 +891,7 @@
     var finH = ptsH[ptsH.length - 1][1], finA = ptsA[ptsA.length - 1][1], finD = ptsD[ptsD.length - 1][1];
 
     /* ---- colours (fall back to a high-contrast pair for near-identical kits) ---- */
-    var colH = D.home.color || "#9aa5bf", colA = D.away.color || "#e6e9f2";
+    var colH = pageH || D.home.color || "#9aa5bf", colA = pageA || D.away.color || "#e6e9f2";
     function hex(c) { var m = /^#?([0-9a-f]{6})$/i.exec(c || ""); if (!m) return null; var n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
     var ch = hex(colH), ca = hex(colA);
     if (ch && ca && Math.sqrt(Math.pow(ch[0] - ca[0], 2) + Math.pow(ch[1] - ca[1], 2) + Math.pow(ch[2] - ca[2], 2)) < 90) {
@@ -1117,7 +1131,7 @@
     var SH = series("home"), SA = series("away");
     var finH = SH[SH.length - 1][1], finA = SA[SA.length - 1][1];
     var maxY = Math.max(0.5, finH, finA) * 1.08;
-    var colH = D.home.color, colA = D.away.color;
+    var colH = pageH || D.home.color, colA = pageA || D.away.color;
     var W = 820, HT = 360, padL = 46, padR = 16, padT = 18, padB = 42;
     var plotW = W - padL - padR, plotH = HT - padT - padB;
     function sx(m) { return padL + plotW * m / maxMin; }

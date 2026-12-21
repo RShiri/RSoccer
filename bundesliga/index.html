@@ -23,15 +23,18 @@
 <!--/rs-meta-->
 <link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
 <script src="https://rshiri.github.io/assets/brand/brand.js"></script>
+<script>/* design D (daylight.css): brand.js knows only A and C, so this site keeps the third choice itself; before the first paint */
+(function () { try { var q = /[?&]style=([acd])\b/.exec(location.search), k = "rsoccer-style"; if (q) localStorage.setItem(k, q[1]); if ((q ? q[1] : localStorage.getItem(k)) === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) { if (/[?&]style=d\b/.test(location.search)) document.documentElement.setAttribute("data-site-style", "d"); } })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=fa2fda0b6c" />
-<link rel="stylesheet" href="team.css?v=fa2fda0b6c" />
-<link rel="stylesheet" href="compare.css?v=fa2fda0b6c" />
-<link rel="stylesheet" href="portfolio-theme.css?v=fa2fda0b6c" />
-<script src="portfolio-content.js?v=fa2fda0b6c"></script>
-<script src="util.js?v=fa2fda0b6c"></script>
+<link rel="stylesheet" href="styles.css?v=59b1e72b71" />
+<link rel="stylesheet" href="team.css?v=59b1e72b71" />
+<link rel="stylesheet" href="compare.css?v=59b1e72b71" />
+<link rel="stylesheet" href="portfolio-theme.css?v=59b1e72b71" />
+<link rel="stylesheet" href="daylight.css?v=59b1e72b71" />
+<script src="portfolio-content.js?v=59b1e72b71"></script>
+<script src="util.js?v=59b1e72b71"></script>
 </head>
 <body class="bundesliga">
 <header class="site">
@@ -665,10 +668,10 @@
      bundle data/<season>.js is fetched on demand by app.js (build_split.py writes both). -->
 <script src="data/index.js?v=c6bfca52da"></script>
 <script src="database/manifest.js?v=dad7bbd7e1"></script>
-<script src="match_preview.js?v=fa2fda0b6c"></script>
-<script src="forecast_check.js?v=fa2fda0b6c"></script>
-<script src="matchday_roundup.js?v=fa2fda0b6c"></script>
-<script src="app.js?v=fa2fda0b6c"></script>
-<script src="rsoccer.js?v=fa2fda0b6c"></script>
+<script src="match_preview.js?v=59b1e72b71"></script>
+<script src="forecast_check.js?v=59b1e72b71"></script>
+<script src="matchday_roundup.js?v=59b1e72b71"></script>
+<script src="app.js?v=59b1e72b71"></script>
+<script src="rsoccer.js?v=59b1e72b71"></script>
 </body>
 </html>
