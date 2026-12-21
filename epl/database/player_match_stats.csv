@@ -4625,3 +4625,283 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795564,2026-12-13,Nottingham Forest,Sunderland,73380,Chris Wood,Sub,0,12,0,0,0,0,6.1,0.0,0.0,0,0,3,3,0,7,0,0,1,0,0,2,0,0
 5795564,2026-12-13,Nottingham Forest,Sunderland,350088,Callum Hudson-Odoi,Sub,0,26,0,0,0,0,6.2,0.01,0.0,1,0,14,12,1,22,0,0,0,0,0,0,1,0
 5795564,2026-12-13,Nottingham Forest,Sunderland,328075,Ibrahim Sangare,Sub,0,34,0,0,1,0,6.3,0.03,0.01,1,0,25,18,0,30,2,0,2,0,2,1,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,406564,Djordje Petrovic,GK,1,95,0,0,0,0,6.1,0.0,0.0,0,0,26,17,0,34,0,0,0,0,0,0,0,2
+5795565,2026-12-19,AFC Bournemouth,Coventry City,69877,Adam Smith,DR,1,65,0,0,0,0,6.6,0.06,0.01,2,1,49,39,0,63,1,0,0,0,1,0,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,443613,Antonio Silva,DC,1,95,1,0,0,0,7.8,0.53,0.02,4,2,74,65,1,88,2,1,3,0,1,2,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,362837,James Hill,DC,1,95,0,1,0,0,7.1,0.02,0.18,1,0,64,49,1,75,0,0,4,0,0,4,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,398301,Adrien Truffert,DL,1,95,0,0,0,0,6.5,0.02,0.18,1,0,46,40,2,76,2,1,1,0,0,4,2,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,315275,Tyler Adams,DMC,1,95,0,0,0,0,7.1,0.04,0.04,1,1,84,77,1,96,2,0,1,1,1,3,1,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,410998,Alex Scott,DMC,1,56,0,0,0,0,7.2,0.0,0.0,0,0,53,39,1,62,1,0,6,1,0,0,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,389409,Amine Adli,AMR,1,64,0,0,0,0,6.7,0.17,0.03,3,1,34,28,2,49,3,0,2,0,1,0,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,331579,Justin Kluivert,AMC,1,95,0,0,0,0,7.3,0.02,0.45,1,0,48,39,3,71,3,0,0,4,0,0,3,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,344314,Marcus Tavernier,AML,1,80,0,0,0,0,6.6,0.08,0.12,3,1,46,40,3,64,1,0,0,0,1,1,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,384430,Evanilson,FW,1,64,0,0,0,0,6.6,0.07,0.04,1,0,16,13,1,27,0,0,2,0,1,3,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,479170,Junior Kroupi,Sub,0,31,0,0,0,0,6.5,0.14,0.02,4,2,10,9,0,22,0,1,0,1,0,1,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,366875,Bafode Diakite,Sub,0,30,0,0,0,0,6.0,0.0,0.0,0,0,15,15,0,18,0,0,0,0,0,1,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,136456,Lewis Cook,Sub,0,39,0,0,1,0,5.8,0.0,0.0,0,0,12,9,0,15,0,0,0,0,2,0,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,295084,David Brooks,Sub,0,15,0,0,0,0,6.0,0.35,0.0,1,0,3,2,0,6,0,0,3,0,0,1,0,0
+5795565,2026-12-19,AFC Bournemouth,Coventry City,472122,Rayan,Sub,0,31,0,0,0,0,6.2,0.0,0.02,0,0,7,4,1,11,0,0,3,0,0,1,1,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,421944,Carl Rushworth,GK,1,95,0,0,0,0,7.8,0.0,0.0,0,0,36,20,0,53,0,0,2,0,0,3,0,6
+5795565,2026-12-19,Coventry City,AFC Bournemouth,342499,Ethan Pinnock,DC,1,95,0,0,0,0,7.2,0.0,0.14,0,0,22,13,1,39,0,2,4,0,0,11,0,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,450271,Aurele Amenda,DC,1,64,0,0,0,0,6.1,0.0,0.0,0,0,12,6,0,17,1,2,0,0,0,2,0,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,395615,Bobby Thomas,DC,1,95,0,0,0,0,7.2,0.0,0.0,0,0,20,11,0,39,1,1,2,0,1,14,0,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,379760,Milan van Ewijk,DMR,1,95,0,0,0,0,6.5,0.0,0.0,0,0,17,11,0,48,2,2,0,1,1,1,1,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,534073,Stephen Mfuni,DML,1,95,0,0,0,0,7.3,0.33,0.0,1,1,16,9,0,46,1,1,3,3,0,8,1,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,409424,Victor Torp,MC,1,80,0,0,0,0,7.0,0.03,0.0,1,0,21,16,0,39,5,0,0,0,0,2,0,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,332143,Gustavo Hamer,MC,1,95,0,1,0,0,7.0,0.02,0.19,1,0,29,19,2,42,3,1,0,1,1,1,0,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,561984,Caleb Yirenkyi,AMC,1,45,0,0,1,0,6.2,0.0,0.0,0,0,11,6,0,16,1,1,2,0,2,0,0,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,381107,Jack Rudoni,AMC,1,63,0,0,0,0,6.1,0.0,0.44,0,0,18,14,1,27,1,1,1,0,0,0,1,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,331235,Brandon Thomas-Asante,FW,1,95,0,0,0,0,5.9,0.53,0.0,2,1,7,2,0,20,0,0,0,0,0,0,1,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,511378,Sidiki Cherif,Sub,0,32,0,0,0,0,6.1,0.0,0.0,0,0,2,1,0,5,0,0,0,0,1,0,0,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,431539,Tatsuhiro Sakamoto,Sub,0,31,1,0,0,0,7.2,0.3,0.0,1,1,5,2,0,11,0,0,2,0,0,3,0,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,404109,Frank Onyeka,Sub,0,50,0,0,0,0,6.6,0.0,0.0,0,0,18,13,0,22,2,1,2,0,1,1,0,0
+5795565,2026-12-19,Coventry City,AFC Bournemouth,361815,Yann Gboho,Sub,0,15,0,0,0,0,6.2,0.03,0.0,1,0,3,2,0,5,0,0,2,0,0,0,0,0
+5795566,2026-12-20,Arsenal,Manchester United,276366,David Raya,GK,1,94,0,0,0,0,6.8,0.0,0.0,0,0,45,29,0,60,0,0,0,0,0,2,0,4
+5795566,2026-12-20,Arsenal,Manchester United,322036,Ben White,DR,1,74,0,2,0,0,7.6,0.0,0.47,0,0,42,35,2,62,1,1,2,0,1,2,1,0
+5795566,2026-12-20,Arsenal,Manchester United,334087,Gabriel Magalhaes,DC,1,94,0,0,1,0,6.6,0.0,0.0,0,0,57,49,1,71,2,2,2,0,3,4,0,0
+5795566,2026-12-20,Arsenal,Manchester United,301440,Ezri Konsa,DC,1,94,0,0,0,0,5.7,0.0,0.0,1,1,58,55,0,67,1,0,1,0,1,1,0,0
+5795566,2026-12-20,Arsenal,Manchester United,404832,Piero Hincapie,DL,1,94,1,0,0,0,7.6,0.28,0.05,2,2,35,29,1,49,2,1,0,0,1,4,1,0
+5795566,2026-12-20,Arsenal,Manchester United,338780,Bruno Guimaraes,DMC,1,82,0,0,0,0,6.7,0.1,0.06,2,0,38,34,1,53,3,1,2,0,0,0,1,0
+5795566,2026-12-20,Arsenal,Manchester United,332325,Declan Rice,DMC,1,94,0,0,0,0,6.8,0.0,0.01,0,0,65,57,0,77,2,2,1,0,0,2,0,0
+5795566,2026-12-20,Arsenal,Manchester United,389935,Noni Madueke,AMR,1,74,0,0,0,0,6.6,0.28,0.04,3,1,17,17,1,33,2,1,1,0,1,0,2,0
+5795566,2026-12-20,Arsenal,Manchester United,247454,Martin Odegaard,AMC,1,82,0,0,0,0,7.0,0.0,0.03,0,0,31,22,2,45,2,0,2,1,0,0,0,0
+5795566,2026-12-20,Arsenal,Manchester United,399296,Christos Tzolis,AML,1,94,1,0,1,0,7.8,0.1,0.07,2,1,28,20,1,41,0,0,4,2,2,1,1,0
+5795566,2026-12-20,Arsenal,Manchester United,326413,Kai Havertz,FW,1,94,1,0,0,0,7.5,0.52,0.02,1,1,31,23,1,43,1,0,2,0,2,0,0,0
+5795566,2026-12-20,Arsenal,Manchester United,388650,Jurrien Timber,Sub,0,20,0,0,0,0,6.2,0.0,0.0,0,0,5,5,0,9,0,0,0,1,0,1,0,0
+5795566,2026-12-20,Arsenal,Manchester United,238916,Mikel Merino,Sub,0,12,0,0,0,0,6.1,0.0,0.0,0,0,10,10,0,11,0,0,0,0,0,0,0,0
+5795566,2026-12-20,Arsenal,Manchester United,372424,Martin Zubimendi,Sub,0,12,0,0,0,0,6.0,0.0,0.0,0,0,9,7,0,12,0,0,0,0,0,0,0,0
+5795566,2026-12-20,Arsenal,Manchester United,332403,Eberechi Eze,Sub,0,20,0,0,0,0,6.0,0.0,0.0,0,0,10,9,0,12,1,0,0,0,0,0,1,0
+5795566,2026-12-20,Manchester United,Arsenal,402184,Senne Lammens,GK,1,94,0,0,0,0,6.1,0.0,0.0,0,0,38,25,0,43,0,0,0,0,0,0,0,3
+5795566,2026-12-20,Manchester United,Arsenal,349932,Noussair Mazraoui,DR,1,88,0,0,1,0,6.0,0.0,0.0,0,0,46,44,0,59,3,0,1,0,1,3,0,0
+5795566,2026-12-20,Manchester United,Arsenal,99487,Harry Maguire,DC,1,94,0,0,0,0,6.4,0.0,0.04,0,0,65,53,1,69,1,0,3,0,0,1,0,0
+5795566,2026-12-20,Manchester United,Arsenal,118244,Luke Shaw,DC,1,94,0,0,0,0,6.1,0.0,0.0,0,0,61,54,0,71,1,0,1,0,1,6,0,0
+5795566,2026-12-20,Manchester United,Arsenal,353418,Diogo Dalot,DL,1,94,0,0,0,0,7.1,0.3,0.19,2,0,48,36,1,86,3,1,4,1,1,6,0,0
+5795566,2026-12-20,Manchester United,Arsenal,451236,Andrey Santos,DMC,1,65,0,0,1,0,5.9,0.0,0.0,0,0,28,25,0,34,0,0,1,1,2,0,0,0
+5795566,2026-12-20,Manchester United,Arsenal,460260,Kobbie Mainoo,DMC,1,78,0,0,0,0,6.4,0.11,0.08,2,0,40,38,1,50,1,0,2,2,0,0,3,0
+5795566,2026-12-20,Manchester United,Arsenal,353377,Bryan Mbeumo,AMR,1,78,0,0,0,0,6.8,0.11,0.21,2,0,17,17,3,26,0,1,0,0,1,0,0,0
+5795566,2026-12-20,Manchester United,Arsenal,123761,Bruno Fernandes,AMC,1,94,2,0,0,0,8.5,1.33,0.15,5,4,68,56,3,88,2,0,1,1,1,1,0,0
+5795566,2026-12-20,Manchester United,Arsenal,343346,Mason Mount,AML,1,45,0,0,1,0,6.3,0.16,0.01,2,1,20,19,1,28,2,0,0,0,1,0,0,0
+5795566,2026-12-20,Manchester United,Arsenal,300299,Marcus Rashford,FW,1,94,0,1,1,0,6.7,0.54,0.37,3,1,13,8,1,26,0,0,1,0,2,0,1,0
+5795566,2026-12-20,Manchester United,Arsenal,136345,Youri Tielemans,Sub,0,29,0,0,0,0,6.3,0.0,0.0,0,0,18,17,1,22,2,0,0,0,0,0,0,0
+5795566,2026-12-20,Manchester United,Arsenal,362758,Matheus Cunha,Sub,0,16,0,0,0,0,6.0,0.0,0.07,0,0,14,9,0,15,0,0,0,0,0,0,0,0
+5795566,2026-12-20,Manchester United,Arsenal,495260,Patrick Dorgu,Sub,0,49,0,0,0,0,6.6,0.0,0.05,0,0,22,18,1,36,1,1,0,2,1,1,0,0
+5795566,2026-12-20,Manchester United,Arsenal,383956,Joshua Zirkzee,Sub,0,6,0,0,0,0,6.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+5795566,2026-12-20,Manchester United,Arsenal,563779,Shea Lacey,Sub,0,16,0,0,0,0,6.0,0.0,0.0,0,0,5,4,0,8,0,0,0,0,0,0,1,0
+5795567,2026-12-19,Brentford,Newcastle United,322176,Caoimhin Kelleher,GK,1,96,0,0,0,1,5.8,0.0,0.0,0,0,18,13,0,22,0,0,1,0,1,1,0,1
+5795567,2026-12-19,Brentford,Newcastle United,470031,Michael Kayode,DR,1,96,0,0,0,0,6.2,0.0,0.11,0,0,34,29,0,72,3,1,0,1,0,2,2,0
+5795567,2026-12-19,Brentford,Newcastle United,351705,Sepp van den Berg,DC,1,96,0,0,0,0,5.8,0.14,0.0,2,0,49,37,0,59,0,0,4,0,0,4,0,0
+5795567,2026-12-19,Brentford,Newcastle United,321085,Kristoffer Ajer,DC,1,96,0,0,0,0,7.1,0.08,0.13,1,0,37,26,3,55,0,2,3,1,2,8,0,0
+5795567,2026-12-19,Brentford,Newcastle United,368512,Keane Lewis-Potter,DL,1,62,0,0,0,0,5.9,0.11,0.15,3,0,27,19,1,42,2,0,0,1,0,0,1,0
+5795567,2026-12-19,Brentford,Newcastle United,298689,Vitaly Janelt,DMC,1,96,0,0,0,0,5.9,0.0,0.06,0,0,37,30,1,50,1,0,0,0,1,3,2,0
+5795567,2026-12-19,Brentford,Newcastle United,442971,Mamadou Sangare,DMC,1,62,0,0,0,0,5.8,0.0,0.0,0,0,21,20,1,32,3,0,1,1,0,0,1,0
+5795567,2026-12-19,Brentford,Newcastle United,422183,Dango Ouattara,AMR,1,62,1,0,0,0,7.1,0.46,0.11,2,1,10,7,1,23,1,1,1,0,1,1,2,0
+5795567,2026-12-19,Brentford,Newcastle United,401168,Mikkel Damsgaard,AMC,1,32,0,0,0,0,6.4,0.0,0.0,0,0,15,10,0,21,1,1,0,0,0,0,0,0
+5795567,2026-12-19,Brentford,Newcastle United,400610,Jaidon Anthony,AML,1,96,0,0,0,0,6.4,0.17,0.01,3,0,17,15,0,46,2,3,0,2,0,0,2,0
+5795567,2026-12-19,Brentford,Newcastle United,443784,Igor Thiago,FW,1,80,0,1,0,0,7.0,0.53,0.19,2,1,19,14,1,36,2,0,4,0,3,1,2,0
+5795567,2026-12-19,Brentford,Newcastle United,339674,Mathias Jensen,Sub,0,16,0,0,0,0,6.2,0.0,0.0,0,0,3,2,0,4,1,0,1,0,0,0,0,0
+5795567,2026-12-19,Brentford,Newcastle United,407260,Kevin Schade,Sub,0,34,0,0,0,0,6.1,0.04,0.0,1,0,2,0,0,7,0,0,2,0,0,1,0,0
+5795567,2026-12-19,Brentford,Newcastle United,412313,Hakon Valdimarsson,Sub,0,64,0,0,0,0,6.3,0.0,0.0,0,0,31,17,0,39,0,0,0,0,0,0,0,5
+5795567,2026-12-19,Brentford,Newcastle United,479288,El Hadji Malick Diouf,Sub,0,34,0,0,0,0,5.8,0.03,0.0,1,0,8,5,0,12,1,0,1,0,0,0,0,0
+5795567,2026-12-19,Brentford,Newcastle United,444304,Yehor Yarmoliuk,Sub,0,34,0,0,0,0,6.5,0.06,0.02,1,1,13,10,2,19,2,0,0,0,0,0,0,0
+5795567,2026-12-19,Newcastle United,Brentford,415682,Lukas Hornicek,GK,1,96,0,0,0,0,6.7,0.0,0.0,0,0,37,26,0,48,0,0,1,0,0,1,0,2
+5795567,2026-12-19,Newcastle United,Brentford,474264,Lewis Miley,DR,1,96,0,0,0,0,7.3,0.26,0.02,1,1,38,34,2,60,2,1,3,0,2,3,1,0
+5795567,2026-12-19,Newcastle United,Brentford,393355,Malick Thiaw,DC,1,96,0,0,0,0,6.8,0.0,0.02,0,0,54,46,0,66,1,1,5,0,1,2,0,0
+5795567,2026-12-19,Newcastle United,Brentford,82277,Dan Burn,DC,1,58,0,0,0,0,7.2,0.0,0.0,0,0,24,18,0,40,1,1,4,0,0,11,0,0
+5795567,2026-12-19,Newcastle United,Brentford,430294,Lewis Hall,DL,1,96,0,1,0,0,7.9,0.0,0.09,0,0,54,46,3,89,3,4,0,1,0,5,0,0
+5795567,2026-12-19,Newcastle United,Brentford,422939,Nico Gonzalez,DMC,1,75,0,0,1,0,6.9,0.0,0.04,0,0,40,34,0,52,2,0,4,0,2,7,1,0
+5795567,2026-12-19,Newcastle United,Brentford,369813,Jacob Ramsey,DMC,1,96,0,1,1,0,7.9,0.04,0.12,1,1,53,45,3,64,4,1,1,0,0,1,1,0
+5795567,2026-12-19,Newcastle United,Brentford,141486,Jacob Murphy,AMR,1,82,0,0,0,0,7.4,0.17,0.3,4,1,20,14,2,40,3,0,0,1,0,2,2,0
+5795567,2026-12-19,Newcastle United,Brentford,201755,Joelinton,AMC,1,58,1,0,1,0,7.8,0.2,0.0,1,1,8,5,1,28,3,1,2,0,1,2,1,0
+5795567,2026-12-19,Newcastle United,Brentford,331382,Harvey Barnes,AML,1,96,2,1,0,0,9.8,0.44,0.18,5,3,28,21,4,48,2,1,2,1,0,1,2,0
+5795567,2026-12-19,Newcastle United,Brentford,475462,Matias Fernandez-Pardo,FW,1,76,1,0,0,0,7.8,0.18,0.03,3,1,15,13,1,24,1,0,0,0,1,1,1,0
+5795567,2026-12-19,Newcastle United,Brentford,296240,Yoane Wissa,Sub,0,20,0,0,1,0,6.1,0.03,0.0,1,1,7,6,0,11,1,0,0,0,0,0,1,0
+5795567,2026-12-19,Newcastle United,Brentford,546589,Aladji Bamba,Sub,0,21,0,0,0,0,6.4,0.04,0.0,1,1,17,15,0,19,0,0,1,0,0,0,0,0
+5795567,2026-12-19,Newcastle United,Brentford,379732,Sven Botman,Sub,0,38,0,0,0,0,6.8,0.03,0.0,1,0,32,30,0,45,0,1,6,0,0,6,0,0
+5795567,2026-12-19,Newcastle United,Brentford,413211,Anthony Elanga,Sub,0,14,0,0,0,0,6.0,0.0,0.0,0,0,10,9,0,13,0,0,0,0,0,0,0,0
+5795567,2026-12-19,Newcastle United,Brentford,342563,Joe Willock,Sub,0,38,0,0,0,0,5.9,0.33,0.01,1,0,19,15,1,28,0,0,0,0,0,1,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,400138,Bart Verbruggen,GK,1,94,0,0,0,0,7.2,0.0,0.0,0,0,45,41,0,52,0,0,0,0,0,0,0,4
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,321958,Ferdi Kadioglu,DR,1,86,0,0,0,0,7.4,0.0,0.42,0,0,53,42,4,72,3,0,0,1,0,1,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,533010,Luka Vuskovic,DC,1,94,0,0,0,0,7.8,0.0,0.0,0,0,83,76,1,93,4,0,4,0,1,3,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,355609,Pascal Struijk,DC,1,94,0,0,0,0,7.4,0.46,0.01,2,0,80,72,0,93,0,3,5,0,0,5,1,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,260809,Olivier Boscagli,DL,1,94,0,0,0,0,7.6,0.01,0.08,1,0,71,58,1,101,1,3,1,0,1,3,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,71824,Pascal Gross,DMC,1,94,1,0,0,0,8.4,0.08,0.6,2,1,88,77,4,106,1,1,0,0,0,0,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,539663,Chema Andres,DMC,1,94,0,1,0,0,8.2,0.0,0.03,0,0,70,62,2,83,3,3,5,0,0,2,2,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,446133,Diego Gomez,AMR,1,79,2,0,0,0,9.0,1.06,0.4,5,3,38,28,2,62,2,1,1,0,0,2,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,469629,Jack Hinshelwood,AMC,1,73,0,0,1,0,6.9,0.69,0.08,6,3,17,14,1,32,0,0,1,0,1,1,1,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,392647,Maxim De Cuyper,AML,1,86,0,1,0,0,8.2,0.49,0.31,4,0,32,31,5,55,2,1,1,0,1,0,2,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,533923,Charalampos Kostoulas,FW,1,79,0,0,0,0,7.2,0.43,0.13,3,1,30,20,3,44,0,0,1,2,0,0,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,362433,Georginio Rutter,Sub,0,15,0,0,0,0,6.3,0.03,0.0,1,0,3,0,0,5,0,0,0,0,0,0,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,484175,Yankuba Minteh,Sub,0,15,1,0,0,0,6.9,0.6,0.0,1,1,8,2,0,9,0,0,0,0,0,0,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,519755,Ibrahim Osman,Sub,0,8,0,0,0,0,6.0,0.0,0.0,0,0,3,2,0,3,0,0,0,0,0,0,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,395954,Costinha,Sub,0,8,0,0,0,0,6.3,0.0,0.0,0,0,2,2,0,4,1,0,1,0,0,0,0,0
+5795568,2026-12-20,Brighton & Hove Albion,Ipswich Town,470690,Yasin Ayari,Sub,0,21,0,0,0,0,6.2,0.08,0.0,1,0,2,2,0,5,0,0,0,0,0,0,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,140906,Christian Walton,GK,1,94,0,0,1,0,6.4,0.0,0.0,0,0,34,12,0,48,0,0,0,0,0,2,0,5
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,300359,Issa Diop,DC,1,94,0,0,0,0,6.5,0.35,0.0,1,1,34,29,0,49,1,2,4,0,0,7,1,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,362826,Dara O'Shea,DC,1,94,0,0,0,0,6.0,0.0,0.0,0,0,42,32,0,56,1,2,2,0,0,8,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,381161,Jacob Greaves,DC,1,94,0,0,1,0,6.1,0.0,0.0,0,0,26,23,0,46,1,0,3,0,1,11,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,433937,Abdoul Ouattara,DMR,1,94,0,0,0,0,6.1,0.03,0.0,1,0,27,18,0,54,4,0,2,0,0,4,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,366211,Leif Davis,DML,1,19,0,0,0,0,6.4,0.0,0.0,0,0,3,0,0,6,1,0,1,0,0,1,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,355960,Azor Matusiwa,MC,1,94,0,0,0,0,6.0,0.0,0.01,0,0,39,35,0,49,2,1,1,0,0,3,1,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,369712,Florentino,MC,1,79,0,0,0,0,6.8,0.0,0.0,0,0,28,21,0,49,1,4,3,1,0,4,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,377287,Daizen Maeda,AMC,1,61,0,0,0,0,6.2,0.48,0.0,1,1,15,10,0,28,0,1,1,0,0,1,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,417747,Julio Enciso,AMC,1,79,0,0,0,0,5.6,0.0,0.3,0,0,22,16,2,35,1,1,0,3,0,0,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,361694,Zian Flemming,FW,1,62,0,0,0,0,6.0,0.0,0.0,0,0,6,4,0,16,0,0,4,0,2,2,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,403757,Anis Mehmeti,Sub,0,15,0,0,0,0,5.9,0.06,0.0,1,0,7,5,0,10,0,0,0,0,0,0,1,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,417745,Marcelino Nunez,Sub,0,15,0,0,0,0,5.9,0.0,0.0,0,0,7,6,0,7,0,0,0,0,0,0,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,430985,Abdul Fatawu Issahaku,Sub,0,75,0,0,0,0,6.0,0.06,0.01,1,1,20,15,1,35,1,0,0,1,2,1,1,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,122294,Chuba Akpom,Sub,0,32,0,0,0,0,6.0,0.06,0.0,1,1,5,3,0,9,1,0,0,0,1,0,0,0
+5795568,2026-12-20,Ipswich Town,Brighton & Hove Albion,363516,Jack Clarke,Sub,0,33,0,0,0,0,6.2,0.0,0.0,0,0,16,14,0,18,0,0,0,2,0,0,0,0
+5795570,2026-12-19,Leeds United,Fulham,404852,James Trafford,GK,1,98,0,0,0,0,6.9,0.0,0.0,0,0,23,19,0,29,0,0,0,0,0,0,0,2
+5795570,2026-12-19,Leeds United,Fulham,439533,Tarik Muharemovic,DC,1,98,0,0,0,0,6.9,0.02,0.05,1,0,87,78,1,102,0,1,0,0,1,4,1,0
+5795570,2026-12-19,Leeds United,Fulham,243534,Nico Elvedi,DC,1,98,0,0,1,0,7.2,0.04,0.0,1,0,72,65,0,84,2,0,4,0,1,5,0,0
+5795570,2026-12-19,Leeds United,Fulham,301441,James Justin,DC,1,61,0,0,0,0,6.6,0.0,0.07,0,0,37,30,1,52,3,0,0,0,0,2,1,0
+5795570,2026-12-19,Leeds United,Fulham,354291,Jayden Bogle,DMR,1,98,0,0,0,0,7.1,0.43,0.14,1,1,42,36,1,63,2,1,0,0,0,3,0,0
+5795570,2026-12-19,Leeds United,Fulham,330549,Gabriel Gudmundsson,DML,1,61,0,0,0,0,6.3,0.0,0.0,0,0,15,14,0,30,1,1,1,0,0,1,0,0
+5795570,2026-12-19,Leeds United,Fulham,423347,Ao Tanaka,MC,1,61,0,0,0,0,6.5,0.1,0.02,1,0,47,43,0,61,1,0,0,0,0,1,0,0
+5795570,2026-12-19,Leeds United,Fulham,322418,Ethan Ampadu,MC,1,98,0,0,1,0,7.0,0.03,0.12,1,1,82,72,1,91,1,1,0,0,1,0,0,0
+5795570,2026-12-19,Leeds United,Fulham,342811,Sean Longstaff,AMC,1,98,0,0,1,0,6.7,0.0,0.02,0,0,39,34,1,51,4,0,0,0,2,0,1,0
+5795570,2026-12-19,Leeds United,Fulham,333044,Harry Wilson,AMC,1,87,0,1,0,0,7.7,0.16,0.55,2,0,27,23,3,43,2,0,0,1,1,1,1,0
+5795570,2026-12-19,Leeds United,Fulham,141469,Dominic Calvert-Lewin,FW,1,93,2,0,0,0,8.2,2.53,0.0,5,4,16,11,2,33,1,1,3,0,0,0,1,0
+5795570,2026-12-19,Leeds United,Fulham,444748,Jean-Matteo Bahoya,Sub,0,5,0,0,0,0,6.0,0.0,0.0,0,0,2,2,0,2,0,0,0,0,0,0,0,0
+5795570,2026-12-19,Leeds United,Fulham,389064,Melvin Bard,Sub,0,37,0,0,0,0,6.7,0.0,0.36,0,0,20,17,1,26,0,1,1,0,1,1,0,0
+5795570,2026-12-19,Leeds United,Fulham,401073,Anton Stach,Sub,0,37,0,0,0,0,6.3,0.06,0.0,1,0,11,8,0,14,0,0,0,0,1,0,0,0
+5795570,2026-12-19,Leeds United,Fulham,347340,Lukas Nmecha,Sub,0,11,0,0,0,0,6.1,0.0,0.0,0,0,1,0,0,1,0,0,0,0,0,0,0,0
+5795570,2026-12-19,Leeds United,Fulham,302313,Daniel James,Sub,0,37,1,1,0,0,7.7,0.41,0.38,2,1,11,8,1,17,0,0,0,0,0,0,0,0
+5795570,2026-12-19,Fulham,Leeds United,92173,Bernd Leno,GK,1,98,0,0,0,0,7.1,0.0,0.0,0,0,38,28,0,50,0,0,0,0,0,0,0,4
+5795570,2026-12-19,Fulham,Leeds United,423282,David Affengruber,DC,1,81,0,0,0,0,6.4,0.0,0.0,0,0,41,38,0,49,0,2,1,0,2,5,0,0
+5795570,2026-12-19,Fulham,Leeds United,145996,Kenny Tete,DC,1,98,0,0,0,0,5.9,0.0,0.0,0,0,39,29,0,63,2,3,3,0,3,3,0,0
+5795570,2026-12-19,Fulham,Leeds United,396976,Calvin Bassey,DC,1,98,0,0,0,0,6.7,0.0,0.0,0,0,43,35,0,62,1,1,2,2,0,8,1,0
+5795570,2026-12-19,Fulham,Leeds United,141169,Timothy Castagne,DMR,1,81,0,0,0,0,6.0,0.0,0.0,0,0,33,26,0,53,1,0,0,1,1,1,0,0
+5795570,2026-12-19,Fulham,Leeds United,306581,Antonee Robinson,DML,1,98,0,0,2,1,5.2,0.04,0.01,1,0,17,14,0,31,1,1,1,0,2,3,1,0
+5795570,2026-12-19,Fulham,Leeds United,321020,Sander Berge,MC,1,98,0,0,0,0,6.2,0.08,0.07,1,0,52,45,1,67,1,1,2,0,2,3,1,0
+5795570,2026-12-19,Fulham,Leeds United,428060,Shea Charles,MC,1,98,0,0,1,0,6.1,0.0,0.0,0,0,45,37,0,60,0,3,0,2,0,1,2,0
+5795570,2026-12-19,Fulham,Leeds United,136824,Alex Iwobi,AMC,1,67,0,0,0,0,6.1,0.0,0.05,0,0,28,24,1,33,0,0,0,0,0,0,1,0
+5795570,2026-12-19,Fulham,Leeds United,79583,Tom Cairney,AMC,1,45,0,0,0,0,6.4,0.0,0.07,0,0,42,39,0,46,2,0,0,0,0,0,0,0
+5795570,2026-12-19,Fulham,Leeds United,403649,Rodrigo Muniz,FW,1,67,0,0,0,0,6.4,0.08,0.05,1,0,13,5,0,25,0,0,4,1,1,1,1,0
+5795570,2026-12-19,Fulham,Leeds United,231135,Joachim Andersen,Sub,0,31,0,0,0,0,6.2,0.05,0.0,1,1,20,17,0,27,0,0,2,0,0,4,0,0
+5795570,2026-12-19,Fulham,Leeds United,498798,Gonzalo Garcia,Sub,0,53,0,0,0,0,6.0,0.0,0.0,0,0,17,14,0,19,1,0,2,0,0,1,0,0
+5795570,2026-12-19,Fulham,Leeds United,429174,Kevin,Sub,0,17,0,0,0,0,5.8,0.0,0.0,0,0,4,4,1,10,0,0,0,0,0,0,0,0
+5795570,2026-12-19,Fulham,Leeds United,606004,Manuel Angel,Sub,0,31,0,0,0,0,6.0,0.0,0.0,0,0,13,13,0,18,0,0,1,0,0,0,0,0
+5795570,2026-12-19,Fulham,Leeds United,642232,Macaulay Zepa,Sub,0,17,0,0,0,0,6.0,0.06,0.0,1,1,4,2,0,6,0,0,0,0,0,0,0,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,114147,Alisson Becker,GK,1,96,0,0,1,0,6.9,0.0,0.0,0,0,24,15,0,34,0,0,0,0,0,0,0,6
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,369875,Dominik Szoboszlai,DR,1,77,0,0,0,0,6.5,0.03,0.08,1,0,42,41,3,66,0,0,0,0,1,2,0,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,468827,Jeremy Jacquet,DC,1,96,0,0,1,0,6.8,0.04,0.0,1,0,51,46,1,66,4,0,1,0,2,10,0,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,384711,Ronald Araujo,DC,1,96,0,0,1,0,6.5,0.0,0.0,0,0,53,47,0,65,0,1,2,0,1,3,0,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,424273,Milos Kerkez,DL,1,96,0,0,1,0,6.7,0.0,0.04,0,0,32,27,1,50,2,1,1,2,1,2,0,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,345319,Alexis Mac Allister,DMC,1,96,0,0,0,0,7.3,0.21,0.33,4,1,43,35,1,59,3,2,0,0,3,3,0,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,509423,Trey Nyoni,DMC,1,96,0,0,0,0,6.2,0.0,0.02,0,0,72,68,0,87,2,2,0,0,0,3,1,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,425366,Bradley Barcola,AMR,1,88,0,1,0,0,7.2,0.1,0.17,1,0,16,10,1,34,3,1,1,1,3,3,1,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,394786,Florian Wirtz,AMC,1,95,0,0,0,0,7.2,0.14,0.15,3,1,51,40,5,69,5,1,0,1,2,0,2,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,352825,Cody Gakpo,AML,1,87,2,0,0,0,9.3,0.92,0.44,6,2,27,19,1,58,1,2,1,5,0,0,2,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,299254,Alexander Isak,FW,1,76,0,0,0,0,6.2,0.86,0.01,4,3,12,6,0,22,0,0,0,0,0,0,1,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,392644,Jeremie Frimpong,Sub,0,19,0,0,0,0,6.4,0.06,0.0,1,0,7,5,0,12,1,0,0,0,0,2,1,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,548566,Rio Ngumoha,Sub,0,9,0,0,0,0,6.0,0.0,0.0,0,0,1,1,0,3,0,0,0,0,0,0,1,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,136451,Joe Gomez,Sub,0,8,0,0,0,0,6.0,0.0,0.0,0,0,3,2,0,3,0,0,0,0,0,0,0,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,492375,James McConnell,Sub,0,1,0,0,0,0,6.0,0.0,0.0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+5795571,2026-12-19,Liverpool,Tottenham Hotspur,548106,Victor Munoz,Sub,0,20,0,0,0,0,6.3,0.0,0.04,0,0,5,3,1,8,0,0,0,1,0,0,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,457006,Antonin Kinsky,GK,1,96,0,0,0,0,6.8,0.0,0.0,0,0,39,30,0,56,0,0,1,0,0,3,0,5
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,362352,Pedro Porro,DR,1,88,0,0,0,0,6.3,0.05,0.04,1,0,41,38,1,57,6,1,0,0,2,3,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,365402,Jan Paul van Hecke,DC,1,96,0,0,0,0,8.0,0.07,0.1,2,2,46,41,1,65,4,1,9,1,0,6,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,425229,Micky van de Ven,DC,1,96,0,0,0,0,6.8,0.0,0.02,0,0,80,73,1,94,2,2,1,1,0,6,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,115726,Andy Robertson,DL,1,70,0,0,0,0,6.5,0.0,0.02,0,0,31,26,1,49,2,2,0,0,1,3,1,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,343501,Sandro Tonali,DMC,1,96,0,0,0,0,6.7,0.07,0.53,1,0,47,39,4,60,3,0,1,1,1,0,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,447231,Mateus Fernandes,DMC,1,96,0,0,1,0,6.9,0.0,0.02,0,0,60,57,0,82,3,2,2,1,2,2,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,400166,Mohammed Kudus,AMR,1,96,0,1,1,0,6.4,0.14,0.03,4,1,43,33,1,76,2,1,0,1,4,0,5,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,137015,James Maddison,AMC,1,96,1,0,0,0,7.9,0.32,0.13,2,1,47,41,2,62,2,1,2,2,0,2,1,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,422885,Mathys Tel,AML,1,70,0,0,1,0,6.5,0.05,0.01,2,2,23,19,0,40,0,0,1,2,1,1,1,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,136459,Dominic Solanke,FW,1,88,0,0,0,0,6.2,0.68,0.0,3,1,13,11,1,28,1,0,3,0,1,1,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,394749,Omar Marmoush,Sub,0,26,0,0,0,0,6.4,0.12,0.01,3,0,7,6,1,13,0,0,0,1,0,0,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,401044,Destiny Udogie,Sub,0,26,0,0,0,0,6.1,0.0,0.0,0,0,10,8,0,16,1,0,1,0,0,0,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,355855,Dejan Kulusevski,Sub,0,8,0,0,0,0,6.1,0.0,0.02,0,0,0,0,1,2,0,0,0,0,1,0,0,0
+5795571,2026-12-19,Tottenham Hotspur,Liverpool,505295,Lucas Bergvall,Sub,0,8,0,0,0,0,6.0,0.0,0.0,0,0,2,2,0,2,0,0,0,0,0,0,0,0
+5795572,2026-12-19,Manchester City,Hull City,262515,Gianluigi Donnarumma,GK,1,96,0,0,0,0,6.3,0.0,0.0,0,0,23,20,0,34,1,0,1,0,0,2,0,3
+5795572,2026-12-19,Manchester City,Hull City,493206,Abdukodir Khusanov,DR,1,96,0,0,0,0,7.0,0.03,0.01,1,0,88,81,0,106,2,3,1,0,0,4,0,0
+5795572,2026-12-19,Manchester City,Hull City,313171,Ruben Dias,DC,1,82,0,0,1,0,7.2,0.0,0.15,0,0,82,81,0,89,2,1,1,0,1,2,0,0
+5795572,2026-12-19,Manchester City,Hull City,374631,Marc Guehi,DC,1,96,0,0,0,0,6.9,0.0,0.0,0,0,105,103,0,114,1,2,2,0,0,1,0,0
+5795572,2026-12-19,Manchester City,Hull City,402664,Josko Gvardiol,DL,1,96,0,1,0,0,7.2,0.18,0.3,2,1,50,44,2,72,0,0,2,1,2,2,1,0
+5795572,2026-12-19,Manchester City,Hull City,369430,Enzo Fernandez,DMC,1,77,0,1,0,0,7.2,0.12,0.47,3,0,70,62,3,87,0,1,1,0,2,2,2,0
+5795572,2026-12-19,Manchester City,Hull City,402596,Elliot Anderson,DMC,1,82,0,0,0,0,7.8,0.13,0.05,2,0,127,121,1,144,4,2,5,1,1,3,0,0
+5795572,2026-12-19,Manchester City,Hull City,366116,Iliman Ndiaye,AMR,1,77,0,0,0,0,7.0,0.29,0.08,6,1,48,46,2,65,0,0,0,0,0,0,0,0
+5795572,2026-12-19,Manchester City,Hull City,386153,Rayan Cherki,AMC,1,83,0,0,0,0,7.4,0.17,0.09,2,0,78,71,4,89,0,0,0,3,0,0,1,0
+5795572,2026-12-19,Manchester City,Hull City,388098,Jeremy Doku,AML,1,96,0,0,0,0,8.0,0.06,0.36,2,1,56,46,9,82,1,1,0,4,1,0,2,0
+5795572,2026-12-19,Manchester City,Hull City,315227,Erling Haaland,FW,1,96,2,0,0,0,8.6,0.94,0.07,5,2,22,14,1,36,0,1,4,1,1,1,0,0
+5795572,2026-12-19,Manchester City,Hull City,504830,Ayyoub Bouaddi,Sub,0,14,0,0,0,0,6.1,0.0,0.0,0,0,8,7,0,14,2,0,1,0,0,0,0,0
+5795572,2026-12-19,Manchester City,Hull City,357073,Antoine Semenyo,Sub,0,19,0,0,0,0,5.9,0.11,0.0,2,0,8,6,0,13,0,0,0,0,0,1,1,0
+5795572,2026-12-19,Manchester City,Hull City,394933,Matheus Nunes,Sub,0,14,0,0,0,0,5.9,0.0,0.0,0,0,12,12,0,14,0,0,0,0,0,0,0,0
+5795572,2026-12-19,Manchester City,Hull City,468847,Nico O'Reilly,Sub,0,19,0,0,0,0,5.9,0.0,0.0,0,0,13,12,0,19,2,0,0,0,3,0,1,0
+5795572,2026-12-19,Manchester City,Hull City,331254,Phil Foden,Sub,0,13,0,0,0,0,6.1,0.0,0.0,0,0,13,11,0,16,0,0,0,1,0,0,0,0
+5795572,2026-12-19,Hull City,Manchester City,397331,Konstantinos Tzolakis,GK,1,96,0,0,1,0,5.7,0.0,0.0,0,0,39,14,0,47,0,0,0,0,0,0,0,2
+5795572,2026-12-19,Hull City,Manchester City,431573,Brooke Norton-Cuffy,DR,1,82,0,0,1,0,6.2,0.0,0.0,0,0,10,6,0,29,4,2,0,0,1,1,1,0
+5795572,2026-12-19,Hull City,Manchester City,108632,John Egan,DC,1,82,0,0,1,0,5.5,0.0,0.0,0,0,19,11,1,26,2,1,0,0,0,2,0,0
+5795572,2026-12-19,Hull City,Manchester City,247815,Semi Ajayi,DC,1,96,0,0,0,0,6.0,0.0,0.07,0,0,19,16,0,26,2,1,1,0,0,1,0,0
+5795572,2026-12-19,Hull City,Manchester City,469508,Nobel Mendy,DC,1,96,0,0,0,0,6.4,0.02,0.0,1,0,17,11,0,39,3,1,0,0,0,5,0,0
+5795572,2026-12-19,Hull City,Manchester City,301415,Lewie Coyle,DL,1,45,0,0,0,0,6.2,0.0,0.06,0,0,9,8,0,19,1,0,0,0,0,2,0,0
+5795572,2026-12-19,Hull City,Manchester City,393137,Lucas Gourna-Douath,MC,1,96,0,0,0,0,6.3,0.0,0.0,0,0,26,21,1,36,5,1,0,0,0,0,1,0
+5795572,2026-12-19,Hull City,Manchester City,349981,Regan Slater,MC,1,96,0,0,0,0,6.9,0.0,0.0,0,0,22,14,1,36,4,3,0,0,0,0,0,0
+5795572,2026-12-19,Hull City,Manchester City,105742,Matt Crooks,MC,1,73,0,0,0,0,6.7,0.0,0.0,0,0,18,14,0,24,2,0,2,0,1,0,1,0
+5795572,2026-12-19,Hull City,Manchester City,457802,Mohamed Belloumi,FW,1,96,0,0,0,0,7.0,0.21,0.0,4,3,11,5,0,35,0,1,2,2,1,0,0,0
+5795572,2026-12-19,Hull City,Manchester City,366114,Sorba Thomas,FW,1,45,0,0,1,0,5.5,0.0,0.0,0,0,4,2,0,6,0,0,1,0,2,0,1,0
+5795572,2026-12-19,Hull City,Manchester City,606532,Lucas Herrington,Sub,0,51,0,0,0,0,6.6,0.0,0.0,0,0,10,6,0,18,1,0,1,0,0,2,0,0
+5795572,2026-12-19,Hull City,Manchester City,399014,Mohamed-Ali Cho,Sub,0,23,0,0,0,0,6.2,0.0,0.0,0,0,4,3,0,9,1,0,0,1,0,0,0,0
+5795572,2026-12-19,Hull City,Manchester City,494147,Ilyas Ansah,Sub,0,51,1,0,0,0,7.0,0.33,0.0,1,1,3,3,0,13,0,1,0,1,2,0,2,0
+5795572,2026-12-19,Hull City,Manchester City,362192,Joe Gelhardt,Sub,0,14,0,0,0,0,6.4,0.0,0.01,0,0,3,1,1,8,3,0,1,0,1,0,0,0
+5795572,2026-12-19,Hull City,Manchester City,244565,Paddy McNair,Sub,0,14,0,0,0,0,6.3,0.0,0.03,0,0,2,1,0,10,3,0,0,0,0,0,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,78386,Matz Sels,GK,1,94,0,0,0,0,6.4,0.0,0.0,0,0,29,13,0,37,0,0,0,0,0,1,0,2
+5795573,2026-12-20,Nottingham Forest,Everton,443545,Jair Cunha,DC,1,94,0,0,0,0,6.7,0.37,0.01,1,0,41,30,0,57,3,1,1,1,0,4,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,319785,Nikola Milenkovic,DC,1,94,0,0,0,0,7.1,0.33,0.08,1,0,40,34,2,54,1,0,4,0,1,9,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,443663,Ousmane Diomande,DC,1,94,0,0,1,0,6.7,0.35,0.02,1,0,55,47,0,71,3,2,1,0,2,7,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,400496,Daniel Munoz,DMR,1,94,0,0,0,0,7.6,0.0,0.1,0,0,35,30,1,63,4,7,2,0,2,1,1,0
+5795573,2026-12-20,Nottingham Forest,Everton,394888,Luca Netz,DML,1,83,0,0,0,0,7.0,0.04,0.12,1,1,36,29,3,55,1,2,0,1,1,1,1,0
+5795573,2026-12-20,Nottingham Forest,Everton,262856,Xaver Schlager,MC,1,77,0,0,0,0,7.0,0.08,0.0,1,0,42,36,1,55,4,1,0,0,2,0,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,328075,Ibrahim Sangare,MC,1,94,0,1,0,0,7.8,0.0,0.05,0,0,56,52,1,72,7,1,1,0,0,0,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,398414,Dan Ndoye,AMC,1,76,1,0,0,0,7.2,0.66,0.02,5,2,15,14,0,36,0,0,2,1,3,1,2,0
+5795573,2026-12-20,Nottingham Forest,Everton,332867,Morgan Gibbs-White,AMC,1,94,0,0,0,0,7.2,0.08,0.36,2,1,33,28,5,62,1,0,0,2,1,0,1,0
+5795573,2026-12-20,Nottingham Forest,Everton,401254,Liam Delap,FW,1,67,1,0,0,0,7.5,0.66,0.14,6,1,14,11,1,30,0,0,0,2,0,0,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,397497,Igor Jesus,Sub,0,27,0,0,0,0,5.9,0.0,0.0,0,0,6,2,0,11,0,0,0,0,2,3,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,342830,Ryan Yates,Sub,0,17,0,0,0,0,6.2,0.0,0.0,0,0,4,3,0,8,1,1,0,0,0,0,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,350088,Callum Hudson-Odoi,Sub,0,18,0,0,1,0,5.9,0.0,0.0,0,0,7,5,0,7,0,0,0,0,1,0,0,0
+5795573,2026-12-20,Nottingham Forest,Everton,386969,Neco Williams,Sub,0,11,0,0,0,0,6.0,0.0,0.02,0,0,2,2,0,3,0,0,0,0,0,0,0,0
+5795573,2026-12-20,Everton,Nottingham Forest,110189,Jordan Pickford,GK,1,94,0,0,1,0,6.2,0.0,0.04,0,0,45,26,0,55,0,0,1,0,0,2,0,3
+5795573,2026-12-20,Everton,Nottingham Forest,419945,Merlin Rohl,DR,1,45,0,0,0,0,5.9,0.0,0.0,0,0,10,7,0,19,5,0,0,0,1,0,0,0
+5795573,2026-12-20,Everton,Nottingham Forest,131464,James Tarkowski,DC,1,94,0,0,0,0,7.0,0.0,0.06,0,0,56,51,2,72,3,0,4,0,0,9,0,0
+5795573,2026-12-20,Everton,Nottingham Forest,381045,Jarrad Branthwaite,DC,1,94,0,0,0,0,6.9,0.0,0.0,0,0,61,58,0,77,1,0,4,0,0,6,0,0
+5795573,2026-12-20,Everton,Nottingham Forest,345516,Vitalii Mykolenko,DL,1,83,0,0,0,0,6.8,0.0,0.07,0,0,40,33,1,69,3,1,2,0,0,3,1,0
+5795573,2026-12-20,Everton,Nottingham Forest,367781,James Garner,DMC,1,94,0,1,1,0,7.4,0.08,0.17,1,0,50,47,1,71,5,0,0,0,2,3,1,0
+5795573,2026-12-20,Everton,Nottingham Forest,388651,Hayden Hackney,DMC,1,45,0,0,0,0,6.1,0.06,0.0,1,0,18,12,0,27,2,1,0,0,1,1,0,0
+5795573,2026-12-20,Everton,Nottingham Forest,438067,Tyler Dibling,AMR,1,45,0,0,0,0,6.1,0.0,0.05,0,0,9,8,1,12,0,0,0,0,0,1,0,0
+5795573,2026-12-20,Everton,Nottingham Forest,391256,Kiernan Dewsbury-Hall,AMC,1,94,0,0,0,0,6.2,0.12,0.0,2,0,45,34,0,60,2,0,0,0,0,1,2,0
+5795573,2026-12-20,Everton,Nottingham Forest,523597,Tyrique George,AML,1,94,0,0,0,0,6.0,0.04,0.03,1,1,28,23,0,45,0,0,0,1,2,0,1,0
+5795573,2026-12-20,Everton,Nottingham Forest,537713,Thierno Barry,FW,1,94,0,0,0,0,6.1,0.2,0.0,1,0,11,7,0,23,0,0,3,1,4,1,0,0
+5795573,2026-12-20,Everton,Nottingham Forest,424495,Jake O'Brien,Sub,0,49,0,0,0,0,6.6,0.0,0.0,0,0,20,15,0,35,0,0,2,2,0,3,1,0
+5795573,2026-12-20,Everton,Nottingham Forest,113069,Jack Grealish,Sub,0,49,0,0,0,0,6.4,0.0,0.09,0,0,34,33,2,46,1,0,0,1,1,0,1,0
+5795573,2026-12-20,Everton,Nottingham Forest,535879,Harrison Armstrong,Sub,0,49,1,0,1,0,6.9,0.35,0.02,1,1,42,39,1,46,0,0,1,0,1,0,0,0
+5795573,2026-12-20,Everton,Nottingham Forest,379688,Brennan Johnson,Sub,0,11,0,0,0,0,6.1,0.35,0.0,1,1,3,1,0,7,0,0,1,0,0,0,0,0
+5795574,2026-12-20,Sunderland,Crystal Palace,422814,Robin Roefs,GK,1,96,0,0,0,0,6.0,0.0,0.0,0,0,36,26,0,41,0,0,0,0,1,0,0,2
+5795574,2026-12-20,Sunderland,Crystal Palace,330816,Kevin Danso,DC,1,96,1,0,0,0,7.4,0.35,0.0,1,1,50,41,0,76,2,3,0,0,1,10,0,0
+5795574,2026-12-20,Sunderland,Crystal Palace,299077,Nordi Mukiele,DC,1,96,1,0,0,0,6.3,0.39,0.18,3,2,46,38,2,71,2,0,1,0,1,5,0,0
+5795574,2026-12-20,Sunderland,Crystal Palace,134373,Luke O'Nien,DC,1,96,0,0,0,0,6.8,0.0,0.02,0,0,50,46,1,67,2,1,3,0,0,6,0,0
+5795574,2026-12-20,Sunderland,Crystal Palace,583276,Jules Ahoka,DMC,1,96,0,0,1,0,6.8,0.02,0.14,1,0,38,35,2,54,3,1,3,0,2,3,0,0
+5795574,2026-12-20,Sunderland,Crystal Palace,104376,Thomas Meunier,MR,1,89,0,0,0,0,6.2,0.02,0.0,1,0,55,39,1,67,0,1,2,0,0,1,1,0
+5795574,2026-12-20,Sunderland,Crystal Palace,422818,Habib Diarra,MC,1,76,0,0,0,0,6.1,0.1,0.44,2,1,25,19,0,39,0,0,1,0,2,0,0,0
+5795574,2026-12-20,Sunderland,Crystal Palace,424514,Trai Hume,MC,1,96,0,2,0,0,8.5,0.23,0.5,4,0,35,24,4,58,2,0,3,1,3,0,1,0
+5795574,2026-12-20,Sunderland,Crystal Palace,361812,Reinildo Mandava,ML,1,96,0,0,0,0,7.0,0.03,0.16,1,0,38,25,1,66,2,1,1,1,0,3,1,0
+5795574,2026-12-20,Sunderland,Crystal Palace,443064,Nilson Angulo,FW,1,96,0,0,1,0,6.5,0.04,0.0,1,1,16,8,0,34,2,1,2,0,2,0,3,0
+5795574,2026-12-20,Sunderland,Crystal Palace,538450,Tymur Tutierov,FW,1,62,0,0,0,0,6.2,0.08,0.0,1,0,9,6,0,16,1,0,2,0,1,1,1,0
+5795574,2026-12-20,Sunderland,Crystal Palace,437449,Noah Sadiki,Sub,0,34,0,0,0,0,6.0,0.04,0.01,1,0,10,10,0,18,0,0,0,0,0,0,1,0
+5795574,2026-12-20,Sunderland,Crystal Palace,606073,Jocelin Ta Bi,Sub,0,20,0,0,0,0,6.5,0.0,0.0,0,0,4,3,1,10,1,0,0,2,1,0,0,0
+5795574,2026-12-20,Sunderland,Crystal Palace,533382,Juan Angulo,Sub,0,7,0,0,0,0,6.1,0.0,0.0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,304008,Dean Henderson,GK,1,96,0,0,0,0,6.5,0.0,0.0,0,0,41,21,0,54,0,0,0,0,0,2,0,3
+5795574,2026-12-20,Crystal Palace,Sunderland,133464,Jefferson Lerma,DC,1,96,0,1,0,0,7.8,0.02,0.19,1,1,46,41,1,73,2,2,4,0,1,8,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,300426,Axel Disasi,DC,1,96,0,0,0,0,7.2,0.09,0.09,2,0,41,36,1,59,1,0,6,0,0,12,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,395401,Chris Richards,DC,1,96,0,0,0,0,7.1,0.0,0.0,0,0,48,45,0,66,2,3,4,0,1,8,2,0
+5795574,2026-12-20,Crystal Palace,Sunderland,397469,Oscar Mingueza,DMR,1,96,0,0,0,0,7.0,0.0,0.0,0,0,34,27,0,63,9,2,1,0,2,3,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,299272,Ben Chilwell,DML,1,79,0,0,0,0,6.8,0.0,0.0,0,0,27,21,0,40,1,0,2,0,0,4,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,344166,Daichi Kamada,MC,1,96,0,0,1,0,7.0,0.3,0.06,1,1,49,43,1,69,2,2,3,0,1,4,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,430774,Adam Wharton,MC,1,96,0,0,0,0,7.0,0.0,0.09,0,0,38,29,2,51,1,1,1,1,1,4,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,445248,Dario Osorio,AMC,1,45,2,0,1,0,8.2,0.78,0.05,2,2,8,7,1,19,0,1,0,1,4,1,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,403865,Yeremy Pino,AMC,1,79,0,1,0,0,6.9,0.07,0.37,1,0,22,16,1,42,0,0,2,1,0,1,1,0
+5795574,2026-12-20,Crystal Palace,Sunderland,328096,Jean-Philippe Mateta,FW,1,92,0,0,0,0,6.2,0.0,0.0,0,0,12,7,0,26,0,0,2,0,2,3,3,0
+5795574,2026-12-20,Crystal Palace,Sunderland,382587,Evann Guessand,Sub,0,17,0,0,0,0,6.0,0.0,0.0,0,0,3,3,0,5,1,0,1,0,1,0,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,444136,Anan Khalaili,Sub,0,17,0,0,0,0,6.2,0.0,0.0,0,0,8,6,0,11,0,1,1,0,0,2,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,345845,Eddie Nketiah,Sub,0,4,0,0,0,0,5.9,0.0,0.0,0,0,1,1,0,1,0,0,0,0,1,0,0,0
+5795574,2026-12-20,Crystal Palace,Sunderland,357427,Dwight McNeil,Sub,0,51,0,0,0,0,6.1,0.0,0.0,0,0,9,8,0,17,2,0,1,0,0,1,1,0
