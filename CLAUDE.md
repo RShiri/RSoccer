@@ -149,6 +149,10 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   also in the line-ups. A new league needs `<pkg>/backfill_fotmob_player_ids.py` once (FotMob only), then a rebuild.
 * **xG calibration checked 2026-12-21**: 109,805 non-penalty shots, 11,018 goals v 11,043 xG. Refitting on 2022-26 (Platt, isotonic, big chance / header terms) made
   2026-27 worse, so the model stays. The Premier League's 2026-27 shortfall (0.89 goals per xG) is finishing: FotMob's xG says the same.
+* **Shots on target, blocked shots, saves: `<pkg>/shot_rules.py`** in every source repo (2026-12-21). WhoScored has no BlockedShot event: a blocked shot is a `SavedShot` with
+  the qualifier `Blocked`, and the block is a `Save` with `OutfielderBlock`. Cleared off the goal line (`SavedOffline`) = on target; `FromShotOffTarget` is not a save. Equal to FotMob
+  in 1,114 of 1,114 team-matches. Never test the event type alone. Raw files keep the old counts in `match_stats`; `build_data.py` counts again from the events. The xGOT model was trained
+  with blocked shots, so `xg_model.py` recalibrates it (`_XGOT_CAL`): remove that if the model is retrained. Tests: `tests/test_shot_rules.py`.
 * **Projection** (app.js `runProjection`): 60% xG + 40% goals, the same blend in make_pages `strengths()` (priors.js). The odds come from 3,000 plain
   simulations; the "Likely range" from 2,000 more with 12% noise on each strength (backtest, six seasons: holds 79%; the noise made the odds worse).
   Under the table `projCharts()` draws the points ranges and, for leagues, the chance of every finishing place (`at`, from the 3,000 runs, so it agrees with the odds).

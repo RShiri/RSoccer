@@ -2336,7 +2336,8 @@
       (D.shots || []).forEach(function (s2) { var tt = agmT(s2); if (s2.team === shot.team && !s2.goal && tt < T && T - tt <= 4 && tt > best) { best = tt; prior = s2; } });
       if (prior) {
         rebound = true;
-        seq.push({ k: "shot_eff", team: prior.team, x: prior.x, y: prior.y, player: prior.player, xg: prior.xg });
+        seq.push({ k: "shot_eff", team: prior.team, x: prior.x, y: prior.y, player: prior.player, xg: prior.xg,
+          out: prior.blocked ? "blocked" : prior.onTarget ? "saved" : prior.post ? "woodwork" : "off target" });
         var sv = null, sb = -1;
         saves.forEach(function (v) { var tt = agmT(v); if (v.team !== shot.team && Math.abs(tt - T) <= 2 && tt > sb) { sb = tt; sv = v; } });
         if (sv) seq.push({ k: "save", opp: true, team: sv.team, x: sv.x, y: sv.y, player: sv.player });  // graceful: omitted if no saves[]
@@ -2407,7 +2408,7 @@
       '<marker id="agmAs" markerWidth="3" markerHeight="3" refX="2.4" refY="1.5" orient="auto"><path d="M0,0 L3,1.5 L0,3 Z" class="agm-mk-shot"/></marker></defs>';
     var P = seq.steps.map(function (st) {
       var sd = st.team || seq.side;
-      return { k: st.k, player: st.player, xg: st.xg, team: sd, cross: !!st.cross, og: !!st.og,
+      return { k: st.k, out: st.out, player: st.player, xg: st.xg, team: sd, cross: !!st.cross, og: !!st.og,
                x: tx(sd, st.x), y: ty(sd, st.y), ex: tx(sd, st.ex != null ? st.ex : st.x), ey: ty(sd, st.ey != null ? st.ey : st.y) };
     });
     var teamName = seq.side === "home" ? D.home.name : D.away.name;
@@ -2438,7 +2439,7 @@
       var num = numMap[agmNorm(pt.player)];
       var label = pt.og ? "OG" : ((num != null) ? num : (agmIni(pt.player) || (i + 1)));
       var ttl = pt.og ? ("Own goal — " + (pt.player || "")) :
-        ((pt.k === "save" ? "Save — " : pt.k === "shot" ? "Goal — " : pt.k === "shot_eff" ? "Shot (saved) — " : "") +
+        ((pt.k === "save" ? "Save — " : pt.k === "shot" ? "Goal — " : pt.k === "shot_eff" ? "Shot (" + (pt.out || "saved") + ") — " : "") +
         (pt.player || ("Touch " + (i + 1))) + (pt.k === "pass" && pt.cross ? " · cross" : "") + (pt.xg != null ? " · xG " + pt.xg.toFixed(2) : ""));
       a.push(agmNode(pt.x, pt.y, label, ttl, cls));
     });
@@ -2602,7 +2603,7 @@
     function E(n, a) { var e = document.createElementNS("http://www.w3.org/2000/svg", n); if (a) for (var k in a) e.setAttribute(k, a[k]); return e; }
     var P = seq.steps.map(function (st) {
       var sd = st.team || seq.side;
-      return { k: st.k, player: st.player, xg: st.xg, team: sd, cross: !!st.cross, og: !!st.og,
+      return { k: st.k, out: st.out, player: st.player, xg: st.xg, team: sd, cross: !!st.cross, og: !!st.og,
                x: tx(sd, st.x), y: ty(sd, st.y), ex: tx(sd, st.ex != null ? st.ex : st.x), ey: ty(sd, st.ey != null ? st.ey : st.y) };
     });
     var mv = agmJourney(P);
@@ -2631,7 +2632,7 @@
       var num = numMap[agmNorm(pt.player)], label = pt.og ? "OG" : ((num != null) ? num : (agmIni(pt.player) || (i + 1)));
       var dark = (cls === "start" || cls === "shot" || cls === "save");
       var ttl = pt.og ? ("Own goal — " + (pt.player || "")) :
-        ((pt.k === "save" ? "Save — " : pt.k === "shot" ? "Goal — " : pt.k === "shot_eff" ? "Shot (saved) — " : "") +
+        ((pt.k === "save" ? "Save — " : pt.k === "shot" ? "Goal — " : pt.k === "shot_eff" ? "Shot (" + (pt.out || "saved") + ") — " : "") +
         (pt.player || ("Touch " + (i + 1))) + (pt.k === "pass" && pt.cross ? " · cross" : "") + (pt.xg != null ? " · xG " + pt.xg.toFixed(2) : ""));
       var g = E("g", {});
       var t = E("title"); t.textContent = ttl; g.appendChild(t);

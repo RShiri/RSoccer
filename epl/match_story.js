@@ -361,7 +361,8 @@
       var conceded = faced.filter(function (s) { return s.goal; }).length, prevd = sum(xgot, function (v) { return v; }) - conceded;
       var L = players(D, t), gk = L.filter(function (q) { return /^GK/.test(q.pos || ""); })[0] || L[0];
       if (!gk || Math.abs(prevd) < 0.8) return;
-      var saves = faced.length - conceded;
+      // a shot a defender cleared off the line is on target but not a save: the match statistics know
+      var ks = st.saves && st.saves[t === "home" ? 0 : 1], saves = ks != null ? ks : faced.length - conceded;
       var sv = saves + (saves === 1 ? " save" : " saves"), hsv = saves === 1 ? "הצלה אחת" : saves + " הצלות", kv;
       if (prevd > 0) kv = V("gk-" + t, [
         [gk.name + " kept " + name[t] + " in it: " + sv + ", about " + f1(prevd) + " goals prevented by post-shot xG.", gk.name + " החזיק את " + name[t] + " במשחק: " + hsv + ", בערך " + f1(prevd) + " שערים שנמנעו לפי xG אחרי הבעיטה."],

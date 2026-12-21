@@ -8,7 +8,7 @@
    "waiting": 0,
    "oldest_waiting": null,
    "overdue": 0,
-   "data_updated": "2026-12-21 02:29"
+   "data_updated": "2026-12-21 14:29"
   },
   {
    "key": "epl",
@@ -18,7 +18,7 @@
    "waiting": 0,
    "oldest_waiting": null,
    "overdue": 0,
-   "data_updated": "2026-12-21 02:51"
+   "data_updated": "2026-12-21 14:38"
   },
   {
    "key": "ucl",
@@ -28,7 +28,7 @@
    "waiting": 0,
    "oldest_waiting": null,
    "overdue": 0,
-   "data_updated": "2026-12-21 07:03"
+   "data_updated": "2026-12-21 14:24"
   },
   {
    "key": "seriea",
@@ -38,7 +38,7 @@
    "waiting": 0,
    "oldest_waiting": null,
    "overdue": 0,
-   "data_updated": "2026-12-21 02:46"
+   "data_updated": "2026-12-21 14:14"
   },
   {
    "key": "bundesliga",
@@ -48,7 +48,7 @@
    "waiting": 0,
    "oldest_waiting": null,
    "overdue": 0,
-   "data_updated": "2026-12-21 03:21"
+   "data_updated": "2026-12-21 14:18"
   },
   {
    "key": "ligue1",
@@ -58,7 +58,7 @@
    "waiting": 0,
    "oldest_waiting": null,
    "overdue": 0,
-   "data_updated": "2026-12-21 03:26"
+   "data_updated": "2026-12-21 14:19"
   }
  ]
 }

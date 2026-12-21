@@ -322,14 +322,16 @@
           var px = P.toX(x.x, x.y), py = P.toY(x.x), r = 3.5 + Math.sqrt(Math.max(x.xg || 0, 0.005)) * 20;
           ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2);
           if (x.goal) { ctx.fillStyle = C.lime; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = col; ctx.stroke(); }
+          else if (x.blocked) { ctx.fillStyle = "#7a869f"; ctx.globalAlpha = 0.7; ctx.fill(); ctx.globalAlpha = 1; }
           else if (x.onTarget) { ctx.fillStyle = col; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1; }
           else { ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.fill(); ctx.lineWidth = 1.8; ctx.strokeStyle = col; ctx.stroke(); }
         });
         var ly = R2 + 56 + P.h + 16, lx = x0 + 4;
         ctx.textBaseline = "middle"; ctx.font = font(600, 13, false, BODY); ctx.textAlign = "left";
         ctx.beginPath(); ctx.arc(lx + 6, ly, 6, 0, Math.PI * 2); ctx.fillStyle = C.lime; ctx.fill(); ctx.fillStyle = C.muted; ctx.fillText("Goal", lx + 18, ly + 1); lx += 62;
-        ctx.beginPath(); ctx.arc(lx + 6, ly, 6, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.fillStyle = C.muted; ctx.fillText("On target", lx + 18, ly + 1); lx += 96;
-        ctx.beginPath(); ctx.arc(lx + 6, ly, 6, 0, Math.PI * 2); ctx.lineWidth = 1.8; ctx.strokeStyle = col; ctx.stroke(); ctx.fillStyle = C.muted; ctx.fillText("Off target", lx + 18, ly + 1); lx += 96;
+        ctx.beginPath(); ctx.arc(lx + 6, ly, 6, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.fillStyle = C.muted; ctx.fillText("On target", lx + 18, ly + 1); lx += 90;
+        ctx.beginPath(); ctx.arc(lx + 6, ly, 6, 0, Math.PI * 2); ctx.lineWidth = 1.8; ctx.strokeStyle = col; ctx.stroke(); ctx.fillStyle = C.muted; ctx.fillText("Off target", lx + 18, ly + 1); lx += 92;
+        ctx.beginPath(); ctx.arc(lx + 6, ly, 6, 0, Math.PI * 2); ctx.fillStyle = "#7a869f"; ctx.fill(); ctx.fillStyle = C.muted; ctx.fillText("Blocked", lx + 18, ly + 1); lx += 82;
         ctx.fillStyle = C.muted2; ctx.fillText("size = xG", lx, ly + 1);
         ctx.textBaseline = "alphabetic";
       }

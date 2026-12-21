@@ -1,253 +1,253 @@
 match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass_acc,big_chances,big_missed,saves,fouls,duels_won,xg
-5881143,2026-08-28,Bayern München,VfB Stuttgart,home,5,1,59,21,15,576,81,6,2,7,10,50,3.3
-5881143,2026-08-28,VfB Stuttgart,Bayern München,away,1,5,41,12,9,399,74,2,2,11,17,50,1.08
-5881146,2026-08-29,Elversberg,Bayer Leverkusen,home,3,2,33,11,8,324,71,2,1,5,18,49,1.16
-5881146,2026-08-29,Bayer Leverkusen,Elversberg,away,2,3,67,21,8,645,85,6,4,5,15,51,2.42
-5881147,2026-08-29,1. FC Köln,Hoffenheim,home,3,2,42,18,11,386,78,4,2,6,11,45,2.11
-5881147,2026-08-29,Hoffenheim,1. FC Köln,away,2,3,58,15,8,544,83,3,3,8,14,55,1.86
-5881149,2026-08-29,Mainz 05,Paderborn,home,0,0,51,21,10,521,79,2,2,3,8,49,1.08
-5881149,2026-08-29,Paderborn,Mainz 05,away,0,0,49,10,4,494,81,1,1,10,10,51,0.68
-5881150,2026-08-29,RB Leipzig,Borussia Mönchengladbach,home,3,0,47,25,15,466,83,6,4,10,10,51,3.81
-5881150,2026-08-29,Borussia Mönchengladbach,RB Leipzig,away,0,3,53,15,10,518,84,2,2,11,13,49,1.17
-5881151,2026-08-29,Union Berlin,Eintracht Frankfurt,home,3,3,49,19,16,426,65,3,1,4,11,45,1.84
-5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,away,3,3,51,12,8,445,75,4,1,13,10,55,1.86
-5881145,2026-08-29,Borussia Dortmund,Hamburger SV,home,2,0,56,20,11,575,86,0,0,3,13,60,1.11
-5881145,2026-08-29,Hamburger SV,Borussia Dortmund,away,0,2,44,8,3,459,80,2,2,9,19,40,0.83
-5881148,2026-08-30,Freiburg,Werder Bremen,home,4,1,53,19,12,529,86,3,0,6,13,44,2.12
-5881148,2026-08-30,Werder Bremen,Freiburg,away,1,4,47,9,8,468,83,2,1,8,16,56,0.96
-5881144,2026-08-30,Augsburg,Schalke 04,home,3,0,47,24,18,455,75,8,7,6,5,61,3.82
-5881144,2026-08-30,Schalke 04,Augsburg,away,0,3,53,11,6,507,73,4,4,15,6,39,1.7
-5881159,2026-09-04,VfB Stuttgart,1. FC Köln,home,4,1,59,23,15,577,84,5,4,7,5,51,2.87
-5881159,2026-09-04,1. FC Köln,VfB Stuttgart,away,1,4,41,17,7,409,81,4,4,10,6,49,2.42
-5881152,2026-09-05,Bayer Leverkusen,Union Berlin,home,4,0,63,21,16,627,87,5,2,2,11,48,2.76
-5881152,2026-09-05,Union Berlin,Bayer Leverkusen,away,0,4,37,5,2,361,77,0,0,12,12,52,0.21
-5881153,2026-09-05,Borussia Mönchengladbach,Elversberg,home,3,4,51,25,18,413,78,3,1,6,18,66,2.51
-5881153,2026-09-05,Elversberg,Borussia Mönchengladbach,away,4,3,49,14,10,399,80,5,3,15,9,34,2.76
-5881156,2026-09-05,Hoffenheim,Borussia Dortmund,home,2,3,59,19,12,559,77,4,3,6,13,48,1.79
-5881156,2026-09-05,Borussia Dortmund,Hoffenheim,away,3,2,41,11,9,382,73,4,2,9,7,52,1.97
-5881157,2026-09-05,Paderborn,Freiburg,home,0,1,58,14,8,568,80,0,0,11,16,45,0.71
-5881157,2026-09-05,Freiburg,Paderborn,away,1,0,42,16,13,403,73,1,0,8,10,55,1.18
-5881160,2026-09-05,Werder Bremen,RB Leipzig,home,3,1,29,12,9,314,71,1,0,11,13,52,0.83
-5881160,2026-09-05,RB Leipzig,Werder Bremen,away,1,3,71,19,12,764,85,2,1,6,8,48,1.27
-5881158,2026-09-05,Schalke 04,Bayern München,home,0,0,18,4,1,204,58,0,0,10,5,41,0.17
-5881158,2026-09-05,Bayern München,Schalke 04,away,0,0,82,15,9,961,91,5,5,1,12,59,1.96
-5881155,2026-09-06,Hamburger SV,Mainz 05,home,0,5,54,8,6,451,81,0,0,5,14,33,0.25
-5881155,2026-09-06,Mainz 05,Hamburger SV,away,5,0,46,17,10,380,76,5,1,5,19,67,2.72
-5881154,2026-09-06,Eintracht Frankfurt,Augsburg,home,1,4,60,23,15,603,81,4,3,9,10,47,2.15
-5881154,2026-09-06,Augsburg,Eintracht Frankfurt,away,4,1,40,17,12,403,74,1,0,13,13,53,1.38
-5881169,2026-09-11,Union Berlin,Schalke 04,home,1,3,65,20,15,576,71,4,3,10,11,51,2.31
-5881169,2026-09-11,Schalke 04,Union Berlin,away,3,1,35,19,13,304,57,6,3,14,10,49,2.77
-5881161,2026-09-12,Augsburg,Bayer Leverkusen,home,2,2,37,8,6,384,78,1,0,16,6,60,0.78
-5881161,2026-09-12,Bayer Leverkusen,Augsburg,away,2,2,63,30,17,650,85,1,1,4,12,40,1.86
-5881162,2026-09-12,Borussia Dortmund,Paderborn,home,3,0,55,14,11,606,80,7,5,2,11,49,2.66
-5881162,2026-09-12,Paderborn,Borussia Dortmund,away,0,3,45,10,2,504,80,1,1,8,7,51,0.53
-5881165,2026-09-12,Freiburg,Borussia Mönchengladbach,home,5,0,61,19,14,576,87,5,2,3,7,61,2.55
-5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,away,0,5,39,5,3,376,76,0,0,10,16,39,0.17
-5881166,2026-09-12,Hoffenheim,VfB Stuttgart,home,2,1,43,20,13,418,72,5,4,8,15,51,2.27
-5881166,2026-09-12,VfB Stuttgart,Hoffenheim,away,1,2,57,16,9,564,77,5,4,11,8,49,2.02
-5881167,2026-09-12,Mainz 05,Eintracht Frankfurt,home,1,3,55,18,12,540,79,3,3,4,11,43,2.29
-5881167,2026-09-12,Eintracht Frankfurt,Mainz 05,away,3,1,45,11,7,439,79,3,0,11,9,57,1.83
-5881164,2026-09-12,1. FC Köln,Werder Bremen,home,1,1,47,15,12,515,81,1,1,7,11,44,1.54
-5881164,2026-09-12,Werder Bremen,1. FC Köln,away,1,1,53,14,8,570,86,2,1,10,12,56,1.19
-5881168,2026-09-13,RB Leipzig,Hamburger SV,home,5,0,64,19,10,661,88,4,1,6,11,54,2.13
-5881168,2026-09-13,Hamburger SV,RB Leipzig,away,0,5,36,10,6,375,79,0,0,5,13,46,0.53
-5881163,2026-09-13,Elversberg,Bayern München,home,1,2,28,5,2,346,76,2,2,17,9,42,1.04
-5881163,2026-09-13,Bayern München,Elversberg,away,2,1,72,28,18,869,90,3,2,1,8,58,2.38
-5881171,2026-09-18,Bayern München,Union Berlin,home,7,0,67,23,20,685,90,6,2,2,12,50,3.31
-5881171,2026-09-18,Union Berlin,Bayern München,away,0,7,33,3,2,331,76,0,0,13,9,50,0.17
-5881172,2026-09-19,Borussia Mönchengladbach,Mainz 05,home,3,4,47,21,14,462,77,4,1,7,12,43,2.96
-5881172,2026-09-19,Mainz 05,Borussia Mönchengladbach,away,4,3,53,17,10,519,81,5,2,9,14,57,2.49
-5881173,2026-09-19,Eintracht Frankfurt,Freiburg,home,2,2,42,10,4,360,74,3,1,8,12,49,1.95
-5881173,2026-09-19,Freiburg,Eintracht Frankfurt,away,2,2,58,22,10,504,80,4,3,2,11,51,2.41
-5881174,2026-09-19,Hamburger SV,1. FC Köln,home,2,1,32,12,8,295,73,3,1,10,12,46,1.36
-5881174,2026-09-19,1. FC Köln,Hamburger SV,away,1,2,68,18,12,616,86,3,2,6,14,54,1.75
-5881178,2026-09-19,Werder Bremen,Augsburg,home,3,2,65,20,14,723,87,7,6,4,10,50,3.03
-5881178,2026-09-19,Augsburg,Werder Bremen,away,2,3,35,7,6,384,72,1,0,11,11,50,0.71
-5881177,2026-09-19,VfB Stuttgart,Borussia Dortmund,home,0,1,56,12,6,591,84,2,2,6,9,45,0.79
-5881177,2026-09-19,Borussia Dortmund,VfB Stuttgart,away,1,0,44,13,7,463,75,2,1,6,14,55,1.48
-5881170,2026-09-20,Bayer Leverkusen,RB Leipzig,home,2,0,51,18,7,527,83,5,4,6,14,48,2.21
-5881170,2026-09-20,RB Leipzig,Bayer Leverkusen,away,0,2,49,12,6,513,85,0,0,5,8,52,0.46
-5881176,2026-09-20,Schalke 04,Elversberg,home,0,0,41,13,8,405,71,1,1,7,10,56,0.86
-5881176,2026-09-20,Elversberg,Schalke 04,away,0,0,59,11,7,584,80,1,1,9,10,44,0.87
-5881175,2026-09-20,Paderborn,Hoffenheim,home,3,1,34,13,10,357,69,2,0,13,6,53,1.12
-5881175,2026-09-20,Hoffenheim,Paderborn,away,1,3,66,23,15,696,82,3,2,7,14,47,1.87
-5881180,2026-10-09,Borussia Dortmund,Werder Bremen,home,2,2,71,21,13,802,86,4,2,6,10,45,2.27
-5881180,2026-10-09,Werder Bremen,Borussia Dortmund,away,2,2,29,11,8,326,73,2,1,11,10,55,0.97
-5881179,2026-10-10,Augsburg,Bayern München,home,2,2,31,12,8,311,74,3,1,17,10,50,1.49
-5881179,2026-10-10,Bayern München,Augsburg,away,2,2,69,30,19,703,88,7,5,6,6,50,4.49
-5881183,2026-10-10,Hoffenheim,Hamburger SV,home,2,3,64,17,12,599,79,3,3,5,11,57,1.63
-5881183,2026-10-10,Hamburger SV,Hoffenheim,away,3,2,36,16,9,339,67,3,1,11,16,43,1.5
-5881184,2026-10-10,Mainz 05,Bayer Leverkusen,home,3,4,47,23,12,479,82,4,2,6,11,57,2.74
-5881184,2026-10-10,Bayer Leverkusen,Mainz 05,away,4,3,53,16,10,541,84,6,4,9,10,43,2.6
-5881185,2026-10-10,Paderborn,VfB Stuttgart,home,0,2,52,24,14,537,79,4,4,11,10,49,2.4
-5881185,2026-10-10,VfB Stuttgart,Paderborn,away,2,0,48,18,13,496,78,6,5,14,11,51,2.32
-5881187,2026-10-10,Union Berlin,Elversberg,home,1,0,43,19,12,380,74,0,0,2,14,51,0.86
-5881187,2026-10-10,Elversberg,Union Berlin,away,0,1,57,7,2,501,80,0,0,11,9,49,0.26
-5881186,2026-10-10,RB Leipzig,Eintracht Frankfurt,home,6,0,47,20,15,467,86,8,3,13,16,52,4.12
-5881186,2026-10-10,Eintracht Frankfurt,RB Leipzig,away,0,6,53,18,13,526,85,4,4,8,13,48,1.4
-5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,home,2,1,47,19,9,423,78,2,2,11,8,54,1.58
-5881181,2026-10-11,Borussia Mönchengladbach,1. FC Köln,away,1,2,53,16,12,469,77,2,1,7,17,46,1.23
-5881182,2026-10-11,Freiburg,Schalke 04,home,2,1,51,10,7,471,75,5,3,2,11,57,1.93
-5881182,2026-10-11,Schalke 04,Freiburg,away,1,2,49,5,4,450,76,0,0,6,13,43,0.3
-5881191,2026-10-16,Eintracht Frankfurt,1. FC Köln,home,1,0,56,15,11,504,78,3,3,7,8,55,1.43
-5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,away,0,1,44,9,7,404,72,2,2,10,17,45,0.93
-5881192,2026-10-17,Elversberg,Augsburg,home,4,3,40,19,15,356,74,5,2,15,16,64,3.79
-5881192,2026-10-17,Augsburg,Elversberg,away,3,4,60,29,20,528,78,4,2,11,14,36,3.37
-5881193,2026-10-17,Hamburger SV,VfB Stuttgart,home,1,0,34,14,5,349,75,4,4,11,12,49,1.6
-5881193,2026-10-17,VfB Stuttgart,Hamburger SV,away,0,1,66,24,12,678,89,4,4,3,9,51,2.28
-5881194,2026-10-17,Schalke 04,Mainz 05,home,0,1,46,9,7,432,63,1,1,7,12,48,0.52
-5881194,2026-10-17,Mainz 05,Schalke 04,away,1,0,54,10,8,498,72,4,3,7,20,52,1.62
-5881195,2026-10-17,Union Berlin,Borussia Dortmund,home,0,0,38,11,3,384,70,1,1,3,13,47,0.74
-5881195,2026-10-17,Borussia Dortmund,Union Berlin,away,0,0,62,10,4,621,85,2,2,3,13,53,0.98
-5881196,2026-10-17,Werder Bremen,Paderborn,home,2,2,61,18,14,677,83,5,3,4,11,52,2.91
-5881196,2026-10-17,Paderborn,Werder Bremen,away,2,2,39,11,6,442,78,3,3,11,14,48,1.18
-5881189,2026-10-17,Bayern München,RB Leipzig,home,6,1,61,29,26,705,89,8,5,8,15,29,4.17
-5881189,2026-10-17,RB Leipzig,Bayern München,away,1,6,39,12,9,443,81,0,0,19,6,71,0.7
-5881188,2026-10-18,Bayer Leverkusen,Freiburg,home,2,1,49,12,8,530,82,3,1,2,12,39,1.77
-5881188,2026-10-18,Freiburg,Bayer Leverkusen,away,1,2,51,11,3,552,82,4,3,6,5,61,1.65
-5881190,2026-10-18,Borussia Mönchengladbach,Hoffenheim,home,1,2,48,9,6,444,75,2,2,9,13,43,1.01
-5881190,2026-10-18,Hoffenheim,Borussia Mönchengladbach,away,2,1,52,14,11,485,75,3,2,5,13,57,1.69
-5881205,2026-10-23,VfB Stuttgart,Borussia Mönchengladbach,home,2,3,70,15,7,743,83,2,1,5,9,55,1.67
-5881205,2026-10-23,Borussia Mönchengladbach,VfB Stuttgart,away,3,2,30,16,9,314,65,4,2,4,14,45,2.65
-5881197,2026-10-24,Augsburg,Union Berlin,home,1,1,66,27,11,674,83,2,2,4,10,51,1.89
-5881197,2026-10-24,Union Berlin,Augsburg,away,1,1,34,6,5,346,71,1,0,10,9,49,0.78
-5881199,2026-10-24,1. FC Köln,Schalke 04,home,0,0,61,14,9,586,81,2,2,3,8,48,1.16
-5881199,2026-10-24,Schalke 04,1. FC Köln,away,0,0,39,9,3,369,67,0,0,9,12,52,0.41
-5881202,2026-10-24,Mainz 05,Werder Bremen,home,2,3,54,18,11,624,84,4,3,11,7,51,1.41
-5881202,2026-10-24,Werder Bremen,Mainz 05,away,3,2,46,17,13,536,85,3,1,9,5,49,2.88
-5881203,2026-10-24,Paderborn,Hamburger SV,home,1,0,61,16,10,582,81,2,2,3,12,46,1.25
-5881203,2026-10-24,Hamburger SV,Paderborn,away,0,1,39,8,3,366,70,0,0,9,15,54,0.33
-5881204,2026-10-24,RB Leipzig,Elversberg,home,4,0,54,13,7,520,81,4,1,1,10,56,2.75
-5881204,2026-10-24,Elversberg,RB Leipzig,away,0,4,46,5,1,441,78,1,1,3,18,44,0.54
-5881198,2026-10-24,Borussia Dortmund,Eintracht Frankfurt,home,1,0,59,18,8,554,77,2,2,4,7,45,1.54
-5881198,2026-10-24,Eintracht Frankfurt,Borussia Dortmund,away,0,1,41,8,4,391,76,1,1,6,12,55,0.79
-5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,home,3,0,42,20,10,395,75,4,1,3,14,52,2.79
-5881201,2026-10-25,Bayer Leverkusen,Hoffenheim,away,0,3,58,9,3,548,83,1,1,7,6,48,0.7
-5881200,2026-10-25,Freiburg,Bayern München,home,1,3,44,16,11,432,81,0,0,8,9,52,0.82
-5881200,2026-10-25,Bayern München,Freiburg,away,3,1,56,18,11,552,84,6,3,10,11,48,2.39
-5881211,2026-10-30,Elversberg,Mainz 05,home,4,1,53,13,10,449,78,1,1,3,8,51,1.0
-5881211,2026-10-30,Mainz 05,Elversberg,away,1,4,47,10,4,391,68,4,3,6,22,49,2.02
-5881206,2026-10-31,Augsburg,Freiburg,home,1,2,51,15,9,521,79,2,1,4,7,47,1.13
-5881206,2026-10-31,Freiburg,Augsburg,away,2,1,49,10,6,494,77,3,2,8,11,53,1.61
-5881207,2026-10-31,Bayer Leverkusen,VfB Stuttgart,home,2,4,63,24,15,586,78,4,2,9,9,55,2.32
-5881207,2026-10-31,VfB Stuttgart,Bayer Leverkusen,away,4,2,37,15,13,347,71,5,2,13,13,45,2.94
-5881209,2026-10-31,Borussia Mönchengladbach,Paderborn,home,0,0,44,12,8,429,72,3,3,6,10,50,1.3
-5881209,2026-10-31,Paderborn,Borussia Mönchengladbach,away,0,0,56,13,6,553,80,1,1,8,9,50,0.91
-5881212,2026-10-31,Schalke 04,RB Leipzig,home,0,2,39,6,4,391,82,1,1,11,16,37,0.62
-5881212,2026-10-31,RB Leipzig,Schalke 04,away,2,0,61,18,14,606,84,6,4,4,16,63,3.26
-5881214,2026-10-31,Werder Bremen,Hoffenheim,home,2,0,42,17,11,406,70,1,0,8,11,52,1.22
-5881214,2026-10-31,Hoffenheim,Werder Bremen,away,0,2,58,16,8,572,80,1,1,9,11,48,0.98
-5881208,2026-10-31,Bayern München,Borussia Dortmund,home,2,2,56,23,13,643,85,6,4,8,11,59,3.72
-5881208,2026-10-31,Borussia Dortmund,Bayern München,away,2,2,44,12,10,511,81,0,0,11,6,41,0.62
-5881213,2026-11-01,Union Berlin,1. FC Köln,home,1,1,38,5,2,415,74,1,0,7,11,52,0.68
-5881213,2026-11-01,1. FC Köln,Union Berlin,away,1,1,62,14,8,687,87,2,1,1,10,48,1.16
-5881210,2026-11-01,Eintracht Frankfurt,Hamburger SV,home,3,1,52,15,11,486,77,3,1,6,10,52,2.03
-5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,away,1,3,48,13,7,453,72,2,1,9,10,48,1.28
-5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,home,3,1,61,18,11,592,82,5,4,7,6,61,2.27
-5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,away,1,3,39,19,8,374,73,2,2,8,16,39,1.67
-5881215,2026-11-07,Borussia Dortmund,Elversberg,home,2,1,50,19,12,488,84,1,1,12,14,54,1.44
-5881215,2026-11-07,Elversberg,Borussia Dortmund,away,1,2,50,16,12,481,79,2,2,9,11,46,1.5
-5881220,2026-11-07,Mainz 05,Bayern München,home,1,2,32,10,4,359,73,1,1,14,8,55,0.76
-5881220,2026-11-07,Bayern München,Mainz 05,away,2,1,68,26,16,758,89,4,3,3,8,45,2.46
-5881221,2026-11-07,Paderborn,Eintracht Frankfurt,home,2,2,51,11,6,530,79,5,3,5,14,51,2.73
-5881221,2026-11-07,Eintracht Frankfurt,Paderborn,away,2,2,49,16,8,514,76,2,0,4,13,49,1.54
-5881222,2026-11-07,RB Leipzig,Augsburg,home,5,2,65,17,11,790,90,3,0,7,6,52,2.24
-5881222,2026-11-07,Augsburg,RB Leipzig,away,2,5,35,13,9,427,80,5,3,6,7,48,2.29
-5881223,2026-11-07,VfB Stuttgart,Werder Bremen,home,1,0,43,13,8,485,79,0,0,14,6,51,0.62
-5881223,2026-11-07,Werder Bremen,VfB Stuttgart,away,0,1,57,23,13,646,82,1,1,7,8,49,1.39
-5881216,2026-11-08,1. FC Köln,Bayer Leverkusen,home,1,2,38,12,8,426,84,3,2,7,12,51,1.44
-5881216,2026-11-08,Bayer Leverkusen,1. FC Köln,away,2,1,62,14,9,684,89,4,3,6,12,49,1.49
-5881217,2026-11-08,Freiburg,Union Berlin,home,2,0,59,20,14,579,84,5,4,3,10,46,2.64
-5881217,2026-11-08,Union Berlin,Freiburg,away,0,2,41,5,3,404,73,1,1,12,17,54,0.4
-5881219,2026-11-08,Hoffenheim,Schalke 04,home,2,1,49,15,9,496,77,5,3,15,10,53,2.21
-5881219,2026-11-08,Schalke 04,Hoffenheim,away,1,2,51,23,16,521,73,4,3,7,9,47,2.43
-5881226,2026-11-20,Bayern München,1. FC Köln,home,1,1,71,17,6,860,91,2,2,4,6,35,1.36
-5881226,2026-11-20,1. FC Köln,Bayern München,away,1,1,29,7,5,347,79,4,3,5,3,65,1.79
-5881225,2026-11-21,Bayer Leverkusen,Paderborn,home,4,0,64,20,10,791,90,9,5,4,9,60,3.76
-5881225,2026-11-21,Paderborn,Bayer Leverkusen,away,0,4,36,8,4,443,83,1,1,7,8,40,0.68
-5881227,2026-11-21,Borussia Mönchengladbach,Borussia Dortmund,home,0,1,43,9,3,410,75,1,1,7,16,48,0.43
-5881227,2026-11-21,Borussia Dortmund,Borussia Mönchengladbach,away,1,0,57,15,7,552,82,3,3,3,7,52,1.7
-5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,home,1,0,42,21,12,393,65,4,4,12,11,41,2.25
-5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,away,0,1,58,16,10,544,76,4,4,11,12,59,2.17
-5881229,2026-11-21,Elversberg,Freiburg,home,0,1,58,10,5,529,84,2,2,4,12,40,1.36
-5881229,2026-11-21,Freiburg,Elversberg,away,1,0,42,9,5,387,78,0,0,4,11,60,0.46
-5881231,2026-11-21,Union Berlin,RB Leipzig,home,1,5,34,14,10,340,68,3,2,13,10,38,1.3
-5881231,2026-11-21,RB Leipzig,Union Berlin,away,5,1,66,32,18,669,86,12,8,9,12,62,6.02
-5881230,2026-11-21,Schalke 04,VfB Stuttgart,home,0,0,43,21,13,447,78,1,1,9,9,48,1.36
-5881230,2026-11-21,VfB Stuttgart,Schalke 04,away,0,0,57,15,9,592,83,4,4,11,11,52,1.97
-5881224,2026-11-22,Augsburg,Mainz 05,home,3,1,50,22,15,500,75,6,3,4,10,58,3.75
-5881224,2026-11-22,Mainz 05,Augsburg,away,1,3,50,7,5,500,80,2,2,12,12,42,0.9
-5881232,2026-11-22,Werder Bremen,Hamburger SV,home,4,0,53,18,9,484,79,4,3,10,12,45,1.79
-5881232,2026-11-22,Hamburger SV,Werder Bremen,away,0,4,47,17,11,426,77,2,2,5,11,55,1.65
-5881241,2026-11-27,Werder Bremen,Borussia Mönchengladbach,home,3,3,59,20,13,589,83,4,3,9,10,46,1.99
-5881241,2026-11-27,Borussia Mönchengladbach,Werder Bremen,away,3,3,41,20,13,416,76,4,2,11,11,54,2.48
-5881234,2026-11-28,1. FC Köln,Elversberg,home,5,0,46,19,12,450,82,4,1,14,5,49,2.52
-5881234,2026-11-28,Elversberg,1. FC Köln,away,0,5,54,24,16,529,82,2,2,7,10,51,1.63
-5881236,2026-11-28,Hamburger SV,Bayern München,home,0,0,27,9,4,309,77,1,1,7,15,58,0.66
-5881236,2026-11-28,Bayern München,Hamburger SV,away,0,0,73,11,7,822,91,1,1,5,8,42,0.7
-5881238,2026-11-28,Mainz 05,Union Berlin,home,2,1,51,17,11,509,75,3,1,5,10,47,1.75
-5881238,2026-11-28,Union Berlin,Mainz 05,away,1,2,49,10,6,484,73,1,1,9,12,53,0.65
-5881239,2026-11-28,Paderborn,Schalke 04,home,8,1,56,24,16,612,83,9,3,6,7,49,4.72
-5881239,2026-11-28,Schalke 04,Paderborn,away,1,8,44,8,7,486,75,3,2,8,8,51,1.26
-5881240,2026-11-28,VfB Stuttgart,Eintracht Frankfurt,home,2,2,48,19,13,444,75,2,1,14,13,61,1.65
-5881240,2026-11-28,Eintracht Frankfurt,VfB Stuttgart,away,2,2,52,20,15,486,76,1,0,11,9,39,1.4
-5881235,2026-11-29,Freiburg,RB Leipzig,home,2,2,47,13,9,479,80,3,1,9,10,52,2.06
-5881235,2026-11-29,RB Leipzig,Freiburg,away,2,2,53,16,12,538,81,1,0,7,15,48,1.7
-5881237,2026-11-29,Hoffenheim,Augsburg,home,0,4,47,13,8,478,80,2,2,9,10,50,0.97
-5881237,2026-11-29,Augsburg,Hoffenheim,away,4,0,53,19,13,530,83,3,1,8,12,50,2.07
-5881233,2026-11-29,Borussia Dortmund,Bayer Leverkusen,home,1,2,49,13,9,513,82,2,1,10,11,51,1.33
-5881233,2026-11-29,Bayer Leverkusen,Borussia Dortmund,away,2,1,51,25,12,542,83,5,4,8,7,49,2.84
-5881244,2026-12-04,Bayern München,Paderborn,home,1,0,59,23,15,764,90,5,4,9,6,43,2.63
-5881244,2026-12-04,Paderborn,Bayern München,away,0,1,41,18,9,536,83,5,5,14,7,57,2.34
-5881242,2026-12-05,Augsburg,1. FC Köln,home,2,0,45,17,12,480,75,1,1,5,7,46,1.03
-5881242,2026-12-05,1. FC Köln,Augsburg,away,0,2,55,8,6,580,81,2,2,11,9,54,0.95
-5881243,2026-12-05,Bayer Leverkusen,Borussia Mönchengladbach,home,3,1,71,27,15,710,85,8,5,5,10,61,4.48
-5881243,2026-12-05,Borussia Mönchengladbach,Bayer Leverkusen,away,1,3,29,11,6,289,72,1,0,12,10,39,0.87
-5881247,2026-12-05,Freiburg,Hoffenheim,home,1,1,53,14,9,529,80,4,3,5,9,51,2.44
-5881247,2026-12-05,Hoffenheim,Freiburg,away,1,1,47,12,6,474,78,4,3,8,12,49,1.62
-5881248,2026-12-05,RB Leipzig,Mainz 05,home,1,3,62,19,13,640,83,2,1,8,8,48,1.43
-5881248,2026-12-05,Mainz 05,RB Leipzig,away,3,1,38,16,10,389,70,6,5,11,17,52,2.46
-5881250,2026-12-05,Union Berlin,Hamburger SV,home,1,2,50,22,15,461,77,4,4,8,9,59,1.95
-5881250,2026-12-05,Hamburger SV,Union Berlin,away,2,1,50,14,10,464,77,4,2,13,12,41,2.99
-5881245,2026-12-05,Eintracht Frankfurt,Werder Bremen,home,2,1,65,27,17,638,80,4,4,6,11,50,2.61
-5881245,2026-12-05,Werder Bremen,Eintracht Frankfurt,away,1,2,35,13,7,351,68,1,0,15,10,50,0.89
-5881249,2026-12-06,Schalke 04,Borussia Dortmund,home,0,1,38,15,6,442,74,3,3,7,7,53,1.42
-5881249,2026-12-06,Borussia Dortmund,Schalke 04,away,1,0,62,15,8,724,85,3,2,6,10,47,1.81
-5881246,2026-12-06,Elversberg,VfB Stuttgart,home,5,2,35,24,18,343,73,6,1,11,12,45,3.44
-5881246,2026-12-06,VfB Stuttgart,Elversberg,away,2,5,65,21,14,627,82,3,2,13,10,55,2.21
-5881254,2026-12-11,Hamburger SV,Schalke 04,home,1,3,65,15,9,666,80,2,1,1,10,44,1.11
-5881254,2026-12-11,Schalke 04,Hamburger SV,away,3,1,35,8,4,361,70,4,1,8,21,56,1.86
-5881252,2026-12-12,Borussia Dortmund,Augsburg,home,4,2,54,11,10,544,83,2,1,11,12,50,1.04
-5881252,2026-12-12,Augsburg,Borussia Dortmund,away,2,4,46,19,14,461,77,3,2,7,9,50,1.88
-5881253,2026-12-12,1. FC Köln,RB Leipzig,home,4,1,33,16,10,316,74,8,5,21,7,50,4.08
-5881253,2026-12-12,RB Leipzig,1. FC Köln,away,1,4,67,30,21,637,83,3,2,6,12,50,2.44
-5881257,2026-12-12,Paderborn,Elversberg,home,1,4,59,15,10,633,83,0,0,11,14,54,0.65
-5881257,2026-12-12,Elversberg,Paderborn,away,4,1,41,19,15,437,74,6,3,9,6,46,2.57
-5881258,2026-12-12,VfB Stuttgart,Union Berlin,home,2,1,65,27,16,684,83,1,1,2,6,52,1.62
-5881258,2026-12-12,Union Berlin,VfB Stuttgart,away,1,2,35,7,3,363,66,1,0,13,10,48,0.54
-5881251,2026-12-12,Borussia Mönchengladbach,Eintracht Frankfurt,home,2,2,31,18,7,281,63,0,0,14,10,57,0.91
-5881251,2026-12-12,Eintracht Frankfurt,Borussia Mönchengladbach,away,2,2,69,23,15,632,78,2,2,6,7,43,1.75
-5881256,2026-12-13,Mainz 05,Freiburg,home,1,4,45,11,9,475,77,1,1,6,15,54,0.54
-5881256,2026-12-13,Freiburg,Mainz 05,away,4,1,55,13,10,576,81,3,1,8,3,46,1.93
-5881255,2026-12-13,Hoffenheim,Bayern München,home,3,1,38,19,9,431,77,8,7,3,9,50,4.25
-5881255,2026-12-13,Bayern München,Hoffenheim,away,1,3,62,8,4,701,85,2,1,6,7,50,0.96
-5881259,2026-12-13,Werder Bremen,Bayer Leverkusen,home,0,3,40,10,5,441,82,1,1,7,9,39,0.82
-5881259,2026-12-13,Bayer Leverkusen,Werder Bremen,away,3,0,60,18,10,669,89,3,1,5,8,61,1.98
-5881262,2026-12-18,Bayern München,Werder Bremen,home,2,0,64,19,14,838,89,3,3,5,3,54,1.91
-5881262,2026-12-18,Werder Bremen,Bayern München,away,0,2,36,7,5,475,81,1,1,12,4,46,0.64
-5881260,2026-12-19,Augsburg,Paderborn,home,3,2,48,17,7,506,77,6,4,6,4,52,2.35
-5881260,2026-12-19,Paderborn,Augsburg,away,2,3,52,10,9,559,80,2,1,7,13,48,0.96
-5881261,2026-12-19,Bayer Leverkusen,Eintracht Frankfurt,home,4,1,50,15,11,470,80,3,0,8,5,55,2.02
-5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,away,1,4,50,16,9,478,79,1,0,7,10,45,1.06
-5881263,2026-12-19,Elversberg,Hamburger SV,home,1,1,62,19,13,538,78,5,4,3,7,59,2.96
-5881263,2026-12-19,Hamburger SV,Elversberg,away,1,1,38,5,4,327,68,1,0,12,17,41,0.59
-5881265,2026-12-19,Mainz 05,1. FC Köln,home,2,2,50,19,11,512,79,2,2,5,11,48,1.47
-5881265,2026-12-19,1. FC Köln,Mainz 05,away,2,2,50,10,7,517,84,1,1,9,7,52,0.74
-5881266,2026-12-19,RB Leipzig,Borussia Dortmund,home,2,0,65,25,14,731,88,9,7,2,10,59,4.88
-5881266,2026-12-19,Borussia Dortmund,RB Leipzig,away,0,2,35,7,2,393,75,1,1,11,13,41,0.67
-5881264,2026-12-20,Freiburg,VfB Stuttgart,home,2,1,49,20,19,505,78,4,2,7,6,59,2.41
-5881264,2026-12-20,VfB Stuttgart,Freiburg,away,1,2,51,14,8,530,79,1,1,17,5,41,1.22
-5881268,2026-12-20,Union Berlin,Hoffenheim,home,1,5,38,13,8,361,63,0,0,10,17,57,0.65
-5881268,2026-12-20,Hoffenheim,Union Berlin,away,5,1,62,19,14,580,82,4,2,7,6,43,2.41
-5881267,2026-12-20,Schalke 04,Borussia Mönchengladbach,home,2,1,44,12,8,414,71,2,1,14,11,57,1.31
-5881267,2026-12-20,Borussia Mönchengladbach,Schalke 04,away,1,2,56,22,14,520,78,4,3,6,13,43,2.11
+5881143,2026-08-28,Bayern München,VfB Stuttgart,home,5,1,59,21,9,576,81,6,2,3,10,50,3.3
+5881143,2026-08-28,VfB Stuttgart,Bayern München,away,1,5,41,12,4,399,74,2,2,5,17,50,1.08
+5881146,2026-08-29,Elversberg,Bayer Leverkusen,home,3,2,33,11,6,324,71,2,1,2,18,49,1.16
+5881146,2026-08-29,Bayer Leverkusen,Elversberg,away,2,3,67,21,4,645,85,6,4,3,15,51,2.42
+5881147,2026-08-29,1. FC Köln,Hoffenheim,home,3,2,42,18,6,386,78,4,2,2,11,45,2.11
+5881147,2026-08-29,Hoffenheim,1. FC Köln,away,2,3,58,15,4,544,83,3,3,3,14,55,1.86
+5881149,2026-08-29,Mainz 05,Paderborn,home,0,0,51,21,4,521,79,2,2,0,8,49,1.08
+5881149,2026-08-29,Paderborn,Mainz 05,away,0,0,49,10,0,494,81,1,1,4,10,51,0.68
+5881150,2026-08-29,RB Leipzig,Borussia Mönchengladbach,home,3,0,47,25,11,466,83,6,4,4,10,51,3.81
+5881150,2026-08-29,Borussia Mönchengladbach,RB Leipzig,away,0,3,53,15,4,518,84,2,2,8,13,49,1.17
+5881151,2026-08-29,Union Berlin,Eintracht Frankfurt,home,3,3,49,19,10,426,65,3,1,0,11,45,1.84
+5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,away,3,3,51,12,3,445,75,4,1,8,10,55,1.86
+5881145,2026-08-29,Borussia Dortmund,Hamburger SV,home,2,0,56,20,7,575,86,0,0,3,13,60,1.11
+5881145,2026-08-29,Hamburger SV,Borussia Dortmund,away,0,2,44,8,3,459,80,2,2,5,19,40,0.83
+5881148,2026-08-30,Freiburg,Werder Bremen,home,4,1,53,19,5,529,86,3,0,2,13,44,2.12
+5881148,2026-08-30,Werder Bremen,Freiburg,away,1,4,47,9,3,468,83,2,1,1,16,56,0.96
+5881144,2026-08-30,Augsburg,Schalke 04,home,3,0,47,24,13,455,75,8,7,4,5,61,3.82
+5881144,2026-08-30,Schalke 04,Augsburg,away,0,3,53,11,5,507,73,4,4,10,6,39,1.7
+5881159,2026-09-04,VfB Stuttgart,1. FC Köln,home,4,1,59,23,8,577,84,5,4,3,5,51,2.87
+5881159,2026-09-04,1. FC Köln,VfB Stuttgart,away,1,4,41,17,3,409,81,4,4,4,6,49,2.42
+5881152,2026-09-05,Bayer Leverkusen,Union Berlin,home,4,0,63,21,10,627,87,5,2,0,11,48,2.76
+5881152,2026-09-05,Union Berlin,Bayer Leverkusen,away,0,4,37,5,0,361,77,0,0,6,12,52,0.21
+5881153,2026-09-05,Borussia Mönchengladbach,Elversberg,home,3,4,51,25,6,413,78,3,1,6,18,66,2.51
+5881153,2026-09-05,Elversberg,Borussia Mönchengladbach,away,4,3,49,14,10,399,80,5,3,2,9,34,2.76
+5881156,2026-09-05,Hoffenheim,Borussia Dortmund,home,2,3,59,19,6,559,77,4,3,2,13,48,1.79
+5881156,2026-09-05,Borussia Dortmund,Hoffenheim,away,3,2,41,11,4,382,73,4,2,4,7,52,1.97
+5881157,2026-09-05,Paderborn,Freiburg,home,0,1,58,14,3,568,80,0,0,4,16,45,0.71
+5881157,2026-09-05,Freiburg,Paderborn,away,1,0,42,16,5,403,73,1,0,3,10,55,1.18
+5881160,2026-09-05,Werder Bremen,RB Leipzig,home,3,1,29,12,7,314,71,1,0,3,13,52,0.83
+5881160,2026-09-05,RB Leipzig,Werder Bremen,away,1,3,71,19,5,764,85,2,1,4,8,48,1.27
+5881158,2026-09-05,Schalke 04,Bayern München,home,0,0,18,4,1,204,58,0,0,5,5,41,0.17
+5881158,2026-09-05,Bayern München,Schalke 04,away,0,0,82,15,5,961,91,5,5,1,12,59,1.96
+5881155,2026-09-06,Hamburger SV,Mainz 05,home,0,5,54,8,1,451,81,0,0,3,14,33,0.25
+5881155,2026-09-06,Mainz 05,Hamburger SV,away,5,0,46,17,8,380,76,5,1,1,19,67,2.72
+5881154,2026-09-06,Eintracht Frankfurt,Augsburg,home,1,4,60,23,8,603,81,4,3,4,10,47,2.15
+5881154,2026-09-06,Augsburg,Eintracht Frankfurt,away,4,1,40,17,7,403,74,1,0,7,13,53,1.38
+5881169,2026-09-11,Union Berlin,Schalke 04,home,1,3,65,20,8,576,71,4,3,6,11,51,2.31
+5881169,2026-09-11,Schalke 04,Union Berlin,away,3,1,35,19,10,304,57,6,3,7,10,49,2.77
+5881161,2026-09-12,Augsburg,Bayer Leverkusen,home,2,2,37,8,5,384,78,1,0,3,6,60,0.78
+5881161,2026-09-12,Bayer Leverkusen,Augsburg,away,2,2,63,30,5,650,85,1,1,3,12,40,1.86
+5881162,2026-09-12,Borussia Dortmund,Paderborn,home,3,0,55,14,8,606,80,7,5,0,11,49,2.66
+5881162,2026-09-12,Paderborn,Borussia Dortmund,away,0,3,45,10,0,504,80,1,1,5,7,51,0.53
+5881165,2026-09-12,Freiburg,Borussia Mönchengladbach,home,5,0,61,19,9,576,87,5,2,0,7,61,2.55
+5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,away,0,5,39,5,0,376,76,0,0,4,16,39,0.17
+5881166,2026-09-12,Hoffenheim,VfB Stuttgart,home,2,1,43,20,8,418,72,5,4,4,15,51,2.27
+5881166,2026-09-12,VfB Stuttgart,Hoffenheim,away,1,2,57,16,5,564,77,5,4,6,8,49,2.02
+5881167,2026-09-12,Mainz 05,Eintracht Frankfurt,home,1,3,55,18,5,540,79,3,3,2,11,43,2.29
+5881167,2026-09-12,Eintracht Frankfurt,Mainz 05,away,3,1,45,11,5,439,79,3,0,4,9,57,1.83
+5881164,2026-09-12,1. FC Köln,Werder Bremen,home,1,1,47,15,6,515,81,1,1,4,11,44,1.54
+5881164,2026-09-12,Werder Bremen,1. FC Köln,away,1,1,53,14,5,570,86,2,1,5,12,56,1.19
+5881168,2026-09-13,RB Leipzig,Hamburger SV,home,5,0,64,19,6,661,88,4,1,4,11,54,2.13
+5881168,2026-09-13,Hamburger SV,RB Leipzig,away,0,5,36,10,4,375,79,0,0,1,13,46,0.53
+5881163,2026-09-13,Elversberg,Bayern München,home,1,2,28,5,1,346,76,2,2,3,9,42,1.04
+5881163,2026-09-13,Bayern München,Elversberg,away,2,1,72,28,6,869,90,3,2,0,8,58,2.38
+5881171,2026-09-18,Bayern München,Union Berlin,home,7,0,67,23,15,685,90,6,2,2,12,50,3.31
+5881171,2026-09-18,Union Berlin,Bayern München,away,0,7,33,3,2,331,76,0,0,6,9,50,0.17
+5881172,2026-09-19,Borussia Mönchengladbach,Mainz 05,home,3,4,47,21,7,462,77,4,1,4,12,43,2.96
+5881172,2026-09-19,Mainz 05,Borussia Mönchengladbach,away,4,3,53,17,8,519,81,5,2,4,14,57,2.49
+5881173,2026-09-19,Eintracht Frankfurt,Freiburg,home,2,2,42,10,3,360,74,3,1,5,12,49,1.95
+5881173,2026-09-19,Freiburg,Eintracht Frankfurt,away,2,2,58,22,7,504,80,4,3,1,11,51,2.41
+5881174,2026-09-19,Hamburger SV,1. FC Köln,home,2,1,32,12,7,295,73,3,1,4,12,46,1.36
+5881174,2026-09-19,1. FC Köln,Hamburger SV,away,1,2,68,18,5,616,86,3,2,5,14,54,1.75
+5881178,2026-09-19,Werder Bremen,Augsburg,home,3,2,65,20,11,723,87,7,6,2,10,50,3.03
+5881178,2026-09-19,Augsburg,Werder Bremen,away,2,3,35,7,4,384,72,1,0,7,11,50,0.71
+5881177,2026-09-19,VfB Stuttgart,Borussia Dortmund,home,0,1,56,12,5,591,84,2,2,1,9,45,0.79
+5881177,2026-09-19,Borussia Dortmund,VfB Stuttgart,away,1,0,44,13,2,463,75,2,1,5,14,55,1.48
+5881170,2026-09-20,Bayer Leverkusen,RB Leipzig,home,2,0,51,18,6,527,83,5,4,3,14,48,2.21
+5881170,2026-09-20,RB Leipzig,Bayer Leverkusen,away,0,2,49,12,3,513,85,0,0,4,8,52,0.46
+5881176,2026-09-20,Schalke 04,Elversberg,home,0,0,41,13,1,405,71,1,1,1,10,56,0.86
+5881176,2026-09-20,Elversberg,Schalke 04,away,0,0,59,11,1,584,80,1,1,2,10,44,0.87
+5881175,2026-09-20,Paderborn,Hoffenheim,home,3,1,34,13,5,357,69,2,0,1,6,53,1.12
+5881175,2026-09-20,Hoffenheim,Paderborn,away,1,3,66,23,2,696,82,3,2,2,14,47,1.87
+5881180,2026-10-09,Borussia Dortmund,Werder Bremen,home,2,2,71,21,10,802,86,4,2,2,10,45,2.27
+5881180,2026-10-09,Werder Bremen,Borussia Dortmund,away,2,2,29,11,4,326,73,2,1,8,10,55,0.97
+5881179,2026-10-10,Augsburg,Bayern München,home,2,2,31,12,5,311,74,3,1,8,10,50,1.49
+5881179,2026-10-10,Bayern München,Augsburg,away,2,2,69,30,10,703,88,7,5,3,6,50,4.49
+5881183,2026-10-10,Hoffenheim,Hamburger SV,home,2,3,64,17,4,599,79,3,3,1,11,57,1.63
+5881183,2026-10-10,Hamburger SV,Hoffenheim,away,3,2,36,16,4,339,67,3,1,3,16,43,1.5
+5881184,2026-10-10,Mainz 05,Bayer Leverkusen,home,3,4,47,23,5,479,82,4,2,3,11,57,2.74
+5881184,2026-10-10,Bayer Leverkusen,Mainz 05,away,4,3,53,16,7,541,84,6,4,1,10,43,2.6
+5881185,2026-10-10,Paderborn,VfB Stuttgart,home,0,2,52,24,6,537,79,4,4,5,10,49,2.4
+5881185,2026-10-10,VfB Stuttgart,Paderborn,away,2,0,48,18,8,496,78,6,5,4,11,51,2.32
+5881187,2026-10-10,Union Berlin,Elversberg,home,1,0,43,19,6,380,74,0,0,2,14,51,0.86
+5881187,2026-10-10,Elversberg,Union Berlin,away,0,1,57,7,2,501,80,0,0,5,9,49,0.26
+5881186,2026-10-10,RB Leipzig,Eintracht Frankfurt,home,6,0,47,20,10,467,86,8,3,9,16,52,4.12
+5881186,2026-10-10,Eintracht Frankfurt,RB Leipzig,away,0,6,53,18,9,526,85,4,4,4,13,48,1.4
+5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,home,2,1,47,19,7,423,78,2,2,6,8,54,1.58
+5881181,2026-10-11,Borussia Mönchengladbach,1. FC Köln,away,1,2,53,16,7,469,77,2,1,5,17,46,1.23
+5881182,2026-10-11,Freiburg,Schalke 04,home,2,1,51,10,4,471,75,5,3,0,11,57,1.93
+5881182,2026-10-11,Schalke 04,Freiburg,away,1,2,49,5,1,450,76,0,0,3,13,43,0.3
+5881191,2026-10-16,Eintracht Frankfurt,1. FC Köln,home,1,0,56,15,7,504,78,3,3,3,8,55,1.43
+5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,away,0,1,44,9,3,404,72,2,2,6,17,45,0.93
+5881192,2026-10-17,Elversberg,Augsburg,home,4,3,40,19,8,356,74,5,2,5,16,64,3.79
+5881192,2026-10-17,Augsburg,Elversberg,away,3,4,60,29,8,528,78,4,2,4,14,36,3.37
+5881193,2026-10-17,Hamburger SV,VfB Stuttgart,home,1,0,34,14,3,349,75,4,4,5,12,49,1.6
+5881193,2026-10-17,VfB Stuttgart,Hamburger SV,away,0,1,66,24,5,678,89,4,4,2,9,51,2.28
+5881194,2026-10-17,Schalke 04,Mainz 05,home,0,1,46,9,3,432,63,1,1,5,12,48,0.52
+5881194,2026-10-17,Mainz 05,Schalke 04,away,1,0,54,10,6,498,72,4,3,3,20,52,1.62
+5881195,2026-10-17,Union Berlin,Borussia Dortmund,home,0,0,38,11,0,384,70,1,1,2,13,47,0.74
+5881195,2026-10-17,Borussia Dortmund,Union Berlin,away,0,0,62,10,2,621,85,2,2,0,13,53,0.98
+5881196,2026-10-17,Werder Bremen,Paderborn,home,2,2,61,18,11,677,83,5,3,2,11,52,2.91
+5881196,2026-10-17,Paderborn,Werder Bremen,away,2,2,39,11,4,442,78,3,3,9,14,48,1.18
+5881189,2026-10-17,Bayern München,RB Leipzig,home,6,1,61,29,17,705,89,8,5,3,15,29,4.17
+5881189,2026-10-17,RB Leipzig,Bayern München,away,1,6,39,12,4,443,81,0,0,11,6,71,0.7
+5881188,2026-10-18,Bayer Leverkusen,Freiburg,home,2,1,49,12,5,530,82,3,1,1,12,39,1.77
+5881188,2026-10-18,Freiburg,Bayer Leverkusen,away,1,2,51,11,2,552,82,4,3,3,5,61,1.65
+5881190,2026-10-18,Borussia Mönchengladbach,Hoffenheim,home,1,2,48,9,3,444,75,2,2,6,13,43,1.01
+5881190,2026-10-18,Hoffenheim,Borussia Mönchengladbach,away,2,1,52,14,8,485,75,3,2,2,13,57,1.69
+5881205,2026-10-23,VfB Stuttgart,Borussia Mönchengladbach,home,2,3,70,15,5,743,83,2,1,2,9,55,1.67
+5881205,2026-10-23,Borussia Mönchengladbach,VfB Stuttgart,away,3,2,30,16,6,314,65,4,2,3,14,45,2.65
+5881197,2026-10-24,Augsburg,Union Berlin,home,1,1,66,27,5,674,83,2,2,0,10,51,1.89
+5881197,2026-10-24,Union Berlin,Augsburg,away,1,1,34,6,1,346,71,1,0,4,9,49,0.78
+5881199,2026-10-24,1. FC Köln,Schalke 04,home,0,0,61,14,5,586,81,2,2,1,8,48,1.16
+5881199,2026-10-24,Schalke 04,1. FC Köln,away,0,0,39,9,1,369,67,0,0,4,12,52,0.41
+5881202,2026-10-24,Mainz 05,Werder Bremen,home,2,3,54,18,8,624,84,4,3,6,7,51,1.41
+5881202,2026-10-24,Werder Bremen,Mainz 05,away,3,2,46,17,8,536,85,3,1,6,5,49,2.88
+5881203,2026-10-24,Paderborn,Hamburger SV,home,1,0,61,16,6,582,81,2,2,1,12,46,1.25
+5881203,2026-10-24,Hamburger SV,Paderborn,away,0,1,39,8,1,366,70,0,0,5,15,54,0.33
+5881204,2026-10-24,RB Leipzig,Elversberg,home,4,0,54,13,6,520,81,4,1,1,10,56,2.75
+5881204,2026-10-24,Elversberg,RB Leipzig,away,0,4,46,5,1,441,78,1,1,2,18,44,0.54
+5881198,2026-10-24,Borussia Dortmund,Eintracht Frankfurt,home,1,0,59,18,5,554,77,2,2,3,7,45,1.54
+5881198,2026-10-24,Eintracht Frankfurt,Borussia Dortmund,away,0,1,41,8,3,391,76,1,1,4,12,55,0.79
+5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,home,3,0,42,20,6,395,75,4,1,1,14,52,2.79
+5881201,2026-10-25,Bayer Leverkusen,Hoffenheim,away,0,3,58,9,1,548,83,1,1,3,6,48,0.7
+5881200,2026-10-25,Freiburg,Bayern München,home,1,3,44,16,4,432,81,0,0,6,9,52,0.82
+5881200,2026-10-25,Bayern München,Freiburg,away,3,1,56,18,9,552,84,6,3,4,11,48,2.39
+5881211,2026-10-30,Elversberg,Mainz 05,home,4,1,53,13,6,449,78,1,1,1,8,51,1.0
+5881211,2026-10-30,Mainz 05,Elversberg,away,1,4,47,10,2,391,68,4,3,2,22,49,2.02
+5881206,2026-10-31,Augsburg,Freiburg,home,1,2,51,15,5,521,79,2,1,0,7,47,1.13
+5881206,2026-10-31,Freiburg,Augsburg,away,2,1,49,10,2,494,77,3,2,4,11,53,1.61
+5881207,2026-10-31,Bayer Leverkusen,VfB Stuttgart,home,2,4,63,24,8,586,78,4,2,3,9,55,2.32
+5881207,2026-10-31,VfB Stuttgart,Bayer Leverkusen,away,4,2,37,15,7,347,71,5,2,6,13,45,2.94
+5881209,2026-10-31,Borussia Mönchengladbach,Paderborn,home,0,0,44,12,4,429,72,3,3,4,10,50,1.3
+5881209,2026-10-31,Paderborn,Borussia Mönchengladbach,away,0,0,56,13,4,553,80,1,1,4,9,50,0.91
+5881212,2026-10-31,Schalke 04,RB Leipzig,home,0,2,39,6,1,391,82,1,1,8,16,37,0.62
+5881212,2026-10-31,RB Leipzig,Schalke 04,away,2,0,61,18,10,606,84,6,4,1,16,63,3.26
+5881214,2026-10-31,Werder Bremen,Hoffenheim,home,2,0,42,17,4,406,70,1,0,1,11,52,1.22
+5881214,2026-10-31,Hoffenheim,Werder Bremen,away,0,2,58,16,2,572,80,1,1,2,11,48,0.98
+5881208,2026-10-31,Bayern München,Borussia Dortmund,home,2,2,56,23,5,643,85,6,4,4,11,59,3.72
+5881208,2026-10-31,Borussia Dortmund,Bayern München,away,2,2,44,12,6,511,81,0,0,3,6,41,0.62
+5881213,2026-11-01,Union Berlin,1. FC Köln,home,1,1,38,5,2,415,74,1,0,1,11,52,0.68
+5881213,2026-11-01,1. FC Köln,Union Berlin,away,1,1,62,14,2,687,87,2,1,1,10,48,1.16
+5881210,2026-11-01,Eintracht Frankfurt,Hamburger SV,home,3,1,52,15,10,486,77,3,1,3,10,52,2.03
+5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,away,1,3,48,13,3,453,72,2,1,8,10,48,1.28
+5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,home,3,1,61,18,9,592,82,5,4,4,6,61,2.27
+5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,away,1,3,39,19,6,374,73,2,2,6,16,39,1.67
+5881215,2026-11-07,Borussia Dortmund,Elversberg,home,2,1,50,19,6,488,84,1,1,6,14,54,1.44
+5881215,2026-11-07,Elversberg,Borussia Dortmund,away,1,2,50,16,7,481,79,2,2,4,11,46,1.5
+5881220,2026-11-07,Mainz 05,Bayern München,home,1,2,32,10,1,359,73,1,1,6,8,55,0.76
+5881220,2026-11-07,Bayern München,Mainz 05,away,2,1,68,26,9,758,89,4,3,0,8,45,2.46
+5881221,2026-11-07,Paderborn,Eintracht Frankfurt,home,2,2,51,11,3,530,79,5,3,1,14,51,2.73
+5881221,2026-11-07,Eintracht Frankfurt,Paderborn,away,2,2,49,16,3,514,76,2,0,1,13,49,1.54
+5881222,2026-11-07,RB Leipzig,Augsburg,home,5,2,65,17,7,790,90,3,0,6,6,52,2.24
+5881222,2026-11-07,Augsburg,RB Leipzig,away,2,5,35,13,8,427,80,5,3,2,7,48,2.29
+5881223,2026-11-07,VfB Stuttgart,Werder Bremen,home,1,0,43,13,5,485,79,0,0,5,6,51,0.62
+5881223,2026-11-07,Werder Bremen,VfB Stuttgart,away,0,1,57,23,5,646,82,1,1,4,8,49,1.39
+5881216,2026-11-08,1. FC Köln,Bayer Leverkusen,home,1,2,38,12,6,426,84,3,2,6,12,51,1.44
+5881216,2026-11-08,Bayer Leverkusen,1. FC Köln,away,2,1,62,14,8,684,89,4,3,5,12,49,1.49
+5881217,2026-11-08,Freiburg,Union Berlin,home,2,0,59,20,9,579,84,5,4,1,10,46,2.64
+5881217,2026-11-08,Union Berlin,Freiburg,away,0,2,41,5,0,404,73,1,1,8,17,54,0.4
+5881219,2026-11-08,Hoffenheim,Schalke 04,home,2,1,49,15,7,496,77,5,3,4,10,53,2.21
+5881219,2026-11-08,Schalke 04,Hoffenheim,away,1,2,51,23,6,521,73,4,3,5,9,47,2.43
+5881226,2026-11-20,Bayern München,1. FC Köln,home,1,1,71,17,1,860,91,2,2,3,6,35,1.36
+5881226,2026-11-20,1. FC Köln,Bayern München,away,1,1,29,7,4,347,79,4,3,0,3,65,1.79
+5881225,2026-11-21,Bayer Leverkusen,Paderborn,home,4,0,64,20,10,791,90,9,5,1,9,60,3.76
+5881225,2026-11-21,Paderborn,Bayer Leverkusen,away,0,4,36,8,1,443,83,1,1,7,8,40,0.68
+5881227,2026-11-21,Borussia Mönchengladbach,Borussia Dortmund,home,0,1,43,9,2,410,75,1,1,4,16,48,0.43
+5881227,2026-11-21,Borussia Dortmund,Borussia Mönchengladbach,away,1,0,57,15,5,552,82,3,3,2,7,52,1.7
+5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,home,1,0,42,21,6,393,65,4,4,5,11,41,2.25
+5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,away,0,1,58,16,4,544,76,4,4,5,12,59,2.17
+5881229,2026-11-21,Elversberg,Freiburg,home,0,1,58,10,2,529,84,2,2,0,12,40,1.36
+5881229,2026-11-21,Freiburg,Elversberg,away,1,0,42,9,1,387,78,0,0,1,11,60,0.46
+5881231,2026-11-21,Union Berlin,RB Leipzig,home,1,5,34,14,8,340,68,3,2,5,10,38,1.3
+5881231,2026-11-21,RB Leipzig,Union Berlin,away,5,1,66,32,10,669,86,12,8,6,12,62,6.02
+5881230,2026-11-21,Schalke 04,VfB Stuttgart,home,0,0,43,21,7,447,78,1,1,3,9,48,1.36
+5881230,2026-11-21,VfB Stuttgart,Schalke 04,away,0,0,57,15,4,592,83,4,4,7,11,52,1.97
+5881224,2026-11-22,Augsburg,Mainz 05,home,3,1,50,22,9,500,75,6,3,3,10,58,3.75
+5881224,2026-11-22,Mainz 05,Augsburg,away,1,3,50,7,4,500,80,2,2,6,12,42,0.9
+5881232,2026-11-22,Werder Bremen,Hamburger SV,home,4,0,53,18,7,484,79,4,3,1,12,45,1.79
+5881232,2026-11-22,Hamburger SV,Werder Bremen,away,0,4,47,17,2,426,77,2,2,3,11,55,1.65
+5881241,2026-11-27,Werder Bremen,Borussia Mönchengladbach,home,3,3,59,20,8,589,83,4,3,3,10,46,1.99
+5881241,2026-11-27,Borussia Mönchengladbach,Werder Bremen,away,3,3,41,20,6,416,76,4,2,5,11,54,2.48
+5881234,2026-11-28,1. FC Köln,Elversberg,home,5,0,46,19,6,450,82,4,1,6,5,49,2.52
+5881234,2026-11-28,Elversberg,1. FC Köln,away,0,5,54,24,6,529,82,2,2,1,10,51,1.63
+5881236,2026-11-28,Hamburger SV,Bayern München,home,0,0,27,9,3,309,77,1,1,0,15,58,0.66
+5881236,2026-11-28,Bayern München,Hamburger SV,away,0,0,73,11,0,822,91,1,1,4,8,42,0.7
+5881238,2026-11-28,Mainz 05,Union Berlin,home,2,1,51,17,6,509,75,3,1,3,10,47,1.75
+5881238,2026-11-28,Union Berlin,Mainz 05,away,1,2,49,10,4,484,73,1,1,4,12,53,0.65
+5881239,2026-11-28,Paderborn,Schalke 04,home,8,1,56,24,11,612,83,9,3,2,7,49,4.72
+5881239,2026-11-28,Schalke 04,Paderborn,away,1,8,44,8,3,486,75,3,2,3,8,51,1.26
+5881240,2026-11-28,VfB Stuttgart,Eintracht Frankfurt,home,2,2,48,19,5,444,75,2,1,5,13,61,1.65
+5881240,2026-11-28,Eintracht Frankfurt,VfB Stuttgart,away,2,2,52,20,7,486,76,1,0,3,9,39,1.4
+5881235,2026-11-29,Freiburg,RB Leipzig,home,2,2,47,13,3,479,80,3,1,4,10,52,2.06
+5881235,2026-11-29,RB Leipzig,Freiburg,away,2,2,53,16,6,538,81,1,0,1,15,48,1.7
+5881237,2026-11-29,Hoffenheim,Augsburg,home,0,4,47,13,4,478,80,2,2,3,10,50,0.97
+5881237,2026-11-29,Augsburg,Hoffenheim,away,4,0,53,19,8,530,83,3,1,4,12,50,2.07
+5881233,2026-11-29,Borussia Dortmund,Bayer Leverkusen,home,1,2,49,13,4,513,82,2,1,5,11,51,1.33
+5881233,2026-11-29,Bayer Leverkusen,Borussia Dortmund,away,2,1,51,25,7,542,83,5,4,3,7,49,2.84
+5881244,2026-12-04,Bayern München,Paderborn,home,1,0,59,23,8,764,90,5,4,6,6,43,2.63
+5881244,2026-12-04,Paderborn,Bayern München,away,0,1,41,18,6,536,83,5,5,7,7,57,2.34
+5881242,2026-12-05,Augsburg,1. FC Köln,home,2,0,45,17,8,480,75,1,1,3,7,46,1.03
+5881242,2026-12-05,1. FC Köln,Augsburg,away,0,2,55,8,3,580,81,2,2,7,9,54,0.95
+5881243,2026-12-05,Bayer Leverkusen,Borussia Mönchengladbach,home,3,1,71,27,10,710,85,8,5,4,10,61,4.48
+5881243,2026-12-05,Borussia Mönchengladbach,Bayer Leverkusen,away,1,3,29,11,5,289,72,1,0,7,10,39,0.87
+5881247,2026-12-05,Freiburg,Hoffenheim,home,1,1,53,14,7,529,80,4,3,1,9,51,2.44
+5881247,2026-12-05,Hoffenheim,Freiburg,away,1,1,47,12,2,474,78,4,3,5,12,49,1.62
+5881248,2026-12-05,RB Leipzig,Mainz 05,home,1,3,62,19,6,640,83,2,1,4,8,48,1.43
+5881248,2026-12-05,Mainz 05,RB Leipzig,away,3,1,38,16,7,389,70,6,5,5,17,52,2.46
+5881250,2026-12-05,Union Berlin,Hamburger SV,home,1,2,50,22,4,461,77,4,4,4,9,59,1.95
+5881250,2026-12-05,Hamburger SV,Union Berlin,away,2,1,50,14,6,464,77,4,2,3,12,41,2.99
+5881245,2026-12-05,Eintracht Frankfurt,Werder Bremen,home,2,1,65,27,4,638,80,4,4,3,11,50,2.61
+5881245,2026-12-05,Werder Bremen,Eintracht Frankfurt,away,1,2,35,13,4,351,68,1,0,3,10,50,0.89
+5881249,2026-12-06,Schalke 04,Borussia Dortmund,home,0,1,38,15,3,442,74,3,3,1,7,53,1.42
+5881249,2026-12-06,Borussia Dortmund,Schalke 04,away,1,0,62,15,2,724,85,3,2,3,10,47,1.81
+5881246,2026-12-06,Elversberg,VfB Stuttgart,home,5,2,35,24,10,343,73,6,1,2,12,45,3.44
+5881246,2026-12-06,VfB Stuttgart,Elversberg,away,2,5,65,21,4,627,82,3,2,4,10,55,2.21
+5881254,2026-12-11,Hamburger SV,Schalke 04,home,1,3,65,15,7,666,80,2,1,0,10,44,1.11
+5881254,2026-12-11,Schalke 04,Hamburger SV,away,3,1,35,8,3,361,70,4,1,6,21,56,1.86
+5881252,2026-12-12,Borussia Dortmund,Augsburg,home,4,2,54,11,7,544,83,2,1,4,12,50,1.04
+5881252,2026-12-12,Augsburg,Borussia Dortmund,away,2,4,46,19,6,461,77,3,2,3,9,50,1.88
+5881253,2026-12-12,1. FC Köln,RB Leipzig,home,4,1,33,16,9,316,74,8,5,7,7,50,4.08
+5881253,2026-12-12,RB Leipzig,1. FC Köln,away,1,4,67,30,8,637,83,3,2,5,12,50,2.44
+5881257,2026-12-12,Paderborn,Elversberg,home,1,4,59,15,4,633,83,0,0,5,14,54,0.65
+5881257,2026-12-12,Elversberg,Paderborn,away,4,1,41,19,9,437,74,6,3,3,6,46,2.57
+5881258,2026-12-12,VfB Stuttgart,Union Berlin,home,2,1,65,27,9,684,83,1,1,0,6,52,1.62
+5881258,2026-12-12,Union Berlin,VfB Stuttgart,away,1,2,35,7,1,363,66,1,0,7,10,48,0.54
+5881251,2026-12-12,Borussia Mönchengladbach,Eintracht Frankfurt,home,2,2,31,18,4,281,63,0,0,5,10,57,0.91
+5881251,2026-12-12,Eintracht Frankfurt,Borussia Mönchengladbach,away,2,2,69,23,7,632,78,2,2,1,7,43,1.75
+5881256,2026-12-13,Mainz 05,Freiburg,home,1,4,45,11,6,475,77,1,1,5,15,54,0.54
+5881256,2026-12-13,Freiburg,Mainz 05,away,4,1,55,13,9,576,81,3,1,5,3,46,1.93
+5881255,2026-12-13,Hoffenheim,Bayern München,home,3,1,38,19,9,431,77,8,7,1,9,50,4.25
+5881255,2026-12-13,Bayern München,Hoffenheim,away,1,3,62,8,2,701,85,2,1,5,7,50,0.96
+5881259,2026-12-13,Werder Bremen,Bayer Leverkusen,home,0,3,40,10,3,441,82,1,1,2,9,39,0.82
+5881259,2026-12-13,Bayer Leverkusen,Werder Bremen,away,3,0,60,18,5,669,89,3,1,3,8,61,1.98
+5881262,2026-12-18,Bayern München,Werder Bremen,home,2,0,64,19,9,838,89,3,3,4,3,54,1.91
+5881262,2026-12-18,Werder Bremen,Bayern München,away,0,2,36,7,4,475,81,1,1,7,4,46,0.64
+5881260,2026-12-19,Augsburg,Paderborn,home,3,2,48,17,6,506,77,6,4,5,4,52,2.35
+5881260,2026-12-19,Paderborn,Augsburg,away,2,3,52,10,7,559,80,2,1,6,13,48,0.96
+5881261,2026-12-19,Bayer Leverkusen,Eintracht Frankfurt,home,4,1,50,15,7,470,80,3,0,2,5,55,2.02
+5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,away,1,4,50,16,3,478,79,1,0,3,10,45,1.06
+5881263,2026-12-19,Elversberg,Hamburger SV,home,1,1,62,19,7,538,78,5,4,2,7,59,2.96
+5881263,2026-12-19,Hamburger SV,Elversberg,away,1,1,38,5,3,327,68,1,0,5,17,41,0.59
+5881265,2026-12-19,Mainz 05,1. FC Köln,home,2,2,50,19,6,512,79,2,2,2,11,48,1.47
+5881265,2026-12-19,1. FC Köln,Mainz 05,away,2,2,50,10,4,517,84,1,1,3,7,52,0.74
+5881266,2026-12-19,RB Leipzig,Borussia Dortmund,home,2,0,65,25,8,731,88,9,7,0,10,59,4.88
+5881266,2026-12-19,Borussia Dortmund,RB Leipzig,away,0,2,35,7,0,393,75,1,1,6,13,41,0.67
+5881264,2026-12-20,Freiburg,VfB Stuttgart,home,2,1,49,20,8,505,78,4,2,4,6,59,2.41
+5881264,2026-12-20,VfB Stuttgart,Freiburg,away,1,2,51,14,5,530,79,1,1,6,5,41,1.22
+5881268,2026-12-20,Union Berlin,Hoffenheim,home,1,5,38,13,4,361,63,0,0,6,17,57,0.65
+5881268,2026-12-20,Hoffenheim,Union Berlin,away,5,1,62,19,11,580,82,4,2,2,6,43,2.41
+5881267,2026-12-20,Schalke 04,Borussia Mönchengladbach,home,2,1,44,12,4,414,71,2,1,5,11,57,1.31
+5881267,2026-12-20,Borussia Mönchengladbach,Schalke 04,away,1,2,56,22,6,520,78,4,3,2,13,43,2.11
