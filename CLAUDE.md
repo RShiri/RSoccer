@@ -80,7 +80,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   server): one question per view, and the headline counts the same events the marks show; circle AREA = xG; xG over time is a step line; flat pitch for
   reading, 3D only for a replay the reader controls; one team at a time for passes; say so when the sample is small.
 * **Rejected, don't install:** Football Match Report (scrapes WhoScored itself, past our daily limit), sports-skills football-data (ESPN / Understat, not
-  our sources), Set Piece Strategy (coaching advice), Superdesign (needs an account, runs `npx ...@latest`), UI/UX Pro Max (10 MB, generic),
+  our sources; market values are already on FotMob's match page), Set Piece Strategy (coaching advice), Superdesign (needs an account, runs `npx ...@latest`), UI/UX Pro Max (10 MB, generic),
   Frontend Design (invents a new identity; `impeccable` covers it).
 
 ## Gotchas
