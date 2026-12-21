@@ -10,5 +10,5 @@ What the front page of the repository used to say, for whoever works on the code
   `tools/import_league.py` writes them from the league's build. Match files are packed (`tools/pack.py`), and `site/match.js` unpacks them.
 * The site has three designs, chosen in the top bar: C (HUD) and A (Matchday) come from the shared brand kit and
   `site/portfolio-theme.css`; D (Daylight) is `site/daylight.css` plus the last part of `home.css`.
-* `assets/social-preview.png` is the picture for the repository's settings (Settings, General, Social preview).
+* `assets/social-preview.png` is the picture for the repository's settings (Settings, General, Social preview). `py tools/make_social.py` draws it from the season's goals.
   The pictures in `assets/readme/` are screenshots of the site in design D.

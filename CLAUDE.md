@@ -151,7 +151,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   2026-27 worse, so the model stays. The Premier League's 2026-27 shortfall (0.89 goals per xG) is finishing: FotMob's xG says the same.
 * **Shots on target, blocked shots, saves: `<pkg>/shot_rules.py`** in every source repo (2026-12-21). WhoScored has no BlockedShot event: a blocked shot is a `SavedShot` with
   the qualifier `Blocked`, and the block is a `Save` with `OutfielderBlock`. Cleared off the goal line (`SavedOffline`) = on target; `FromShotOffTarget` is not a save. Equal to FotMob
-  in 1,114 of 1,114 team-matches. Never test the event type alone. Raw files keep the old counts in `match_stats`; `build_data.py` counts again from the events. The xGOT model was trained
+  in 1,114 of 1,114 team-matches. Never test the event type alone. An own goal is a `Goal` event of the side that conceded it and is not a shot (`is_shot()`; total shots are counted again too). Raw files keep the old counts in `match_stats`; `build_data.py` counts again from the events. The xGOT model was trained
   with blocked shots, so `xg_model.py` recalibrates it (`_XGOT_CAL`): remove that if the model is retrained. Tests: `tests/test_shot_rules.py`.
 * **Projection** (app.js `runProjection`): 60% xG + 40% goals, the same blend in make_pages `strengths()` (priors.js). The odds come from 3,000 plain
   simulations; the "Likely range" from 2,000 more with 12% noise on each strength (backtest, six seasons: holds 79%; the noise made the odds worse).
@@ -200,4 +200,4 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   (loaded last on every competition page) + the last part of `home.css`. brand.js doesn't know it, so a small script in each page's head sets it from `rsoccer-style` in localStorage (or `?style=d`).
   In D the page is white and pitches are green "islands" with the dark tokens. A colour literal written by a script needs a rule in section 7 of daylight.css; club colours go through
   `RS_U.onPage()` (lines and bars on white) and `RS_U.onGrass()` (marks on a pitch). Lime on grass is written `#d7ff3b` so make_pages doesn't swap it. A new competition needs its `--band` / `--deep` / `--tint` there, and its `--acc` line in home.css.
-* The repository's front page is README.md (pictures in `assets/readme/`, social preview `assets/social-preview.png`); notes for developers are in DEVELOPMENT.md.
+* The repository's front page is README.md (pictures in `assets/readme/`, social preview `assets/social-preview.png`, drawn from the season's goals by `py tools/make_social.py`; uploaded by hand); notes for developers are in DEVELOPMENT.md.

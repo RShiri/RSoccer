@@ -1,4 +1,4 @@
-<a href="https://rshiri.github.io/RSoccer/"><img src="assets/social-preview.png" alt="RSoccer: six competitions, match by match" width="100%"></a>
+<a href="https://rshiri.github.io/RSoccer/"><img src="assets/social-preview.png" alt="RSoccer: every shot that became a goal in 2026/27, drawn on one pitch from where it was struck" width="100%"></a>
 
 # RSoccer
 
