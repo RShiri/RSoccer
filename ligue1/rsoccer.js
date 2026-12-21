@@ -1,0 +1,230 @@
+/* RSoccer top bar: the SAME bar on every page of the site (home, every competition, match, team, compare).
+   "RSoccer" home link + one link per competition, the current one underlined in its colour, and on the far
+   side the language (עברית / English) and design buttons that brand.js provides. brand.js builds its own
+   portfolio bar (.rs-bar); this file turns that bar into the RSoccer one, so the language engine keeps
+   working, and hides the portfolio links. Opening another competition keeps the page you are on
+   (index / team / compare). tools/make_pages.py fills LEAGUES and writes a copy at the site root for the
+   home page. */
+(function () {
+  var LEAGUES = [{"key": "laliga", "name": "La Liga", "he": "לה ליגה", "status": "live", "accent": "#d7ff3a"}, {"key": "epl", "name": "Premier League", "he": "פרמייר ליג", "status": "live", "accent": "#a855f7"}, {"key": "ucl", "name": "Champions League", "he": "ליגת האלופות", "status": "live", "accent": "#3b82f6"}, {"key": "seriea", "name": "Serie A", "he": "סרייה A", "status": "live", "accent": "#3fa9f5"}, {"key": "ligue1", "name": "Ligue 1", "he": "ליגה 1", "status": "live", "accent": "#1e9bff"}];
+  var root = document.documentElement;
+  var here = root.getAttribute("data-league") || "home";
+  var base = here === "home" ? "" : "../";
+  var page = location.pathname.split("/").pop() || "index.html";
+  if (page === "match.html" || page === "player_compare.html") page = "index.html";   // a match belongs to one competition
+  function he() { return root.getAttribute("data-site-lang") === "he"; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  var CSS =
+    // pinned on the home page only: the competition pages pin their own header (and section bars) to the top
+    ".rs-bar.rsc{position:" + (here === "home" ? "sticky" : "relative") + ";top:0;z-index:60;display:flex;align-items:stretch;gap:0;padding:0 8px;min-height:0;" +
+    "overflow-x:auto;background:var(--rs-bg,#0c0d10);backdrop-filter:blur(6px);border-bottom:1px solid var(--rs-line,#242830);scrollbar-width:none}" +
+    ".rs-bar.rsc::-webkit-scrollbar{display:none}" +
+    ".rs-bar.rsc .rs-bar__brand,.rs-bar.rsc .rs-bar__back,.rs-bar.rsc .rs-bar__about{display:none!important}" +
+    ".rsc-nav{display:flex;align-items:stretch;flex:0 0 auto}" +
+    ".rs-bar.rsc .rsc-nav a{--acc:var(--rs-accent,#d7ff3a);display:flex;align-items:center;gap:8px;padding:11px 16px;white-space:nowrap;" +
+    "text-decoration:none;font:700 14px/1 var(--rs-display,'Barlow Condensed','Arial Narrow',sans-serif);letter-spacing:.08em;" +
+    "text-transform:uppercase;color:var(--rs-muted,#8b929d);border-bottom:3px solid transparent}" +
+    ".rs-bar.rsc .rsc-nav a:hover,.rs-bar.rsc .rsc-nav a:focus-visible{color:var(--rs-ink,#eceef1);outline:none;background:var(--rs-accent-soft,rgba(255,255,255,.03))}" +
+    ".rs-bar.rsc .rsc-nav a.on{color:var(--rs-ink,#eceef1);border-bottom-color:var(--acc)}" +
+    ".rsc-nav .dot{width:8px;height:8px;background:var(--acc);transform:skewX(-12deg)}html[data-site-style=c] .rsc-nav .dot{transform:none}" +
+    ".rs-bar.rsc .rsc-nav a.rsc-home{color:var(--rs-ink,#eceef1);font-weight:800;font-style:italic;letter-spacing:.02em;font-size:17px}html[data-site-style=c] .rs-bar.rsc .rsc-nav a.rsc-home{font-style:normal;font-weight:700;letter-spacing:.08em;font-size:15px}" +
+    ".rs-bar.rsc .rsc-nav a.rsc-home b{color:var(--rs-accent,#d7ff3a);font-weight:inherit}" +
+    ".rs-bar.rsc .rs-bar__end{margin-inline-start:auto;padding-inline:8px;flex:0 0 auto}" +
+    ".rs-nav{display:none!important}" +
+    // search: the box sits in the bar, the results float under it (the bar scrolls sideways, so they are fixed, not inside it)
+    ".rsc-search{display:flex;align-items:center;margin-inline-start:auto;padding:5px 8px;flex:0 0 auto}" +
+    ".rsc-search input{width:190px;max-width:42vw;background:var(--rs-accent-soft,rgba(255,255,255,.05));border:1px solid var(--rs-line,#242830);color:var(--rs-ink,#eceef1);" +
+    "font:500 13px/1 var(--rs-body,system-ui,sans-serif);padding:7px 10px;border-radius:2px;outline:none}" +
+    ".rsc-search input:focus{border-color:var(--rs-accent,#d7ff3a)}" +
+    "th[data-k]:focus-visible{outline:2px solid var(--rs-accent,#d7ff3a);outline-offset:-2px}" +
+    ".rsc-res{position:fixed;z-index:200;min-width:280px;max-width:92vw;max-height:60vh;overflow-y:auto;overflow-x:hidden;background:var(--rs-bg,#0c0d10);border:1px solid var(--rs-line,#242830);box-shadow:0 10px 30px rgba(0,0,0,.5)}" +
+    ".rsc-res a{display:flex;align-items:center;gap:10px;padding:8px 12px;text-decoration:none;color:var(--rs-ink,#eceef1);font:500 13.5px/1.3 var(--rs-body,system-ui,sans-serif);border-inline-start:3px solid transparent}" +
+    ".rsc-res a.on,.rsc-res a:hover{background:rgba(255,255,255,.06);border-inline-start-color:var(--acc)}" +
+    ".rsc-res a em{font-style:normal;color:var(--rs-muted,#8b929d);font-size:12px;margin-inline-start:auto;white-space:nowrap}" +
+    ".rsc-res a i{font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);min-width:46px}" +
+    ".rsc-res .none{padding:10px 12px;color:var(--rs-muted,#8b929d);font:13px var(--rs-body,system-ui,sans-serif)}" +
+    ".rs-bar.rsc .rsc-search+.rs-bar__end{margin-inline-start:0}" +
+    // the language button, small: brand.js hides it and opens every page in English; a click shows this page in Hebrew
+    ".rs-bar.rsc .rs-bar__end{display:flex;align-items:center;gap:6px}" +
+    // brand.css hides it with html[data-lang-ui=off] .rs-bar__lang{display:none!important}; this rule is more specific
+    ".rs-bar.rsc .rs-bar__lang{display:inline-block!important;font:600 11px/1 var(--rs-body,system-ui,sans-serif)!important;padding:3px 6px!important;min-width:0!important;height:auto!important;" +
+    "opacity:.6;background:transparent!important;border:1px solid var(--rs-line,#242830)!important;color:var(--rs-muted,#8b929d)!important;cursor:pointer}" +
+    ".rs-bar.rsc .rs-bar__lang:hover{opacity:1}" +
+    // phones: search + language on the first row, always in view; the competitions scroll sideways below
+    "@media (max-width:720px){.rs-bar.rsc{flex-wrap:wrap;overflow-x:visible;padding:0}" +
+    ".rs-bar.rsc .rsc-search{order:1;flex:1 1 0;min-width:0;margin:0;padding:6px 4px 6px 8px}" +
+    ".rsc-search input{width:100%;max-width:none;font-size:16px;padding:7px 10px}" +   // 16px: iOS doesn't zoom the page on focus
+    ".rs-bar.rsc .rs-bar__end{order:2}" +
+    ".rs-bar.rsc .rsc-nav{order:3;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--rs-line,#242830)}" +
+    ".rs-bar.rsc .rsc-nav::-webkit-scrollbar{display:none}" +
+    ".rs-bar.rsc .rsc-nav a{padding:10px 12px;font-size:13px}.rs-bar.rsc .rsc-nav a.rsc-home{font-size:15px}}";
+
+  /* ---- search: clubs and players of every competition's current season (search.js, loaded on first use) ---- */
+  var IDXS = null, loading = false, failed = false, res = null, hits = [], sel = 0;
+  // accents off, lower case; Hebrew: geresh/gershayim and quotes alike, final letters as ordinary ones (so "צ'לסי" = "צ׳לסי")
+  function norm(s) {
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f\u0591-\u05c7]/g, "").toLowerCase()
+      .replace(/[\u05f3\u2019`]/g, "'").replace(/[\u05f4\u201d]/g, '"')
+      .replace(/[\u05da\u05dd\u05df\u05e3\u05e5]/g, function (c) { return { "\u05da": "\u05db", "\u05dd": "\u05de", "\u05df": "\u05e0", "\u05e3": "\u05e4", "\u05e5": "\u05e6" }[c]; });
+  }
+  function loadIndex(cb) {
+    if (window.RS_SEARCH) { cb(); return; }
+    if (loading) return; loading = true;
+    var sc = document.createElement("script"); sc.src = base + "search.js?v=" + Date.now().toString(36).slice(0, -4);
+    sc.onload = function () { loading = false; failed = false; cb(); };
+    sc.onerror = function () { loading = false; failed = true; sc.remove(); cb(); };   // typing again retries
+    document.head.appendChild(sc);
+  }
+  function entries() {
+    if (IDXS) return IDXS;
+    IDXS = [];
+    (window.RS_SEARCH || []).forEach(function (l) {
+      Object.keys(l.t).forEach(function (t) {
+        var hn = (l.th || {})[t] || [];
+        IDXS.push({ kind: "club", name: t, he: hn[0], team: t, l: l, n: norm(t), ns: hn.map(norm), url: base + l.k + "/team.html#" + l.s + "/" + encodeURIComponent(t) });
+        l.t[t].forEach(function (p) {
+          IDXS.push({ kind: "player", name: p, team: t, l: l, n: norm(p), url: base + l.k + "/" + l.pp.replace("{s}", l.s) + encodeURIComponent(t + " @@ " + p) });
+        });
+      });
+    });
+    return IDXS;
+  }
+  function score1(n, q, e) {
+    var i = n.indexOf(q); if (i < 0) return -1;
+    return (i === 0 ? 0 : /[\s\-'/.]/.test(n.charAt(i - 1)) ? 1 : 2) * 2 + (e.kind === "club" ? 0 : 1);
+  }
+  function score(e, q) {       // the best of the English name and the Hebrew ones
+    return [e.n].concat(e.ns || []).reduce(function (b, n) { var s = score1(n, q, e); return s >= 0 && (b < 0 || s < b) ? s : b; }, -1);
+  }
+  function place(inp) {
+    var r = inp.getBoundingClientRect(), w = Math.min(window.innerWidth - 16, Math.max(380, r.width));
+    res.style.top = (r.bottom + 4) + "px";
+    res.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, he() ? r.left : r.right - w)) + "px";
+    res.style.width = w + "px";
+  }
+  function show(inp) {
+    var q = norm(inp.value).trim();
+    if (!res) { res = document.createElement("div"); res.className = "rsc-res"; res.id = "rsc-res"; res.setAttribute("role", "listbox"); document.body.appendChild(res); }
+    if (q.length < 2) { hide(inp); return; }
+    hits = entries().map(function (e) { return [score(e, q), e]; }).filter(function (x) { return x[0] >= 0; })
+      .sort(function (a, b) { return a[0] - b[0] || a[1].name.length - b[1].name.length; }).slice(0, 14).map(function (x) { return x[1]; });
+    sel = 0;
+    var heQ = /[\u0590-\u05ff]/.test(q);     // typed in Hebrew: show the clubs' Hebrew names
+    res.innerHTML = hits.length ? hits.map(function (e, i) {
+      return '<a href="' + esc(e.url) + '" id="rsc-o' + i + '" role="option" aria-selected="' + (i === 0) + '" tabindex="-1" style="--acc:' + esc(e.l.acc || "#d7ff3a") + '"' + (i === 0 ? ' class="on"' : "") + ">" +
+        "<i>" + (e.kind === "club" ? (he() ? "מועדון" : "Club") : (he() ? "שחקן" : "Player")) + "</i><span>" + esc((he() || heQ) && e.he ? e.he : e.name) + "</span>" +
+        "<em>" + esc((e.kind === "player" ? e.team + " · " : "") + (he() ? e.l.he : e.l.n)) + "</em></a>";
+    }).join("") : '<div class="none">' + (window.RS_SEARCH ? (he() ? "לא נמצא מועדון או שחקן" : "No club or player found") : (failed ? (he() ? "החיפוש לא נטען, נסו שוב" : "Search didn't load, try again") : he() ? "טוען…" : "Loading…")) + "</div>";
+    res.style.display = "block"; place(inp);
+    inp.setAttribute("aria-expanded", "true");
+    active(inp);
+  }
+  // screen readers: the box is a combobox over the results list; the highlighted result is its active descendant
+  function active(inp) {
+    var as = res ? res.querySelectorAll("a") : [];
+    as.forEach(function (a, i) { a.classList.toggle("on", i === sel); a.setAttribute("aria-selected", String(i === sel)); });
+    if (as[sel]) inp.setAttribute("aria-activedescendant", as[sel].id); else inp.removeAttribute("aria-activedescendant");
+  }
+  function hide(inp) {
+    if (res) res.style.display = "none";
+    inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant");
+  }
+  function wireSearch(bar) {
+    var box = bar.querySelector(".rsc-search");
+    if (!box) {
+      box = document.createElement("div"); box.className = "rsc-search";
+      box.innerHTML = '<input type="search" autocomplete="off" spellcheck="false">';
+      var end = bar.querySelector(".rs-bar__end");
+      if (end) bar.insertBefore(box, end); else bar.appendChild(box);
+      var inp = box.querySelector("input");
+      inp.setAttribute("role", "combobox"); inp.setAttribute("aria-autocomplete", "list");
+      inp.setAttribute("aria-controls", "rsc-res"); inp.setAttribute("aria-expanded", "false");
+      inp.addEventListener("focus", function () { loadIndex(function () { IDXS = null; show(inp); }); });
+      inp.addEventListener("input", function () { if (failed) loadIndex(function () { IDXS = null; show(inp); }); show(inp); });
+      inp.addEventListener("keydown", function (e) {
+        if (!res || res.style.display === "none") return;
+        var as = res.querySelectorAll("a");
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault(); if (!as.length) return;
+          sel = (sel + (e.key === "ArrowDown" ? 1 : as.length - 1)) % as.length;
+          active(inp); as[sel].scrollIntoView({ block: "nearest" });
+        } else if (e.key === "Enter" && hits[sel]) { e.preventDefault(); location.href = hits[sel].url; hide(inp); inp.blur(); }
+        else if (e.key === "Escape") { hide(inp); inp.blur(); }
+      });
+      inp.addEventListener("blur", function () { setTimeout(function () { hide(inp); }, 180); });
+      window.addEventListener("resize", function () { if (res && res.style.display === "block") place(inp); });
+      bar.addEventListener("scroll", function () { if (res && res.style.display === "block") place(inp); });
+    }
+    var i2 = box.querySelector("input");
+    i2.placeholder = he() ? "חיפוש מועדון או שחקן" : "Search a club or player";
+    i2.setAttribute("aria-label", i2.placeholder);
+  }       // the old header picker, if a cached page still has it
+
+  function links() {
+    var h = '<a class="rsc-home' + (here === "home" ? " on" : "") + '" href="' + base + 'index.html" dir="ltr">R<b>Soccer</b></a>';
+    LEAGUES.forEach(function (l) {
+      var target = here === "home" ? "index.html" : page;
+      h += '<a class="' + (l.key === here ? "on" : "") + '" style="--acc:' + esc(l.accent || "#d7ff3a") + '" href="' + base + l.key + "/" + target + '">' +
+        '<span class="dot"></span>' + esc(he() ? l.he : l.name) + "</a>";
+    });
+    return h;
+  }
+
+  function build() {
+    if (!document.getElementById("rscCss")) {
+      var s = document.createElement("style"); s.id = "rscCss"; s.textContent = CSS; document.head.appendChild(s);
+    }
+    var bar = document.querySelector(".rs-bar");
+    if (!bar) {                                  // brand.js missing: a bar of our own
+      bar = document.createElement("div"); bar.className = "rs-bar";
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    bar.classList.add("rsc");
+    var nav = bar.querySelector(".rsc-nav");
+    if (!nav) {
+      nav = document.createElement("nav"); nav.className = "rsc-nav";
+      var end = bar.querySelector(".rs-bar__end");
+      if (end) bar.insertBefore(nav, end); else bar.appendChild(nav);
+    }
+    nav.setAttribute("aria-label", he() ? "תחרויות" : "Competitions");
+    nav.innerHTML = links();
+    var lb = bar.querySelector(".rs-bar__lang");
+    if (lb) lb.hidden = false;
+    wireSearch(bar);
+  }
+  /* ---- sortable tables (th[data-k], built by app.js / compare.js): reachable by keyboard, sort state for screen readers ----
+     Every page loads this file, so one watcher covers all of them: a header gets tabindex, Enter / Space clicks it, and
+     aria-sort follows the arrow the table draws (▼ descending, ▲ ascending) or compare.js's "on" class. */
+  function markSorts() {
+    document.querySelectorAll("th[data-k]").forEach(function (th) {
+      if (!th.hasAttribute("tabindex")) th.tabIndex = 0;
+      var a = th.querySelector(".arr"), s = a ? a.textContent : "";
+      var v = /▼/.test(s) ? "descending" : /▲/.test(s) ? "ascending" : th.classList.contains("on") ? "other" : "none";
+      if (th.getAttribute("aria-sort") !== v) th.setAttribute("aria-sort", v);
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    var th = e.target && e.target.closest && e.target.closest("th[data-k]");
+    if (!th || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault();
+    // the table is redrawn: put the focus back on the same column's new header (same place among the page's headers of that key)
+    var sel = 'th[data-k="' + th.getAttribute("data-k") + '"]', i = [].indexOf.call(document.querySelectorAll(sel), th);
+    th.click();
+    var again = document.querySelectorAll(sel)[i];
+    if (again) { again.tabIndex = 0; again.focus(); markSorts(); }
+  });
+  var sortQueued = false;
+  function queueSorts() { if (sortQueued) return; sortQueued = true; setTimeout(function () { sortQueued = false; markSorts(); }, 30); }
+  function watchSorts() { markSorts(); new MutationObserver(queueSorts).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchSorts); else watchSorts();
+
+  /* ---- service worker (sw.js at the site root): repeat visits load the site's files from the phone ---- */
+  if ("serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href)) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register(base + "sw.js", { scope: base || "./" }).catch(function () {}); });
+  }
+
+  // brand.js builds its bar on DOMContentLoaded; this listener is added later, so it runs after it
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  window.addEventListener("sitelangchange", build);
+})();

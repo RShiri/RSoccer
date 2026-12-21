@@ -54,6 +54,20 @@ READY = {
 }
 
 
+# Hebrew left on screen after switching to English: labels drawn in JS that do not redraw on the switch.
+# Text inside .rs-bar / .rs-about (the language button itself) and form fields is not counted.
+LANG_LEFT = r"""() => {
+    const he = /[\u0590-\u05FF]/, out = [];
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+        const p = n.parentElement;
+        if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/.test(p.tagName) || p.closest('.rs-bar, .rs-about, [hidden], [aria-hidden=true]')) return NodeFilter.FILTER_REJECT;
+        if (!he.test(n.nodeValue)) return NodeFilter.FILTER_SKIP;
+        const r = p.getBoundingClientRect(), cs = getComputedStyle(p);
+        return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; } });
+    while (w.nextNode() && out.length < 4) out.push(w.currentNode.nodeValue.trim().slice(0, 50));
+    return out; }"""
+
+
 class Checker:
     def __init__(self, browser):
         self.browser = browser
@@ -84,6 +98,24 @@ class Checker:
         problems = errs + bad + five
         return problems, page, ctx, bool(five) and not errs and not bad
 
+    def check_lang(self, url, kind):
+        """Open the page in Hebrew, switch to English the way the language button does, and list
+        any Hebrew still on screen. url must carry ?lang=he."""
+        problems, page, ctx, _ = self.open(url, kind)
+        try:
+            if not problems:
+                if not page.evaluate("document.documentElement.getAttribute('data-site-lang') === 'he'"):
+                    problems.append("did not open in Hebrew")
+                else:
+                    page.evaluate("window.RSBrand ? RSBrand.setLang('en') : document.documentElement.setAttribute('data-site-lang', 'en')")
+                    page.wait_for_timeout(1500)
+                    left = page.evaluate(LANG_LEFT)
+                    if left:
+                        problems.append("Hebrew left after switching to English: " + " | ".join(left))
+        finally:
+            ctx.close()
+        return problems
+
     def check(self, url, kind, phone=False):
         for attempt in (1, 2):
             problems, page, ctx, only5xx = self.open(url, kind, phone)
@@ -100,10 +132,10 @@ def main():
         browser = pw.chromium.launch()
         c = Checker(browser)
 
-        def run(label, url, kind, phone=False):
+        def run(label, url, kind, phone=False, lang=False):
             nonlocal failed, n
             n += 1
-            p = c.check(url, kind, phone)
+            p = c.check_lang(url, kind) if lang else c.check(url, kind, phone)
             if p:
                 failed += 1
                 report.append(f"* **{label}** ({url})\n" + "".join(f"  * `{x}`\n" for x in p[:6]))
@@ -145,12 +177,22 @@ def main():
                 run(f"{nm} · עמוד קבוצה", u, "team")
                 run(f"{nm} · עמוד קבוצה (טלפון)", u, "team", phone=True)
             run(f"{nm} · השוואת קבוצות", f"{BASE}{key}/compare.html?smoke={BUST}", "compare")
+            # language switch: opened in Hebrew, switched to English, nothing Hebrew may stay
+            sw = [("standouts", f"{BASE}{key}/index.html?lang=he&smoke={BUST}#{s}/standouts", "בולטים"),
+                  ("playerlab", f"{BASE}{key}/index.html?lang=he&smoke={BUST}#{s}/playerlab", "Player Lab"),
+                  ("compare", f"{BASE}{key}/compare.html?lang=he&smoke={BUST}", "השוואת קבוצות")]
+            if info.get("id"):
+                sw.append(("match", f"{BASE}{key}/match.html?season={s}&id={info['id']}&lang=he&smoke={BUST}", "עמוד משחק"))
+            if info.get("team"):
+                sw.append(("team", f"{BASE}{key}/team.html?lang=he&smoke={BUST}#{s}/{info['team']}", "עמוד קבוצה"))
+            for kind, u, he in sw:
+                run(f"{nm} · {he} (מעברית לאנגלית)", u, kind, lang=True)
         browser.close()
 
     stamp = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
     if failed:
         print(f"## בדיקת האתר: {failed} מתוך {n} עמודים נכשלו\n")
-        print("עמוד נכשל כשיש בו שגיאת JavaScript, קובץ של האתר שלא נטען, תוכן שלא הופיע, או (בטלפון) רוחב גדול מהמסך.\n")
+        print("עמוד נכשל כשיש בו שגיאת JavaScript, קובץ של האתר שלא נטען, תוכן שלא הופיע, (בטלפון) רוחב גדול מהמסך, או עברית שנשארה אחרי מעבר לאנגלית.\n")
         print("".join(report))
     else:
         print(f"## בדיקת האתר: כל {n} העמודים תקינים\n")

@@ -30,7 +30,14 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **New competitions: `py tools/new_league.py <key>`** (presets bundesliga, ligue1) writes `leagues/<key>/league.json`
   as "planned" and a local repo `Desktop\X<KEY>` translated from XSERIEA (FotMob id / names / country code, WhoScored
   region + tournament + slug, paths, env prefix); `--github` creates the public repo. XBUNDESLIGA and XLIGUE1 exist
-  (public repos RShiri/XBUNDESLIGA, RShiri/XLIGUE1; fixtures only, no WhoScored data yet). Going live: schedule, scrape_range, builders, then "status": "live".
+  (public repos RShiri/XBUNDESLIGA, RShiri/XLIGUE1): Ligue 1 went live 2026-12-21 from pages saved by hand (MD1-14). Going live: schedule, WhoScored data
+  (scrape_range or saved pages), club-name aliases in `<pkg>/scrape_whoscored.py` (new repos start with Serie A's: PSG, Bayern Munich, RBL...), crests
+  (`<pkg>/download_crests.py`), builders, `leagues/<key>/site/portfolio-content.js`, Hebrew names in `leagues/teams_he.json`, then "status": "live".
+* **Pages saved by hand** (every `X<KEY>` repo): open a match's Match Centre on WhoScored, Ctrl+S "HTML only" or "Single File" into one folder, then
+  `py <pkg>/import_saved_pages.py --season 2026-27 --dir <folder> [--dry-run]`; pages of other leagues are skipped. No WhoScored request is made.
+* **Incremental build** (2026-12-21, `<pkg>_dashboard/build_cache.py` in every source repo): `build_site.py` rebuilds only the matches whose raw file, club
+  names, extras or builder code changed, and keeps unchanged seasons' player rows (cache in `<pkg>/matches/.build_cache.json`, git-ignored). La Liga 29 -> 6 min.
+  Any change to a dashboard .py, xg_core* or xgot_core rebuilds everything; `<PKG>_FULL_BUILD=1` forces it.
 * `py tools/make_pages.py` then writes every `<key>/` page from `site/`, translating names, brand and
   accent (tools/sync_core.py pairs) and versioning assets (`?v=` content hash).
 * `py tools/sync_all.py` does all of it, then commits and pushes through `gh` (no credential window).
@@ -130,6 +137,8 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **Smoke test** (`.github/workflows/smoke.yml`, `tools/smoke_test.py`, 2026-12-17): after every Pages build and daily
   05:30 UTC it opens each live competition's main tabs, latest match, a team page and the comparison in Chromium (desktop +
   phone) and opens one `site-smoke` issue on a JS error, a 404/5xx, an empty page or a page wider than a phone; closes it when clear.
+  Five pages per league are also opened in Hebrew and switched to English (`check_lang`): Hebrew left on screen fails (labels drawn in JS must redraw on
+  `data-site-lang`, with a MutationObserver as in team.js).
   `py tools/smoke_test.py http://localhost:8795/` checks a local copy.
 * **Shared helpers: `site/util.js`** (`window.RS_U`: esc, he, xg rounding, share) loads before the page scripts on index / match /
   team / compare. `tools/build_hub.js` loads it before match_preview.js. rsoccer.js keeps its own copies (the home page has no util.js).

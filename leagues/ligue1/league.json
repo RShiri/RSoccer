@@ -24,7 +24,7 @@
   "country": "France",
   "country_he": "צרפת",
   "order": 6,
-  "status": "planned",
+  "status": "live",
   "source": "../XLIGUE1/ligue1_dashboard",
   "own_files": [
     "portfolio-content.js"
@@ -33,7 +33,7 @@
   "seasons_wanted": [
     "2026-27"
   ],
-  "_doc": "Ligue 1: planned. Pipeline in its own repo XLIGUE1 (made by tools/new_league.py from XSERIEA).",
+  "_doc": "Ligue 1: live since 2026-12-21 (WhoScored pages saved by hand for MD1-14). Pipeline in its own repo XLIGUE1 (made by tools/new_league.py from XSERIEA).",
   "repo": "https://github.com/RShiri/XLIGUE1",
   "teams": 18,
   "ccode": "FRA",
