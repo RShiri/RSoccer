@@ -6,6 +6,7 @@
 
 df    defending, from the raw WhoScored file: [away, x, y, player, minute, kind, won, high, then], kind as in
       possession_value.py (20 = foul), high = won within 40 m of the opponent's goal, then = 1 a shot / 2 a goal within 20 s
+ev    cards and substitutions: [away, "y" yellow / "yy" second yellow / "r" red / "s" substitution, minute, player, who came on]
 S     each side's defending totals; gk the goalkeepers (left out of the ball wins)
 mom, mv, form   FotMob's momentum, market values by player and formations: read once from the match's public page
       (no browser), then kept from the file already here. A match FotMob did not answer for is tried again next run."""
@@ -80,6 +81,25 @@ def defending(D, raw):
     return {"df": df, "gk": gk, "S": S}
 
 
+def happened(D, raw):
+    """Cards and substitutions with the names the line-ups use, in match order."""
+    sides = {raw["home"]["teamId"]: 0, raw["away"]["teamId"]: 1}
+    names = {str(k): fold(v) for k, v in (raw.get("playerIdNameDictionary") or {}).items()}
+    known = {fold(p["name"]): p["name"] for s in ("home", "away") for q in ("starters", "subs") for p in D["lineups"][s][q]}
+    who = lambda i: known.get(names.get(str(i), ""), names.get(str(i), ""))
+    out = []
+    for e in raw.get("events", []):
+        side, t = sides.get(e.get("teamId")), round((e.get("minute") or 0) + (e.get("second") or 0) / 60, 2)
+        if side is None or not e.get("playerId"):       # a card shown to the bench has no player
+            continue
+        k = {"Yellow": "y", "SecondYellow": "yy", "Red": "r"}.get(kind(e.get("cardType"))) if kind(e.get("type")) == "Card" else None
+        if k:
+            out.append([side, k, t, who(e["playerId"]), ""])
+        elif kind(e.get("type")) == "SubstitutionOff":
+            out.append([side, "s", t, who(e["playerId"]), who(e.get("relatedPlayerId"))])
+    return sorted(out, key=lambda x: x[2])
+
+
 def from_fotmob(mid, D):
     sys.path.insert(0, os.path.join(ROOT, "..", "XLALIGA", "laliga"))
     import fotmob_pages
@@ -134,8 +154,9 @@ def main():
             if os.path.exists(raw):
                 D["_raw"] = pv.cached_tokens(key, mid, {mid: raw})
                 with open(raw, encoding="utf-8") as fh:
-                    d = defending(D, json.load(fh))
-            new.update(d or {k: old[k] for k in ("df", "gk", "S") if k in old})
+                    r = json.load(fh)
+                d = dict(defending(D, r) or {k: old[k] for k in ("df", "gk", "S") if k in old}, ev=happened(D, r))
+            new.update(d or {k: old[k] for k in ("df", "gk", "S", "ev") if k in old})
             if "mom" not in new and not offline and asked < MAX_PAGES and missed < STOP_AFTER:
                 asked += 1
                 f = from_fotmob(mid, D)

@@ -183,6 +183,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   dribbles, shape, control, defence, players) over a range of minutes, 3D on request, step-by-step replays, video / image saving; `?lv=passes&lt=15-60` opens a question and minutes.
   It follows the design the visitor chose (tokens in the `.lp` block of match.css) and the clubs' colours; `match.js wireLive()` loads it on demand and hides the sections it stands in for (`LIVE_DUP`).
   Its extra data is `pv/live/<key>/<id>.js`, written by `tools/live_extra.py` (sync_all runs it): defending from the raw files, FotMob's momentum, market values and formations
-  (read once per match from its public page). Without that file the Defence question and Momentum are simply not offered; a match with no passes shows Chances only.
+  (read once per match from its public page). "Match story" (`tell()`) plays the goals, penalties, red cards and biggest chances in order and can be saved as a video; `ev` (cards, substitutions) feeds the
+  buttons under the chart; Players has a card with a comparison (`card()`), the other questions their own numbers (`numbers()`). Without that file the Defence question and Momentum are simply not offered; a match with no passes shows Chances only.
 * **Match page sections merged** (2026-12-21): "Team shape and pass network" (`buildShape`) replaced the pass network and the average positions; "Goal replays" replaced the all-goals map.
   Shot map: circle area = xG, names only on goals and xG 0.30+. The analysis and the stats use two even columns from 900px (`.mv-story`, `.stat-cols`).

@@ -31,3 +31,16 @@ def test_keeper_and_deep_wins_are_not_high(monkeypatch):
 def test_foul_uses_the_line_up_name(monkeypatch):
     d = run(monkeypatch, [act(3, "home", 1, 30, 5)], [{"teamId": 1, "playerId": 7, "x": 50, "y": 50, "minute": 3, "second": 30, "type": "Foul", "outcomeType": {"displayName": "Unsuccessful"}}])
     assert d["df"][-1][3:6] == ["A", 3.5, 20]
+
+
+def test_events_have_a_side_a_kind_and_a_player():
+    import json, glob, re
+    files = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pv", "live", "laliga", "*.js"))
+    seen = set()
+    for f in files:
+        text = open(f, encoding="utf-8").read()
+        m = re.search(r'"ev":(\[\[.*?\]\])', text)
+        for side, kind, minute, player, _on in json.loads(m.group(1)) if m else []:
+            assert side in (0, 1) and kind in ("y", "yy", "r", "s") and 0 <= minute < 130 and player
+            seen.add(kind)
+    assert seen >= {"y", "r", "s"}
