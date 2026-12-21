@@ -1,4 +1,4 @@
-<a href="https://rshiri.github.io/RSoccer/"><img src="assets/social-preview.png" alt="RSoccer: every match of six competitions, taken apart" width="100%"></a>
+<a href="https://rshiri.github.io/RSoccer/"><img src="assets/social-preview.png" alt="RSoccer: six competitions, match by match" width="100%"></a>
 
 # RSoccer
 

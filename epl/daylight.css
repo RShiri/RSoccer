@@ -285,7 +285,7 @@ html[data-site-style="d"] main .lineup-card li .rt { font-size: 14.5px; }
 html[data-site-style="d"] .src-credit { color: #5c6356; }
 
 /* ---------------- 8. layout: columns that end together ---------------- */
-html[data-site-style="d"] main :is(select, .back-link) { clip-path: none; }
+html[data-site-style="d"] main :is(select, .back-link, .pl-share) { clip-path: none; }
 html[data-site-style="d"] main .tp-story { columns: 2; column-gap: 44px; max-width: none; }
 html[data-site-style="d"] main .tp-story > * { break-inside: avoid; max-width: none; }
 html[data-site-style="d"] main .tp-sw-wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }

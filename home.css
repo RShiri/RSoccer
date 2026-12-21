@@ -257,6 +257,7 @@ html[data-site-style="d"] {
   --tint: transparent; --track: #dfe3d8;
 }
 html[data-site-style="d"] body { background: #fff; }
+html[data-site-style="d"], html[data-site-style="d"] body { overflow-x: clip; }   /* the fields run to the window's edges, past a scrollbar's width */
 html[data-site-style="d"] .hub [style*="--acc:#d7ff3a"] { --raw: #d7ff3a; --acc: #456b00 !important; --band: #d7ff3a; --band-ink: #11140f; }
 html[data-site-style="d"] .hub [style*="--acc:#a855f7"] { --raw: #a855f7; --acc: #6d28d9 !important; --band: #5b21b6; --band-ink: #fff; }
 html[data-site-style="d"] .hub [style*="--acc:#3b82f6"] { --raw: #3b82f6; --acc: #1d4ed8 !important; --band: #14307f; --band-ink: #fff; }
