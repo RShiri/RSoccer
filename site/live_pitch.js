@@ -446,7 +446,7 @@ $("play").onclick=()=>{if(st.play)return stop();if(sty)enough();else if(rp)close
 /* ---------- replay: one move, one step at a time, with the reader in control ---------- */
 const kind=a=>a[0]===3?T().df[a[9]]||T().duel:a[0]===0&&!a[7]?T().k[3]:T().k[a[0]];
 function move(j,last){
-  const s=S[j],steps=s.c.a.slice(last?-last:0).map(a=>{const p=[wx(s.team,a[3]),wy(s.team,a[4])],q=a[0]===2?[s.gX,s.gY]:a[0]===3?p:[wx(s.team,a[5]),wy(s.team,a[6])],d=Math.hypot(q[0]-p[0],q[1]-p[1]);return{a:p,b:q,w:a,shot:a[0]===2,z1:a[0]===2?s.z:0,h:a[0]===2?.6:a[0]===0?(d>28?d*.13:d*.02):0,ms:a[0]===2?1100:a[0]===3?500:420+d*20,who:CN[a[2]]||"",own:a[1]}});
+  const s=S[j],steps=s.c.a.slice(last?-last:0).map(a=>{const p=[wx(s.team,a[3]),wy(s.team,a[4])],q=a[0]===2?(s.blocked?[p[0]+(s.gX-p[0])*.3,p[1]+(s.gY-p[1])*.3]:[s.gX,s.gY]):a[0]===3?p:[wx(s.team,a[5]),wy(s.team,a[6])],d=Math.hypot(q[0]-p[0],q[1]-p[1]);return{a:p,b:q,w:a,shot:a[0]===2,z1:a[0]===2?(s.blocked?.4:s.z):0,h:a[0]===2?.6:a[0]===0?(d>28?d*.13:d*.02):0,ms:a[0]===2?1100:a[0]===3?500:420+d*20,who:CN[a[2]]||"",own:a[1]}});
   const xs=steps.flatMap(q=>[q.a[0],q.b[0]]).concat(s.gX),ys=steps.flatMap(q=>[q.a[1],q.b[1]]).concat(34),g=s.team==="home"?1:-1;
   let x0=Math.min(...xs)-5,x1=Math.max(...xs)+5,y0=Math.min(...ys)-6,y1=Math.max(...ys)+6;
   if(x1-x0<42){if(g>0)x0=x1-42;else x1=x0+42}if(y1-y0<36){const c=(y0+y1)/2;y0=c-18;y1=c+18}
