@@ -426,7 +426,10 @@
     return {
       pair: function (home, away, el) {
         var bg = surface(el), GREY = "#5b6270";
-        function ok(c, other) { return !!rgb(c) && dE(c, GREY) >= 16 && (!other || dE(c, other) >= 28); }
+        // another hue as well as another shade: two blues read as one colour (match.js teamColours() does the same)
+        function hue(c) { var L = lab(rgb(c)); return Math.hypot(L[1], L[2]) < 15 ? null : Math.atan2(L[2], L[1]) * 180 / Math.PI; }
+        function sameHue(p, q) { var x = hue(p), y = hue(q); if (x == null || y == null) return false; var d = Math.abs(x - y); return Math.min(d, 360 - d) < 28; }
+        function ok(c, other) { return !!rgb(c) && dE(c, GREY) >= 16 && (!other || dE(c, other) >= 28 && !sameHue(c, other)); }
         var up = function (c) { return c ? lift(c, bg) : c; };
         var kh = kit(home), ka = kit(away);
         var h = [up(kh[0]), up(kh[1]), "#3b82f6"].filter(function (c) { return ok(c); })[0];

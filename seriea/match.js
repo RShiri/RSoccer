@@ -299,7 +299,10 @@
   function teamColours(D) {
     var MIN = 28, PITCH = "#0f3d22", tc = IDX.teamColors || {};
     var home = D.home.color || "#9aa5bf", away = D.away.color || "#e6e9f2";
-    function ok(c) { return !!c && deltaE(c, home) >= MIN && deltaE(c, PITCH) >= 18; }
+    // two blues (Espanyol and Celta) are far apart by ΔE and still read as one colour on thin lines: ask for another hue too
+    function hue(c) { var L = rgbLab(hexRgb(c) || [0, 0, 0]); return Math.hypot(L[1], L[2]) < 15 ? null : Math.atan2(L[2], L[1]) * 180 / Math.PI; }
+    function sameHue(a, b) { var x = hue(a), y = hue(b); if (x == null || y == null) return false; var d = Math.abs(x - y); return Math.min(d, 360 - d) < 28; }
+    function ok(c) { return !!c && deltaE(c, home) >= MIN && !sameHue(c, home) && deltaE(c, PITCH) >= 18; }
     if (!ok(away)) {
       var secondary = (tc[D.away.raw] || tc[D.away.name] || [])[1];
       var cands = [secondary, "#e6e9f2", "#f0b64a", "#6fb3ff", "#ff4d93"];

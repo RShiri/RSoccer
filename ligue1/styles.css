@@ -807,6 +807,46 @@ body.is-loading main > *:not(.footer-note) { opacity: 0.55; pointer-events: none
 /* ---- A cup (html[data-format="cup"], app.js CUP): group tables + knockout bracket ---- */
 html:not([data-format="cup"]) .cup-only, html[data-format="cup"] .league-only { display: none !important; }
 html:not([data-tiebreak="h2h"]) .tb-h2h, html[data-tiebreak="h2h"] .tb-gd { display: none !important; }
+/* ---- Projection charts: points range + chance of every place (app.js projCharts) ---- */
+.pr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 14px; margin-top: 14px; align-items: start; }
+.pr-grid:empty { display: none; }
+.pr-card { min-width: 0; }
+.pr-key { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.pr-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.pr-key i { display: inline-block; }
+.pr-key .k-now { width: 2px; height: 12px; background: var(--muted); }
+.pr-key .k-rng { width: 20px; height: 8px; background: var(--accent); opacity: .4; }
+.pr-key .k-mid { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.pr-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 54px; gap: 10px; align-items: center; min-height: 25px; }
+.pr-row > b { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: 14px; text-align: end; white-space: nowrap; }
+.pr-club, .ph-c > div { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; font-weight: 600; }
+.pr-club .nm, .ph-c .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-club img, .ph-c img { width: 18px; height: 18px; flex: none; object-fit: contain; }
+.pr-track { position: relative; height: 25px; }
+.pr-track i { position: absolute; }
+.pr-track .pr-g { top: 0; bottom: 0; width: 1px; background: var(--line); }
+.pr-track .pr-now { top: 6px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--muted); }
+.pr-track .pr-rng { top: 8px; height: 9px; min-width: 2px; background: var(--accent); opacity: .4; }
+.pr-track .pr-mid { top: 8px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--accent); }
+.pr-axis .pr-track span { position: absolute; top: 4px; transform: translateX(-50%); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+table.ph { width: 100%; border-collapse: separate; border-spacing: 1px; table-layout: fixed; }
+table.ph th { font-size: 11px; font-weight: 600; color: var(--muted); padding: 0 0 3px; text-align: center; font-variant-numeric: tabular-nums; }
+table.ph th.ph-c { width: 146px; text-align: left; padding: 0 6px 0 0; color: var(--text); }
+table.ph td { position: relative; height: 24px; padding: 0; text-align: center; background: var(--well); font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--text); cursor: default; }
+table.ph td::before { content: ""; position: absolute; inset: 0; background: var(--accent); opacity: var(--p); }
+table.ph td span { position: relative; }
+table.ph td.hot span { color: var(--accent-ink); font-weight: 700; }
+table.ph td.on { outline: 2px solid var(--text); outline-offset: -1px; }
+.ph-say { min-height: 1.5em; margin: 8px 0 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.so-key { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1e9bff; margin: 0 5px 0 4px; }
+@media (max-width: 640px) {
+  .pr-card { padding-left: 10px; padding-right: 10px; }
+  .pr-row { grid-template-columns: 104px minmax(0, 1fr) 44px; gap: 7px; }
+  .pr-club { font-size: 12px; } .pr-row > b { font-size: 13px; }
+  table.ph th.ph-c { width: 24px; padding: 0 3px 0 0; } .ph-c .nm { display: none; }
+  table.ph th { font-size: 9px; } table.ph td { font-size: 0; height: 22px; }   /* the numbers are too small to print here: a tap shows them */
+}
 table.proj .prange { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
 .src-credit a { color: inherit; text-decoration: underline; }
 .cup-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 14px; }

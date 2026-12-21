@@ -214,22 +214,22 @@
     var step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
     return step * pow;
   }
-  function niceTicks(max, target) {
-    target = target || 5;
-    var raw = max / target, pow = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / pow;
+  function niceTicks(max, target, min) {
+    target = target || 5; min = min || 0;
+    var raw = (max - min) / target, pow = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / pow;
     var step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * pow;
     var ticks = [];
-    for (var v = 0; v <= max + 1e-9; v += step) ticks.push(+v.toFixed(4));
+    for (var v = Math.ceil(min / step - 1e-9) * step; v <= max + 1e-9; v += step) ticks.push(+v.toFixed(4));
     return ticks;
   }
-  function fmtTick(v) { return Math.round(v) === v ? String(v) : v.toFixed(v < 1 ? 2 : 1); }
-  function declutter(pts, fontPx) {
+  function fmtTick(v) { return Math.round(v) === v ? String(v) : Math.round(v * 10) / 10 === v ? v.toFixed(1) : v.toFixed(2); }
+  function declutter(pts, fontPx, maxX) {   // maxX: a label that would run past it goes to the left of its dot
     var LH = fontPx + 2.6, CW = fontPx * 0.56, placed = [];
     pts.map(function (p, i) { return i; })
       .sort(function (a, b) { return pts[a].cy - pts[b].cy; })
       .forEach(function (i) {
         var p = pts[i], w = String(p.team).length * CW + 5;
-        var lx = p.cx + 8, ly = p.cy + 3, guard = 0, moved = true;
+        var lx = maxX && p.cx + 8 + w > maxX ? p.cx - 5 - w : p.cx + 8, ly = p.cy + 3, guard = 0, moved = true;
         while (moved && guard++ < 400) {
           moved = false;
           for (var j = 0; j < placed.length; j++) {
@@ -251,10 +251,22 @@
     var host = document.getElementById(hostId);
     if (!host) return;
     if (!rows.length) { host.innerHTML = emptyHtml("No xG data yet", "Deep-scrape matches to populate this chart."); return; }
-    var W = 960, H = cfg.h || 560, padL = 58, padR = 14, padT = 24, padB = 50;
+    // a phone gets a chart drawn at its own width, so the text keeps its size (960 wide squeezed into 340 made it 3px)
+    var room = host.clientWidth || Math.min(960, window.innerWidth - 60), small = room < 620;
+    var W = small ? Math.max(300, room) : 960, H = small ? Math.round(W * 1.3) : cfg.h || 560;
+    var padL = small ? 46 : 58, padR = 14, padT = 24, padB = 50, LF = small ? 9.5 : 8.7, AF = small ? 11 : 12.5;
     var plotW = W - padL - padR, plotH = H - padT - padB;
-    var xMax, yMax;
-    if (cfg.centerAvg && cfg.avgX != null && cfg.avgY != null) {
+    var xMax, yMax, xMin = 0, yMin = 0;
+    // cfg.fit: the axes cover the clubs, not zero upwards (position is what a scatter compares); "same" = one scale for both
+    if (cfg.fit) {
+      var span = function (vals, extra) {
+        var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo || 1) * 0.08;
+        return [Math.max(0, lo - pad), hi + pad + (hi - lo || 1) * extra];
+      };
+      var xs = rows.map(function (r) { return r.x; }), ys = rows.map(function (r) { return r.y; });
+      var ax = span(cfg.fit === "same" ? xs.concat(ys) : xs, cfg.fit === "same" ? 0 : 0.07), ay = cfg.fit === "same" ? ax : span(ys, 0);
+      xMin = ax[0]; xMax = ax[1]; yMin = ay[0]; yMax = ay[1];
+    } else if (cfg.centerAvg && cfg.avgX != null && cfg.avgY != null) {
       var dx = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.x - cfg.avgX); }));
       var dy = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.y - cfg.avgY); }));
       xMax = cfg.avgX + dx; yMax = cfg.avgY + dy;
@@ -262,15 +274,15 @@
       xMax = niceMax(Math.max.apply(null, rows.map(function (r) { return r.x; }).concat([cfg.xMin || 0])) * 1.08);
       yMax = niceMax(Math.max.apply(null, rows.map(function (r) { return r.y; }).concat([cfg.yMin || 0])) * 1.08);
     }
-    function sx(v) { return padL + (v / xMax) * plotW; }
-    function sy(v) { return cfg.flipY ? padT + (v / yMax) * plotH : (padT + plotH) - (v / yMax) * plotH; }
+    function sx(v) { return padL + ((v - xMin) / (xMax - xMin)) * plotW; }
+    function sy(v) { var k = (v - yMin) / (yMax - yMin) * plotH; return cfg.flipY ? padT + k : (padT + plotH) - k; }
     var svg = ['<svg viewBox="0 0 ' + W + " " + H + '" width="100%" class="scatter-svg">'];
-    niceTicks(xMax).forEach(function (t) {
+    niceTicks(xMax, small ? 5 : 8, xMin).forEach(function (t) {
       var X = sx(t);
       svg.push('<line x1="' + X.toFixed(1) + '" y1="' + padT + '" x2="' + X.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#1c1f26" stroke-width="0.6"/>');
       svg.push('<text x="' + X.toFixed(1) + '" y="' + (padT + plotH + 16) + '" fill="#b9bfc9" font-size="10" text-anchor="middle">' + fmtTick(t) + "</text>");
     });
-    niceTicks(yMax).forEach(function (t) {
+    niceTicks(yMax, 8, yMin).forEach(function (t) {
       var Y = sy(t);
       svg.push('<line x1="' + padL + '" y1="' + Y.toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + Y.toFixed(1) + '" stroke="#1c1f26" stroke-width="0.6"/>');
       svg.push('<text x="' + (padL - 8) + '" y="' + (Y + 3).toFixed(1) + '" fill="#b9bfc9" font-size="10" text-anchor="end">' + fmtTick(t) + "</text>");
@@ -286,8 +298,8 @@
       svg.push('<text x="' + (padL + plotW - 4) + '" y="' + (AY - 4).toFixed(1) + '" fill="#7e8bb0" font-size="9.5" text-anchor="end">avg</text>');
     }
     if (cfg.diagonal) {
-      var dMax = Math.min(xMax, yMax);
-      svg.push('<line x1="' + sx(0).toFixed(1) + '" y1="' + sy(0).toFixed(1) + '" x2="' + sx(dMax).toFixed(1) +
+      var dMax = Math.min(xMax, yMax), dMin = Math.max(xMin, yMin);
+      svg.push('<line x1="' + sx(dMin).toFixed(1) + '" y1="' + sy(dMin).toFixed(1) + '" x2="' + sx(dMax).toFixed(1) +
         '" y2="' + sy(dMax).toFixed(1) + '" stroke="#8b96b8" stroke-width="1.2" stroke-dasharray="5 4"/>');
     }
     (cfg.corners || []).forEach(function (c) {
@@ -295,17 +307,17 @@
       var y = c.v === "t" ? padT + 14 : padT + plotH - 8;
       svg.push('<text x="' + x + '" y="' + y + '" fill="' + c.color + '" font-size="11" font-weight="700" text-anchor="' + anc + '" opacity="0.85">' + c.text + "</text>");
     });
-    svg.push('<text x="' + (padL + plotW / 2) + '" y="' + (H - 6) + '" fill="#f5f7fa" font-size="12.5" text-anchor="middle">' + cfg.xLabel + "</text>");
-    svg.push('<text x="15" y="' + (padT + plotH / 2) + '" fill="#f5f7fa" font-size="12.5" text-anchor="middle" transform="rotate(-90 15 ' + (padT + plotH / 2) + ')">' + cfg.yLabel + "</text>");
+    svg.push('<text x="' + (padL + plotW / 2) + '" y="' + (H - 6) + '" fill="#f5f7fa" font-size="' + AF + '" text-anchor="middle">' + cfg.xLabel + "</text>");
+    svg.push('<text x="15" y="' + (padT + plotH / 2) + '" fill="#f5f7fa" font-size="' + AF + '" text-anchor="middle" transform="rotate(-90 15 ' + (padT + plotH / 2) + ')">' + cfg.yLabel + "</text>");
     rows.forEach(function (r) { r.cx = sx(r.x); r.cy = sy(r.y); });
     rows.forEach(function (r) {
       svg.push('<circle cx="' + r.cx.toFixed(1) + '" cy="' + r.cy.toFixed(1) + '" r="5" fill="' + (r.col || "#9fd0ff") +
         '" fill-opacity="0.9" stroke="#0c0d10" stroke-width="0.9"><title>' + esc(r.team) + (cfg.tip ? " — " + cfg.tip(r) : "") + "</title></circle>");
     });
-    declutter(rows, 8.7);
+    declutter(rows, LF, W);
     rows.forEach(function (r) {
       if (r.led) svg.push('<line x1="' + r.cx.toFixed(1) + '" y1="' + r.cy.toFixed(1) + '" x2="' + (r.lx - 1).toFixed(1) + '" y2="' + (r.ly - 3).toFixed(1) + '" stroke="#46527a" stroke-width="0.6"/>');
-      svg.push('<text x="' + r.lx.toFixed(1) + '" y="' + r.ly.toFixed(1) + '" fill="#c2cce0" font-size="8.7">' + esc(r.team) + "</text>");
+      svg.push('<text x="' + r.lx.toFixed(1) + '" y="' + r.ly.toFixed(1) + '" fill="#c2cce0" font-size="' + LF + '">' + esc(r.team) + "</text>");
     });
     svg.push("</svg>");
     host.innerHTML = svg.join("") + (cfg.legend || "");
@@ -810,7 +822,7 @@
     var items = [
       ["v accent", rPearson.toFixed(2), "xG↔Goals correlation (r)"],
       ["v blue", totalGoals + " / " + totalXg.toFixed(1), "Goals vs xG (total)"],
-      ["v", (ratio * 100).toFixed(0) + "%", "Conversion vs expected"],
+      ["v", ratio.toFixed(2), '<span data-he="שערים לכל 1.0 xG (כולל עצמיים)">Goals per 1.0 xG (own goals included)</span>'],
       ["v", R.length, "Team-matches analysed"],
     ];
     document.getElementById("xgStats").innerHTML = items.map(function (it) {
@@ -917,6 +929,7 @@
     if (!R.length) { box.innerHTML = emptyHtml("No xG data yet"); ins.innerHTML = ""; return; }
     var rr = rPearson, r2 = rr * rr;
     var strength = rr > 0.75 ? "strong" : rr > 0.5 ? "moderate" : rr > 0.3 ? "modest" : "weak";
+    var sum = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); }, perXg = (sum(goalVals) / (sum(xgVals) || 1)).toFixed(2);
     var scalePct = Math.max(0, Math.min(100, rr * 100));
     box.innerHTML =
       '<div class="r-row"><span class="r-big">' + rr.toFixed(2) + '</span><span class="lab">link strength (0 = none, 1 = perfect) — <b>' + strength + '</b></span></div>' +
@@ -924,13 +937,15 @@
       '<div class="r-row" style="margin-top:12px"><span style="font-size:22px;font-weight:800;color:var(--accent-2)">' +
         (r2 * 100).toFixed(0) + '%</span><span class="lab">of the difference in goals is explained by chance quality (xG). The rest is finishing skill, goalkeeping &amp; luck.</span></div>' +
       '<div class="r-row"><span style="font-size:18px;font-weight:700">' + fit.slope.toFixed(2) +
-        '</span><span class="lab">goals scored, on average, for every 1.0 xG of chances created</span></div>';
+        '</span><span class="lab" data-he="שערים נוספים, בממוצע, על כל 1.0 xG נוסף במשחק">more goals, on average, for each extra 1.0 xG in a game</span></div>';
     ins.innerHTML =
+      '<span data-he-html="' + esc("במילים פשוטות: ב־<b>" + R.length + "</b> הופעות של קבוצות העונה, מי שיצרה מצבים טובים יותר בדרך כלל גם הבקיעה יותר, אבל הקשר רחוק ממושלם, ולכן יש הפתעות: " +
+        "במשחק בודד סיומת ומזל יכולים לגבור על מי שיצרה את המצבים הטובים. בסך הכול הובקעו <b>" + perXg + " שערים</b> על כל 1.0 xG. שערים עצמיים נספרים כאן כשערים, אבל אין להם xG, ולכן המספר גבוה במעט מהסיומת עצמה.") + '">' +
       "In plain terms: across the <b>" + R.length + "</b> team-performances this season, teams that created better " +
       "chances did tend to score more — a <b>" + strength + "</b> relationship. But it's far from one-to-one, which is " +
       "exactly why upsets happen: on any given day finishing and luck can override who created the better chances. " +
-      "Each 1.0 xG has turned into about <b>" + fit.slope.toFixed(2) + " goals</b>, so teams are finishing slightly <b>" +
-      (fit.slope < 1 ? "below" : "above") + "</b> their chances overall.";
+      "Overall, clubs scored <b>" + perXg + " goals</b> for every 1.0 xG. Own goals count as goals here but carry no xG, " +
+      "so that number sits slightly above the finishing itself.</span>";
   }
 
   function renderQuadrant() {
@@ -945,7 +960,7 @@
       return { team: a.team, x: fwd, y: def, col: col, _f: fwd, _d: def };
     });
     teamScatter("quadrant", rows, {
-      h: 580, flipY: true, avgX: avgF, avgY: avgA,
+      h: 580, flipY: true, fit: true, avgX: avgF, avgY: avgA,
       xLabel: "xG created per game  →  (more dangerous attack)",
       yLabel: "xG conceded per game  (higher up = meaner defence)",
       corners: [
@@ -995,7 +1010,7 @@
       return { team: r.team, x: r.xpts, y: r.pts, col: d > 0.5 ? COL.green : d < -0.5 ? COL.red : COL.blue, _d: d };
     });
     teamScatter("xpts", rows, {
-      h: 560, diagonal: true,
+      h: 560, diagonal: true, fit: "same",
       xLabel: "Expected points from xG  →  (what the chances were worth)",
       yLabel: "Actual points won",
       tip: function (r) { return r.y + " pts vs " + r.x.toFixed(1) + " deserved (" + (r._d >= 0 ? "+" : "") + r._d.toFixed(1) + ")"; },
@@ -1038,7 +1053,7 @@
       return { team: r.team, x: r.spg, y: r.xgPerShot, col: col, _s: r.spg, _q: r.xgPerShot };
     });
     teamScatter("shotquality", rows, {
-      h: 560, avgX: avgX, avgY: avgY, centerAvg: true,
+      h: 560, avgX: avgX, avgY: avgY, fit: true,
       xLabel: "Shots per game  →  (volume)",
       yLabel: "xG per shot  (chance quality)",
       corners: [
@@ -1430,7 +1445,7 @@
       var ly = Math.max(padT + 6, L.y - 8 - tier * 13);
       var lx = Math.max(padL + 18, Math.min(W - padR - 18, L.x));
       svg.push('<line x1="' + L.x.toFixed(1) + '" y1="' + L.y.toFixed(1) + '" x2="' + lx.toFixed(1) + '" y2="' + ly.toFixed(1) + '" stroke="' + (L.gold ? "#ffffff" : "#d7ff3a") + '" stroke-width="0.7" stroke-opacity="0.6"/>');
-      svg.push('<text x="' + lx.toFixed(1) + '" y="' + (ly - 3).toFixed(1) + '" fill="' + (L.gold ? "#ffb020" : "#ff7a90") + '" font-size="10.5" text-anchor="middle">' + esc(L.txt) + "</text>");
+      svg.push('<text x="' + lx.toFixed(1) + '" y="' + (ly - 3).toFixed(1) + '" fill="' + (L.gold ? "#ffffff" : "#d7ff3a") + '"' + (L.gold ? ' font-weight="700"' : "") + ' font-size="10.5" text-anchor="middle">' + esc(L.txt) + "</text>");
     });
     svg.push("</svg>");
     return svg.join("");
@@ -1442,8 +1457,8 @@
     var meta = soStatMeta(), statKey = meta[0], label = meta[1], dp = meta[2];
     var rows = soQualify();
     setHTML("soChartTitle", label + ": distribution across " + rows.length + " players");
-    setHTML("soChartHint", "Each dot is one player with " + (soState.mins ? soState.mins + "+ minutes" : "any minutes") +
-      (soState.pos === "all" ? "" : " · " + SO_POS_LABEL[soState.pos]) + ". Pink = 2σ or more above average.");
+    setHTML("soChartHint", "<span>Each dot is one player with " + (soState.mins ? soState.mins + "+ minutes" : "any minutes") +
+      (soState.pos === "all" ? "" : " · " + SO_POS_LABEL[soState.pos]) + '.</span> <i class="so-key"></i><span data-he="2σ ומעלה מעל הממוצע">2σ or more above average</span>');
     if (!rows.length) {
       setHTML("soChart", emptyHtml("No players match these filters", "Lower the minimum minutes or clear the position filter."));
       ["soStats", "soStandouts", "soSpotlight"].forEach(function (id) { setHTML(id, ""); });
@@ -1491,7 +1506,7 @@
     } else if (soState.player) {
       setHTML("soSpotlight", '<span class="hint">No qualifying player matches "' + esc(soState.player) + '". Check the spelling or relax the filters.</span>');
     } else {
-      setHTML("soSpotlight", '<span class="hint">Tip: type a name in <b>Spotlight player</b> to highlight one player (gold) and see their percentile.</span>');
+      setHTML("soSpotlight", '<span class="hint">Tip: type a name in <b>Spotlight player</b> to highlight one player in white and see their percentile.</span>');
     }
     var top = sorted.slice(0, 12).map(function (p) {
       var v = +p[statKey] || 0; return { p: p, v: v, z: sd ? (v - mean) / sd : 0 };
@@ -2592,7 +2607,7 @@
     // same fields: 1st, top 8 (straight to the round of 16), top 24 (at least the playoff), 25th-36th (out).
     var cut1 = CUP ? 8 : 4, cut2 = CUP ? 24 : 6;
     var N = 3000, N2 = 2000, SPREAD = 0.12, tally = {}, nRel = CUP ? 0 : relegatedCount(teams.length);
-    teams.forEach(function (t) { tally[t] = { title: 0, top4: 0, europe: 0, rel: 0, ptsSum: 0 }; });
+    teams.forEach(function (t) { tally[t] = { title: 0, top4: 0, europe: 0, rel: 0, ptsSum: 0, at: teams.map(function () { return 0; }) }; });
     var gd0 = {}; (D.standings || []).forEach(function (r) { gd0[r.team] = r.GD; });
     var gf0 = {}; (D.standings || []).forEach(function (r) { gf0[r.team] = r.GF; });
     var left = remaining.map(function (m) { return { m: m, L: matchLambdas(S, m.home, m.away) }; }).filter(function (x) { return x.L; });
@@ -2611,7 +2626,7 @@
         h2h ? done.concat(sim) : [], h2h, function (t) { return lot[t]; }).map(function (r) { return r.t; });
       order.forEach(function (t, idx) {
         var rk = idx + 1;
-        tally[t].ptsSum += pts[t];
+        tally[t].ptsSum += pts[t]; tally[t].at[idx]++;
         if (rk === 1) tally[t].title++;
         if (rk <= cut1) tally[t].top4++;
         if (rk <= cut2) tally[t].europe++;
@@ -2637,14 +2652,65 @@
       return {
         lo: runs[t][Math.floor(N2 * 0.1)], hi: runs[t][Math.floor(N2 * 0.9)],
         team: t, curPts: base[t], expPts: exp[t], projPts: tally[t].ptsSum / N,
-        title: tally[t].title / N, top4: tally[t].top4 / N, europe: tally[t].europe / N, rel: tally[t].rel / N
+        title: tally[t].title / N, top4: tally[t].top4 / N, europe: tally[t].europe / N, rel: tally[t].rel / N,
+        at: tally[t].at.map(function (n) { return n / N; })
       };
     }).sort(function (a, b) { return b.projPts - a.projPts; });
     return proj;
   }
   function pct(x) { return x <= 0 ? "–" : x >= 0.995 ? "99%+" : (x * 100).toFixed(x < 0.1 ? 1 : 0) + "%"; }
   function bar(x, cls) { return '<div class="pbar"><span class="' + cls + '" style="width:' + Math.max(2, x * 100).toFixed(0) + '%"></span><em>' + pct(x) + "</em></div>"; }
+  // Two pictures of the same simulations: where each club's points should land, and (leagues only: a cup's 36
+  // places don't fit) how likely every finishing place is.
+  function projCharts(P) {
+    var lo = Math.min.apply(null, P.map(function (r) { return Math.min(r.curPts, r.lo); }));
+    var hi = Math.max.apply(null, P.map(function (r) { return r.hi; }));
+    var step = hi - lo > 60 ? 20 : hi - lo > 25 ? 10 : hi - lo > 10 ? 5 : 2, x0 = Math.floor(lo / step) * step, x1 = Math.ceil((hi + 0.5) / step) * step;
+    function X(v) { return (100 * (v - x0) / (x1 - x0)).toFixed(2) + "%"; }
+    var ticks = [], v;
+    for (v = x0; v <= x1; v += step) ticks.push(v);
+    var grid = ticks.map(function (t) { return '<i class="pr-g" style="left:' + X(t) + '"></i>'; }).join("");
+    var club = function (r) { return logoImg(r.team) + "<span class='nm'>" + esc(r.team) + "</span>"; };
+    var out = '<section class="card pr-card"><h3 data-he="כמה נקודות בסוף?">How many points at the end?</h3>' +
+      '<p class="hint pr-key"><span><i class="k-now"></i><span data-he="נקודות היום">Points now</span></span>' +
+      '<span><i class="k-rng"></i><span data-he="טווח סביר (8 מתוך 10)">Likely range (8 in 10)</span></span>' +
+      '<span><i class="k-mid"></i><span data-he="תחזית">Projection</span></span></p><div class="pr-rows">' +
+      P.map(function (r) {
+        return '<div class="pr-row"><div class="pr-club">' + club(r) + '</div><div class="pr-track" dir="ltr">' + grid +
+          '<i class="pr-now" style="left:' + X(r.curPts) + '"></i>' +
+          '<i class="pr-rng" style="left:' + X(r.lo) + ";width:" + (100 * (r.hi - r.lo) / (x1 - x0)).toFixed(2) + '%"></i>' +
+          '<i class="pr-mid" style="left:' + X(r.projPts) + '"></i></div><b dir="ltr">' + (r.lo === r.hi ? r.lo : r.lo + "–" + r.hi) + "</b></div>";
+      }).join("") + '<div class="pr-row pr-axis" aria-hidden="true"><div></div><div class="pr-track" dir="ltr">' +
+      ticks.map(function (t) { return '<span style="left:' + X(t) + '">' + t + "</span>"; }).join("") + "</div><b></b></div></div></section>";
+    if (CUP) return out;
+    var short = function (x) { return x < 0.005 ? "" : Math.round(x * 100); };
+    return out + '<section class="card pr-card"><h3 data-he="באיזה מקום הן יסיימו?">Where will they finish?</h3>' +
+      '<p class="hint" data-he="הסיכוי (באחוזים) של כל קבוצה לסיים בכל מקום. ככל שהריבוע חזק יותר, כך זה סביר יותר.">Each club\'s chance, in per cent, of every finishing place. The stronger the square, the likelier it is.</p>' +
+      '<table class="ph" dir="ltr"><thead><tr><th class="ph-c"><span class="vh" data-he="קבוצה">Club</span></th>' +
+      P.map(function (r, i) { return '<th scope="col">' + (i + 1) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      P.map(function (r) {
+        return '<tr data-t="' + esc(r.team) + '"><th scope="row" class="ph-c"><div>' + club(r) + "</div></th>" + r.at.map(function (p, i) {
+          return '<td data-i="' + (i + 1) + '" data-p="' + p.toFixed(4) + '"' + (p >= 0.4 ? ' class="hot"' : "") + ' style="--p:' + (p > 0 ? Math.min(1, 0.06 + Math.pow(p, 0.65)).toFixed(2) : 0) + '"><span>' + short(p) + "</span></td>";
+        }).join("") + "</tr>";
+      }).join("") + '</tbody></table><p class="hint ph-say" id="phSay" aria-live="polite"><span data-he="הקישו על ריבוע כדי לראות את הסיכוי.">Tap a square to see the chance.</span></p></section>';
+  }
+  function wireProjCharts(host) {
+    var say = host.querySelector("#phSay"), tb = host.querySelector("table.ph");
+    if (!say || !tb) return;
+    function show(e) {
+      var td = e.target.closest && e.target.closest("td[data-i]"); if (!td) return;
+      var p = +td.dataset.p, i = +td.dataset.i, t = td.parentNode.dataset.t, o = p <= 0 ? "0%" : p < 0.005 ? "<0.5%" : p >= 0.995 ? "99%+" : Math.round(p * 100) + "%";
+      var ord = i + (i % 100 > 10 && i % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][i % 10] || "th");
+      say.innerHTML = '<span data-he="' + esc(t + ", מקום " + i + ": " + o) + '">' + esc(t + " finish " + ord + ": " + o) + "</span>";
+      var was = tb.querySelector("td.on"); if (was) was.classList.remove("on");
+      td.classList.add("on");
+    }
+    tb.addEventListener("click", show);
+    tb.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") show(e); });
+  }
   function renderProjection() {
+    var charts = document.getElementById("projCharts");
+    if (charts) charts.innerHTML = "";
     var acc = document.getElementById("projAcc");
     if (acc && window.FORECAST_CHECK) { try { window.FORECAST_CHECK.render(acc, D, season); } catch (e) { acc.innerHTML = ""; } }
     var host = document.getElementById("projTable");
@@ -2670,6 +2736,7 @@
     }
     var P = runProjection();
     if (!P) { host.innerHTML = '<p class="hint">Not enough matches played yet to project.</p>'; if (banner) banner.innerHTML = ""; return; }
+    if (charts && left) { charts.innerHTML = projCharts(P); wireProjCharts(charts); }
     if (banner) {
       var champ = P[0];
       // Broadcast lower-third: lime label tab, crest plate, condensed italic name, tick meter.
