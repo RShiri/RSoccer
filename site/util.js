@@ -81,6 +81,26 @@
       var t = shares(o[side]), l = shares(C.lg);
       return K.map(function (c, i) { return [c, t[i] - l[i]]; });
     },
+    // Fair result: who the match's own numbers say should have won. m: a match row of data.js.
+    // xG FAIR_GAP or more apart: the side with more xG. Closer: a draw, unless one side dominated: at least
+    // FAIR_DOM times the other (and 2+ more) in three of shots, shots on target, big chances and box entries, with
+    // the other side ahead that way in none. FAIR_GAP 0.4 makes 25% of 3,782 league games draws (really 24.5%).
+    // Returns {r: 1 home / 0 draw / -1 away, why: "xg" | "level" | "dom"}, or null without xG.
+    FAIR_GAP: 0.4, FAIR_DOM: 1.8,
+    fairResult: function (m) {
+      if (!m || m.xg_home == null || m.xg_away == null) return null;
+      var d = Math.round((m.xg_home - m.xg_away) * 100) / 100, st = m.stats || {}, v = [0, 0];
+      if (Math.abs(d) >= window.RS_U.FAIR_GAP) return { r: d > 0 ? 1 : -1, why: "xg" };
+      [st.shots, st.sot, st.big_chances, m.box].forEach(function (x) {
+        if (!x || x[0] == null || x[1] == null) return;
+        [0, 1].forEach(function (i) {
+          if (x[i] >= window.RS_U.FAIR_DOM * Math.max(x[1 - i], 1) && x[i] - x[1 - i] >= 2) v[i]++;
+        });
+      });
+      if (v[0] >= 3 && !v[1]) return { r: 1, why: "dom" };
+      if (v[1] >= 3 && !v[0]) return { r: -1, why: "dom" };
+      return { r: 0, why: "level" };
+    },
     // text for innerHTML / attributes
     esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ENT[c]; }); },
     // Hebrew mode on? (brand.js sets data-site-lang)

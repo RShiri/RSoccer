@@ -28,6 +28,10 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import pack  # noqa: E402
 
+# WhoScored player id -> [FotMob id, name], for players the builders could not match by name (nicknames, spelling).
+# It only fills a missing photo; a photo the builder found stays.
+PHOTO_GAP = re.compile(r'("pid":(\d+),"name":"((?:[^"\\]|\\.)*)","team":"((?:[^"\\]|\\.)*)","pos":(?:"[^"]*"|null),"photo":)(null|"[^"]*")')
+PHOTO_URL = "https://images.fotmob.com/image_resources/playerimages/%s.png"
 PLAIN_DIRS = ("data", "team_pages", "player_pages", "player_lab", "database")
 
 
@@ -95,10 +99,22 @@ def main():
     src = os.path.abspath(args.src or os.path.join(ROOT, lg["source"]))
     out = os.path.join(ROOT, lg["key"])
 
+    with open(os.path.join(ROOT, "leagues", "player_photos.json"), encoding="utf-8") as fh:
+        extra = json.load(fh)
+    by_name = {}   # (team, player) -> the photos seen for it, for the line-ups (they carry no player id)
+
+    def fill_photo(m):
+        pid, photo = m.group(2), m.group(5)
+        if photo == "null" and pid in extra:
+            photo = '"' + PHOTO_URL % extra[pid][0] + '"'
+        if photo != "null":
+            by_name.setdefault((json.loads('"%s"' % m.group(4)), json.loads('"%s"' % m.group(3))), set()).add(photo.strip('"'))
+        return m.group(1) + photo
+
     def fix_png_text(sp, dp):
         with open(sp, encoding="utf-8") as fh:
             t = fh.read()
-        t = PNG_LINK.sub(r'"\1":null', t)
+        t = PHOTO_GAP.sub(fill_photo, PNG_LINK.sub(r'"\1":null', t))
         return pack.write_if_changed(dp, t)
 
     for d in PLAIN_DIRS:
@@ -115,6 +131,13 @@ def main():
             for k in ("png", "png_dark"):
                 if isinstance(obj.get(k), str):
                     obj[k] = None
+            for side in ("home", "away"):
+                team = (obj.get(side) or {}).get("name")
+                lu = (obj.get("lineups") or {}).get(side) or {}
+                for p in [q for v in lu.values() if isinstance(v, list) for q in v if isinstance(q, dict)]:
+                    seen = by_name.get((team, p.get("name")), ())
+                    if "photo" in p and not p["photo"] and len(seen) == 1:   # two photos for one name: leave it
+                        p["photo"] = next(iter(seen))
 
     def pk(sp, dp):
         if lg.get("pack", True):

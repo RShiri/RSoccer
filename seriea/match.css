@@ -128,6 +128,8 @@ body.match nav.tabs { align-items: center; align-self: center; }
 .match-top .png-btn[hidden] { display: none; }
 .match-top .png-btn-alt { background: var(--plate-2); color: var(--muted); }
 
+.fair-line { text-align: center; padding: 10px 12px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.fair-line b { color: var(--accent); margin-inline-end: 8px; }
 .stat-note { color: var(--muted-2); font-size: 12.5px; margin-top: 8px; }
 
 @media (max-width: 720px) {

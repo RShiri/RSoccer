@@ -24,7 +24,7 @@
   "country": "Germany",
   "country_he": "גרמניה",
   "order": 5,
-  "status": "planned",
+  "status": "live",
   "source": "../XBUNDESLIGA/bundesliga_dashboard",
   "own_files": [
     "portfolio-content.js"
@@ -33,7 +33,7 @@
   "seasons_wanted": [
     "2026-27"
   ],
-  "_doc": "Bundesliga: planned. Pipeline in its own repo XBUNDESLIGA (made by tools/new_league.py from XSERIEA).",
+  "_doc": "Bundesliga: live since 2026-12-21 (WhoScored pages saved by hand for MD1-14). Pipeline in its own repo XBUNDESLIGA (made by tools/new_league.py from XSERIEA).",
   "repo": "https://github.com/RShiri/XBUNDESLIGA",
   "teams": 18,
   "ccode": "GER",

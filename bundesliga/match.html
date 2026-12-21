@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-league="bundesliga">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0c0d10" />
+<title>Match Centre · Bundesliga</title>
+<!--rs-meta-->
+<meta name="description" content="Bundesliga on RSoccer · Match Centre: xG, shot and pass maps, win probability, or the odds before kick-off." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RSoccer" />
+<meta property="og:title" content="Match Centre · Bundesliga" />
+<meta property="og:description" content="Bundesliga on RSoccer · Match Centre: xG, shot and pass maps, win probability, or the odds before kick-off." />
+<meta property="og:url" content="https://rshiri.github.io/RSoccer/bundesliga/match.html" />
+<meta property="og:image" content="https://rshiri.github.io/RSoccer/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+<link rel="manifest" href="../assets/manifest.webmanifest" />
+<!--/rs-meta-->
+<link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
+<script src="https://rshiri.github.io/assets/brand/brand.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="styles.css?v=03c70abe9f" />
+<link rel="stylesheet" href="match.css?v=03c70abe9f" />
+<link rel="stylesheet" href="portfolio-theme.css?v=03c70abe9f" />
+<script src="portfolio-content.js?v=03c70abe9f"></script>
+<script src="util.js?v=03c70abe9f"></script>
+</head>
+<body class="match">
+<header class="site">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="title">Bundesliga<span></span></div>
+      <div class="sub">Match Centre</div>
+    </div>
+    <nav class="tabs" aria-label="Match Centre">
+      <a class="back-link" href="index.html">← All matches</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="matchRoot" aria-live="polite">
+    <p class="footer-note" id="loadingMsg" data-he="טוען משחק…">Loading match…</p>
+  </div>
+</main>
+<p class="footer-note src-credit" data-he="נתונים: WhoScored.com (Opta)‏, FotMob ו־Understat. ניתוח, מודלים וגרפים: RSoccer.">Data: WhoScored.com (Opta), FotMob and Understat. Analysis, models and charts: RSoccer.</p>
+
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<!-- data/index.js lists the seasons; match.js fetches the season bundle (head-to-head
+     team stats) and the match's own matches_detail/<id>.js based on ?season= and ?id= -->
+<script src="data/index.js?v=c6bfca52da"></script>
+<script src="winprob_params.js?v=03c70abe9f"></script>
+<script src="match_export.js?v=03c70abe9f"></script>
+<script src="match_preview.js?v=03c70abe9f"></script>
+<script src="match_story.js?v=03c70abe9f"></script>
+<script src="match.js?v=03c70abe9f"></script>
+<script src="rsoccer.js?v=03c70abe9f"></script>
+</body>
+</html>

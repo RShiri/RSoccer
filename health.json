@@ -41,6 +41,16 @@
    "data_updated": "2026-12-21 02:46"
   },
   {
+   "key": "bundesliga",
+   "season": "2026-27",
+   "played": 126,
+   "analysed": 126,
+   "waiting": 0,
+   "oldest_waiting": null,
+   "overdue": 0,
+   "data_updated": "2026-12-21 03:21"
+  },
+  {
    "key": "ligue1",
    "season": "2026-27",
    "played": 126,
@@ -48,7 +58,7 @@
    "waiting": 0,
    "oldest_waiting": null,
    "overdue": 0,
-   "data_updated": "2026-12-21 02:43"
+   "data_updated": "2026-12-21 03:26"
   }
  ]
 }

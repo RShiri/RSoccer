@@ -299,6 +299,15 @@ table.standings td.pos, table.proj td.pos { color: var(--muted-2); font-family: 
 table.standings td.pts, table.proj td.pts { font-size: 19px; font-weight: 800; color: var(--accent); }
 table.standings tbody tr:hover, table.proj tbody tr:hover { background: var(--plate-2); }
 table.standings td.c-x { color: var(--muted); font-variant-numeric: tabular-nums; }
+.col-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.col-btn { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 6px 12px; min-height: 32px; font: 600 13px var(--font-body, inherit); cursor: pointer; }
+.col-btn::before { content: "+ "; } .col-btn.on::before { content: "✓ "; }
+.col-btn.on { color: var(--text); border-color: var(--accent); }
+.col-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.metrics-help { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.metrics-help summary { cursor: pointer; color: var(--text); font-weight: 600; }
+.metrics-help b { color: var(--text); } .metrics-help p { margin: 10px 0 0; max-width: 78ch; }
+.metrics-help ul { margin: 6px 0 0; padding-inline-start: 20px; max-width: 76ch; }
 table.standings td.c-xpts { white-space: nowrap; font-variant-numeric: tabular-nums; }
 table.standings .xd { display: inline-block; margin-left: 5px; font-size: 11px; color: var(--muted-2); min-width: 30px; text-align: left; }
 table.standings .xd.up { color: var(--good); } table.standings .xd.dn { color: var(--bad); }

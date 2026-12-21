@@ -692,6 +692,18 @@
       '<div class="stat-src" style="text-align:center;font-size:.78em;opacity:.6;margin-top:8px">Source: FotMob</div>';
   }
 
+  // "who should have won": RS_U.fairResult, the same rule as the table's Fair Pts
+  function fairHtml(rec, D) {
+    var f = window.RS_U.fairResult(rec);
+    if (!f || D.home.score == null) return "";
+    var w = f.r > 0 ? D.home.name : D.away.name, x = window.RS_U.xg(rec.xg_home) + "–" + window.RS_U.xg(rec.xg_away);
+    var real = D.home.score > D.away.score ? 1 : D.home.score < D.away.score ? -1 : 0, same = real === f.r;
+    var en = (f.r ? w + " win" : "Draw") + " · " + (f.why === "xg" ? "clearly more xG (" + x + ")" : f.why === "level" ? "too close to call on xG (" + x + ")"
+      : "xG close (" + x + "), but total dominance in chances and shots") + " · " + (same ? "as it finished" : "not how it finished");
+    var h = (f.r ? "ניצחון ל־" + w : "תיקו") + " · " + (f.why === "xg" ? "יתרון ברור ב־xG (" + x + ")" : f.why === "level" ? "ה־xG קרוב מדי (" + x + ")"
+      : "ה־xG קרוב (" + x + "), אבל דומיננטיות מוחלטת בהזדמנויות ובבעיטות") + " · " + (same ? "כמו התוצאה בפועל" : "לא כמו התוצאה בפועל");
+    return '<div class="fair-line"><b data-he="התוצאה ההוגנת">Fair result</b> <span data-he="' + esc(h) + '">' + esc(en) + "</span></div>";
+  }
   function buildMatchStats(rec, D) {
     var host = document.getElementById("mv-stats");
     if (!host) return;
@@ -715,7 +727,7 @@
       : "";
     host.innerHTML = '<div class="stat-panel" style="border-top:none">' +
       '<div class="sp-head"><span>' + esc(D.home.name) + "</span><span>" + esc(D.away.name) + "</span></div>" +
-      rows + cap + extraStatsHtml(D) + "</div>";
+      fairHtml(rec, D) + rows + cap + extraStatsHtml(D) + "</div>";
   }
 
   /* ================= WIN PROBABILITY (calibrated Poisson model) ================= */

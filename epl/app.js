@@ -470,13 +470,43 @@
     var xs = {};
     (D.matches || []).forEach(function (m) {
       if (!m.played || !isFirst(m) || m.xg_home == null || m.xg_away == null) return;
-      var xp = matchXpts(m.xg_home, m.xg_away);
-      [[m.home, m.xg_home, m.xg_away, xp[0]], [m.away, m.xg_away, m.xg_home, xp[1]]].forEach(function (q) {
-        var o = xs[q[0]] || (xs[q[0]] = { n: 0, f: 0, a: 0, p: 0 });
+      var xp = matchXpts(m.xg_home, m.xg_away), fr = window.RS_U.fairResult(m).r;
+      [[m.home, m.xg_home, m.xg_away, xp[0], fr], [m.away, m.xg_away, m.xg_home, xp[1], -fr]].forEach(function (q) {
+        var o = xs[q[0]] || (xs[q[0]] = { n: 0, f: 0, a: 0, p: 0, fp: 0, fw: 0, fd: 0, fl: 0 });
         o.n++; o.f += q[1]; o.a += q[2]; o.p += q[3];
+        o.fp += q[4] > 0 ? 3 : q[4] === 0 ? 1 : 0; o[q[4] > 0 ? "fw" : q[4] === 0 ? "fd" : "fl"]++;
       });
     });
     return xs;
+  }
+  // the table's optional columns (xPts, Fair Pts): the reader's choice, kept in the browser. A phone has
+  // room for one of them, so xPts starts hidden there
+  var COLS = { xpts: window.innerWidth > 700, fair: true }, tableHasX = false;
+  try { var savedCols = JSON.parse(localStorage.getItem("ll-table-cols") || "{}"); ["xpts", "fair"].forEach(function (k) { if (typeof savedCols[k] === "boolean") COLS[k] = savedCols[k]; }); } catch (e) {}
+  function colControls() {
+    if (!tableHasX) return "";
+    var hx = siteHe();
+    return "<div class='col-pick' role='group' aria-label='" + (hx ? "עמודות בטבלה" : "Table columns") + "'><span class='minlab'>" + (hx ? "עמודות" : "Columns") + "</span>" +
+      [["xpts", "xPts"], ["fair", hx ? "נקודות הוגנות" : "Fair Pts"]].map(function (c) {
+        return "<button type='button' class='col-btn" + (COLS[c[0]] ? " on" : "") + "' data-col='" + c[0] + "' aria-pressed='" + COLS[c[0]] + "'>" + c[1] + "</button>";
+      }).join("") + "</div>";
+  }
+  function metricsHelp() {
+    if (!tableHasX) return "";
+    var gap = window.RS_U.FAIR_GAP, dom = window.RS_U.FAIR_DOM;
+    return "<details class='card metrics-help'><summary" + (siteHe() ? " dir='rtl'" : "") + ">" + (siteHe() ? "איך מחושבים xPts ונקודות הוגנות?" : "How are xPts and Fair Pts calculated?") + "</summary>" + (siteHe()
+      ? "<div dir='rtl'><p><b>xPts (נקודות צפויות)</b>: בכל משחק, ה־xG של שתי הקבוצות נותן את הסיכוי לניצחון, לתיקו ולהפסד (מודל פואסון). הקבוצה מקבלת 3 נקודות כפול סיכוי הניצחון, ועוד נקודה כפול סיכוי התיקו. לכן זה מספר עשרוני: יתרון קטן ב־xG שווה רק קצת יותר נקודות.</p>" +
+        "<p><b>נקודות הוגנות</b>: כל משחק מקבל תוצאה אחת, ואז 3, 1 או 0 נקודות כמו בטבלה:</p><ul>" +
+        "<li>הפרש xG של " + gap + " ומעלה: ניצחון לקבוצה עם ה־xG הגבוה.</li>" +
+        "<li>הפרש קטן יותר (למשל 1.90 מול 1.85): תיקו.</li>" +
+        "<li>היוצא מן הכלל, דומיננטיות מוחלטת: בהפרש קטן, קבוצה שהגיעה לפי " + dom + " לפחות מהיריבה בשלושה מתוך ארבעה (בעיטות, בעיטות למסגרת, הזדמנויות גדולות וכניסות לרחבה) מקבלת את הניצחון, אם היריבה לא עשתה זאת באף אחד מהם.</li></ul>" +
+        "<p>הסף " + gap + " נבחר כי איתו 25% מ־3,782 משחקי ליגה יוצאים תיקו, כמעט כמו במציאות (24.5%). המספר הקטן ליד כל מדד הוא הנקודות בפועל פחות המדד: פלוס אומר שהקבוצה צברה יותר ממה שהמשחקים שלה היו שווים. לתחזיות xPts מדויק יותר; נקודות הוגנות קלות יותר לקריאה.</p></div>"
+      : "<div><p><b>xPts (expected points)</b>: in every match, the two sides' xG gives the chance of a win, a draw and a loss (a Poisson model). A club gets 3 points times its chance of winning plus 1 times the chance of a draw. That is why it has decimals: a small xG edge is worth only slightly more points.</p>" +
+        "<p><b>Fair Pts</b>: every match gets one result, then 3, 1 or 0 points as in the table:</p><ul>" +
+        "<li>xG " + gap + " or more apart: a win for the side with more.</li>" +
+        "<li>Closer than that (say 1.90 v 1.85): a draw.</li>" +
+        "<li>The exception, total dominance: in a close one, a side with at least " + dom + " times the other's count in three of four (shots, shots on target, big chances, box entries) gets the win, if the other side did that in none.</li></ul>" +
+        "<p>The " + gap + " line was picked because it makes 25% of 3,782 league games draws, about as many as there really are (24.5%). The small number beside each is actual points minus the metric: plus means the club took more than its games were worth. xPts predicts better; Fair Pts is easier to read.</p></div>") + "</details>";
   }
   // one standings table. opts.compact: a cup's group of four (no goals for/against, xG, PPDA or form);
   // opts.reach: a column with how far each club went (a finished cup)
@@ -486,16 +516,22 @@
     var showPpda = !opts.compact && rows.filter(function (r) { return r.ppda != null; }).length >= total / 2;   // PPDA needs event data
     var xs = opts.compact ? {} : xptsByTeam(), hx = siteHe();
     var showX = !opts.compact && rows.filter(function (r) { var o = xs[r.team]; return o && o.n >= r.P * 0.8; }).length >= total / 2;
+    tableHasX = showX;
     function xCells(r) {
       var o = xs[r.team];
-      if (!o || !o.n) return "<td class='c-x'>–</td><td class='c-x'>–</td><td class='c-xpts'>–</td>";
+      if (!o || !o.n) return "<td class='c-x'>–</td><td class='c-x'>–</td>" + (COLS.xpts ? "<td class='c-xpts'>–</td>" : "") + (COLS.fair ? "<td class='c-xpts'>–</td>" : "");
+      var fd = r.Pts - o.fp, fsd = (fd >= 0 ? "+" : "−") + Math.abs(fd);
+      var ftip = hx ? "לפי המשחקים עצמם: " + o.fw + " ניצחונות, " + o.fd + " תיקו, " + o.fl + " הפסדים. בפועל " + r.Pts + " נקודות (" + fsd + ")"
+                    : "By the games themselves: " + o.fw + " wins, " + o.fd + " draws, " + o.fl + " losses. Actual points " + r.Pts + " (" + fsd + ")";
       var d = r.Pts - o.p, sd = (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1);
       var part = o.n < r.P ? (hx ? " (" + o.n + " משחקים עם xG)" : " (" + o.n + " games with xG)") : "";
       var tip = (hx ? "נקודות צפויות " + o.p.toFixed(1) + ", בפועל " + r.Pts + " (" + sd + ")"
                     : "Expected points " + o.p.toFixed(1) + ", actual " + r.Pts + " (" + sd + ")") + part;
       return "<td class='c-x'>" + o.f.toFixed(1) + "</td><td class='c-x'>" + o.a.toFixed(1) + "</td>" +
-        "<td class='c-xpts' title='" + esc(tip) + "'>" + o.p.toFixed(1) +
-        "<small class='xd" + (d >= 2 ? " up" : d <= -2 ? " dn" : "") + "'>" + sd + "</small></td>";
+        (COLS.xpts ? "<td class='c-xpts' title='" + esc(tip) + "'>" + o.p.toFixed(1) +
+        "<small class='xd" + (d >= 2 ? " up" : d <= -2 ? " dn" : "") + "'>" + sd + "</small></td>" : "") +
+        (COLS.fair ? "<td class='c-xpts c-fair' title='" + esc(ftip + part) + "'>" + o.fp +
+        "<small class='xd" + (fd >= 3 ? " up" : fd <= -3 ? " dn" : "") + "'>" + fsd + "</small></td>" : "");
     }
     var body = rows.map(function (r) {
       var rk = opts.compact && r.grank ? r.grank : r.rank;
@@ -514,24 +550,37 @@
       "<th>P</th><th>W</th><th>D</th><th>L</th>" + (opts.compact ? "" : "<th>GF</th><th>GA</th>") + "<th>GD</th><th>Pts</th>" +
       (showX ? "<th class='c-x' title='" + (hx ? "סך ה-xG שהקבוצה יצרה" : "Expected goals created") + "'>xGF</th>" +
         "<th class='c-x' title='" + (hx ? "סך ה-xG שהקבוצה ספגה" : "Expected goals conceded") + "'>xGA</th>" +
-        "<th class='c-xpts' title='" + (hx ? "נקודות צפויות לפי ה-xG בכל משחק; המספר הקטן: נקודות בפועל פחות צפויות"
+        (COLS.xpts ? "<th class='c-xpts' title='" + (hx ? "נקודות צפויות לפי ה-xG בכל משחק; המספר הקטן: נקודות בפועל פחות צפויות"
           : "Expected points from each match's xG; the small number is actual points minus expected") + "'>xPts</th>" : "") +
+        (COLS.fair ? "<th class='c-xpts c-fair' title='" + (hx ? "3, 1 או 0 נקודות לפי מי שהייתה צריכה לנצח בכל משחק; המספר הקטן: נקודות בפועל פחות הוגנות"
+          : "3, 1 or 0 points by who should have won each match; the small number is actual points minus fair") + "'>" + (hx ? "הוגנות" : "Fair Pts") + "</th>" : "") : "") +
       (showPpda ? "<th class='c-ppda' title='Passes allowed per defensive action in your defensive two-thirds — season average, lower = more intense pressing'>PPDA</th>" : "") +
       (opts.compact ? "" : "<th class='form-cell'>Form</th>") +
       (opts.reach ? "<th><span data-he='הגיעה עד'>Went on to</span></th>" : "") +
       "</tr></thead><tbody>" + body + "</tbody></table>";
   }
   function tableCard(inner) { return '<div class="card" style="padding:0;overflow:hidden"><div class="table-scroll">' + inner + "</div></div>"; }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#standings .col-btn"), open, k;
+    if (!b) return;
+    k = b.getAttribute("data-col"); COLS[k] = !COLS[k];
+    try { localStorage.setItem("ll-table-cols", JSON.stringify(COLS)); } catch (err) {}
+    open = (document.querySelector("#standings .metrics-help") || {}).open;
+    renderStandings();
+    if (open) document.querySelector("#standings .metrics-help").open = true;
+    b = document.querySelector("#standings .col-btn[data-col='" + k + "']"); if (b) b.focus();
+  });
   function renderStandings() {
     var host = document.getElementById("standings");
     var rows = D.standings || [];
     if (CUP) renderCupHeads();
     if (!rows.length) { host.innerHTML = emptyHtml("No results yet this season", "Standings appear after the first matchday."); renderBracket(); return; }
     if (!CUP) {
-      host.innerHTML = tableCard(standingsTable(rows) +
+      var tb = standingsTable(rows);
+      host.innerHTML = colControls() + tableCard(tb +
         "<div class='zone-legend'>" + ZONES.map(function (z) {
           return "<span><i class='" + esc(z.cls) + "'></i><span data-he=\"" + esc(z.he || z.en) + "\">" + esc(z.en) + "</span></span>";
-        }).join("") + "</div>");
+        }).join("") + "</div>") + metricsHelp();
       return;
     }
     var finished = D.status === "finished", legend;
@@ -545,12 +594,13 @@
         "<span><i class='z-uel'></i><span data-he='3: ליגה אירופית'>3rd: Europa League</span></span>" +
         "<span><i class='z-rel'></i><span data-he='4: הודחה'>4th: out</span></span>";
     } else {
-      host.innerHTML = tableCard(standingsTable(rows, { reach: finished }));
+      var ct = standingsTable(rows, { reach: finished });
+      host.innerHTML = colControls() + tableCard(ct);
       legend = "<span><i class='z-ucl'></i><span data-he='1-8: שמינית הגמר'>1-8: round of 16</span></span>" +
         "<span><i class='z-uel'></i><span data-he='9-24: פלייאוף'>9-24: knockout playoff</span></span>" +
         "<span><i class='z-rel'></i><span data-he='25-36: הודחה'>25-36: out</span></span>";
     }
-    host.innerHTML += "<div class='zone-legend'>" + legend + "</div>";
+    host.innerHTML += "<div class='zone-legend'>" + legend + "</div>" + (isGroups() ? "" : metricsHelp());
     renderBracket();
   }
   // a cup's Standings tab: the first phase's own title and rules, then the knockout bracket
@@ -3239,8 +3289,9 @@
     });
   }
   var _plRenderSeq = 0;
-  // Player Lab and Standouts draw some labels in JS (siteHe): redraw them when the language changes
+  // the table, Player Lab and Standouts draw some labels in JS (siteHe): redraw them when the language changes
   new MutationObserver(function () {
+    if (D) renderStandings();
     if (PL.main) plRender();
     if (document.getElementById("playerBoards")) renderPlayerBoards();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });

@@ -1,0 +1,122 @@
+/* Helpers shared by every competition page (loaded before the page's own scripts, see the <script> list of
+   index / match / team / compare.html). One copy here instead of one per file, so the pages can't drift apart:
+   e.g. the same xG rounded the same way in the match header and in the story under it.
+   rsoccer.js keeps its own small copies: it also runs on the home page, which doesn't load this file. */
+(function () {
+  "use strict";
+  var ENT = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  window.RS_U = {
+    // part of a URL, decoded; "" when it is malformed (a cut-off link like ?id=%E0%A4%A throws in decodeURIComponent)
+    dec: function (s) { try { return decodeURIComponent(s || ""); } catch (e) { return ""; } },
+    // a lookup table keyed by names from the URL, without Object's own keys ("constructor" is not a club or a season)
+    bare: function (o) { return o && Object.setPrototypeOf ? Object.setPrototypeOf(o, null) : o; },
+    // a club name without case and accents: "Deportivo Alavés" = "Deportivo Alaves"
+    fold: function (s) { return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); },
+    // does this competition split clubs level on points by the games between them? (league.json "tiebreak")
+    h2h: function () { return document.documentElement.getAttribute("data-tiebreak") === "h2h"; },
+    // A league table in order. rows: [{t, p, gd, gf}], games: every game counted in them [{home, away, hs, as}].
+    // Spain and Italy: level clubs are ordered by their own games (points, then goal difference) once all of
+    // those are played; until then, and everywhere else, goal difference and goals scored decide.
+    // lot(t): the last resort, default the club's name. Same rule as rank_rows() in the pipelines' build_data.py.
+    rank: function (rows, games, h2h, lot) {
+      var cmp = function (a, b) { return b.gd - a.gd || b.gf - a.gf || (lot ? lot(a.t) - lot(b.t) : a.t < b.t ? -1 : 1); };
+      rows = rows.slice().sort(function (a, b) { return b.p - a.p || cmp(a, b); });
+      for (var i = 0; h2h && i < rows.length; i = j) {
+        var j = i + 1;
+        while (j < rows.length && rows[j].p === rows[i].p) j++;
+        var n = j - i, T = {}, seen = 0;
+        if (n < 2) continue;
+        rows.slice(i, j).forEach(function (r) { T[r.t] = { p: 0, gd: 0 }; });
+        for (var k = 0; k < games.length; k++) {
+          var g = games[k], H = T[g.home], A = T[g.away], d = g.hs - g.as;
+          if (!H || !A) continue;
+          seen++; H.gd += d; A.gd -= d;
+          if (d > 0) H.p += 3; else if (d < 0) A.p += 3; else { H.p++; A.p++; }
+        }
+        if (seen < n * (n - 1)) continue;
+        rows.slice(i, j).sort(function (a, b) { return T[b.t].p - T[a.t].p || T[b.t].gd - T[a.t].gd || cmp(a, b); })
+          .forEach(function (r, x) { rows[i + x] = r; });
+      }
+      return rows;
+    },
+    // How a chance was made (tools/possession_value.py chance_class), in the order the bars stack:
+    // [key, English, Hebrew, colour, English definition, Hebrew definition]
+    CHANCE: [
+      ["counter", "Counter-attack", "מתפרצת", "#ffb020", "ball won in its own half, shot within 15 seconds", "כדור שנחטף בחצי שלה ובעיטה תוך 15 שניות"],
+      ["high", "Won high", "חטיפה גבוהה", "#ff6b3d", "ball won in the opponent's half, shot within 15 seconds", "כדור שנחטף בחצי של היריבה ובעיטה תוך 15 שניות"],
+      ["cutback", "Cutback", "מסירה לאחור מהקו", "#e2231a", "pass from the byline area, wide of the posts, played back into the middle of the box", "מסירה מאזור קו השער, מחוץ לקורות, אחורה למרכז הרחבה"],
+      ["cross", "Cross", "הרמה", "#9fd0ff", "the last pass was a cross", "המסירה האחרונה הייתה הרמה"],
+      ["through", "Through ball", "כדור עומק", "#c58cff", "the last pass was a through ball", "המסירה האחרונה הייתה כדור עומק"],
+      ["open", "Other passing move", "מהלך מסירות אחר", "#7ad8c8", "any other pass in the 6 seconds before the shot", "כל מסירה אחרת ב־6 השניות שלפני הבעיטה"],
+      ["solo", "Solo or loose ball", "אישי או כדור חופשי", "#e0a3c8", "no team-mate's pass in the 6 seconds before: a dribble, a rebound, a loose ball", "בלי מסירה של חבר לקבוצה ב־6 השניות שלפני: דריבל, ריבאונד, כדור חופשי"],
+      ["corner", "Corner", "קרן", "#8b929d", "from a corner", "מקרן"],
+      ["setpiece", "Free kick or other set play", "בעיטה חופשית או מצב נייח אחר", "#5d6470", "direct free kicks, and moves from free kicks and throw-ins", "בעיטות חופשיות ישירות, ומהלכים מבעיטות חופשיות ומחלבונים"],
+      ["pen", "Penalty", "פנדל", "#3a3f48", "penalties", "פנדלים"]
+    ],
+    // ../pv/chances_<key>_<season>.js (possession_value.py): window.LL_CH[key][season]; cb() once it is in
+    // (at once when it is already there; not at all when there is no file)
+    chances: function (season, cb) {
+      var key = location.pathname.split("/").slice(-2)[0], C = window.LL_CH && window.LL_CH[key] && window.LL_CH[key][season];
+      if (C) return C;
+      // every caller waiting for the same file is called back once it is in
+      var id = key + "/" + season, W = (RS_U._chWait = RS_U._chWait || {});
+      if (W[id]) { if (W[id].indexOf(cb) < 0) W[id].push(cb); return null; }
+      W[id] = [cb];
+      var sc = document.createElement("script"), v = (window.LL_INDEX && window.LL_INDEX.v) || "";
+      sc.src = "../pv/chances_" + encodeURIComponent(key) + "_" + encodeURIComponent(season) + ".js?v=" + encodeURIComponent(v);
+      sc.onload = function () { var l = W[id]; W[id] = null; if (window.LL_CH && window.LL_CH[key] && window.LL_CH[key][season]) l.forEach(function (f) { f(); }); };
+      sc.onerror = function () { W[id] = null; };
+      document.head.appendChild(sc);
+      return null;
+    },
+    // A club's style: for each chance type (penalties left out), its share of the club's xG minus the league's share,
+    // in percentage points ([[CHANCE entry, diff], ...]). Shares, not amounts: a strong side does not lead every type.
+    chanceStyle: function (C, team, side) {
+      var K = RS_U.CHANCE.filter(function (c) { return c[0] !== "pen"; }), o = C.t[team];
+      if (!o || !o[side]) return null;
+      function shares(d) {
+        var v = K.map(function (c) { return d[c[0]] ? d[c[0]][1] : 0; }), s = v.reduce(function (a, b) { return a + b; }, 0);
+        return v.map(function (x) { return s ? x / s * 100 : 0; });
+      }
+      var t = shares(o[side]), l = shares(C.lg);
+      return K.map(function (c, i) { return [c, t[i] - l[i]]; });
+    },
+    // Fair result: who the match's own numbers say should have won. m: a match row of data.js.
+    // xG FAIR_GAP or more apart: the side with more xG. Closer: a draw, unless one side dominated: at least
+    // FAIR_DOM times the other (and 2+ more) in three of shots, shots on target, big chances and box entries, with
+    // the other side ahead that way in none. FAIR_GAP 0.4 makes 25% of 3,782 league games draws (really 24.5%).
+    // Returns {r: 1 home / 0 draw / -1 away, why: "xg" | "level" | "dom"}, or null without xG.
+    FAIR_GAP: 0.4, FAIR_DOM: 1.8,
+    fairResult: function (m) {
+      if (!m || m.xg_home == null || m.xg_away == null) return null;
+      var d = Math.round((m.xg_home - m.xg_away) * 100) / 100, st = m.stats || {}, v = [0, 0];
+      if (Math.abs(d) >= window.RS_U.FAIR_GAP) return { r: d > 0 ? 1 : -1, why: "xg" };
+      [st.shots, st.sot, st.big_chances, m.box].forEach(function (x) {
+        if (!x || x[0] == null || x[1] == null) return;
+        [0, 1].forEach(function (i) {
+          if (x[i] >= window.RS_U.FAIR_DOM * Math.max(x[1 - i], 1) && x[i] - x[1 - i] >= 2) v[i]++;
+        });
+      });
+      if (v[0] >= 3 && !v[1]) return { r: 1, why: "dom" };
+      if (v[1] >= 3 && !v[0]) return { r: -1, why: "dom" };
+      return { r: 0, why: "level" };
+    },
+    // text for innerHTML / attributes
+    esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ENT[c]; }); },
+    // Hebrew mode on? (brand.js sets data-site-lang)
+    he: function () { return document.documentElement.getAttribute("data-site-lang") === "he"; },
+    // one rounding for xG everywhere: 1.7249999 -> "1.72" (toFixed, never Math.round(x*100)/100)
+    xg: function (x) { return Number(x).toFixed(2); },
+    // the phone's own share sheet (WhatsApp etc.): navigator.share, with a file when the browser takes one.
+    // Resolves "shared" / "cancelled"; rejects (e.name "NotAllowedError") when the browser wants a fresh tap.
+    canShare: function () { return typeof navigator.share === "function"; },
+    share: function (o) {
+      var d = { title: o.title, text: o.text, url: o.url || location.href };
+      if (o.file && navigator.canShare && navigator.canShare({ files: [o.file] })) d.files = [o.file];
+      return navigator.share(d).then(function () { return "shared"; }, function (e) {
+        if (e && e.name === "AbortError") return "cancelled";
+        throw e;
+      });
+    }
+  };
+})();

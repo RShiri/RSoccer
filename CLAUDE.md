@@ -30,7 +30,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **New competitions: `py tools/new_league.py <key>`** (presets bundesliga, ligue1) writes `leagues/<key>/league.json`
   as "planned" and a local repo `Desktop\X<KEY>` translated from XSERIEA (FotMob id / names / country code, WhoScored
   region + tournament + slug, paths, env prefix); `--github` creates the public repo. XBUNDESLIGA and XLIGUE1 exist
-  (public repos RShiri/XBUNDESLIGA, RShiri/XLIGUE1): Ligue 1 went live 2026-12-21 from pages saved by hand (MD1-14). Going live: schedule, WhoScored data
+  (public repos RShiri/XBUNDESLIGA, RShiri/XLIGUE1): both went live 2026-12-21 from pages saved by hand (MD1-14). Going live: schedule, WhoScored data
   (scrape_range or saved pages), club-name aliases in `<pkg>/scrape_whoscored.py` (new repos start with Serie A's: PSG, Bayern Munich, RBL...), crests
   (`<pkg>/download_crests.py`), builders, `leagues/<key>/site/portfolio-content.js`, Hebrew names in `leagues/teams_he.json`, then "status": "live".
 * **Pages saved by hand** (every `X<KEY>` repo): open a match's Match Centre on WhoScored, Ctrl+S "HTML only" or "Single File" into one folder, then
@@ -105,7 +105,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   (saved / other / nodata) and uses a fresh Chrome per 25 ids, because Chrome dies every 20–40 loads.
   2026/27: season 11126, stage 25518; MD14 ≈ 1980951.
 * **`<pkg>/ws_session.py` (polite shared WhoScored session) is NOT used by the live scrapers** (XLALIGA, XEPL, XUCL, XSERIEA open their own Chrome per match); the
-  user chose to leave it so (2026-12-20). Only the planned XBUNDESLIGA / XLIGUE1 scrapers call it. Don't connect it without asking.
+  user chose to leave it so (2026-12-20). Only the XBUNDESLIGA / XLIGUE1 scrapers call it. Don't connect it without asking.
 * **Scrape limits live in `tools/sync_all.py`** (2026-12-20, the user's choice): 40 matches a day from WhoScored for all leagues together;
   a block (two Cloudflare pages in a row, or three matches in a row without WhoScored) stops asking it for 24 h, and until then new matches are saved from
   FotMob alone and completed later; no league starts after 100 min, scraping stops at 115, a league run is ended at 145, so the publish fits the task's 3 h.
@@ -128,6 +128,13 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   (site/util.js: projection, position race, round-up) then uses the games between them once all are played. The table itself is ordered by
   `rank_rows()` in `XLALIGA` / `XSERIEA` `build_data.py`: keep both the same. `tests/test_rank.py`. new_league.py copies XSERIEA: take
   `rank_rows()` out of a league that uses goal difference (Germany, England). Texts: classes `tb-h2h` / `tb-gd`.
+* **xPts and Fair Pts** (2026-12-21): the table's two optional columns (buttons above it, kept in `ll-table-cols`; a phone starts with Fair Pts only).
+  Fair Pts = `RS_U.fairResult()` (util.js): xG 0.4+ apart = a win, closer = a draw, unless one side has 1.8x the other in 3 of shots / on target / big chances /
+  box entries. 0.4 gives 25% draws over 3,782 league games (really 24.5%). The Match Centre's "Fair result" line uses it too. `tests/test_fair_result.py`.
+* **Player photos**: the builders match FotMob ids by name; `leagues/player_photos.json` (WhoScored id -> FotMob id) fills the rest in `import_league.py`,
+  also in the line-ups. A new league needs `<pkg>/backfill_fotmob_player_ids.py` once (FotMob only), then a rebuild.
+* **xG calibration checked 2026-12-21**: 109,805 non-penalty shots, 11,018 goals v 11,043 xG. Refitting on 2022-26 (Platt, isotonic, big chance / header terms) made
+  2026-27 worse, so the model stays. The Premier League's 2026-27 shortfall (0.89 goals per xG) is finishing: FotMob's xG says the same.
 * **Projection** (app.js `runProjection`): 60% xG + 40% goals, the same blend in make_pages `strengths()` (priors.js). The odds come from 3,000 plain
   simulations; the "Likely range" from 2,000 more with 12% noise on each strength (backtest, six seasons: holds 79%; the noise made the odds worse).
 * **Match links**: make_pages `stubs()` writes `<key>/m/<id>.html` (own title + summary for link previews, then opens match.html); the Share / Copy link
