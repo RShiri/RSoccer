@@ -107,6 +107,59 @@
     he: function () { return document.documentElement.getAttribute("data-site-lang") === "he"; },
     // one rounding for xG everywhere: 1.7249999 -> "1.72" (toFixed, never Math.round(x*100)/100)
     xg: function (x) { return Number(x).toFixed(2); },
+    // Long pages on a phone (640px and under): each section folds under its heading, and the heading opens it.
+    // list: [{ head: element, body: [elements], open: shown at first, key: remembers the reader's choice }].
+    // Above 640px nothing changes: the bodies always show there (styles.css .fold-b).
+    folds: function (page, list) {
+      var mq = window.matchMedia("(max-width: 640px)"), done = false;
+      function build() {
+        if (done || !mq.matches) return;
+        done = true;
+        var kept = {};
+        try { kept = JSON.parse(localStorage.getItem("ll-folds-" + page) || "{}") || {}; } catch (e) {}
+        list.forEach(function (s, i) {
+          if (!s.head || !s.body.length) return;
+          var row = document.createElement("div"), box = document.createElement("div"), b = document.createElement("button");
+          row.className = "fold-h"; box.className = "fold-b"; box.id = "fold-" + page + "-" + s.key;
+          s.head.id = s.head.id || box.id + "-h";
+          s.head.parentNode.insertBefore(row, s.head); row.appendChild(s.head); row.appendChild(b);
+          row.parentNode.insertBefore(box, row.nextSibling);
+          s.body.forEach(function (e) { box.appendChild(e); });
+          b.type = "button"; b.setAttribute("aria-labelledby", s.head.id); b.setAttribute("aria-controls", box.id);
+          function set(open) { row.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); }
+          set(s.key in kept ? !!kept[s.key] : !!s.open);
+          b.addEventListener("click", function () {
+            var open = !row.classList.contains("open");
+            set(open); kept[s.key] = open ? 1 : 0;
+            try { localStorage.setItem("ll-folds-" + page, JSON.stringify(kept)); } catch (e) {}
+          });
+        });
+      }
+      build();
+      if (mq.addEventListener) mq.addEventListener("change", build);
+    },
+    // Only the first n children of host at first, with a button for the rest (what: ["clubs", "הקבוצות"]).
+    // phone: only at 640px and under. Follows the host when it is drawn again.
+    more: function (host, n, what, phone) {
+      if (!host) return;
+      var b = document.createElement("button"), open = false;
+      b.type = "button"; b.className = "more-b" + (phone ? " phone" : "");
+      host.classList.add("few"); if (phone) host.classList.add("phone");
+      host.parentNode.insertBefore(b, host.nextSibling);
+      function draw() {
+        var k = (host.querySelector("tbody") || host).children;
+        for (var i = 0; i < k.length; i++) k[i].classList.toggle("over", !open && i >= n);
+        b.hidden = k.length <= n; b.setAttribute("aria-expanded", open ? "true" : "false");
+        b.innerHTML = open ? '<span data-he="להציג פחות">Show fewer</span>'
+          : '<span data-he="להציג את כל ' + k.length + " " + what[1] + '">Show all ' + k.length + " " + what[0] + "</span>";
+      }
+      b.addEventListener("click", function () {
+        open = !open; draw();
+        if (!open) host.scrollIntoView({ block: "nearest" });
+      });
+      new MutationObserver(draw).observe(host, { childList: true });
+      draw();
+    },
     // the phone's own share sheet (WhatsApp etc.): navigator.share, with a file when the browser takes one.
     // Resolves "shared" / "cancelled"; rejects (e.name "NotAllowedError") when the browser wants a fresh tap.
     canShare: function () { return typeof navigator.share === "function"; },

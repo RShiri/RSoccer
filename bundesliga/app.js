@@ -3609,7 +3609,18 @@
       });
       p.insertAdjacentElement("afterend", b);
     });
-    // "How to read" explainers remember whether you closed them.
+    // xG tab on a phone: three charts open, the rest under their headings
+    var xgOpen = { scatter: 1, finishingBars: 1, quadrant: 1 };
+    window.RS_U.folds("xg", Array.prototype.map.call(document.querySelectorAll("#view-xg .card"), function (c) {
+      var host = c.querySelector("div[id]");
+      return { head: c.querySelector("h3"), body: Array.prototype.slice.call(c.children, 1), open: xgOpen[host.id], key: host.id };
+    }));
+    window.RS_U.more(document.getElementById("agreement"), 12, ["matches", "המשחקים"]);
+    // "How to read" explainers remember whether you closed them; the long one about xG starts closed on a phone.
+    var xgEx = document.getElementById("explainer-xg");
+    if (xgEx && window.matchMedia("(max-width: 640px)").matches) {
+      try { xgEx.open = localStorage.getItem("ll-explainer-explainer-xg") === "open"; } catch (e) { xgEx.open = false; }
+    }
     document.querySelectorAll("details.explainer[id]").forEach(function (d) {
       try { if (localStorage.getItem("ll-explainer-" + d.id) === "closed") d.open = false; } catch (e) {}
       d.addEventListener("toggle", function () {

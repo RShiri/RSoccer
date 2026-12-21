@@ -807,6 +807,28 @@ body.is-loading main > *:not(.footer-note) { opacity: 0.55; pointer-events: none
 /* ---- A cup (html[data-format="cup"], app.js CUP): group tables + knockout bracket ---- */
 html:not([data-format="cup"]) .cup-only, html[data-format="cup"] .league-only { display: none !important; }
 html:not([data-tiebreak="h2h"]) .tb-h2h, html[data-tiebreak="h2h"] .tb-gd { display: none !important; }
+/* ---- Folding sections on a phone, and "show all" buttons (util.js folds(), more()) ---- */
+.fold-h > button { display: none; }
+.few:not(.phone) .over { display: none; }
+.more-b { display: block; width: 100%; min-height: 44px; margin: 10px 0 0; background: transparent; color: var(--text); border: 1px solid var(--line-strong);
+  font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; }
+.more-b:hover { border-color: var(--accent); color: var(--accent); }
+.more-b.phone, .more-b[hidden] { display: none; }
+@media (max-width: 640px) {
+  .few .over { display: none; }
+  .more-b.phone:not([hidden]) { display: block; }
+  .fold-h { position: relative; display: flex; align-items: center; min-height: 48px; padding-inline-end: 34px; }
+  .fold-h > :is(h2, h3) { margin: 0; }
+  .fold-h > button { display: block; position: absolute; inset: 0; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .fold-h > button::after { content: ""; position: absolute; inset-inline-end: 8px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
+    border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .fold-h.open > button::after { margin-top: -2px; transform: rotate(225deg); }
+  .fold-h:not(.open) + .fold-b { display: none; }
+  main > .fold-h { border-top: 1px solid var(--line-strong); margin-top: 10px; }
+  main > .fold-h:not(.open) { margin-top: 0; }
+  #view-xg .card:has(> .fold-h:not(.open)) { padding-top: 2px; padding-bottom: 2px; }
+}
+
 /* ---- Projection charts: points range + chance of every place (app.js projCharts) ---- */
 .pr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 14px; margin-top: 14px; align-items: start; }
 .pr-grid:empty { display: none; }

@@ -823,6 +823,15 @@
     // labels drawn in JS (axis names, select options) follow the language toggle
     new MutationObserver(function () { if (D && TP) renderAll(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
+    // a phone: the first two sections open, the rest under their headings; six clubs of each small-chart grid at first
+    ["cmpWins", "cmpNets", "cmpForm", "cmpLosses", "cmpSonar"].forEach(function (id) {
+      window.RS_U.more(document.getElementById(id), 6, ["clubs", "הקבוצות"], true);
+    });
+    window.RS_U.folds("compare", Array.prototype.map.call(document.querySelectorAll("main > h2.tp-h"), function (h, i) {
+      var body = [], e = h.nextElementSibling;
+      while (e && !e.matches("h2.tp-h")) { body.push(e); e = e.nextElementSibling; }
+      return { head: h, body: body, open: i < 2, key: String(i + 1) };
+    }));
     loadSeason(season, renderAll);
   }
   start();

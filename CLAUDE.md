@@ -157,6 +157,8 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   simulations; the "Likely range" from 2,000 more with 12% noise on each strength (backtest, six seasons: holds 79%; the noise made the odds worse).
   Under the table `projCharts()` draws the points ranges and, for leagues, the chance of every finishing place (`at`, from the 3,000 runs, so it agrees with the odds).
 * **Club scatters** (app.js `teamScatter`): `cfg.fit` fits the axes to the clubs (`"same"` = one scale for both); under 620px the chart is drawn at the phone's width.
+* **Long pages on a phone** (2026-12-21, util.js): `RS_U.folds()` folds compare.html's sections and the xG tab's charts under their headings at 640px and under (the choice is kept in
+  `ll-folds-<page>`); `RS_U.more()` shows the first few and a "Show all" button. A new section on either page folds by itself. Above 640px nothing folds.
 * **Two clubs, one hue**: match.js `teamColours()` and match_preview.js `CC.pair()` move the away side to its second colour when the hues are within 28°, not only when the shades are close.
 * **Match links**: make_pages `stubs()` writes `<key>/m/<id>.html` (own title + summary for link previews, then opens match.html); the Share / Copy link
   button gives it. `sitemap()` writes `sitemap.xml` (only on a full run). Data credit: class `src-credit` on every competition page and the Data tab.
