@@ -178,6 +178,11 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   opponent passes, `wx` mean height) feeds the team page "Where they win the ball". Player Lab "Against his position" = `plStrips()`.
 * Matches saved from FotMob alone (`sources` without "whoscored") show a "Partial data · FotMob" tag (Matches tab, home cards via hub.js `fo`).
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.
-* **Live pitch** (2026-12-21, `site/live_pitch.js`, canvas): an optional view of the Match Centre ("Classic view | Live pitch", kept in `ll-match-view`, `?view=live` opens it), 
-  only for the seasons in league.json `"live_pitch"` (the user's choice: La Liga 2026-27 only; ask before adding more). It uses the match file and `pv/chains` and no files of its own;
-  match.js `wireLive()` loads it on demand and hides the sections it stands in for (`LIVE_DUP`). The smoke test opens it where it is on.
+* **Live pitch** (2026-12-21, `site/live_pitch.js`, SVG): an optional view of the Match Centre ("Classic view | Live pitch", kept in `ll-match-view`, `?view=live` opens it),
+  only for the seasons in league.json `"live_pitch"` (the user's choice: La Liga 2026-27 only; ask before adding more). One question at a time (chances, attacks, passes,
+  dribbles, shape, control, defence, players) over a range of minutes, 3D on request, step-by-step replays, video / image saving; `?lv=passes&lt=15-60` opens a question and minutes.
+  It follows the design the visitor chose (tokens in the `.lp` block of match.css) and the clubs' colours; `match.js wireLive()` loads it on demand and hides the sections it stands in for (`LIVE_DUP`).
+  Its extra data is `pv/live/<key>/<id>.js`, written by `tools/live_extra.py` (sync_all runs it): defending from the raw files, FotMob's momentum, market values and formations
+  (read once per match from its public page). Without that file the Defence question and Momentum are simply not offered; a match with no passes shows Chances only.
+* **Match page sections merged** (2026-12-21): "Team shape and pass network" (`buildShape`) replaced the pass network and the average positions; "Goal replays" replaced the all-goals map.
+  Shot map: circle area = xG, names only on goals and xG 0.30+. The analysis and the stats use two even columns from 900px (`.mv-story`, `.stat-cols`).

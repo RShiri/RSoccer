@@ -422,6 +422,10 @@ def _publish(push, notes):
     rc, _ = run([PY, os.path.join(HERE, "possession_value.py")])
     if rc:
         notes.append(f"possession_value rc={rc}")
+    # the live pitch's extra data (defending, momentum, market values), only for the seasons it is on for
+    rc, _ = run([PY, os.path.join(HERE, "live_extra.py")])
+    if rc:
+        notes.append(f"live_extra rc={rc}")
     run([PY, os.path.join(HERE, "make_pages.py")], check=True)
     run(["git", "add", "-A"])
     rc, _ = run(["git", "diff", "--cached", "--quiet"])

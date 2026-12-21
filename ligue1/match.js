@@ -542,6 +542,11 @@
               function got() { var c = (window.LL_CHAIN || {})[id]; if (c) cb(c); }
               if ((window.LL_CHAIN || {})[id]) got();
               else loadScript("../pv/chains/" + encodeURIComponent(key) + "/" + encodeURIComponent(id) + ".js" + VER, got, function () {});
+            },
+            acc: ((matchRecord() || {}).stats || {}).pass_acc || null,
+            extra: function (cb) {      // defending, momentum, market values (tools/live_extra.py)
+              var id = String(D.id || qid()), key = location.pathname.split("/").slice(-2)[0];
+              loadScript("../pv/live/" + encodeURIComponent(key) + "/" + encodeURIComponent(id) + ".js" + VER, function () { var c = (window.LL_LIVE || {})[id]; if (c) cb(c); }, function () {});
             } });
         } catch (e) { fail(); throw e; }
       }
