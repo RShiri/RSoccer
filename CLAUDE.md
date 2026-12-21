@@ -69,6 +69,20 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   Monday is still unanalysed, 3+ matches have no result, or nothing was committed for 4 days; it closes the issue when clear.
   Manual run with `test` ticked opens a test issue. Splitting the season file was measured and dropped: 0.12 MB gzipped.
 
+## Skills: which one for which work (reviewed 2026-12-21, all already installed)
+* **Changing how a page looks or works: `impeccable`** (`audit` / `critique` / `polish` / `harden`). Keep the site's own look (the tokens at the top
+  of `site/styles.css`: Barlow Condensed, one lime signal colour, cut corners); don't let a skill replace it. Its launcher downloads a program on
+  first run and its `hooks on` runs after every edit: neither is approved, so read its reference files directly.
+* **Any chart or pitch map: `dataviz`**: run its colour check on the two club colours, label marks directly, keep a table view.
+* **Before publishing a front-end change: `web-design-guidelines`**; phone feel `mobile-native`; long names, Hebrew, empty data `break-ui`; Hebrew
+  text and RTL `hebrew-toolkit`. Load one or two per task, not all.
+* **Football chart rules** (after Nutmeg's chart canon, github.com/withqwerty/nutmeg; the plugin is not installed: hooks in every session + an MCP
+  server): one question per view, and the headline counts the same events the marks show; circle AREA = xG; xG over time is a step line; flat pitch for
+  reading, 3D only for a replay the reader controls; one team at a time for passes; say so when the sample is small.
+* **Rejected, don't install:** Football Match Report (scrapes WhoScored itself, past our daily limit), sports-skills football-data (ESPN / Understat, not
+  our sources), Set Piece Strategy (coaching advice), Superdesign (needs an account, runs `npx ...@latest`), UI/UX Pro Max (10 MB, generic),
+  Frontend Design (invents a new identity; `impeccable` covers it).
+
 ## Gotchas
 - **One player page: the Player Lab tab.** The old comparison page lives inside it: `player_compare.js` runs in an
   embedded mode when `#view-playerlab` exists, loaded by `app.js pcShow()` the first time the tab renders and driven by
