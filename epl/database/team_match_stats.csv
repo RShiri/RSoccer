@@ -12,7 +12,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795368,2026-08-22,Brentford,Tottenham Hotspur,home,3,0,40,26,8,395,80,5,2,4,17,51,3.44
 5795368,2026-08-22,Tottenham Hotspur,Brentford,away,0,3,60,9,4,582,86,2,2,5,14,49,0.7
 5795369,2026-08-23,Brighton & Hove Albion,Aston Villa,home,4,0,72,21,6,679,91,6,3,0,12,58,3.4
-5795369,2026-08-23,Aston Villa,Brighton & Hove Albion,away,0,4,28,7,0,265,74,0,0,3,11,42,0.26
+5795369,2026-08-23,Aston Villa,Brighton & Hove Albion,away,0,4,28,6,0,265,74,0,0,3,11,42,0.26
 5795370,2026-08-23,Manchester City,AFC Bournemouth,home,2,1,66,13,6,698,87,4,3,3,11,58,1.96
 5795370,2026-08-23,AFC Bournemouth,Manchester City,away,1,2,34,5,4,365,77,1,0,4,11,42,0.56
 5795371,2026-08-23,Newcastle United,Liverpool,home,2,2,40,13,4,327,73,3,2,5,16,46,1.49
@@ -20,7 +20,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795372,2026-08-24,Fulham,Chelsea,home,2,3,62,14,6,678,85,2,1,3,12,47,1.24
 5795372,2026-08-24,Chelsea,Fulham,away,3,2,38,18,6,421,81,4,1,4,7,53,2.17
 5795429,2026-08-28,Crystal Palace,Manchester City,home,1,4,28,9,1,326,78,3,3,4,8,49,0.92
-5795429,2026-08-28,Manchester City,Crystal Palace,away,4,1,72,19,9,826,92,5,2,1,11,51,2.51
+5795429,2026-08-28,Manchester City,Crystal Palace,away,4,1,72,18,9,826,92,5,2,1,11,51,2.51
 5795431,2026-08-29,Liverpool,Nottingham Forest,home,2,2,68,13,4,683,86,1,0,1,13,43,1.1
 5795431,2026-08-29,Nottingham Forest,Liverpool,away,2,2,32,12,3,321,66,5,3,2,10,57,2.66
 5795425,2026-08-29,AFC Bournemouth,Everton,home,1,1,59,17,5,505,80,6,6,5,11,56,3.02
@@ -29,19 +29,19 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795428,2026-08-29,Hull City,Coventry City,away,1,0,32,6,2,309,64,1,0,3,8,46,0.55
 5795434,2026-08-29,Tottenham Hotspur,Newcastle United,home,0,2,57,17,6,543,86,2,2,0,15,53,1.3
 5795434,2026-08-29,Newcastle United,Tottenham Hotspur,away,2,0,43,11,2,402,83,1,0,4,9,47,0.7
-5795427,2026-08-30,Chelsea,Brighton & Hove Albion,home,4,3,26,18,6,252,66,6,3,4,6,53,3.22
+5795427,2026-08-30,Chelsea,Brighton & Hove Albion,home,4,3,26,17,6,252,66,6,3,4,6,53,3.22
 5795427,2026-08-30,Brighton & Hove Albion,Chelsea,away,3,4,74,15,6,708,85,5,4,1,12,47,1.56
 5795430,2026-08-30,Leeds United,Brentford,home,1,1,47,12,2,421,71,1,0,4,5,47,1.15
 5795430,2026-08-30,Brentford,Leeds United,away,1,1,53,22,5,480,75,2,2,1,13,53,1.33
 5795433,2026-08-30,Sunderland,Fulham,home,1,0,41,12,4,427,82,4,3,0,10,56,1.52
 5795433,2026-08-30,Fulham,Sunderland,away,0,1,59,11,0,606,83,2,2,3,15,44,1.03
 5795432,2026-08-30,Manchester United,Ipswich Town,home,5,2,60,33,11,600,87,9,5,3,7,57,4.83
-5795432,2026-08-30,Ipswich Town,Manchester United,away,2,5,40,10,5,407,82,4,2,6,12,43,1.52
+5795432,2026-08-30,Ipswich Town,Manchester United,away,2,5,40,9,5,407,82,4,2,6,12,43,1.52
 5795426,2026-08-31,Aston Villa,Arsenal,home,0,1,39,7,0,371,77,0,0,1,17,46,0.3
 5795426,2026-08-31,Arsenal,Aston Villa,away,1,0,61,7,2,573,86,2,1,0,6,54,1.4
 5795441,2026-09-04,Ipswich Town,Liverpool,home,0,2,45,14,5,469,81,0,0,5,6,33,0.64
 5795441,2026-09-04,Liverpool,Ipswich Town,away,2,0,55,10,7,562,87,0,0,5,13,67,0.51
-5795443,2026-09-05,Newcastle United,AFC Bournemouth,home,2,2,57,9,2,493,81,1,1,4,19,50,0.75
+5795443,2026-09-05,Newcastle United,AFC Bournemouth,home,2,2,57,8,2,493,81,1,1,4,19,50,0.75
 5795443,2026-09-05,AFC Bournemouth,Newcastle United,away,2,2,43,17,5,365,74,2,1,0,17,50,1.38
 5795436,2026-09-05,Brentford,Sunderland,home,1,1,50,12,2,415,75,3,2,2,19,44,1.3
 5795436,2026-09-05,Sunderland,Brentford,away,1,1,50,14,5,418,74,3,2,1,9,56,1.97
@@ -78,7 +78,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795452,2026-09-13,Manchester United,Manchester City,home,0,1,55,16,3,533,84,1,1,1,17,51,0.93
 5795452,2026-09-13,Manchester City,Manchester United,away,1,0,45,6,2,433,80,2,1,3,10,49,0.86
 5795450,2026-09-14,Leeds United,Newcastle United,home,4,1,50,14,6,480,81,3,2,4,8,49,1.85
-5795450,2026-09-14,Newcastle United,Leeds United,away,1,4,50,8,5,474,80,2,2,3,13,51,0.77
+5795450,2026-09-14,Newcastle United,Leeds United,away,1,4,50,7,5,474,80,2,2,3,13,51,0.77
 5795456,2026-09-18,Brentford,Chelsea,home,3,0,41,13,6,386,77,4,1,2,10,41,2.18
 5795456,2026-09-18,Chelsea,Brentford,away,0,3,59,12,2,564,81,1,1,3,7,59,0.79
 5795464,2026-09-19,Tottenham Hotspur,Aston Villa,home,2,3,64,20,7,631,84,3,1,3,9,52,1.42
@@ -98,7 +98,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795461,2026-09-20,Manchester City,Sunderland,home,5,3,55,16,6,519,85,3,2,4,14,41,2.2
 5795461,2026-09-20,Sunderland,Manchester City,away,3,5,45,17,9,419,81,8,5,1,14,59,3.53
 5795459,2026-09-20,Fulham,Manchester United,home,1,1,42,12,6,481,88,3,3,5,9,49,1.5
-5795459,2026-09-20,Manchester United,Fulham,away,1,1,58,30,6,659,90,2,2,6,5,51,1.95
+5795459,2026-09-20,Manchester United,Fulham,away,1,1,58,29,6,659,90,2,2,6,5,51,1.95
 5795465,2026-10-10,Arsenal,Leeds United,home,2,1,58,13,6,552,85,4,3,4,12,55,2.14
 5795465,2026-10-10,Leeds United,Arsenal,away,1,2,42,11,5,403,79,2,1,4,20,45,0.66
 5795466,2026-10-10,Aston Villa,Brentford,home,2,2,52,20,7,428,80,3,2,3,7,54,1.99
@@ -132,7 +132,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795475,2026-10-18,AFC Bournemouth,Sunderland,home,2,0,65,29,6,619,83,6,4,0,16,50,3.18
 5795475,2026-10-18,Sunderland,AFC Bournemouth,away,0,2,35,3,0,346,63,0,0,4,7,50,0.08
 5795477,2026-10-18,Brighton & Hove Albion,Crystal Palace,home,5,0,57,17,9,549,85,3,1,1,13,51,2.02
-5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,away,0,5,43,6,1,419,79,1,1,5,11,49,0.58
+5795477,2026-10-18,Crystal Palace,Brighton & Hove Albion,away,0,5,43,5,1,419,79,1,1,5,11,49,0.58
 5795480,2026-10-18,Leeds United,Manchester United,home,1,1,61,12,5,590,84,2,1,2,16,45,1.06
 5795480,2026-10-18,Manchester United,Leeds United,away,1,1,39,13,3,381,75,2,1,3,5,55,1.02
 5795483,2026-10-18,Nottingham Forest,Arsenal,home,0,1,26,14,2,252,71,0,0,0,14,51,0.75
@@ -147,14 +147,14 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795485,2026-10-24,Everton,Arsenal,away,0,2,42,8,3,401,85,2,2,2,13,54,0.62
 5795488,2026-10-24,Coventry City,Fulham,home,0,1,36,13,2,403,80,0,0,2,9,46,0.44
 5795488,2026-10-24,Fulham,Coventry City,away,1,0,64,12,3,693,90,0,0,2,11,54,0.51
-5795487,2026-10-24,Chelsea,Tottenham Hotspur,home,0,2,31,8,4,318,75,0,0,3,14,42,0.35
+5795487,2026-10-24,Chelsea,Tottenham Hotspur,home,0,2,31,7,4,318,75,0,0,3,14,42,0.35
 5795487,2026-10-24,Tottenham Hotspur,Chelsea,away,2,0,69,15,4,691,87,1,1,4,14,58,0.84
 5795489,2026-10-25,Crystal Palace,Newcastle United,home,0,2,53,17,4,433,69,2,2,0,12,49,1.7
 5795489,2026-10-25,Newcastle United,Crystal Palace,away,2,0,47,10,2,385,70,2,0,4,10,51,1.11
 5795490,2026-10-25,Hull City,Brentford,home,1,1,42,12,2,365,70,2,1,5,10,55,1.69
 5795490,2026-10-25,Brentford,Hull City,away,1,1,58,14,6,513,82,2,1,1,9,45,1.47
 5795492,2026-10-25,Liverpool,Brighton & Hove Albion,home,2,0,36,13,4,358,69,1,0,1,13,56,1.1
-5795492,2026-10-25,Brighton & Hove Albion,Liverpool,away,0,2,64,18,1,624,84,1,1,3,9,44,1.11
+5795492,2026-10-25,Brighton & Hove Albion,Liverpool,away,0,2,64,17,1,624,84,1,1,3,9,44,1.11
 5795493,2026-10-25,Manchester United,AFC Bournemouth,home,0,3,63,17,5,693,83,0,0,1,13,52,0.85
 5795493,2026-10-25,AFC Bournemouth,Manchester United,away,3,0,37,10,4,408,72,6,3,3,17,48,1.96
 5795494,2026-10-25,Sunderland,Leeds United,home,0,0,50,15,4,429,75,1,1,3,10,47,0.9
@@ -164,7 +164,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795495,2026-10-31,AFC Bournemouth,Leeds United,home,2,0,44,11,5,447,77,2,0,1,12,47,1.37
 5795495,2026-10-31,Leeds United,AFC Bournemouth,away,0,2,56,10,1,574,81,1,1,3,15,53,0.87
 5795497,2026-10-31,Brentford,Nottingham Forest,home,2,0,42,7,1,370,71,1,0,1,6,59,0.65
-5795497,2026-10-31,Nottingham Forest,Brentford,away,0,2,58,16,1,530,77,1,1,0,17,41,0.97
+5795497,2026-10-31,Nottingham Forest,Brentford,away,0,2,58,15,1,530,77,1,1,0,17,41,0.97
 5795499,2026-10-31,Coventry City,Sunderland,home,3,1,43,12,4,377,75,1,0,1,16,43,0.91
 5795499,2026-10-31,Sunderland,Coventry City,away,1,3,57,17,2,499,81,1,0,1,9,57,1.57
 5795500,2026-10-31,Hull City,Ipswich Town,home,2,2,39,9,3,385,73,1,0,1,13,55,0.66
@@ -173,7 +173,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795502,2026-10-31,Brighton & Hove Albion,Manchester City,away,1,0,38,7,3,400,76,4,3,7,13,44,1.26
 5795504,2026-10-31,Tottenham Hotspur,Crystal Palace,home,2,0,79,34,9,879,93,6,4,1,8,50,3.25
 5795504,2026-10-31,Crystal Palace,Tottenham Hotspur,away,0,2,21,2,1,236,68,0,0,7,10,50,0.14
-5795496,2026-10-31,Aston Villa,Fulham,home,1,1,45,17,3,469,86,4,3,4,7,53,2.24
+5795496,2026-10-31,Aston Villa,Fulham,home,1,1,45,16,3,469,86,4,3,4,7,53,2.24
 5795496,2026-10-31,Fulham,Aston Villa,away,1,1,55,14,5,570,89,4,4,2,12,47,2.57
 5795501,2026-11-01,Liverpool,Arsenal,home,0,1,56,17,0,526,82,1,1,2,18,46,1.06
 5795501,2026-11-01,Arsenal,Liverpool,away,1,0,44,10,3,405,73,2,1,0,10,54,0.72
@@ -193,7 +193,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795506,2026-11-08,Brentford,Brighton & Hove Albion,away,0,2,25,5,0,249,68,0,0,4,7,48,0.25
 5795507,2026-11-08,Crystal Palace,Liverpool,home,1,3,54,19,7,467,80,5,4,5,10,51,2.64
 5795507,2026-11-08,Liverpool,Crystal Palace,away,3,1,46,20,8,401,77,5,3,6,18,49,2.68
-5795510,2026-11-08,Ipswich Town,AFC Bournemouth,home,1,2,56,11,2,559,78,2,1,3,6,58,1.33
+5795510,2026-11-08,Ipswich Town,AFC Bournemouth,home,1,2,56,10,2,559,78,2,1,3,6,58,1.33
 5795510,2026-11-08,AFC Bournemouth,Ipswich Town,away,2,1,44,15,4,436,75,4,3,1,20,42,1.69
 5795514,2026-11-08,Sunderland,Chelsea,home,1,0,31,9,2,327,69,4,3,4,17,49,2.15
 5795514,2026-11-08,Chelsea,Sunderland,away,0,1,69,10,4,700,89,1,1,1,8,51,0.6
@@ -208,7 +208,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795518,2026-11-21,Chelsea,Leeds United,home,1,4,57,14,3,593,87,0,0,4,6,56,0.54
 5795518,2026-11-21,Leeds United,Chelsea,away,4,1,43,21,8,441,82,7,4,2,16,44,3.2
 5795519,2026-11-21,Coventry City,Crystal Palace,home,3,2,42,11,7,375,80,4,3,3,12,45,1.95
-5795519,2026-11-21,Crystal Palace,Coventry City,away,2,3,58,15,5,508,81,7,5,4,14,55,2.56
+5795519,2026-11-21,Crystal Palace,Coventry City,away,2,3,58,14,5,508,81,7,5,4,14,55,2.56
 5795524,2026-11-21,Tottenham Hotspur,Ipswich Town,home,2,0,62,17,8,624,89,3,1,3,17,50,2.36
 5795524,2026-11-21,Ipswich Town,Tottenham Hotspur,away,0,2,38,11,3,383,82,0,0,7,17,50,0.38
 5795523,2026-11-21,Newcastle United,Arsenal,home,2,2,34,12,3,294,73,3,1,2,20,47,2.34
@@ -228,7 +228,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795530,2026-11-28,Ipswich Town,Aston Villa,home,2,2,34,14,5,322,80,1,0,6,16,40,0.86
 5795530,2026-11-28,Aston Villa,Ipswich Town,away,2,2,66,21,8,608,87,5,3,3,11,60,2.62
 5795528,2026-11-29,Everton,Liverpool,home,1,1,36,14,4,362,81,1,1,2,13,49,0.8
-5795528,2026-11-29,Liverpool,Everton,away,1,1,64,22,3,635,90,1,1,3,8,51,1.27
+5795528,2026-11-29,Liverpool,Everton,away,1,1,64,21,3,635,90,1,1,3,8,51,1.27
 5795526,2026-11-29,Brighton & Hove Albion,Newcastle United,home,0,1,65,26,8,561,77,2,2,1,16,49,1.81
 5795526,2026-11-29,Newcastle United,Brighton & Hove Albion,away,1,0,35,6,2,306,59,1,0,8,12,51,0.96
 5795527,2026-11-29,Crystal Palace,Hull City,home,2,3,67,9,4,614,81,2,2,2,9,54,0.85
@@ -281,12 +281,12 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795554,2026-12-06,Arsenal,Tottenham Hotspur,away,1,1,60,10,4,575,91,2,2,3,12,56,0.86
 5795559,2026-12-12,Fulham,Brentford,home,0,2,51,22,7,526,80,1,1,2,13,55,1.51
 5795559,2026-12-12,Brentford,Fulham,away,2,0,49,13,4,497,77,5,3,7,9,45,2.42
-5795561,2026-12-12,Ipswich Town,Newcastle United,home,0,3,49,14,2,458,73,0,0,2,12,52,0.72
+5795561,2026-12-12,Ipswich Town,Newcastle United,home,0,3,49,13,2,458,73,0,0,2,12,52,0.72
 5795561,2026-12-12,Newcastle United,Ipswich Town,away,3,0,51,12,3,475,76,2,0,2,11,48,1.11
 5795562,2026-12-12,Liverpool,Leeds United,home,0,0,52,18,7,495,76,6,6,1,17,51,2.89
 5795562,2026-12-12,Leeds United,Liverpool,away,0,0,48,12,1,462,76,2,2,6,8,49,0.95
 5795563,2026-12-12,Manchester City,Chelsea,home,3,3,68,15,6,733,87,5,3,0,14,56,3.45
-5795563,2026-12-12,Chelsea,Manchester City,away,3,3,32,8,3,343,76,2,0,4,9,44,1.42
+5795563,2026-12-12,Chelsea,Manchester City,away,3,3,32,7,3,343,76,2,0,4,9,44,1.42
 5795555,2026-12-13,Arsenal,AFC Bournemouth,home,4,1,54,13,8,536,84,5,2,2,6,53,3.45
 5795555,2026-12-13,AFC Bournemouth,Arsenal,away,1,4,46,18,3,458,85,2,1,4,12,47,1.34
 5795556,2026-12-13,Brighton & Hove Albion,Everton,home,2,1,45,18,6,463,76,2,1,1,12,55,1.65
@@ -298,7 +298,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795558,2026-12-13,Crystal Palace,Manchester United,home,2,1,36,9,4,395,78,4,2,7,10,43,1.99
 5795558,2026-12-13,Manchester United,Crystal Palace,away,1,2,64,25,8,696,85,2,1,2,11,57,2.31
 5795560,2026-12-14,Hull City,Tottenham Hotspur,home,2,0,21,11,5,200,56,1,0,5,14,38,1.28
-5795560,2026-12-14,Tottenham Hotspur,Hull City,away,0,2,79,22,6,747,85,3,3,5,9,62,1.7
+5795560,2026-12-14,Tottenham Hotspur,Hull City,away,0,2,79,21,6,747,85,3,3,5,9,62,1.7
 5795567,2026-12-19,Brentford,Newcastle United,home,1,4,44,16,3,389,70,3,2,6,8,47,1.63
 5795567,2026-12-19,Newcastle United,Brentford,away,4,1,56,19,10,496,81,4,2,2,7,53,1.71
 5795565,2026-12-19,AFC Bournemouth,Coventry City,home,1,1,70,22,8,641,81,2,1,2,8,54,1.5
