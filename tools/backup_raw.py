@@ -22,6 +22,8 @@ SOURCES = [   # (zip prefix, folder holding <season>/ subfolders, or a flat fold
     ("epl", os.path.join(DESK, "XEPL", "epl", "matches"), None),
     ("ucl", os.path.join(DESK, "XUCL", "ucl", "matches"), None),
     ("seriea", os.path.join(DESK, "XSERIEA", "seriea", "matches"), None),
+    ("ligue1", os.path.join(DESK, "XLIGUE1", "ligue1", "matches"), None),
+    ("bundesliga", os.path.join(DESK, "XBUNDESLIGA", "bundesliga", "matches"), None),
     ("wc", os.path.join(DESK, "XWORLDCUPTWIT", "wc2026", "matches"), "2026"),
     # an older-format copy of La Liga 2025/26 left in the World Cup repo: kept as its own zip
     ("laliga-xworldcuptwit-copy", os.path.join(DESK, "XWORLDCUPTWIT", "laliga", "matches"), None),

@@ -20,7 +20,8 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAMES = {"laliga": "הליגה הספרדית", "epl": "הפרמייר ליג", "ucl": "ליגת האלופות", "seriea": "הסרייה א"}
+NAMES = {"laliga": "הליגה הספרדית", "epl": "הפרמייר ליג", "ucl": "ליגת האלופות", "seriea": "הסרייה א",
+         "ligue1": "הליגה הצרפתית", "bundesliga": "הליגה הגרמנית"}
 STALE_DAYS = 4          # no commit for this long: the updates have stopped
 OVERDUE_MIN = 3         # one postponed match is normal; three games with no result means fixtures stopped
 

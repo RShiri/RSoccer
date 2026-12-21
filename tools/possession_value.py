@@ -52,7 +52,20 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEAGUES = ["laliga", "epl", "seriea", "ucl"]
+
+
+def live_leagues():
+    """Every live competition (leagues/<key>/league.json), so a new league needs no change here."""
+    out = []
+    for p in glob.glob(os.path.join(ROOT, "leagues", "*", "league.json")):
+        with open(p, encoding="utf-8") as fh:
+            lg = json.load(fh)
+        if lg.get("status") == "live":
+            out.append((lg.get("order", 99), os.path.basename(os.path.dirname(p))))
+    return [k for _, k in sorted(out)]
+
+
+LEAGUES = live_leagues()
 TRAIN = {"2022-23", "2023-24", "2024-25"}
 TEST = "2025-26"
 HORIZON = 10
