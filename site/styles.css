@@ -818,7 +818,7 @@ html:not([data-tiebreak="h2h"]) .tb-h2h, html[data-tiebreak="h2h"] .tb-gd { disp
   .few .over { display: none; }
   .more-b.phone:not([hidden]) { display: block; }
   .fold-h { position: relative; display: flex; align-items: center; min-height: 48px; padding-inline-end: 34px; }
-  .fold-h > :is(h2, h3) { margin: 0; }
+  html main .fold-h.fold-h > :is(h2, h3) { margin: 0; }
   .fold-h > button { display: block; position: absolute; inset: 0; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   .fold-h > button::after { content: ""; position: absolute; inset-inline-end: 8px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
     border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }

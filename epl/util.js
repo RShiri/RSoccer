@@ -101,6 +101,29 @@
       if (v[1] >= 3 && !v[0]) return { r: -1, why: "dom" };
       return { r: 0, why: "level" };
     },
+    // design D ("Daylight", daylight.css) is on: the page is white, the pitches stay green
+    day: function () { return document.documentElement.getAttribute("data-site-style") === "d"; },
+    // a club colour for a line or a bar on the page. In D a pale one (white, yellow) is darkened, hue kept, until it
+    // stands out from white and the light panels (3:1); in the other designs it comes back as it is.
+    onPage: function (c) {
+      var m = /^#?([0-9a-f]{6})$/i.exec(String(c || "").trim());
+      if (!m || !window.RS_U.day()) return c;
+      var n = parseInt(m[1], 16), v = [n >> 16 & 255, n >> 8 & 255, n & 255];
+      if (Math.min(v[0], v[1], v[2]) > 190) return "#3b4137";   // a white kit: dark grey, apart from the grey of a draw
+      var lum = function (a) { a = a.map(function (x) { x /= 255; return x > 0.04045 ? Math.pow((x + 0.055) / 1.055, 2.4) : x / 12.92; }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
+      while (1.05 / (lum(v) + 0.05) < 3.4) v = v.map(function (x) { return x * 0.94; });
+      return "#" + v.map(function (x) { return ("0" + Math.round(x).toString(16)).slice(-2); }).join("");
+    },
+    // the same for a mark on D's grass (#14522d): a dark kit is lifted toward white until it stands out (3:1)
+    onGrass: function (c) {
+      var m = /^#?([0-9a-f]{6})$/i.exec(String(c || "").trim());
+      if (!m || !window.RS_U.day()) return c;
+      var n = parseInt(m[1], 16), v = [n >> 16 & 255, n >> 8 & 255, n & 255];
+      var lum = function (a) { a = a.map(function (x) { x /= 255; return x > 0.04045 ? Math.pow((x + 0.055) / 1.055, 2.4) : x / 12.92; }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
+      while ((lum(v) + 0.05) / 0.1145 < 3 && Math.max(v[0], v[1], v[2]) < 250 && Math.max(v[0], v[1], v[2]) > 20) v = v.map(function (x) { return Math.min(255, x * 1.05); });   // brighter first, so navy turns blue and not grey
+      while ((lum(v) + 0.05) / 0.1145 < 3) v = v.map(function (x) { return x + (255 - x) * 0.06; });
+      return "#" + v.map(function (x) { return ("0" + Math.round(x).toString(16)).slice(-2); }).join("");
+    },
     // text for innerHTML / attributes
     esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ENT[c]; }); },
     // Hebrew mode on? (brand.js sets data-site-lang)

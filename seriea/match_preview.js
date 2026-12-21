@@ -414,6 +414,7 @@
     // a club colour too dark for the dark card (navy, black) is lifted toward white, hue kept, until it
     // reaches 2.5:1 contrast with the card
     function lift(c, bg) {
+      if (window.RS_U && window.RS_U.day()) return window.RS_U.onPage(c);
       var C = rgb(c), B = rgb(bg); if (!C || !B) return c;
       var lb = lum(B);
       for (var k = 0; k <= 10; k++) {
@@ -433,7 +434,7 @@
         var up = function (c) { return c ? lift(c, bg) : c; };
         var kh = kit(home), ka = kit(away);
         var h = [up(kh[0]), up(kh[1]), "#3fa9f5"].filter(function (c) { return ok(c); })[0];
-        var a = [up(ka[0]), up(ka[1]), "#9fd0ff", "#e6e9f2", "#f0b64a", "#ff4d93"].filter(function (c) { return ok(c, h); })[0] || "#9fd0ff";
+        var a = [up(ka[0]), up(ka[1]), "#9fd0ff", "#e6e9f2", "#f0b64a", "#ff4d93"].map(function (c) { return window.RS_U && window.RS_U.day() ? window.RS_U.onPage(c) : c; }).filter(function (c) { return ok(c, h); })[0] || "#9fd0ff";
         return { h: h, a: a };
       }
     };

@@ -32,6 +32,10 @@
     ".rs-bar.rsc .rsc-nav a.rsc-home b{color:var(--rs-accent,#d7ff3a);font-weight:inherit}" +
     ".rs-bar.rsc .rs-bar__end{margin-inline-start:auto;padding-inline:8px;flex:0 0 auto}" +
     ".rs-nav{display:none!important}" +
+    // the design switch: C / A (brand.js's own two) and D (daylight.css, this site's). It looks like brand.js's button, which it replaces.
+    ".rs-bar.rsc .rs-bar__style:not(.rsc-style){display:none}" +
+    ".rsc-style{cursor:default!important}.rsc-style button{all:unset;cursor:pointer;font-weight:700;padding:6px 4px;margin:-6px -4px}.rsc-style button.on{color:var(--rs-accent)}" +
+    ".rsc-style button:focus-visible{outline:2px solid var(--rs-accent);outline-offset:1px}" +
     // search: the box sits in the bar, the results float under it (the bar scrolls sideways, so they are fixed, not inside it)
     ".rsc-search{display:flex;align-items:center;margin-inline-start:auto;padding:5px 8px;flex:0 0 auto}" +
     ".rsc-search input{width:190px;max-width:42vw;background:var(--rs-accent-soft,rgba(255,255,255,.05));border:1px solid var(--rs-line,#242830);color:var(--rs-ink,#eceef1);" +
@@ -192,6 +196,36 @@
     var lb = bar.querySelector(".rs-bar__lang");
     if (lb) lb.hidden = false;
     wireSearch(bar);
+    wireStyle(bar);
+  }
+  /* ---- the design switch ---- */
+  var STYLES = [["c", "HUD", "HUD"], ["a", "Matchday", "יום משחק"], ["d", "Daylight", "אור יום"]];
+  function wireStyle(bar) {
+    var end = bar.querySelector(".rs-bar__end"); if (!end) return;
+    var g = end.querySelector(".rsc-style"), cur = root.getAttribute("data-site-style");
+    if (!g) {
+      g = document.createElement("span"); g.className = "rs-bar__style rsc-style"; g.setAttribute("role", "group"); g.dir = "ltr";
+      g.innerHTML = STYLES.map(function (s) { return '<button type="button" data-s="' + s[0] + '">' + s[0].toUpperCase() + "</button>"; }).join('<span aria-hidden="true">/</span>');
+      g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setStyle(b.getAttribute("data-s"), bar); });
+      end.appendChild(g);
+    }
+    g.setAttribute("aria-label", he() ? "עיצוב האתר" : "Site design");
+    g.querySelectorAll("button").forEach(function (b, i) {
+      var on = b.getAttribute("data-s") === cur, n = STYLES[i][he() ? 2 : 1];
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); b.title = n; b.setAttribute("aria-label", b.textContent + ": " + n);
+    });
+  }
+  function setStyle(v, bar) {
+    var was = root.getAttribute("data-site-style"); if (v === was) return;
+    try { localStorage.setItem("rsoccer-style", v); if (v !== "d") localStorage.setItem("site-style", v); } catch (e) { /* private mode: this page only */ }
+    if (v === "d" || was === "d") {        // the scripts pick club colours for a white or a dark page as they draw: draw again
+      var u = new URL(location.href); u.searchParams.set("style", v);
+      try { if (localStorage.getItem("rsoccer-style") === v) u.searchParams.delete("style"); } catch (e) { /* the address carries it */ }
+      if (u.href === location.href) location.reload(); else { history.replaceState(null, "", u.href); location.reload(); }
+      return;
+    }
+    root.setAttribute("data-site-style", v); wireStyle(bar);
+    window.dispatchEvent(new CustomEvent("sitestylechange", { detail: v }));
   }
   /* ---- sortable tables (th[data-k], built by app.js / compare.js): reachable by keyboard, sort state for screen readers ----
      Every page loads this file, so one watcher covers all of them: a header gets tabindex, Enter / Space clicks it, and

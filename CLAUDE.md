@@ -196,3 +196,8 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   buttons under the chart; Players has a card with a comparison (`card()`), the other questions their own numbers (`numbers()`). Without that file the Defence question and Momentum are simply not offered; a match with no passes shows Chances only.
 * **Match page sections merged** (2026-12-21): "Team shape and pass network" (`buildShape`) replaced the pass network and the average positions; "Goal replays" replaced the all-goals map.
   Shot map: circle area = xG, names only on goals and xG 0.30+. The analysis and the stats use two even columns from 900px (`.mv-story`, `.stat-cols`).
+* **Three designs** (top bar C / A / D): C and A are brand.js's (`site/portfolio-theme.css`, C is the default); **D "Daylight"** (2026-12-21) is this site's own: `site/daylight.css`
+  (loaded last on every competition page) + the last part of `home.css`. brand.js doesn't know it, so a small script in each page's head sets it from `rsoccer-style` in localStorage (or `?style=d`).
+  In D the page is white and pitches are green "islands" with the dark tokens. A colour literal written by a script needs a rule in section 7 of daylight.css; club colours go through
+  `RS_U.onPage()` (lines and bars on white) and `RS_U.onGrass()` (marks on a pitch). Lime on grass is written `#d7ff3b` so make_pages doesn't swap it. A new competition needs its `--band` / `--deep` / `--tint` there, and its `--acc` line in home.css.
+* The repository's front page is README.md (pictures in `assets/readme/`, social preview `assets/social-preview.png`); notes for developers are in DEVELOPMENT.md.

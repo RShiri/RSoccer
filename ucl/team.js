@@ -93,7 +93,7 @@
     };
     var cs = (k || []).filter(function (c) { return lum(c) >= 0; });   // a near-black half keeps a light outline (team.css)
     el.classList.toggle("tp-kit", cs.length > 0);
-    if (cs.length) { el.style.setProperty("--k1", cs[0]); el.style.setProperty("--k2", cs[1] || cs[0]); }
+    if (cs.length) { el.style.setProperty("--k1", cs[0]); el.style.setProperty("--k2", cs[1] || cs[0]); el.style.setProperty("--k1-ink", lum(cs[0]) > 0.22 ? "#11140f" : "#fff"); }
   }
 
   /* ---------- hero ---------- */
