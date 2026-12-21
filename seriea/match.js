@@ -21,6 +21,7 @@
     return (s && IDX.seasons[s]) ? s : (IDX.defaultSeason || "");
   })();
   var VER = "?v=" + encodeURIComponent(IDX.v || "");
+  var SELF_V = ((document.currentScript || {}).src || "").split("?")[1] || "";   // this build's ?v=, for files loaded on demand
   function loadScript(src, ok, err) {
     var sc = document.createElement("script");
     sc.src = src; sc.onload = ok; sc.onerror = err || ok;
@@ -511,6 +512,63 @@
     if (hasGoals) buildAllGoals(D);
     if (hasGoals) buildGoalReplays(D);
     if (hasShootout) buildShootout(D);
+    wireLive(D, hasWinProb);
+  }
+
+  /* ---- the live pitch (live_pitch.js): an optional view, off until the reader picks it ----
+     Offered for the seasons in <html data-live-pitch> (league.json "live_pitch"). It stands in for the sections
+     that show the same data (LIVE_DUP); the rest of the page stays. The choice is kept in the browser; ?view=live opens it. */
+  var LIVE_DUP = ["mv-momentum", "mv-winprob", "mv-shots", "mv-chain", "mv-passes", "mv-dribbles", "mv-network", "mv-avgpos", "mv-goals", "mv-goals-anim"];
+  function wireLive(D, hasWinProb) {
+    var on = (document.documentElement.getAttribute("data-live-pitch") || "").split(" ");
+    var top = document.querySelector("#matchRoot .scoreboard");
+    if (!SEASON || on.indexOf(SEASON) < 0 || !top || D.home.score == null || !D.shots || !D.shots.length) return;
+    LIVE_DUP.forEach(function (id) {
+      var b = document.getElementById(id), a = document.querySelector('.mv-nav a[href="#' + id + '"]');
+      if (b) b.closest(".mv-block").classList.add("lp-dup");
+      if (a) a.classList.add("lp-dup");
+    });
+    var sw = el("div", "lp-switch", '<button type="button" data-v="classic"><span data-he="תצוגה רגילה">Classic view</span></button>' +
+      '<button type="button" data-v="live"><span data-he="מגרש חי">Live pitch</span></button>');
+    sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Match view");
+    var host = el("section", "lp"); host.id = "mv-live"; host.hidden = true;
+    top.parentNode.insertBefore(sw, top.nextSibling);
+    top.parentNode.insertBefore(host, sw.nextSibling);
+    var live = null, view = "classic";
+    function fail() { set("classic"); sw.querySelector('[data-v="live"]').disabled = true; }
+    function show() {
+      if (view !== "live") return;
+      if (!live) {
+        try {
+          live = window.LIVE_PITCH(host, D, { crest: crestSrc, deltaE: deltaE, probs: hasWinProb && window.WINPROB_DEBUG ? window.WINPROB_DEBUG.probs : null,
+            chain: function (cb) {      // the moves file buildChain() reads too
+              var id = String(D.id || qid()), key = location.pathname.split("/").slice(-2)[0];
+              function got() { var c = (window.LL_CHAIN || {})[id]; if (c) cb(c); }
+              if ((window.LL_CHAIN || {})[id]) got();
+              else loadScript("../pv/chains/" + encodeURIComponent(key) + "/" + encodeURIComponent(id) + ".js" + VER, got, function () {});
+            } });
+        } catch (e) { fail(); throw e; }
+      }
+      live.open();
+    }
+    function set(v) {
+      view = v;
+      var l = v === "live";
+      host.hidden = !l;
+      document.documentElement.classList.toggle("lp-on", l);
+      sw.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+      if (!l) { if (live) live.close(); return; }
+      if (window.LIVE_PITCH) show(); else loadScript("live_pitch.js" + (SELF_V ? "?" + SELF_V : ""), show, fail);
+    }
+    sw.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      set(b.getAttribute("data-v"));
+      try { localStorage.setItem("ll-match-view", view); } catch (err) {}
+    });
+    var want = (location.search.match(/[?&]view=(live|classic)/) || [])[1];
+    try { want = want || localStorage.getItem("ll-match-view"); } catch (e) {}
+    set(want === "live" ? "live" : "classic");
   }
 
   // "Matchday 3 · Sat 29 Aug 2026 · Serie A 2026/27". The detail files still carry a
@@ -780,8 +838,8 @@
       return Math.max(frac * ((1 - w) * lamPre + w * maxMin * (rec15 / 15)), lamFloor * frac);
     }
     // truncated double-Poisson grid over remaining goals (renormalised), offset by the score
-    function probs(t) {
-      var sc = scoreAt(t), cH = sc[0], cA = sc[1];
+    function probs(t, score) {      // score: the live pitch passes its own (to the second)
+      var sc = score || scoreAt(t), cH = sc[0], cA = sc[1];
       var lH = lamRem(lamHpre, recXg("home", t), t), lA = lamRem(lamApre, recXg("away", t), t);
       var ph = [], pa = [], k;
       for (k = 0; k <= G; k++) { ph.push(pois(k, lH)); pa.push(pois(k, lA)); }
