@@ -49,14 +49,14 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5802924,2026-09-05,Le Mans,Nice,away,1,1,42,8,3,423,79,2,2,1,11,53,0.8
 5802927,2026-09-06,Troyes,Strasbourg,home,2,6,45,27,6,437,76,3,1,6,6,48,2.5
 5802927,2026-09-06,Strasbourg,Troyes,away,6,2,55,19,12,534,87,7,4,4,16,52,3.7
-5802919,2026-09-06,Angers,Rennes,home,1,2,44,20,3,458,79,2,2,4,10,46,1.61
+5802919,2026-09-06,Angers,Rennes,home,1,2,44,19,3,458,79,2,2,4,10,46,1.61
 5802919,2026-09-06,Rennes,Angers,away,2,1,56,17,5,582,86,3,3,2,15,54,1.72
 5802923,2026-09-06,Marseille,Paris FC,home,2,3,60,14,5,670,91,3,1,4,10,53,1.34
 5802923,2026-09-06,Paris FC,Marseille,away,3,2,40,18,7,439,82,4,1,3,12,47,2.99
 5802935,2026-09-11,Rennes,Marseille,home,1,0,49,20,7,539,82,3,2,5,15,44,1.72
 5802935,2026-09-11,Marseille,Rennes,away,0,1,51,13,5,571,82,3,3,6,13,56,1.58
 5802936,2026-09-12,Strasbourg,Monaco,home,1,1,44,13,2,468,82,0,0,2,9,43,0.69
-5802936,2026-09-12,Monaco,Strasbourg,away,1,1,56,13,3,601,89,1,1,2,10,57,0.96
+5802936,2026-09-12,Monaco,Strasbourg,away,1,1,56,12,3,601,89,1,1,2,10,57,0.96
 5802928,2026-09-12,Auxerre,Nice,home,1,0,30,11,7,327,68,3,2,4,9,54,1.33
 5802928,2026-09-12,Nice,Auxerre,away,0,1,70,12,4,747,85,0,0,4,7,46,0.66
 5802930,2026-09-12,Le Havre,Angers,home,0,0,45,15,6,426,82,2,2,1,15,69,1.32
@@ -72,8 +72,8 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5802929,2026-09-13,Brest,Paris Saint-Germain,home,0,1,41,16,4,478,82,3,3,6,13,52,1.36
 5802929,2026-09-13,Paris Saint-Germain,Brest,away,1,0,59,15,7,688,88,3,3,5,7,48,1.16
 5802941,2026-09-18,Monaco,Lens,home,2,1,50,9,6,567,86,3,2,3,13,52,1.39
-5802941,2026-09-18,Lens,Monaco,away,1,2,50,13,4,576,84,2,1,5,11,48,1.4
-5802943,2026-09-19,Paris FC,Strasbourg,home,2,1,51,18,7,603,88,1,0,1,17,40,1.0
+5802941,2026-09-18,Lens,Monaco,away,1,2,50,12,4,576,84,2,1,5,11,48,1.4
+5802943,2026-09-19,Paris FC,Strasbourg,home,2,1,51,17,7,603,88,1,0,1,17,40,1.0
 5802943,2026-09-19,Strasbourg,Paris FC,away,1,2,49,5,1,568,87,1,1,5,12,60,0.28
 5802937,2026-09-19,Angers,Troyes,home,2,0,61,12,3,534,85,3,1,3,14,47,1.47
 5802937,2026-09-19,Troyes,Angers,away,0,2,39,19,3,348,74,1,1,1,15,53,1.02
@@ -84,9 +84,9 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5802944,2026-09-19,Toulouse,Le Havre,home,3,2,53,14,5,509,83,6,3,5,17,67,2.85
 5802944,2026-09-19,Le Havre,Toulouse,away,2,3,47,18,7,456,84,4,2,2,15,33,2.37
 5802938,2026-09-20,Auxerre,Brest,home,2,1,52,11,4,453,79,1,0,1,19,46,0.87
-5802938,2026-09-20,Brest,Auxerre,away,1,2,48,9,2,418,77,0,0,3,13,54,0.31
+5802938,2026-09-20,Brest,Auxerre,away,1,2,48,8,2,418,77,0,0,3,13,54,0.31
 5802942,2026-09-20,Nice,Lille,home,2,1,42,10,4,417,84,4,3,7,16,40,1.57
-5802942,2026-09-20,Lille,Nice,away,1,2,58,22,8,587,85,3,2,3,9,60,1.66
+5802942,2026-09-20,Lille,Nice,away,1,2,58,21,8,587,85,3,2,3,9,60,1.66
 5802945,2026-09-20,Marseille,Paris Saint-Germain,home,1,2,39,12,4,433,79,4,3,8,9,43,1.92
 5802945,2026-09-20,Paris Saint-Germain,Marseille,away,2,1,61,31,10,678,88,9,8,3,3,57,4.29
 5802947,2026-10-09,Lens,Lyon,home,2,1,48,15,7,494,84,2,1,4,13,50,1.06
@@ -102,7 +102,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5802952,2026-10-10,Paris Saint-Germain,Le Mans,home,3,1,72,22,8,741,88,5,3,2,3,56,3.63
 5802952,2026-10-10,Le Mans,Paris Saint-Germain,away,1,3,28,11,3,290,69,4,3,5,17,44,1.71
 5802951,2026-10-11,Nice,Strasbourg,home,2,1,46,11,6,486,86,3,3,2,3,47,1.35
-5802951,2026-10-11,Strasbourg,Nice,away,1,2,54,12,3,576,89,0,0,4,8,53,0.45
+5802951,2026-10-11,Strasbourg,Nice,away,1,2,54,11,3,576,89,0,0,4,8,53,0.45
 5802953,2026-10-11,Rennes,Auxerre,home,4,1,59,21,10,587,84,3,0,4,12,45,1.8
 5802953,2026-10-11,Auxerre,Rennes,away,1,4,41,12,5,415,78,2,1,6,11,55,1.14
 5802954,2026-10-11,Troyes,Marseille,home,0,2,37,15,3,396,78,2,2,0,14,53,1.12
@@ -113,7 +113,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5802962,2026-10-17,Paris Saint-Germain,Strasbourg,away,3,1,72,18,7,708,91,7,5,7,6,52,3.35
 5802958,2026-10-17,Lille,Brest,home,1,1,67,17,5,701,88,3,2,1,12,57,1.87
 5802958,2026-10-17,Brest,Lille,away,1,1,33,8,2,345,78,1,1,4,20,43,0.66
-5802963,2026-10-17,Troyes,Lens,home,1,3,42,13,5,414,79,3,2,1,13,50,1.29
+5802963,2026-10-17,Troyes,Lens,home,1,3,42,12,5,414,79,3,2,1,13,50,1.29
 5802963,2026-10-17,Lens,Troyes,away,3,1,58,13,3,579,82,2,0,4,11,50,1.33
 5802955,2026-10-18,Angers,Marseille,home,2,5,42,11,3,431,82,3,1,3,11,57,1.81
 5802955,2026-10-18,Marseille,Angers,away,5,2,58,21,8,601,85,6,2,1,12,43,3.24
@@ -133,7 +133,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5802969,2026-10-25,Lille,Monaco,away,1,1,37,4,2,386,75,1,0,5,13,48,0.61
 5802964,2026-10-25,Angers,Lorient,home,0,0,48,8,5,531,85,0,0,0,13,47,0.32
 5802964,2026-10-25,Lorient,Angers,away,0,0,52,9,1,580,87,0,0,5,9,53,0.44
-5802965,2026-10-25,Auxerre,Le Mans,home,1,1,58,14,5,535,79,2,1,1,15,49,0.97
+5802965,2026-10-25,Auxerre,Le Mans,home,1,1,58,13,5,535,79,2,1,1,15,49,0.97
 5802965,2026-10-25,Le Mans,Auxerre,away,1,1,42,11,1,384,69,3,3,5,12,51,1.31
 5802968,2026-10-25,Marseille,Le Havre,home,4,3,53,11,5,519,85,3,0,3,15,44,1.47
 5802968,2026-10-25,Le Havre,Marseille,away,3,4,47,22,7,463,79,4,1,1,11,56,2.63
@@ -200,7 +200,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5803002,2026-11-27,Brest,Paris FC,home,1,0,34,17,3,376,75,4,4,8,9,47,2.14
 5803002,2026-11-27,Paris FC,Brest,away,0,1,66,18,8,735,88,4,4,2,14,53,2.04
 5803000,2026-11-28,Angers,Lens,home,2,5,41,11,3,453,81,2,2,3,10,45,1.12
-5803000,2026-11-28,Lens,Angers,away,5,2,59,23,8,654,88,3,0,2,14,55,1.97
+5803000,2026-11-28,Lens,Angers,away,5,2,59,22,8,654,88,3,0,2,14,55,1.97
 5803003,2026-11-28,Le Havre,Strasbourg,home,1,3,34,10,2,353,80,2,2,10,12,53,0.86
 5803003,2026-11-28,Strasbourg,Le Havre,away,3,1,66,26,14,675,91,7,5,1,10,47,3.94
 5803004,2026-11-28,Le Mans,Lille,home,2,1,41,15,5,405,80,1,0,2,15,53,0.7
@@ -215,7 +215,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5803008,2026-11-29,Rennes,Toulouse,away,2,3,62,22,7,698,88,2,1,1,11,51,1.83
 5803005,2026-11-29,Lyon,Monaco,home,1,3,60,13,2,664,87,2,2,3,19,63,0.89
 5803005,2026-11-29,Monaco,Lyon,away,3,1,40,15,6,445,82,4,1,1,9,37,1.98
-5803016,2026-12-04,Toulouse,Paris Saint-Germain,home,0,2,43,9,2,506,81,2,2,4,12,56,0.61
+5803016,2026-12-04,Toulouse,Paris Saint-Germain,home,0,2,43,8,2,506,81,2,2,4,12,56,0.61
 5803016,2026-12-04,Paris Saint-Germain,Toulouse,away,2,0,57,18,5,669,88,2,1,2,8,44,1.54
 5803010,2026-12-05,Lille,Auxerre,home,1,1,70,32,5,737,84,7,6,2,12,51,3.81
 5803010,2026-12-05,Auxerre,Lille,away,1,1,30,8,3,315,69,1,0,4,23,49,0.96
@@ -234,7 +234,7 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5803011,2026-12-06,Marseille,Nice,home,1,0,56,19,5,635,86,2,2,4,9,61,1.53
 5803011,2026-12-06,Nice,Marseille,away,0,1,44,12,4,500,82,2,2,4,9,39,1.11
 5803019,2026-12-11,Auxerre,Toulouse,home,1,1,46,10,3,458,77,4,4,3,17,49,1.52
-5803019,2026-12-11,Toulouse,Auxerre,away,1,1,54,17,6,539,80,5,4,2,15,51,2.62
+5803019,2026-12-11,Toulouse,Auxerre,away,1,1,54,16,6,539,80,5,4,2,15,51,2.62
 5803024,2026-12-12,Paris Saint-Germain,Paris FC,home,2,0,58,19,5,694,89,5,3,3,9,54,2.94
 5803024,2026-12-12,Paris FC,Paris Saint-Germain,away,0,2,42,12,3,511,87,2,2,3,9,46,0.96
 5803018,2026-12-12,Angers,Strasbourg,home,1,0,29,2,2,288,75,1,1,4,19,49,0.38
