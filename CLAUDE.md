@@ -163,7 +163,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **Match links**: make_pages `stubs()` writes `<key>/m/<id>.html` (own title + summary for link previews, then opens match.html); the Share / Copy link
   button gives it. `sitemap()` writes `sitemap.xml` (only on a full run). Data credit: class `src-credit` on every competition page and the Data tab.
 * **Link previews, icon, phone manifest**: make_pages puts one `<!--rs-meta-->` block into every page's head (description,
-  og:*, icons, manifest); the pictures are in `assets/`, drawn by `py tools/make_icons.py`.
+  og:*, icons, manifest); they are in `assets/`: icons by `py tools/make_icons.py`, the link picture `og.png` by `py tools/make_social.py`.
 * **Smoke test** (`.github/workflows/smoke.yml`, `tools/smoke_test.py`, 2026-12-17): after every Pages build and daily
   05:30 UTC it opens each live competition's main tabs, latest match, a team page and the comparison in Chromium (desktop +
   phone) and opens one `site-smoke` issue on a JS error, a 404/5xx, an empty page or a page wider than a phone; closes it when clear.

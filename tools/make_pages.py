@@ -89,14 +89,15 @@ PAGE_WHAT = {"index.html": "table, results and fixtures, match odds, xG, players
 def head_meta(t, rel, page, lg=None):
     """Description, link-preview (Open Graph) tags, the icon and the phone manifest, in one marked block in <head>,
     so a shared link shows a card in WhatsApp / Telegram and the site can be added to a phone's home screen.
-    The pictures are drawn by tools/make_icons.py into assets/."""
+    The icons are drawn by tools/make_icons.py, the link picture by tools/make_social.py, into assets/."""
     tm = re.search(r"<title>([^<]*)</title>", t)
     title = html.unescape(tm.group(1)) if tm else "RSoccer"
     if lg:
         desc = f"{lg['name']} on RSoccer · {PAGE_WHAT.get(page, 'football stats, match by match')}."
         url = SITE_URL + lg["key"] + "/" + page
     else:
-        desc = ("Football stats, match by match, for La Liga, the Premier League, Serie A and the Champions League: "
+        desc = ("Football stats, match by match, for La Liga, the Premier League, the Champions League, "
+                "Serie A, the Bundesliga and Ligue 1: "
                 "tables, results, fixtures, match odds, xG, shot and pass maps, and a profile for every player.")
         url = SITE_URL
     a = lambda s: html.escape(s, quote=True)
