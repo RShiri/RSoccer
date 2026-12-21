@@ -133,13 +133,13 @@
 
     <details class="explainer" id="explainer-standouts" open>
       <summary><h3>How to read this</h3></summary>
-      <p>This is a <b>density plot</b>: where the curve is tall, lots of players sit on that value; where it's
+      <p data-he-html="זהו <b>גרף צפיפות</b>: איפה שהעקומה גבוהה, הרבה שחקנים נמצאים בערך הזה; איפה שהיא שטוחה, כמעט אף אחד. רוב השחקנים קרובים לממוצע, ולכן העקומה מגיעה שם לשיא ויורדת בצדדים. שחקן <b>שרחוק מהקהל</b> עושה משהו נדיר. <b>σ (סיגמא)</b> אומרת כמה רחוק: 1σ הוא המרחק הרגיל של שחקן מהממוצע. שערים ובישולים לא מתחלקים באופן שווה (לרוב השחקנים יש מעט, ולבודדים הרבה), ולכן ערכי σ גדולים נפוצים שם, והאחוזון הוא ההשוואה ההוגנת יותר.">This is a <b>density plot</b>: where the curve is tall, lots of players sit on that value; where it's
          flat, hardly anyone does. Most players cluster near the average, so the curve peaks there and tails off.
-         A player <b>far to the right</b> of the crowd is doing something rare — we measure exactly how rare in
-         <b>σ (sigma) over average</b>: +1σ beats ~84% of players, +2σ beats ~98%, +3σ is a genuine outlier.</p>
-      <p class="explainer-note">Dots are coloured <span style="color:var(--goal);font-weight:700">lime</span> once a
-         player is 2σ or more above average. Pick a player to spotlight them in <span
-         style="color:#fff;font-weight:700">white</span> and see their percentile.</p>
+         A player <b>far to the right</b> of the crowd is doing something rare. <b>σ (sigma)</b> says how far:
+         1σ is the usual distance of a player from the average. Goals and assists are lopsided (most players have
+         few, a handful have many), so big σ values are common there; the percentile is the fairer comparison.</p>
+      <p class="explainer-note" data-he="הנקודות הגדולות והבולטות הן שחקנים שנמצאים 2σ ומעלה מעל הממוצע. בחרו שחקן כדי לסמן אותו בלבן ולראות את האחוזון שלו.">The larger, brighter dots are players 2σ or more above average. Pick a player to spotlight them in
+         white and see their percentile.</p>
     </details>
 
     <div class="so-controls">
@@ -639,6 +639,7 @@
     <div id="projChamp"></div>
     <p class="mobile-scroll-hint" style="margin-top:16px" data-he="החליקו את הטבלה הצידה כדי לראות את כל העמודות.">Swipe the table sideways to see every column.</p>
     <div class="card" style="padding:0;overflow:hidden;margin-top:8px"><div class="table-scroll" id="projTable"></div></div>
+    <div id="projCharts" class="pr-grid"></div>
     <div id="projAcc" class="fc"></div>
   </section>
 

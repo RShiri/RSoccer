@@ -151,6 +151,9 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   2026-27 worse, so the model stays. The Premier League's 2026-27 shortfall (0.89 goals per xG) is finishing: FotMob's xG says the same.
 * **Projection** (app.js `runProjection`): 60% xG + 40% goals, the same blend in make_pages `strengths()` (priors.js). The odds come from 3,000 plain
   simulations; the "Likely range" from 2,000 more with 12% noise on each strength (backtest, six seasons: holds 79%; the noise made the odds worse).
+  Under the table `projCharts()` draws the points ranges and, for leagues, the chance of every finishing place (`at`, from the 3,000 runs, so it agrees with the odds).
+* **Club scatters** (app.js `teamScatter`): `cfg.fit` fits the axes to the clubs (`"same"` = one scale for both); under 620px the chart is drawn at the phone's width.
+* **Two clubs, one hue**: match.js `teamColours()` and match_preview.js `CC.pair()` move the away side to its second colour when the hues are within 28°, not only when the shades are close.
 * **Match links**: make_pages `stubs()` writes `<key>/m/<id>.html` (own title + summary for link previews, then opens match.html); the Share / Copy link
   button gives it. `sitemap()` writes `sitemap.xml` (only on a full run). Data credit: class `src-credit` on every competition page and the Data tab.
 * **Link previews, icon, phone manifest**: make_pages puts one `<!--rs-meta-->` block into every page's head (description,

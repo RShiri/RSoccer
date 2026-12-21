@@ -282,6 +282,9 @@ html[data-site-style="d"] main [style*="color:#9aa3b2"] { color: var(--muted) !i
 html[data-site-style="d"] main table.rank thead th .arr { opacity: 1; }
 html[data-site-style="d"] main .chip-toggle:is(.on.home, .on.away) { color: #11140f; }   /* the kit as lifted for the grass: always light enough for dark text */
 html[data-site-style="d"] main .lineup-card li .rt { font-size: 14.5px; }
+html[data-site-style="d"] main .so-key { background: var(--k-lime); }
+html[data-site-style="d"] main .so-chart circle[fill="#ffffff"] { stroke: #11140f; stroke-width: 2.5; }   /* the spotlighted player: white, as the text says, with a dark ring */
+html[data-site-style="d"] main table.ph td { font-size: 12px; background: #e3e7dc; } html[data-site-style="d"] main .pr-track .pr-rng, html[data-site-style="d"] main .pr-key .k-rng { opacity: .35; }
 html[data-site-style="d"] .src-credit { color: #5c6356; }
 
 /* ---------------- 8. layout: columns that end together ---------------- */
@@ -309,6 +312,7 @@ html[data-site-style="d"] .site-foot { text-align: center; padding: 0 20px 28px;
   html[data-site-style="d"] main :is(.tp-story, .md-roundup) { columns: 1; }
   html[data-site-style="d"] main .tp-sw ul { grid-template-columns: minmax(0, 1fr); }
   html[data-site-style="d"] main .tp-grid2:has(.tp-pitch.half) { grid-template-columns: minmax(0, 1fr); }
+  html[data-site-style="d"] main table.ph td { font-size: 0; }
   html[data-site-style="d"] main .sb-main { min-height: 0; }
   html[data-site-style="d"] main .sb-team { padding: 14px 16px 14px 10px; justify-content: center !important; }
   html[data-site-style="d"] main .sb-team.away { padding: 14px 10px 14px 16px; }
