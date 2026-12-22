@@ -58,6 +58,17 @@ READY = {
     "team": "document.querySelector('main').innerText.length > 500 && !/Loading/.test((document.getElementById('tpWins') || {innerText: ''}).innerText)",
     "compare": "document.querySelectorAll('#cmpGrid tbody tr').length > 0 && document.querySelectorAll('#cmpChances .ch-row').length > 1",
     "home": "document.querySelectorAll('a[href*=\"match.html\"]').length > 0",
+    # the home page menu's tabs across the competitions (cross.js)
+    "xstandings": "document.querySelectorAll('.xtab tbody tr').length > 40",
+    "xmatches": "document.querySelectorAll('.xmatches .xm').length > 20",
+    "xplayers": "document.querySelectorAll('table.xall tbody tr').length > 20",
+    "xstandouts": "document.querySelectorAll('#xDist circle').length > 20 && document.querySelectorAll('#xSc circle').length > 20 && document.querySelectorAll('.xboard li').length > 8",
+    "xteams": "document.querySelectorAll('.xteam').length > 40",
+    "xteamlab": "document.querySelectorAll('table.xall tbody tr').length > 20 && document.querySelectorAll('#xMap circle').length > 20",
+    "xplayerlab": "document.querySelectorAll('.xcard').length === 2 && document.querySelectorAll('.xbar').length > 8",
+    "xxg": "document.querySelectorAll('table.xall tbody tr').length > 40 && document.querySelectorAll('#xXp circle').length > 20",
+    "xdata": "document.querySelectorAll('.xdlb').length === 3",
+    "xprojection": "document.querySelectorAll('.xproj tbody tr').length > 40",
 }
 
 
@@ -150,6 +161,10 @@ def main():
 
         run("עמוד הבית", f"{BASE}index.html?smoke={BUST}", "home")
         run("עמוד הבית (טלפון)", f"{BASE}index.html?smoke={BUST}", "home", phone=True)
+        for v, he in (("standings", "טבלה"), ("matches", "משחקים"), ("players", "שחקנים"), ("standouts", "בולטים"), ("teams", "קבוצות"),
+                      ("teamlab", "מעבדת קבוצות"), ("playerlab", "מעבדת שחקנים"), ("xg", "ניתוח xG"), ("data", "נתונים"), ("projection", "תחזית")):
+            run(f"עמוד הבית · {he}", f"{BASE}index.html?smoke={BUST}#{v}", "x" + v)
+            run(f"עמוד הבית · {he} (טלפון)", f"{BASE}index.html?smoke={BUST}#{v}", "x" + v, phone=True)
         for key in leagues():
             nm = NAMES.get(key, key)
             # the season, a team and the latest analysed match, read from the page itself

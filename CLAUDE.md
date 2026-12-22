@@ -200,4 +200,12 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   (loaded last on every competition page) + the last part of `home.css`. brand.js doesn't know it, so a small script in each page's head sets it from `rsoccer-style` in localStorage (or `?style=d`).
   In D the page is white and pitches are green "islands" with the dark tokens. A colour literal written by a script needs a rule in section 7 of daylight.css; club colours go through
   `RS_U.onPage()` (lines and bars on white) and `RS_U.onGrass()` (marks on a pitch). Lime on grass is written `#d7ff3b` so make_pages doesn't swap it. A new competition needs its `--band` / `--deep` / `--tint` there, and its `--acc` line in home.css.
+* **Home page menu** (2026-12-22, `cross.js` at the root, hand-edited): the same eleven tabs as a competition page, each across every competition:
+  Overview (home.js) | Standings | Matches | Players | Standouts | Teams | Team Lab | Player Lab | xG Analysis | Data | Projection. Addresses `#standings`,
+  `#players/<ALL|GK|DEF|MID|FWD>`, `#playerlab/<k>~<Team @@ Player>/<k>~<...>`, `#teamlab`, ... (old `#clubs` / `#tables` still open). Data: `cross/<season>.js`
+  (each club's table row + compare.html's metrics, each player's season totals + PV per 90) and `cross/<season>_m.js` (every match, and for a season in
+  progress the projection: 3,000 seeded runs per competition, app.js's model), with `cross_index.js`, all written by `tools/build_cross.js` (make_pages
+  runs it); loaded only when a tab opens. Per 90, percentiles within the position, minimum 40% of the club's minutes; UCL rows are off by default where
+  they would count the same clubs twice; the page says leagues differ in strength. xPts in the xG tab: Poisson from each match's xG. Data's CSVs are made in
+  the browser. Smoke test opens the ten tabs (desktop + phone).
 * The repository's front page is README.md (pictures in `assets/readme/`, social preview `assets/social-preview.png`, drawn from the season's goals by `py tools/make_social.py`; uploaded by hand); notes for developers are in DEVELOPMENT.md.

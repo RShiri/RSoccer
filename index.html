@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="home.css?v=9e15a48a52" />
+<link rel="stylesheet" href="home.css?v=502b303663" />
 </head>
 <body>
 <main class="hub">
@@ -40,6 +40,9 @@
     <dl class="kpis" id="kpis"></dl>
   </section>
 
+  <nav class="menu" id="menu" role="tablist" aria-label="Sections"></nav>
+
+  <div id="ov">
   <nav class="focus" id="focus" role="tablist" aria-label="League"></nav>
 
   <section class="block" aria-labelledby="hLatest">
@@ -60,12 +63,17 @@
   </section>
 
   <div id="comps"></div>
+  </div>
+
+  <div id="xv" class="xv" hidden></div>
 
   <footer class="foot" id="foot">Event data from WhoScored and FotMob. xG and xA from our own calibrated models. Updated <span id="gen"></span>.</footer>
 </main>
 <script src="leagues.js?v=06f9239b73"></script>
 <script src="hub.js?v=6eb7aadd86"></script>
-<script src="home.js?v=e2238ee16d"></script>
+<script src="home.js?v=e4a80a9cea"></script>
+<script src="cross_index.js?v=d4e99e4f96"></script>
+<script src="cross.js?v=50f29eb9eb"></script>
 <script src="rsoccer.js?v=2dce7012d1"></script>
 </body>
 </html>

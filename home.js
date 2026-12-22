@@ -12,6 +12,7 @@
   function readFocus() {
     var h = (location.hash || "").replace(/^#(league=)?/, ""), saved = null;
     try { saved = localStorage.getItem("rsFocus"); } catch (e) { /* private mode */ }
+    if (/^(overview|standings|matches|players|standouts|teams|teamlab|playerlab|xg|data|projection|clubs|tables)(\/|$)/.test(h)) h = "";   // the menu's other tabs (cross.js), not a league
     var k = h || saved || "all";
     return k === "all" || L.some(function (l) { return l.key === k; }) ? k : "all";
   }
