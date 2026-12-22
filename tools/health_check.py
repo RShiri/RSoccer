@@ -23,7 +23,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAMES = {"laliga": "הליגה הספרדית", "epl": "הפרמייר ליג", "ucl": "ליגת האלופות", "seriea": "הסרייה א",
-         "ligue1": "הליגה הצרפתית", "bundesliga": "הליגה הגרמנית"}
+         "ligue1": "הליגה הצרפתית", "bundesliga": "הליגה הגרמנית",
+         "ligat": "ליגת העל"}
 STALE_DAYS = 4          # no commit for this long: the updates have stopped
 OVERDUE_MIN = 3         # one postponed match is normal; three games with no result means fixtures stopped
 PARTIAL_DAYS = 21       # sync_all.py retries a FotMob-only match for 21 days (PARTIAL_WINDOW); older = given up
@@ -66,6 +67,8 @@ def problems(now):
     today = now.date()
     monday = today - datetime.timedelta(days=today.weekday() or 7)     # the latest Monday before today
     for lg in (load("health.json") or {}).get("leagues", []):
+        if (load(os.path.join("leagues", lg["key"], "league.json")) or {}).get("scrape") == "manual":
+            continue     # its matches are saved by hand (Ligat HaAl): a waiting round is not a failed update
         old = lg.get("oldest_waiting")
         if lg.get("waiting") and old and old < monday.isoformat():
             out.append(f"{nm(lg['key'])}: {lg['waiting']} משחקים בלי ניתוח, הוותיק מ־{old} "

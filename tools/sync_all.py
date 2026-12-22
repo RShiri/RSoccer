@@ -187,6 +187,8 @@ def due_matches(lg, now, paused=False):
     """(season, [match ...]) over and not scraped yet, oldest first; also, unless WhoScored is
     cooling down, recent matches saved from FotMob alone (the pipeline's --redo-partial completes them).
     The newest season only: past seasons are frozen (the user's rule, 2026-12-22; see rs_common.past_allowed)."""
+    if lg.get("scrape") == "manual":     # saved by hand (Ligat HaAl: Sofascore rounds), never scraped here
+        return None, []
     repo, pkg = pipeline(lg)
     season = newest_season(pkg)
     if not season:

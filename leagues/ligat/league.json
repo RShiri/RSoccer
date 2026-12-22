@@ -1,0 +1,101 @@
+{
+  "key": "ligat",
+  "pkg": "ligat",
+  "dash": "ligat_dashboard",
+  "png_dir": "ligat_png",
+  "crests": "team_logos/ligat",
+  "env": "LIGAT",
+  "name": "Ligat HaAl",
+  "name_he": "ליגת העל",
+  "brand": [
+    "Ligat",
+    "HaAl"
+  ],
+  "short": "LIGAT",
+  "xg_league": "LigatHaAl",
+  "fotmob_id": 127,
+  "format": "round_robin",
+  "tiebreak": "gd",
+  "accent": "#22d3c5",
+  "palette": {
+    "accent": "#22d3c5",
+    "accent_dim": "#18978d"
+  },
+  "aliases": [],
+  "country": "Israel",
+  "country_he": "ישראל",
+  "order": 7,
+  "status": "live",
+  "own_files": [
+    "portfolio-content.js"
+  ],
+  "ws_url": "https://www.whoscored.com/Regions/107/Tournaments/97/Israel-Ligat-ha-Al",
+  "seasons_wanted": [
+    "2026-27"
+  ],
+  "_doc": "Ligat HaAl: live and hidden since 2026-12-22. Events from Sofascore (per-player action lists, no times; rounds saved by hand with XLIGAT/ligat/sofascore_saver.js), fixtures/positions from FotMob; never WhoScored. Repo XLIGAT. 'split' (top 6 / bottom 8 after round 26) is data for the front-end, not drawn yet; until then format round_robin.",
+  "repo": "https://github.com/RShiri/XLIGAT",
+  "teams": 14,
+  "ccode": "ISR",
+  "fotmob_names": [
+    "ligat ha'al",
+    "ligat haal",
+    "ligat ha al"
+  ],
+  "sofascore_id": 266,
+  "events_source": "sofascore",
+  "source": "../XLIGAT/ligat_dashboard",
+  "zones": [
+    {
+      "cls": "z-ucl",
+      "from": 1,
+      "to": 1,
+      "en": "Champions League qualifying",
+      "he": "מוקדמות ליגת האלופות"
+    },
+    {
+      "cls": "z-uecl",
+      "from": 2,
+      "to": 3,
+      "en": "Conference League qualifying",
+      "he": "מוקדמות הקונפרנס ליג"
+    },
+    {
+      "cls": "z-rel",
+      "from": -2,
+      "to": -1,
+      "en": "Relegation",
+      "he": "ירידה"
+    }
+  ],
+  "split": {
+    "after": 26,
+    "groups": [
+      {
+        "key": "top",
+        "from": 1,
+        "to": 6,
+        "legs": 2,
+        "en": "Championship round",
+        "he": "פלייאוף עליון"
+      },
+      {
+        "key": "bottom",
+        "from": 7,
+        "to": 14,
+        "legs": 1,
+        "en": "Relegation round",
+        "he": "פלייאוף תחתון"
+      }
+    ]
+  },
+  "cross": false,
+  "_cross_doc": "User's rule (2026-12-22): Ligat HaAl never enters the cross-league views (home page tabs, cross/*.js, combined rankings). build_cross.js / cross.js must skip leagues with cross:false.",
+  "deductions": {
+    "2026-27": {
+      "Ironi Tiberias": 6
+    }
+  },
+  "hidden": true,
+  "scrape": "manual"
+}

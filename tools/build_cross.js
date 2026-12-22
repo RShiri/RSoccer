@@ -118,12 +118,13 @@ function load(files) {
   for (const f of files) if (fs.existsSync(f)) vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: f });
   return ctx.window;
 }
+// cross: false (league.json) keeps a competition out of every cross-competition view: the user's rule for Ligat HaAl (2026-12-22).
 function leagues() {
   return fs.readdirSync(path.join(ROOT, "leagues"))
     .map(k => path.join(ROOT, "leagues", k, "league.json"))
     .filter(p => fs.existsSync(p))
     .map(p => JSON.parse(fs.readFileSync(p, "utf8")))
-    .filter(l => l.status === "live" && !l.hidden && !l.static && fs.existsSync(path.join(ROOT, l.key, "data", "index.js")))
+    .filter(l => l.status === "live" && !l.hidden && !l.static && l.cross !== false && fs.existsSync(path.join(ROOT, l.key, "data", "index.js")))
     .sort((a, b) => (a.order || 99) - (b.order || 99));
 }
 const rnd = (x, d) => (x == null || !isFinite(x) ? null : Math.round(x * Math.pow(10, d)) / Math.pow(10, d));

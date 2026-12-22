@@ -66,6 +66,9 @@ def live_leagues():
 
 
 LEAGUES = live_leagues()
+# competitions whose actions have no time (Ligat HaAl: Sofascore per-player lists): their order is made up, so no
+# "move before the shot" is written for them (an empty file each, so the Match Centre says so instead of a 404)
+UNTIMED = {lg["key"] for lg in rs_common.leagues("live", ROOT) if lg.get("events_source") == "sofascore"}
 TRAIN = {"2022-23", "2023-24", "2024-25"}
 TEST = "2025-26"
 HORIZON = 10
@@ -738,7 +741,9 @@ def main():
                 row[1] += a.get("xg") or 0.0
                 row[2] += int(a["ok"])
             C["half"].append((own, opp, mid, c, a.get("xg") or 0.0))
-            if a["ok"] or (a.get("xg") or 0) >= 0.1:     # goals and real chances: what the Match Centre lists
+            if key in UNTIMED:
+                chains.setdefault((key, mid), [])
+            elif a["ok"] or (a.get("xg") or 0) >= 0.1:     # goals and real chances: what the Match Centre lists
                 chains[(key, mid)].append(chain_of(acts, i, st, v, c))
     res["repeatability"] = {f"{a}->{b}": {"pv_moves": repeatability(tab, a, b, 1), "pv_all": repeatability(tab, a, b, 2),
                                           "pv_def": repeatability(tab, a, b, 4)}
