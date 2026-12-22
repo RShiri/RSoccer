@@ -193,6 +193,8 @@ def main():
     for lg in S.R.leagues("updating", S.ROOT):
         if lg.get("static") or not lg.get("source"):
             continue
+        if lg.get("scrape") == "manual":     # Ligat HaAl has its own updater, once per round (XLIGAT/ligat/round_update.py)
+            continue
         if args.only and lg["key"] not in args.only:
             continue
         if not os.path.isdir(S.pipeline(lg)[1]):
