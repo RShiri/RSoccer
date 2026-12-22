@@ -158,4 +158,4 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 5795573,2026-12-20,,,Nottingham Forest,Everton,2,1,2.57,1.2,1
 5795574,2026-12-20,,,Sunderland,Crystal Palace,2,2,1.29,1.26,1
 5795566,2026-12-20,,,Arsenal,Manchester United,3,2,1.28,2.56,1
-5795569,2026-12-21,,,Chelsea,Aston Villa,0,2,,,0
+5795569,2026-12-21,,Stamford Bridge,Chelsea,Aston Villa,0,2,1.9,1.39,1
