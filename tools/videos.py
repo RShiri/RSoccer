@@ -5,8 +5,8 @@
     py tools/videos.py --offline    # write the files from what is already here, never ask FotMob or YouTube
     py tools/videos.py --all        # also matches older than 7 days (first fill, or a club added to the list)
 
-Which matches: league.json "videos" = {"teams": {"<season>": [club, ...]}, "channels": ["@LaLiga", ...]}
-(the user's choice, 2026-12-22: La Liga 2026-27, Real Madrid and Barcelona only). Only each competition's newest
+Which matches: league.json "videos" = {"teams": {"<season>": [club, ...] or "all"}, "channels": ["@LaLiga", ...]}
+(the user's choices, 2026-12-22: La Liga 2026-27 Real Madrid and Barcelona only; Ligat HaAl 2026-27 every match). Only each competition's newest
 season is looked at (past seasons are frozen); entries already in the file are kept.
 
 Where the video comes from: FotMob's public match page (the same page live_extra reads), field
@@ -94,11 +94,13 @@ def main():
         new = dict(old)
         cfg = lg.get("videos") or {}
         season = rs_common.current_season(key)
-        teams = set((cfg.get("teams") or {}).get(season) or [])
+        want = (cfg.get("teams") or {}).get(season) or []
+        every = want == "all"
+        teams = set() if every else set(want)
         channels = {c.lower() for c in cfg.get("channels") or []}
-        for r in season_matches(key, season) if teams and channels else []:
+        for r in season_matches(key, season) if (teams or every) and channels else []:
             mid = str(r["id"])
-            if mid in new or not ({r.get("home"), r.get("away")} & teams):
+            if mid in new or not (every or {r.get("home"), r.get("away")} & teams):
                 continue
             try:
                 age = (today - datetime.date.fromisoformat(r.get("date") or "")).days
@@ -113,7 +115,7 @@ def main():
             if v:
                 new[mid] = v
                 kept += 1
-            time.sleep(.6)
+            time.sleep(1.5)                          # one page at a time, politely
         if new != old or not os.path.exists(path):
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write("window.LL_VID=%s;\n" % json.dumps(dict(sorted(new.items())), separators=(",", ":"), ensure_ascii=False))
