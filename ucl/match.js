@@ -527,7 +527,7 @@
     if (hasShotTimes) buildMomentum(D);
     if (hasWinProb) buildWinProb(D);
     buildShots(D);
-    if (hasPasses) buildChain(D);
+    if (hasPasses && !D.untimed) buildChain(D);
     buildOnTargetShots(D);
     if (hasPasses) buildPasses(D);
     if (hasDribbles) buildDribbles(D);
@@ -1411,6 +1411,7 @@
     5: ["clearance", "הרחקה"], 6: ["aerial", "דו־קרב אווירי"], 7: ["keeper", "שוער"], 8: ["challenge", "ניסיון תיקול"], 9: ["block", "חסימה"] };
   function buildChain(D) {
     var host = document.getElementById("mv-chain");
+    if (!host) return;
     var he = function () { return window.RS_U.he && window.RS_U.he(); };
     var bi = function (en, h) { return '<span data-he="' + esc(h) + '">' + esc(en) + "</span>"; };
     var key = location.pathname.split("/").slice(-2)[0];

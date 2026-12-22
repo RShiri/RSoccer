@@ -20,20 +20,20 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 1000015265,2026-09-07,,,Hapoel Tel Aviv,Hapoel Ramat Gan,4,0,3.86,0.36,1
 1000015267,2026-09-07,,,Bnei Sakhnin,Beitar Jerusalem,0,1,0.68,2.34,1
 1000015264,2026-09-07,,,Hapoel Beer Sheva,Maccabi Tel Aviv,1,4,0.54,4.57,1
-1000015272,2026-09-13,,,Hapoel Petah Tikva,Hapoel Beer Sheva,0,2,,,0
-1000015269,2026-09-14,,,Hapoel Haifa,Bnei Sakhnin,3,1,,,0
-1000015270,2026-09-14,,,Hapoel Ramat Gan,Maccabi Netanya,2,0,,,0
-1000015273,2026-09-14,,,Hapoel Ironi Kiryat Shmona,Maccabi Haifa,0,4,,,0
-1000015271,2026-09-14,,,Maccabi Tel Aviv,Hapoel Tel Aviv,4,1,,,0
-1000015274,2026-09-15,,,Ironi Tiberias,Hapoel Jerusalem FC,2,2,,,0
-1000015268,2026-09-15,,,Beitar Jerusalem,Maccabi Petach Tikva,3,1,,,0
-1000015278,2026-09-18,,,Hapoel Tel Aviv,Hapoel Petah Tikva,3,0,,,0
-1000015275,2026-09-19,,,Maccabi Petach Tikva,Hapoel Jerusalem FC,2,4,,,0
-1000015280,2026-09-19,,,Bnei Sakhnin,Hapoel Ramat Gan,1,0,,,0
-1000015276,2026-09-19,,,Maccabi Haifa,Ironi Tiberias,3,2,,,0
-1000015279,2026-09-19,,,Maccabi Netanya,Maccabi Tel Aviv,1,2,,,0
-1000015277,2026-09-19,,,Hapoel Beer Sheva,Hapoel Ironi Kiryat Shmona,1,0,,,0
-1000015281,2026-09-19,,,Beitar Jerusalem,Hapoel Haifa,2,1,,,0
+1000015272,2026-09-13,,,Hapoel Petah Tikva,Hapoel Beer Sheva,0,2,0.41,1.38,1
+1000015269,2026-09-14,,,Hapoel Haifa,Bnei Sakhnin,3,1,1.45,1.46,1
+1000015270,2026-09-14,,,Hapoel Ramat Gan,Maccabi Netanya,2,0,1.11,2.19,1
+1000015273,2026-09-14,,,Hapoel Ironi Kiryat Shmona,Maccabi Haifa,0,4,1.2,2.6,1
+1000015271,2026-09-14,,,Maccabi Tel Aviv,Hapoel Tel Aviv,4,1,2.55,0.53,1
+1000015274,2026-09-15,,,Ironi Tiberias,Hapoel Jerusalem FC,2,2,1.4,1.83,1
+1000015268,2026-09-15,,,Beitar Jerusalem,Maccabi Petach Tikva,3,1,3.01,1.39,1
+1000015278,2026-09-18,,,Hapoel Tel Aviv,Hapoel Petah Tikva,3,0,3.45,0.48,1
+1000015275,2026-09-19,,,Maccabi Petach Tikva,Hapoel Jerusalem FC,2,4,2.93,2.61,1
+1000015280,2026-09-19,,,Bnei Sakhnin,Hapoel Ramat Gan,1,0,1.03,0.33,1
+1000015276,2026-09-19,,,Maccabi Haifa,Ironi Tiberias,3,2,3.12,2.16,1
+1000015279,2026-09-19,,,Maccabi Netanya,Maccabi Tel Aviv,1,2,1.56,2.78,1
+1000015277,2026-09-19,,,Hapoel Beer Sheva,Hapoel Ironi Kiryat Shmona,1,0,0.96,0.42,1
+1000015281,2026-09-19,,,Beitar Jerusalem,Hapoel Haifa,2,1,2.17,2.5,1
 1000015282,2026-10-10,,,Hapoel Haifa,Maccabi Petach Tikva,2,1,,,0
 1000015287,2026-10-10,,,Ironi Tiberias,Hapoel Beer Sheva,0,2,,,0
 1000015285,2026-10-10,,,Hapoel Petah Tikva,Maccabi Netanya,0,3,,,0
