@@ -133,6 +133,12 @@ body.match nav.tabs { align-items: center; align-self: center; }
 /* official highlights (match.js wireVideo): links that open the video on YouTube */
 .match-top a.png-btn { text-decoration: none; }
 .mv-video-goals { margin: 0 0 10px; font-size: 14px; }
+/* the embedded highlights (Ligat HaAl): a 16:9 box, YouTube loads only on play */
+.mv-video-box { position: relative; aspect-ratio: 16 / 9; background: var(--plate-2); border: 1px solid var(--line); }
+.mv-video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mv-video-play { position: absolute; inset: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: none; border: 0; color: var(--accent); font: 700 18px/1.2 var(--cond, inherit); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
+.mv-video-play:hover, .mv-video-play:focus-visible { background: rgba(255,255,255,.04); outline: 2px solid var(--accent); outline-offset: -2px; }
 .mv-video-goals a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 
 .fair-line { text-align: center; padding: 10px 12px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }

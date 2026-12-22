@@ -557,6 +557,24 @@
       var btn = link("png-btn png-btn-alt", "Match highlights", "תקציר המשחק");
       btn.id = "mvVideoBtn";
       top.insertBefore(btn, top.firstChild);
+      // where the channel lets its videos play on other sites (<html data-video-embed>, league.json videos.embed:
+      // Ligat HaAl's league channel): a block under the analysis. YouTube loads only when the reader presses play.
+      var story = document.getElementById("mv-stats") || document.getElementById("mv-story");
+      if (document.documentElement.getAttribute("data-video-embed") === "1" && story && story.parentNode) {
+        var sec = el("section", "mv-block mv-video");
+        sec.innerHTML = '<h2 class="mv-title"><span data-he="תקציר המשחק">Match highlights</span></h2>' +
+          '<div class="mv-video-box"><button type="button" class="mv-video-play" aria-label="Play the official highlights">▶ ' +
+          '<span data-he="לצפייה בתקציר הרשמי">Watch the official highlights</span></button></div>' +
+          '<p class="stat-note"><span data-he="' + esc("מערוץ " + (v.ch || "YouTube")) + '">' + esc("From " + (v.ch || "YouTube")) + "</span></p>";
+        story.parentNode.parentNode.insertBefore(sec, story.parentNode.nextSibling);
+        sec.querySelector(".mv-video-play").addEventListener("click", function () {
+          var f = document.createElement("iframe");
+          f.src = "https://www.youtube-nocookie.com/embed/" + v.y + "?autoplay=1&rel=0";
+          f.title = "Match highlights"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+          f.referrerPolicy = "strict-origin-when-cross-origin";
+          var box = sec.querySelector(".mv-video-box"); box.innerHTML = ""; box.appendChild(f);
+        });
+      }
       // the goals block: one line to the same video (it has every goal; there is no clip per goal)
       var gh = document.getElementById("mv-goals");
       if (gh && gh.parentNode && gh.parentNode.style.display !== "none") {
