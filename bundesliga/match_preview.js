@@ -249,10 +249,10 @@
       }
     }
     return '<div class="mp-two">' +
-      '<div class="mp-card"><h4>' + sp("Expected goals", "שערים צפויים") + "</h4>" +
+      '<div class="mp-card"><h3>' + sp("Expected goals", "שערים צפויים") + "</h3>" +
         '<div class="mp-xg" dir="ltr"><div><b>' + f1(M.lh) + "</b><span>" + esc(rec.home) + '</span></div><em>–</em><div><b>' + f1(M.la) + "</b><span>" + esc(rec.away) + "</span></div></div>" +
-        "<h4>" + sp("Likeliest scores", "התוצאות הסבירות") + '</h4><div class="mp-scores" dir="ltr">' + list + "</div></div>" +
-      '<div class="mp-card"><h4>' + sp("Every score, % chance", "כל תוצאה, סיכוי ב־%") + "</h4>" +
+        "<h3>" + sp("Likeliest scores", "התוצאות הסבירות") + '</h3><div class="mp-scores" dir="ltr">' + list + "</div></div>" +
+      '<div class="mp-card"><h3>' + sp("Every score, % chance", "כל תוצאה, סיכוי ב־%") + "</h3>" +
         '<div class="mp-grid-wrap" dir="ltr"><div class="mp-g-yl">' + esc(rec.home) + ' →</div><div><div class="mp-g-xl">' + esc(rec.away) + ' →</div><div class="mp-grid">' + cells + "</div></div></div>" +
         '<p class="mp-cap">' + sp("Lighter = likelier; the framed square is the likeliest score. Below the diagonal " + rec.home + " win, above it " + rec.away + ", on it a draw.",
           "בהיר יותר = סביר יותר; הריבוע הממוסגר הוא התוצאה הסבירה ביותר. מתחת לאלכסון " + rec.home + " מנצחת, מעליו " + rec.away + ", ועליו תיקו.") + "</p></div></div>";
@@ -331,7 +331,7 @@
       return ((r[2] === hi && r[3] === ai) || (r[2] === ai && r[3] === hi)) && r[1] < before;
     }).sort(function (a, b) { return a[1] < b[1] ? 1 : -1; });
     var since = (X.seasons[0] || "").replace("-", "/");
-    var head = '<h4>' + sp("Head to head", "ראש בראש") + "</h4>";
+    var head = '<h3>' + sp("Head to head", "ראש בראש") + "</h3>";
     if (!ms.length) {
       el.innerHTML = head + bi("No earlier meeting in our data (since " + since + ").", "אין מפגש קודם בנתונים שלנו (מאז " + since + ").", "p", "mp-cap");
       return;
@@ -463,8 +463,8 @@
       paint(host, rec);
       var R = reasons(rec, M);
       host.innerHTML = oddsBlock(rec, M) + goalsBlock(rec, M) + tapeBlock(rec, M) +
-        '<div class="mp-card mp-h2h" id="mpH2h"><h4>' + sp("Head to head", "ראש בראש") + "</h4></div>" +
-        '<h4 class="mp-why">' + sp("Why these odds", "למה אלה הסיכויים") + "</h4>" + R.slice(2).join("") +
+        '<div class="mp-card mp-h2h" id="mpH2h"><h3>' + sp("Head to head", "ראש בראש") + "</h3></div>" +
+        '<h3 class="mp-why">' + sp("Why these odds", "למה אלה הסיכויים") + "</h3>" + R.slice(2).join("") +
         bi("Written automatically from this season's results: each team's attack and defence is 60% xG and 40% goals, compared with the league average at that venue, " +
            "with recent games weighted more and few-game teams pulled toward average. The expected goals feed a Poisson score grid. Tested on 2,362 past matches, where it clearly beat plain home/draw/away rates. " +
            "Odds are for 90 minutes; injuries, suspensions and line-ups are not in the data.",

@@ -59,13 +59,14 @@
       var key = location.pathname.split("/").slice(-2)[0], C = window.LL_CH && window.LL_CH[key] && window.LL_CH[key][season];
       if (C) return C;
       // every caller waiting for the same file is called back once it is in
-      var id = key + "/" + season, W = (RS_U._chWait = RS_U._chWait || {});
+      var id = key + "/" + season, W = (RS_U._chWait = RS_U._chWait || {}), GONE = (RS_U._chGone = RS_U._chGone || {});
+      if (GONE[id]) return null;   // no file for this season (a 404 once is enough)
       if (W[id]) { if (W[id].indexOf(cb) < 0) W[id].push(cb); return null; }
       W[id] = [cb];
       var sc = document.createElement("script"), v = (window.LL_INDEX && window.LL_INDEX.v) || "";
       sc.src = "../pv/chances_" + encodeURIComponent(key) + "_" + encodeURIComponent(season) + ".js?v=" + encodeURIComponent(v);
       sc.onload = function () { var l = W[id]; W[id] = null; if (window.LL_CH && window.LL_CH[key] && window.LL_CH[key][season]) l.forEach(function (f) { f(); }); };
-      sc.onerror = function () { W[id] = null; };
+      sc.onerror = function () { W[id] = null; GONE[id] = 1; sc.remove(); };
       document.head.appendChild(sc);
       return null;
     },
@@ -128,8 +129,67 @@
     esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ENT[c]; }); },
     // Hebrew mode on? (brand.js sets data-site-lang)
     he: function () { return document.documentElement.getAttribute("data-site-lang") === "he"; },
+    // English + Hebrew in one piece of markup: brand.js swaps it both ways when the language changes, no redraw needed.
+    // bi: plain text (data-he); biH: markup (data-he-html, both arguments already escaped).
+    bi: function (en, he, tag, cls) {
+      tag = tag || "span";
+      return "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-he="' + window.RS_U.esc(he) + '">' + window.RS_U.esc(en) + "</" + tag + ">";
+    },
+    biH: function (en, he, tag, cls) {
+      tag = tag || "span";
+      return "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-he-html="' + window.RS_U.esc(he) + '">' + en + "</" + tag + ">";
+    },
     // one rounding for xG everywhere: 1.7249999 -> "1.72" (toFixed, never Math.round(x*100)/100)
     xg: function (x) { return Number(x).toFixed(2); },
+    // A player's position code. tp: that season's team_pages (LL_TEAMPAGE[season]), whose ppos is the position each
+    // player started in most; players.js `pos` is the position the player started in most at that club, and "Sub" only for
+    // a player who never started there. Without either: "".
+    posCode: function (p, tp) {
+      if (!p) return "";
+      var pp = p.ppos || (tp && tp.teams && tp.teams[p.team] && tp.teams[p.team].ppos && tp.teams[p.team].ppos[p.name]);
+      if (pp) return pp;
+      return p.pos && p.pos !== "Sub" ? p.pos : "";
+    },
+    // GK / DEF / MID / FWD / OTH from a position code ("DMC", "AML", "FW"...) or a player (see posCode)
+    posGroup: function (x, tp) {
+      var s = String((x && typeof x === "object" ? window.RS_U.posCode(x, tp) : x) || "").toUpperCase();
+      if (s === "GK") return "GK";
+      if (s[0] === "F" || s === "ST" || s === "CF" || s[0] === "A") return "FWD";
+      if (s[0] === "M" || s.indexOf("DM") === 0) return "MID";
+      if (s[0] === "D" || s[0] === "W" || s === "B") return "DEF";
+      return "OTH";   // no position known ("Sub" with no start)
+    },
+    // Seeded random numbers, so the projection is the same on every visit and on the home page (tools/build_cross.js
+    // uses the same two functions and the same seed: key + "|" + season).
+    mulberry32: function (a) {
+      return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    },
+    fnv1a: function (s) {
+      var h = 0x811c9dc5;
+      for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+      return h >>> 0;
+    },
+    // expected points of one match from its xG, two independent Poisson counts: [home, away]
+    xpts: function (lh, la) {
+      function pois(l, k) { var f = 1; for (var i = 2; i <= k; i++) f *= i; return Math.pow(l, k) * Math.exp(-l) / f; }
+      var w = 0, d = 0, l = 0;
+      for (var i = 0; i <= 10; i++) for (var j = 0; j <= 10; j++) { var p = pois(lh, i) * pois(la, j); if (i > j) w += p; else if (i === j) d += p; else l += p; }
+      return [3 * w + d, 3 * l + d];
+    },
+    // Put a floating tooltip (position: fixed) next to the pointer, or next to an element when there is no pointer
+    // (keyboard focus), and keep it inside the window: it flips to the other side of the pointer near an edge.
+    placeTip: function (tip, e, el) {
+      if (!tip) return;
+      var x, y;
+      if (e && e.clientX != null) { x = e.clientX; y = e.clientY; }
+      else { var b = (el || (e && e.target) || tip).getBoundingClientRect(); x = b.right; y = b.bottom; }
+      var w = tip.offsetWidth || 240, h = tip.offsetHeight || 40, W = document.documentElement.clientWidth || window.innerWidth,
+        H = window.innerHeight, l = x + 14, t = y + 14;
+      if (l + w > W - 8) l = x - 14 - w;
+      if (t + h > H - 8) t = y - 14 - h;
+      tip.style.left = Math.max(8, Math.min(l, W - w - 8)) + "px";
+      tip.style.top = Math.max(8, Math.min(t, H - h - 8)) + "px";
+    },
     // Long pages on a phone (640px and under): each section folds under its heading, and the heading opens it.
     // list: [{ head: element, body: [elements], open: shown at first, key: remembers the reader's choice }].
     // Above 640px nothing changes: the bodies always show there (styles.css .fold-b).
@@ -194,11 +254,16 @@
       load: function (key, season, v, cb) {
         var pending = 2, defs = null, table = null, done = false;
         function fin() { if (--pending || done) return; done = true; cb(defs, table); }
+        // a file that was missing (404) is not asked for again on this visit; one already on its way is waited for
+        var GONE = (RS_U._roleGone = RS_U._roleGone || {}), WAIT = (RS_U._roleWait = RS_U._roleWait || {});
         function get(src, ok) {
+          if (GONE[src]) { fin(); return; }
+          if (WAIT[src]) { WAIT[src].push(function () { ok(); fin(); }); return; }
+          WAIT[src] = [function () { ok(); fin(); }];
           var sc = document.createElement("script");
           sc.src = src + "?v=" + encodeURIComponent(v || "");
-          sc.onload = function () { ok(); fin(); };
-          sc.onerror = function () { sc.remove(); fin(); };
+          sc.onload = function () { var l = WAIT[src]; delete WAIT[src]; l.forEach(function (f) { f(); }); };
+          sc.onerror = function () { sc.remove(); GONE[src] = 1; var l = WAIT[src]; delete WAIT[src]; l.forEach(function (f) { f(); }); };
           document.head.appendChild(sc);
         }
         if (window.LL_ROLE_DEFS) { defs = window.LL_ROLE_DEFS; pending--; } else get("../roles/defs.js", function () { defs = window.LL_ROLE_DEFS || null; });
@@ -271,4 +336,43 @@
       });
     }
   };
+
+  /* Charts for screen readers: every chart <svg> drawn on a page without a role gets role="img" and a name, the
+     heading of its section ("Shot map", "Style map"...), so it is announced as one picture instead of hundreds of
+     shapes. Icons (a viewBox of 40 or less), svgs inside buttons and ones marked aria-hidden are left alone.
+     A chart that names itself (role / aria-label in its own markup) keeps its own name. */
+  var HEAD = "h1, h2, h3, h4, .tp-h4, summary";
+  function svgName(svg) {
+    // the nearest heading before it: in its own box, or before the box (compare.html: an h2, then its sections)
+    var h = null;
+    for (var n = svg; n && n !== document.body && !h; n = n.parentElement) {
+      for (var s = n.previousElementSibling; s && !h; s = s.previousElementSibling) h = s.matches(HEAD) ? s : s.querySelector(HEAD);
+    }
+    var t = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+    return (t || (window.RS_U.he() ? "תרשים" : "Chart")).slice(0, 120);
+  }
+  function labelSvgs(again) {
+    var list = document.querySelectorAll("main svg:not([role]), main svg[role=img]:not([aria-label]):not([aria-labelledby])" + (again ? ", main svg[data-auto-name]" : ""));
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (s.getAttribute("aria-hidden") === "true" || s.closest("button, a, [aria-hidden=true]") || s.parentNode.closest("svg")) continue;
+      var vb = (s.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+      if (vb.length === 4 && vb[2] <= 40 && vb[3] <= 40) continue;
+      if (!vb[2] && (+s.getAttribute("width") || 99) <= 40) continue;
+      s.setAttribute("role", "img");
+      s.setAttribute("data-auto-name", "");
+      s.setAttribute("aria-label", svgName(s));
+    }
+  }
+  var lsQueued = false;
+  function queueLabel() { if (lsQueued) return; lsQueued = true; (window.requestAnimationFrame || setTimeout)(function () { lsQueued = false; labelSvgs(); }); }
+  function startLabels() {
+    var m = document.querySelector("main");
+    if (!m || !window.MutationObserver) return;
+    new MutationObserver(queueLabel).observe(m, { childList: true, subtree: true });
+    // the language changes the headings, then the names follow
+    new MutationObserver(function () { setTimeout(function () { labelSvgs(true); }, 150); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
+    queueLabel();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startLabels); else startLabels();
 })();

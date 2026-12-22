@@ -20,21 +20,24 @@
 <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png" />
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
 <link rel="manifest" href="../assets/manifest.webmanifest" />
+<script>window.RS_SEARCH_V="919fed5bfb";</script>
 <!--/rs-meta-->
 <link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
 <script src="https://rshiri.github.io/assets/brand/brand.js"></script>
 <script>/* design D (daylight.css): brand.js knows only A and C, so this site keeps the third choice itself; before the first paint */
-(function () { try { var q = /[?&]style=([acd])\b/.exec(location.search), k = "rsoccer-style"; if (q) localStorage.setItem(k, q[1]); if ((q ? q[1] : localStorage.getItem(k)) === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) { if (/[?&]style=d\b/.test(location.search)) document.documentElement.setAttribute("data-site-style", "d"); } })();</script>
+(function () { try { var q = /[?&]style=([acd])\b/.exec(location.search), k = "rsoccer-style"; if (q) localStorage.setItem(k, q[1]); if ((q ? q[1] : localStorage.getItem(k)) === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) { if (/[?&]style=d\b/.test(location.search)) document.documentElement.setAttribute("data-site-style", "d"); } })();
+if (document.documentElement.getAttribute("data-site-lang") === "he") { document.documentElement.lang = "he"; document.documentElement.dir = "rtl"; }   // Hebrew reads right to left from the first paint (the top bar's script follows the switch)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=93562cf73e" />
-<link rel="stylesheet" href="team.css?v=93562cf73e" />
-<link rel="stylesheet" href="compare.css?v=93562cf73e" />
-<link rel="stylesheet" href="portfolio-theme.css?v=93562cf73e" />
-<link rel="stylesheet" href="daylight.css?v=93562cf73e" />
-<script src="portfolio-content.js?v=93562cf73e"></script>
-<script src="util.js?v=93562cf73e"></script>
+<link rel="stylesheet" href="styles.css?v=6aed4300ee" />
+<link rel="stylesheet" href="team.css?v=6aed4300ee" />
+<link rel="stylesheet" href="compare.css?v=6aed4300ee" />
+<link rel="stylesheet" href="portfolio-theme.css?v=6aed4300ee" />
+<link rel="stylesheet" href="daylight.css?v=6aed4300ee" />
+<script src="portfolio-content.js?v=6aed4300ee"></script>
+<script src="i18n_he.js?v=6aed4300ee"></script>
+<script src="util.js?v=6aed4300ee"></script>
 </head>
 <body class="bundesliga">
 <header class="site">
@@ -116,9 +119,10 @@
   <section id="view-players" class="view" role="tabpanel" aria-labelledby="tab-players">
     <div class="section-head">
       <h2>Player Statistics</h2>
-      <p data-he-html="שערים, בישולים, xG וציונים מצטברים מכל המשחקים שנאספו לעומק. בחרו טבלת מובילים. ה־xG וה־xA מגיעים מ<b>מודל הבעיטות שלנו</b>, שאומן על יותר מ־77,600 בעיטות אמיתיות משתי ליגות ומהמונדיאל. לשונית ניתוח ה־xG מסבירה איך הוא בנוי.">Goals, assists, xG and ratings aggregated across every deep-scraped match. Pick a leaderboard.
+      <p data-he-html="שערים, בישולים, xG וציונים מצטברים מכל המשחקים שנאספו לעומק. בחרו טבלת מובילים. ה־xG וה־xA מגיעים מ<b>מודל הבעיטות שלנו</b>, שאומן על יותר מ־77,600 בעיטות אמיתיות מהליגה הספרדית, מהפרמייר ליג ומהמונדיאל, ונבדק על 109,805 בעיטות (בלי פנדלים) מכל התחרויות באתר: 11,018 שערים מול 11,043 xG. לשונית ניתוח ה־xG מסבירה איך הוא בנוי.">Goals, assists, xG and ratings aggregated across every deep-scraped match. Pick a leaderboard.
          xG and xA come from <b>our own shot model</b>, trained on 77,600+ real shots from La&nbsp;Liga, the
-         Premier&nbsp;League and the World Cup — the xG Analysis tab explains how it's built.</p>
+         Premier&nbsp;League and the World Cup and checked on 109,805 non-penalty shots from every competition here
+         (11,018 goals against 11,043 xG). The xG Analysis tab explains how it's built.</p>
     </div>
     <a class="cmp-cta" id="playerCompareLink" href="index.html">
       <b data-he="השוואת שחקנים">Compare players</b>
@@ -680,12 +684,12 @@
 
 <!-- Static, cacheable scripts. data/index.js is tiny (season list + cache version); the season
      bundle data/<season>.js is fetched on demand by app.js (build_split.py writes both). -->
-<script src="data/index.js?v=9dab0a6a2b"></script>
-<script src="database/manifest.js?v=03e2980c6a"></script>
-<script src="match_preview.js?v=93562cf73e"></script>
-<script src="forecast_check.js?v=93562cf73e"></script>
-<script src="matchday_roundup.js?v=93562cf73e"></script>
-<script src="app.js?v=93562cf73e"></script>
-<script src="rsoccer.js?v=93562cf73e"></script>
+<script src="data/index.js?v=b1aa5a82f7"></script>
+<script src="database/manifest.js?v=df925d469c"></script>
+<script src="match_preview.js?v=6aed4300ee"></script>
+<script src="forecast_check.js?v=6aed4300ee"></script>
+<script src="matchday_roundup.js?v=6aed4300ee"></script>
+<script src="app.js?v=6aed4300ee"></script>
+<script src="rsoccer.js?v=6aed4300ee"></script>
 </body>
 </html>

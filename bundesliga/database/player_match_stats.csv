@@ -53,7 +53,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881144,2026-08-30,Schalke 04,Augsburg,435993,Hasan Kurucay,DC,1,61,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,59,44,0,70,2,0,1,0,1,4,0,0
 5881144,2026-08-30,Schalke 04,Augsburg,363662,Dejan Ljubicic,DMR,1,93,0,0,0,0,0,6.2,0.05,0.05,0,0.0,0.17,1,1,34,25,1,43,0,0,1,0,0,0,0,0
 5881144,2026-08-30,Schalke 04,Augsburg,531850,Vitalie Becker,DML,1,61,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.17,0,0,17,13,1,30,0,0,0,1,0,0,1,0
-5881144,2026-08-30,Schalke 04,Augsburg,401089,Ron Schallenberg,MC,1,93,0,0,0,1,0,5.3,0.17,0.17,1,0.17,0.0,1,1,37,30,0,48,2,0,1,0,2,1,0,0
+5881144,2026-08-30,Schalke 04,Augsburg,401089,Ron Schallenberg,MC,1,61,0,0,0,1,0,5.3,0.17,0.17,1,0.17,0.0,1,1,37,30,0,48,2,0,1,0,2,1,0,0
 5881144,2026-08-30,Schalke 04,Augsburg,414038,Soufiane El-Faouzi,MC,1,93,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.23,0,0,40,28,2,56,4,2,0,0,1,0,0,0
 5881144,2026-08-30,Schalke 04,Augsburg,382491,Adil Aouchiche,AMC,1,85,0,0,0,0,0,6.3,0.1,0.1,0,0.0,0.22,2,1,35,25,3,50,1,1,2,0,0,2,1,0
 5881144,2026-08-30,Schalke 04,Augsburg,418590,Junior Adamu,AMC,1,61,0,0,0,0,0,6.0,0.35,0.35,1,0.31,0.32,2,0,18,10,1,27,0,0,2,0,0,0,2,0
@@ -77,7 +77,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881145,2026-08-29,Borussia Dortmund,Hamburger SV,92051,Marcel Sabitzer,Sub,0,41,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.06,0,0,14,10,0,16,1,1,1,0,0,0,0,0
 5881145,2026-08-29,Borussia Dortmund,Hamburger SV,551822,Kaua Prates,Sub,0,11,0,0,0,0,0,6.5,0.06,0.06,0,0.0,0.0,1,0,0,0,0,7,2,0,0,1,0,0,0,0
 5881145,2026-08-29,Borussia Dortmund,Hamburger SV,536128,Filippo Mane,Sub,0,21,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,1,1,0,4,0,0,0,0,1,0,0,0
-5881145,2026-08-29,Borussia Dortmund,Hamburger SV,565461,Samuele Inacio,Sub,0,21,0,0,0,1,0,5.0,0.0,0.0,0,0.0,0.0,0,0,1,1,0,1,0,0,0,0,1,0,0,0
+5881145,2026-08-29,Borussia Dortmund,Hamburger SV,565461,Samuele Inacio,Sub,0,3,0,0,0,1,0,5.0,0.0,0.0,0,0.0,0.0,0,0,1,1,0,1,0,0,0,0,1,0,0,0
 5881145,2026-08-29,Borussia Dortmund,Hamburger SV,382556,Joey Veerman,Sub,0,21,0,0,0,0,0,6.1,0.07,0.07,0,0.0,0.0,1,0,6,6,0,7,0,0,0,0,0,0,0,0
 5881145,2026-08-29,Hamburger SV,Borussia Dortmund,132896,Daniel Heuer Fernandes,GK,1,94,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,70,57,0,81,0,0,0,0,0,0,0,5
 5881145,2026-08-29,Hamburger SV,Borussia Dortmund,369480,Nicolas Capaldo,DC,1,94,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.15,0,0,40,27,2,59,4,2,0,0,1,3,1,0
@@ -87,7 +87,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881145,2026-08-29,Hamburger SV,Borussia Dortmund,607388,Louis Lemke,DML,1,88,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.07,0,0,13,7,1,45,4,3,0,1,3,0,2,0
 5881145,2026-08-29,Hamburger SV,Borussia Dortmund,349102,Albert Sambi Lokonga,MC,1,94,0,0,1,0,0,6.4,0.03,0.03,0,0.0,0.11,1,0,65,57,2,83,2,0,0,1,2,1,1,0
 5881145,2026-08-29,Hamburger SV,Borussia Dortmund,485118,Nicolai Remberg,MC,1,94,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.02,0,0,43,42,1,52,1,1,1,0,2,2,0,0
-5881145,2026-08-29,Hamburger SV,Borussia Dortmund,424809,Albert Grnbk,AMC,1,94,0,0,0,0,0,6.5,0.06,0.06,0,0.0,0.0,2,2,25,18,0,46,1,1,0,2,0,0,1,0
+5881145,2026-08-29,Hamburger SV,Borussia Dortmund,424809,Albert Gronbaek,AMC,1,94,0,0,0,0,0,6.5,0.06,0.06,0,0.0,0.0,2,2,25,18,0,46,1,1,0,2,0,0,1,0
 5881145,2026-08-29,Hamburger SV,Borussia Dortmund,430308,Martin Adeline,AMC,1,66,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.09,0,0,20,16,0,27,2,0,2,0,0,0,0,0
 5881145,2026-08-29,Hamburger SV,Borussia Dortmund,345560,Patson Daka,FW,1,66,0,0,0,0,0,6.3,0.62,0.62,2,0.54,0.01,3,0,12,8,0,25,2,0,1,1,0,0,0,0
 5881145,2026-08-29,Hamburger SV,Borussia Dortmund,132943,Yussuf Poulsen,Sub,0,13,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,3,1,0,4,0,0,1,0,0,0,0,0
@@ -132,7 +132,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881147,2026-08-29,1. FC Köln,Hoffenheim,404262,Luka Lochoshvili,DC,1,95,0,0,0,0,0,7.1,0.08,0.08,0,0.0,0.0,2,0,50,44,0,67,1,1,4,1,1,5,0,0
 5881147,2026-08-29,1. FC Köln,Hoffenheim,534072,Jahmai Simpson-Pusey,DC,1,95,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,40,37,0,56,1,2,0,1,1,10,0,0
 5881147,2026-08-29,1. FC Köln,Hoffenheim,402749,Gideon Mensah,DL,1,95,0,0,0,0,0,6.6,0.03,0.03,0,0.0,0.01,1,0,38,32,0,65,4,1,1,0,2,4,0,0
-5881147,2026-08-29,1. FC Köln,Hoffenheim,367182,Tom Krau,MC,1,89,0,0,0,0,0,6.7,0.52,0.52,1,0.43,0.0,2,1,29,26,0,48,3,2,0,0,2,2,1,0
+5881147,2026-08-29,1. FC Köln,Hoffenheim,367182,Tom Krauss,MC,1,89,0,0,0,0,0,6.7,0.52,0.52,1,0.43,0.0,2,1,29,26,0,48,3,2,0,0,2,2,1,0
 5881147,2026-08-29,1. FC Köln,Hoffenheim,406062,Isak Johannesson,MC,1,95,0,0,0,0,0,7.4,0.03,0.03,0,0.0,0.17,1,0,25,21,3,45,4,1,0,0,0,2,1,0
 5881147,2026-08-29,1. FC Köln,Hoffenheim,570078,Paul Okon-Engstler,MC,1,64,0,0,0,0,0,6.3,0.03,0.03,0,0.0,0.0,1,0,24,20,1,38,2,0,0,1,2,2,0,0
 5881147,2026-08-29,1. FC Köln,Hoffenheim,389376,Jan Thielmann,FWR,1,95,0,0,0,0,0,6.9,0.07,0.07,0,0.0,0.02,1,0,20,13,1,36,3,0,0,1,0,1,1,0
@@ -280,7 +280,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,467776,Can Uzun,ML,1,78,0,0,0,0,0,6.3,0.31,0.31,1,0.31,0.11,1,0,33,30,2,60,0,0,0,2,0,0,3,0
 5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,363037,Jonathan Burkardt,FW,1,65,0,0,0,0,0,6.6,0.05,0.05,0,0.0,0.01,1,0,22,18,1,30,0,1,0,1,0,0,1,0
 5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,476035,Younes Ebnoutalib,FW,1,84,3,0,1,0,0,9.1,1.16,1.16,0,0.0,0.01,3,3,16,9,1,35,1,0,0,2,1,1,1,0
-5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,492867,Oscar Hjlund,Sub,0,16,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.0,0,0,2,2,0,2,0,0,0,0,0,0,0,0
+5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,492867,Oscar Hojlund,Sub,0,16,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.0,0,0,2,2,0,2,0,0,0,0,0,0,0,0
 5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,606459,Malik Pimpong,Sub,0,29,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,9,6,0,17,0,0,2,0,1,2,0,0
 5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,605345,Love Arrhov,Sub,0,16,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
 5881151,2026-08-29,Eintracht Frankfurt,Union Berlin,557907,Otavio,Sub,0,10,0,0,1,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,1,1,0,5,0,0,1,0,2,3,0,0
@@ -300,7 +300,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881152,2026-09-05,Bayer Leverkusen,Union Berlin,398416,Loic Bade,Sub,0,23,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,14,13,0,19,3,0,1,0,1,1,0,0
 5881152,2026-09-05,Bayer Leverkusen,Union Berlin,122140,Robert Andrich,Sub,0,23,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,15,13,1,17,0,0,0,0,1,0,0,0
 5881152,2026-09-05,Bayer Leverkusen,Union Berlin,144511,Lucas Vazquez,Sub,0,11,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.06,0,0,2,2,1,5,0,0,0,0,0,0,0,0
-5881152,2026-09-05,Union Berlin,Bayer Leverkusen,81842,Frederik Rnnow,GK,1,93,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,29,19,0,42,0,0,0,0,0,0,0,6
+5881152,2026-09-05,Union Berlin,Bayer Leverkusen,81842,Frederik Ronnow,GK,1,93,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,29,19,0,42,0,0,0,0,0,0,0,6
 5881152,2026-09-05,Union Berlin,Bayer Leverkusen,271603,Josip Juranovic,DR,1,73,0,0,0,0,0,5.9,0.04,0.04,0,0.0,0.07,1,0,24,18,1,47,3,1,0,0,0,1,0,0
 5881152,2026-09-05,Union Berlin,Bayer Leverkusen,410525,Zeno Van den Bosch,DC,1,93,0,0,1,0,0,5.6,0.0,0.0,0,0.0,0.0,0,0,34,30,0,47,0,2,0,0,2,6,0,0
 5881152,2026-09-05,Union Berlin,Bayer Leverkusen,320002,Felix Uduokhai,DC,1,93,0,0,1,0,0,6.1,0.05,0.05,0,0.0,0.0,1,0,48,40,0,67,1,1,1,0,2,8,0,0
@@ -384,10 +384,10 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881155,2026-09-06,Hamburger SV,Mainz 05,364235,Sebastiaan Bornauw,DC,1,92,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.25,0,0,56,44,0,70,4,0,5,0,1,7,0,0
 5881155,2026-09-06,Hamburger SV,Mainz 05,332120,Jordan Torunarigha,DC,1,45,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.0,0,0,42,35,0,50,2,1,2,0,0,5,0,0
 5881155,2026-09-06,Hamburger SV,Mainz 05,484526,Zakaria El Ouahdi,DMR,1,92,0,0,1,0,0,5.4,0.0,0.0,0,0.0,0.0,0,0,40,32,0,57,2,0,0,0,3,2,0,0
-5881155,2026-09-06,Hamburger SV,Mainz 05,415341,David Mller Wolfe,DML,1,83,0,0,0,0,0,5.7,0.13,0.13,0,0.0,0.03,3,0,17,15,0,34,0,1,1,0,0,0,0,0
+5881155,2026-09-06,Hamburger SV,Mainz 05,415341,David Moller Wolfe,DML,1,83,0,0,0,0,0,5.7,0.13,0.13,0,0.0,0.03,3,0,17,15,0,34,0,1,1,0,0,0,0,0
 5881155,2026-09-06,Hamburger SV,Mainz 05,422240,Bilal Nadir,MC,1,45,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,29,26,0,36,1,0,1,0,0,0,1,0
 5881155,2026-09-06,Hamburger SV,Mainz 05,485118,Nicolai Remberg,MC,1,92,0,0,0,0,0,5.5,0.0,0.0,0,0.0,0.01,0,0,58,48,0,72,1,2,4,0,1,5,0,0
-5881155,2026-09-06,Hamburger SV,Mainz 05,424809,Albert Grnbk,AMC,1,92,0,0,0,0,0,5.8,0.03,0.03,0,0.0,0.13,1,0,38,29,0,54,5,0,0,0,0,0,1,0
+5881155,2026-09-06,Hamburger SV,Mainz 05,424809,Albert Gronbaek,AMC,1,92,0,0,0,0,0,5.8,0.03,0.03,0,0.0,0.13,1,0,38,29,0,54,5,0,0,0,0,0,1,0
 5881155,2026-09-06,Hamburger SV,Mainz 05,430308,Martin Adeline,AMC,1,45,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,13,12,0,17,0,0,0,0,2,0,1,0
 5881155,2026-09-06,Hamburger SV,Mainz 05,400505,Terem Moffi,FW,1,63,0,0,0,0,0,5.7,0.02,0.02,0,0.0,0.0,1,0,4,2,0,13,0,1,0,0,1,0,1,0
 5881155,2026-09-06,Hamburger SV,Mainz 05,508286,Otto Stange,Sub,0,29,0,0,0,0,0,5.6,0.04,0.04,0,0.0,0.0,2,0,2,2,0,9,1,0,0,0,1,0,1,0
@@ -526,7 +526,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881159,2026-09-04,1. FC Köln,VfB Stuttgart,404262,Luka Lochoshvili,DC,1,94,0,0,0,0,0,5.7,0.05,0.05,0,0.0,0.0,1,0,42,38,0,55,2,0,1,0,0,5,0,0
 5881159,2026-09-04,1. FC Köln,VfB Stuttgart,534072,Jahmai Simpson-Pusey,DC,1,94,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,43,33,0,64,1,3,4,2,1,9,0,0
 5881159,2026-09-04,1. FC Köln,VfB Stuttgart,402749,Gideon Mensah,DL,1,94,0,0,0,0,0,6.0,0.05,0.05,0,0.0,0.0,2,0,33,30,0,49,2,2,0,1,1,1,0,0
-5881159,2026-09-04,1. FC Köln,VfB Stuttgart,367182,Tom Krau,MC,1,89,0,0,1,0,0,6.2,0.29,0.29,1,0.21,0.04,2,0,33,30,1,48,2,2,2,0,1,2,0,0
+5881159,2026-09-04,1. FC Köln,VfB Stuttgart,367182,Tom Krauss,MC,1,89,0,0,1,0,0,6.2,0.29,0.29,1,0.21,0.04,2,0,33,30,1,48,2,2,2,0,1,2,0,0
 5881159,2026-09-04,1. FC Köln,VfB Stuttgart,406062,Isak Johannesson,MC,1,94,0,0,0,0,0,6.0,0.09,0.09,0,0.0,0.03,1,0,31,27,1,43,1,0,0,0,0,0,0,0
 5881159,2026-09-04,1. FC Köln,VfB Stuttgart,570078,Paul Okon-Engstler,MC,1,45,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,25,24,0,32,0,0,1,0,1,1,0,0
 5881159,2026-09-04,1. FC Köln,VfB Stuttgart,389376,Jan Thielmann,FWR,1,45,0,0,0,0,0,6.3,0.01,0.01,0,0.0,0.0,1,0,8,7,1,18,0,1,0,1,0,0,0,0
@@ -668,7 +668,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881164,2026-09-12,1. FC Köln,Werder Bremen,404262,Luka Lochoshvili,DC,1,94,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,56,53,0,68,0,0,0,0,1,7,0,0
 5881164,2026-09-12,1. FC Köln,Werder Bremen,534072,Jahmai Simpson-Pusey,DC,1,94,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,69,61,0,80,2,0,3,0,0,2,0,0
 5881164,2026-09-12,1. FC Köln,Werder Bremen,402749,Gideon Mensah,DL,1,94,0,0,1,0,0,6.2,0.02,0.02,0,0.0,0.02,1,0,48,43,0,71,1,1,0,1,2,1,0,0
-5881164,2026-09-12,1. FC Köln,Werder Bremen,367182,Tom Krau,DMC,1,89,0,0,0,0,0,6.3,0.04,0.04,0,0.0,0.02,1,1,51,43,1,68,3,2,0,0,1,3,2,0
+5881164,2026-09-12,1. FC Köln,Werder Bremen,367182,Tom Krauss,DMC,1,89,0,0,0,0,0,6.3,0.04,0.04,0,0.0,0.02,1,1,51,43,1,68,3,2,0,0,1,3,2,0
 5881164,2026-09-12,1. FC Köln,Werder Bremen,238903,Ellyes Skhiri,DMC,1,94,0,1,0,0,0,7.5,0.06,0.06,0,0.0,0.12,1,0,66,63,3,79,3,2,1,0,1,0,1,0
 5881164,2026-09-12,1. FC Köln,Werder Bremen,354555,Linton Maina,AMR,1,64,1,0,0,0,0,7.6,0.05,0.05,0,0.0,0.05,1,1,23,19,1,34,1,0,0,1,0,0,0,0
 5881164,2026-09-12,1. FC Köln,Werder Bremen,526481,Mikey Moore,AMC,1,73,0,0,0,0,0,6.5,0.16,0.16,0,0.0,0.0,3,1,17,14,0,32,0,0,0,3,0,0,3,0
@@ -720,7 +720,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,104011,Kevin Stoger,MC,1,82,0,0,0,0,0,5.6,0.0,0.0,0,0.0,0.05,0,0,50,41,1,57,2,1,0,0,0,0,0,0
 5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,367534,Philipp Sander,MC,1,93,0,0,0,0,0,5.5,0.0,0.0,0,0.0,0.0,0,0,46,37,0,53,3,1,0,0,5,0,0,0
 5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,346210,Robin Hack,ML,1,66,0,0,0,0,0,5.9,0.02,0.02,0,0.0,0.03,1,0,15,13,0,19,1,0,0,1,1,0,0,0
-5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,129368,Tim Kleindienst,FW,1,93,0,0,2,1,0,4.8,0.0,0.0,0,0.0,0.0,0,0,12,8,0,20,0,0,2,1,4,2,0,0
+5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,129368,Tim Kleindienst,FW,1,51,0,0,2,1,0,4.8,0.0,0.0,0,0.0,0.0,0,0,12,8,0,20,0,0,2,1,4,2,0,0
 5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,450295,Hugo Bolin,FW,1,45,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.0,0,0,10,9,0,16,0,0,0,0,2,1,0,0
 5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,447590,Shuto Machino,Sub,0,48,0,0,0,0,0,5.8,0.06,0.06,0,0.0,0.0,1,0,8,5,0,17,0,0,2,0,0,1,1,0
 5881165,2026-09-12,Borussia Mönchengladbach,Freiburg,284451,Isac Lidberg,Sub,0,27,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.01,0,0,10,7,0,11,0,0,3,0,0,0,0,0
@@ -810,10 +810,10 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881168,2026-09-13,Hamburger SV,RB Leipzig,332120,Jordan Torunarigha,DC,1,93,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,37,33,0,50,2,2,4,0,1,10,0,0
 5881168,2026-09-13,Hamburger SV,RB Leipzig,602909,Shafiq Nandja,DC,1,72,0,0,1,0,0,5.2,0.0,0.0,0,0.0,0.0,0,0,35,30,0,43,2,1,0,1,1,3,0,0
 5881168,2026-09-13,Hamburger SV,RB Leipzig,484526,Zakaria El Ouahdi,DMR,1,88,0,0,0,0,0,6.0,0.11,0.11,0,0.0,0.0,2,1,24,19,1,42,2,0,0,2,0,3,1,0
-5881168,2026-09-13,Hamburger SV,RB Leipzig,415341,David Mller Wolfe,DML,1,93,0,0,0,0,0,5.7,0.04,0.04,0,0.0,0.02,1,1,29,20,1,53,1,1,0,0,3,1,1,0
+5881168,2026-09-13,Hamburger SV,RB Leipzig,415341,David Moller Wolfe,DML,1,93,0,0,0,0,0,5.7,0.04,0.04,0,0.0,0.02,1,1,29,20,1,53,1,1,0,0,3,1,1,0
 5881168,2026-09-13,Hamburger SV,RB Leipzig,349102,Albert Sambi Lokonga,MC,1,77,0,0,0,0,0,5.6,0.0,0.0,0,0.0,0.02,0,0,35,31,0,43,1,0,0,0,1,0,0,0
 5881168,2026-09-13,Hamburger SV,RB Leipzig,485118,Nicolai Remberg,MC,1,93,0,0,0,0,0,6.2,0.05,0.05,0,0.0,0.03,1,1,38,35,0,47,2,2,0,0,1,2,1,0
-5881168,2026-09-13,Hamburger SV,RB Leipzig,424809,Albert Grnbk,AMC,1,93,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.26,0,0,38,30,3,61,9,0,0,2,1,0,0,0
+5881168,2026-09-13,Hamburger SV,RB Leipzig,424809,Albert Gronbaek,AMC,1,93,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.26,0,0,38,30,3,61,9,0,0,2,1,0,0,0
 5881168,2026-09-13,Hamburger SV,RB Leipzig,345560,Patson Daka,AMC,1,72,0,0,0,0,0,6.3,0.1,0.1,0,0.0,0.03,3,0,15,11,2,33,3,0,1,1,0,2,0,0
 5881168,2026-09-13,Hamburger SV,RB Leipzig,132943,Yussuf Poulsen,FW,1,45,0,0,0,0,0,6.0,0.08,0.08,0,0.0,0.0,1,0,6,4,0,16,0,0,1,1,2,1,0,0
 5881168,2026-09-13,Hamburger SV,RB Leipzig,405170,Warmed Omari,Sub,0,21,0,0,0,0,0,5.2,0.0,0.0,0,0.0,0.0,0,0,4,4,0,7,1,1,0,1,0,0,0,0
@@ -821,7 +821,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881168,2026-09-13,Hamburger SV,RB Leipzig,508286,Otto Stange,Sub,0,16,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.0,0,0,1,1,0,4,1,0,0,0,0,0,0,0
 5881168,2026-09-13,Hamburger SV,RB Leipzig,400505,Terem Moffi,Sub,0,48,0,0,0,0,0,6.1,0.09,0.09,0,0.0,0.0,1,1,5,4,1,11,1,0,0,0,0,1,0,0
 5881168,2026-09-13,Hamburger SV,RB Leipzig,394924,Fabio Vieira,Sub,0,21,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,9,6,0,15,1,1,0,1,0,0,0,0
-5881169,2026-09-11,Union Berlin,Schalke 04,81842,Frederik Rnnow,GK,1,103,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,36,33,0,53,0,0,0,0,0,0,0,6
+5881169,2026-09-11,Union Berlin,Schalke 04,81842,Frederik Ronnow,GK,1,103,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,36,33,0,53,0,0,0,0,0,0,0,6
 5881169,2026-09-11,Union Berlin,Schalke 04,271603,Josip Juranovic,DR,1,103,0,0,0,0,0,6.3,0.1,0.1,0,0.0,0.04,2,1,60,43,3,96,0,1,0,0,0,2,0,0
 5881169,2026-09-11,Union Berlin,Schalke 04,427502,Leopold Querfeld,DC,1,103,0,0,0,0,0,6.5,0.05,0.05,0,0.0,0.1,1,0,69,56,1,84,1,1,5,0,1,8,1,0
 5881169,2026-09-11,Union Berlin,Schalke 04,320002,Felix Uduokhai,DC,1,103,0,0,1,0,0,7.0,0.01,0.01,0,0.0,0.01,1,0,84,61,1,105,4,0,10,0,3,10,0,0
@@ -899,7 +899,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881171,2026-09-18,Bayern München,Union Berlin,445354,Nathaniel Brown,Sub,0,11,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.28,0,0,7,7,1,9,0,0,0,0,0,0,0,0
 5881171,2026-09-18,Bayern München,Union Berlin,404776,Ismael Saibari,Sub,0,31,1,0,0,0,0,7.5,0.83,0.83,1,0.43,0.05,4,3,16,16,0,23,1,0,0,1,0,0,0,0
 5881171,2026-09-18,Bayern München,Union Berlin,370912,Kim Min-Jae,Sub,0,48,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,34,30,0,38,0,1,1,1,3,0,0,0
-5881171,2026-09-18,Union Berlin,Bayern München,81842,Frederik Rnnow,GK,1,93,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,33,19,0,59,1,0,1,0,0,4,0,6
+5881171,2026-09-18,Union Berlin,Bayern München,81842,Frederik Ronnow,GK,1,93,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,33,19,0,59,1,0,1,0,0,4,0,6
 5881171,2026-09-18,Union Berlin,Bayern München,71757,Christopher Trimmel,DR,1,70,0,0,0,0,0,5.2,0.0,0.0,0,0.0,0.07,0,0,25,13,1,35,2,0,0,0,0,1,1,0
 5881171,2026-09-18,Union Berlin,Bayern München,427502,Leopold Querfeld,DC,1,93,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,43,37,0,62,4,2,2,0,0,8,1,0
 5881171,2026-09-18,Union Berlin,Bayern München,320002,Felix Uduokhai,DC,1,93,0,0,1,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,38,31,0,57,3,1,1,0,0,10,0,0
@@ -957,7 +957,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881173,2026-09-19,Eintracht Frankfurt,Freiburg,467776,Can Uzun,ML,1,88,0,0,0,0,0,6.8,0.12,0.12,0,0.0,0.22,2,0,31,25,4,45,1,0,1,1,0,0,1,0
 5881173,2026-09-19,Eintracht Frankfurt,Freiburg,476035,Younes Ebnoutalib,FW,1,92,1,0,0,0,0,7.6,0.75,0.75,0,0.0,0.01,3,1,11,10,1,38,0,0,1,4,1,1,1,0
 5881173,2026-09-19,Eintracht Frankfurt,Freiburg,363037,Jonathan Burkardt,FW,1,88,1,0,0,0,0,7.4,1.01,1.01,1,0.43,0.09,3,2,20,15,1,30,2,0,1,1,0,1,1,0
-5881173,2026-09-19,Eintracht Frankfurt,Freiburg,492867,Oscar Hjlund,Sub,0,47,0,0,1,0,0,5.9,0.0,0.0,0,0.0,0.12,0,0,27,22,1,33,0,1,0,0,1,0,2,0
+5881173,2026-09-19,Eintracht Frankfurt,Freiburg,492867,Oscar Hojlund,Sub,0,47,0,0,1,0,0,5.9,0.0,0.0,0,0.0,0.12,0,0,27,22,1,33,0,1,0,0,1,0,2,0
 5881173,2026-09-19,Eintracht Frankfurt,Freiburg,403747,Ansgar Knauff,Sub,0,32,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.27,0,0,9,8,1,15,0,0,0,0,1,2,0,0
 5881173,2026-09-19,Eintracht Frankfurt,Freiburg,80382,Mario Gotze,Sub,0,4,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 5881173,2026-09-19,Eintracht Frankfurt,Freiburg,450125,Nnamdi Collins,Sub,0,32,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,16,13,0,19,0,1,0,0,0,1,0,0
@@ -982,10 +982,10 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881174,2026-09-19,Hamburger SV,1. FC Köln,405170,Warmed Omari,DC,1,92,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,31,26,0,43,0,1,2,0,1,5,0,0
 5881174,2026-09-19,Hamburger SV,1. FC Köln,332120,Jordan Torunarigha,DC,1,92,0,0,1,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,25,19,0,39,2,2,4,0,2,8,0,0
 5881174,2026-09-19,Hamburger SV,1. FC Köln,484526,Zakaria El Ouahdi,DMR,1,76,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,24,18,0,57,6,2,0,1,0,3,0,0
-5881174,2026-09-19,Hamburger SV,1. FC Köln,415341,David Mller Wolfe,DML,1,76,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,15,7,1,21,0,0,1,0,1,2,0,0
+5881174,2026-09-19,Hamburger SV,1. FC Köln,415341,David Moller Wolfe,DML,1,76,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,15,7,1,21,0,0,1,0,1,2,0,0
 5881174,2026-09-19,Hamburger SV,1. FC Köln,349102,Albert Sambi Lokonga,MC,1,89,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,28,25,0,40,2,0,2,0,1,3,1,0
 5881174,2026-09-19,Hamburger SV,1. FC Köln,485118,Nicolai Remberg,MC,1,92,0,0,0,0,0,6.4,0.05,0.05,0,0.0,0.0,2,0,27,25,0,36,2,0,0,0,0,3,0,0
-5881174,2026-09-19,Hamburger SV,1. FC Köln,424809,Albert Grnbk,AMC,1,66,0,2,1,0,0,7.8,0.0,0.0,0,0.0,0.32,0,0,6,5,3,19,2,0,1,1,2,1,1,0
+5881174,2026-09-19,Hamburger SV,1. FC Köln,424809,Albert Gronbaek,AMC,1,66,0,2,1,0,0,7.8,0.0,0.0,0,0.0,0.32,0,0,6,5,3,19,2,0,1,1,2,1,1,0
 5881174,2026-09-19,Hamburger SV,1. FC Köln,394924,Fabio Vieira,AMC,1,92,0,0,0,0,0,7.3,0.14,0.14,0,0.0,0.05,4,4,19,16,2,38,2,1,0,1,0,0,1,0
 5881174,2026-09-19,Hamburger SV,1. FC Köln,400505,Terem Moffi,FW,1,45,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,3,0,0,5,0,0,0,0,1,1,0,0
 5881174,2026-09-19,Hamburger SV,1. FC Köln,132943,Yussuf Poulsen,Sub,0,47,1,0,0,0,0,7.4,0.66,0.66,1,0.23,0.0,3,2,11,10,1,26,1,0,1,1,0,1,0,0
@@ -998,7 +998,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881174,2026-09-19,1. FC Köln,Hamburger SV,404262,Luka Lochoshvili,DC,1,92,0,0,0,0,0,7.3,0.14,0.14,0,0.0,0.0,2,0,99,94,1,111,1,0,6,0,0,6,0,0
 5881174,2026-09-19,1. FC Köln,Hamburger SV,534072,Jahmai Simpson-Pusey,DC,1,92,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,91,82,0,105,0,0,3,1,0,5,0,0
 5881174,2026-09-19,1. FC Köln,Hamburger SV,402749,Gideon Mensah,DL,1,63,0,0,1,0,0,6.3,0.0,0.0,0,0.0,0.25,0,0,66,60,2,81,1,2,1,0,2,1,0,0
-5881174,2026-09-19,1. FC Köln,Hamburger SV,367182,Tom Krau,DMC,1,80,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.01,0,0,47,37,2,52,1,0,0,0,3,3,0,0
+5881174,2026-09-19,1. FC Köln,Hamburger SV,367182,Tom Krauss,DMC,1,80,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.01,0,0,47,37,2,52,1,0,0,0,3,3,0,0
 5881174,2026-09-19,1. FC Köln,Hamburger SV,238903,Ellyes Skhiri,DMC,1,92,0,1,1,0,0,6.9,0.0,0.0,0,0.0,0.18,0,0,67,63,1,79,3,0,3,0,3,1,1,0
 5881174,2026-09-19,1. FC Köln,Hamburger SV,354555,Linton Maina,AMR,1,80,0,0,0,0,0,6.6,0.06,0.06,0,0.0,0.16,2,0,22,21,3,37,0,1,0,0,0,1,0,0
 5881174,2026-09-19,1. FC Köln,Hamburger SV,526481,Mikey Moore,AMC,1,92,0,0,0,0,0,6.5,0.46,0.46,1,0.43,0.01,3,1,31,23,0,56,1,2,1,3,0,0,1,0
@@ -1207,7 +1207,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,517371,Said El Mala,FW,1,77,1,0,0,0,0,7.5,0.86,0.86,1,0.43,0.12,8,1,6,3,1,21,2,1,0,0,0,0,0,0
 5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,361419,Marius Bulter,FW,1,96,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.05,0,0,14,5,1,29,0,0,3,1,2,3,0,0
 5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,401632,Imad Rondic,Sub,0,12,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,2,0,0,5,0,0,2,0,1,0,1,0
-5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,367182,Tom Krau,Sub,0,51,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,18,14,1,35,3,1,1,2,0,4,0,0
+5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,367182,Tom Krauss,Sub,0,51,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,18,14,1,35,3,1,1,2,0,4,0,0
 5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,389376,Jan Thielmann,Sub,0,19,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,3,1,0,6,0,0,0,0,0,1,0,0
 5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,148484,Luca Waldschmidt,Sub,0,5,0,0,0,0,0,6.0,0.05,0.05,0,0.0,0.0,1,0,1,0,0,2,0,0,0,0,0,0,0,0
 5881181,2026-10-11,1. FC Köln,Borussia Mönchengladbach,550581,Joel Schmied,Sub,0,19,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,1,1,0,7,1,1,1,0,0,3,0,0
@@ -1235,7 +1235,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881182,2026-10-11,Freiburg,Schalke 04,434179,Yannik Engelhardt,DMC,1,68,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,24,18,0,35,3,2,1,0,0,1,0,0
 5881182,2026-10-11,Freiburg,Schalke 04,254557,Maximilian Eggestein,DMC,1,95,1,0,0,0,0,7.8,0.54,0.54,0,0.0,0.06,2,1,40,30,1,56,2,3,2,2,0,0,2,0
 5881182,2026-10-11,Freiburg,Schalke 04,353193,Niklas Beste,AMR,1,68,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.3,0,0,24,22,2,43,4,1,0,0,1,0,0,0
-5881182,2026-10-11,Freiburg,Schalke 04,472403,Yuito Suzuki,AMC,1,95,0,0,2,1,0,5.1,0.0,0.0,0,0.0,0.0,0,0,18,14,0,30,1,0,0,2,1,0,2,0
+5881182,2026-10-11,Freiburg,Schalke 04,472403,Yuito Suzuki,AMC,1,63,0,0,2,1,0,5.1,0.0,0.0,0,0.0,0.0,0,0,18,14,0,30,1,0,0,2,1,0,2,0
 5881182,2026-10-11,Freiburg,Schalke 04,444289,Derry Scherhant,AML,1,82,0,0,0,0,0,6.4,0.09,0.09,0,0.0,0.14,1,0,15,11,1,30,1,1,1,0,2,1,2,0
 5881182,2026-10-11,Freiburg,Schalke 04,407222,Igor Matanovic,FW,1,64,0,0,0,0,0,6.9,0.37,0.37,1,0.35,0.0,2,1,15,10,0,33,0,0,3,3,1,2,1,0
 5881182,2026-10-11,Freiburg,Schalke 04,547622,Cyriaque Irie,Sub,0,27,0,0,0,0,0,6.3,0.25,0.25,1,0.25,0.0,1,0,10,8,1,17,1,0,0,1,1,1,1,0
@@ -1263,7 +1263,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881183,2026-10-10,Hoffenheim,Hamburger SV,111372,Vladimir Coufal,DR,1,95,0,0,0,0,0,7.2,0.02,0.02,0,0.0,0.54,1,0,36,29,4,79,2,1,0,0,0,1,1,0
 5881183,2026-10-10,Hoffenheim,Hamburger SV,431864,Koki Machida,DC,1,73,0,0,0,0,0,6.6,0.02,0.02,0,0.0,0.0,1,0,69,66,0,81,0,1,1,0,3,6,0,0
 5881183,2026-10-10,Hoffenheim,Hamburger SV,356743,Ozan Kabak,DC,1,95,0,0,0,0,0,6.3,0.05,0.05,0,0.0,0.01,2,0,56,49,1,76,1,1,2,1,1,4,1,0
-5881183,2026-10-10,Hoffenheim,Hamburger SV,302588,Bernardo,DL,1,95,0,0,2,1,0,5.7,0.0,0.0,0,0.0,0.0,0,0,64,53,0,86,3,3,5,0,3,4,2,0
+5881183,2026-10-10,Hoffenheim,Hamburger SV,302588,Bernardo,DL,1,64,0,0,2,1,0,5.7,0.0,0.0,0,0.0,0.0,0,0,64,53,0,86,3,3,5,0,3,4,2,0
 5881183,2026-10-10,Hoffenheim,Hamburger SV,361878,Wouter Burger,DMC,1,95,0,0,0,0,0,6.6,0.08,0.08,0,0.0,0.14,2,1,63,47,0,91,1,2,5,0,0,2,0,0
 5881183,2026-10-10,Hoffenheim,Hamburger SV,510234,Leon Avdullahu,DMC,1,95,0,0,1,0,0,6.3,0.0,0.0,0,0.0,0.11,0,0,69,66,2,76,3,2,1,0,1,1,0,0
 5881183,2026-10-10,Hoffenheim,Hamburger SV,433100,Bambase Conte,AMR,1,86,1,0,0,0,0,8.7,0.43,0.43,1,0.35,0.03,2,1,26,22,1,64,3,2,1,6,0,0,3,0
@@ -1279,7 +1279,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881183,2026-10-10,Hamburger SV,Hoffenheim,369480,Nicolas Capaldo,DC,1,95,0,0,0,0,0,7.1,0.06,0.06,0,0.0,0.01,2,0,27,20,1,59,5,1,1,1,0,6,1,0
 5881183,2026-10-10,Hamburger SV,Hoffenheim,364235,Sebastiaan Bornauw,DC,1,95,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,27,15,0,52,1,3,2,0,0,12,0,0
 5881183,2026-10-10,Hamburger SV,Hoffenheim,405170,Warmed Omari,DC,1,95,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,41,31,0,59,3,3,1,0,0,8,0,0
-5881183,2026-10-10,Hamburger SV,Hoffenheim,415341,David Mller Wolfe,DMR,1,95,0,0,0,0,0,6.3,0.04,0.04,0,0.0,0.05,1,0,16,8,0,49,4,1,2,0,1,0,1,0
+5881183,2026-10-10,Hamburger SV,Hoffenheim,415341,David Moller Wolfe,DMR,1,95,0,0,0,0,0,6.3,0.04,0.04,0,0.0,0.05,1,0,16,8,0,49,4,1,2,0,1,0,1,0
 5881183,2026-10-10,Hamburger SV,Hoffenheim,607388,Louis Lemke,DML,1,75,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,12,8,0,27,2,0,1,0,2,2,1,0
 5881183,2026-10-10,Hamburger SV,Hoffenheim,349102,Albert Sambi Lokonga,MC,1,75,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.04,0,0,38,30,3,57,1,3,1,0,4,2,0,0
 5881183,2026-10-10,Hamburger SV,Hoffenheim,430308,Martin Adeline,MC,1,75,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.02,0,0,23,18,0,35,4,0,1,0,2,4,0,0
@@ -1290,7 +1290,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881183,2026-10-10,Hamburger SV,Hoffenheim,510854,Kofi Amoako,Sub,0,20,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,9,7,0,11,0,0,0,0,0,0,0,0
 5881183,2026-10-10,Hamburger SV,Hoffenheim,400505,Terem Moffi,Sub,0,20,1,0,0,0,0,7.0,0.39,0.39,0,0.0,0.0,2,1,2,1,0,5,0,0,1,0,0,0,0,0
 5881183,2026-10-10,Hamburger SV,Hoffenheim,401743,Miro Muheim,Sub,0,55,1,1,0,0,0,8.3,0.02,0.02,0,0.0,0.19,1,1,23,18,3,37,2,1,0,0,1,1,1,0
-5881183,2026-10-10,Hamburger SV,Hoffenheim,527354,Alexander Rssing-Lelesiit,Sub,0,20,0,0,0,0,0,6.3,0.05,0.05,0,0.0,0.0,1,0,2,1,0,5,0,0,1,0,0,1,1,0
+5881183,2026-10-10,Hamburger SV,Hoffenheim,527354,Alexander Rossing-Lelesiit,Sub,0,20,0,0,0,0,0,6.3,0.05,0.05,0,0.0,0.0,1,0,2,1,0,5,0,0,1,0,0,1,1,0
 5881184,2026-10-10,Mainz 05,Bayer Leverkusen,97743,Alexander Schwolow,GK,1,95,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,37,27,0,45,0,0,0,0,0,1,0,3
 5881184,2026-10-10,Mainz 05,Bayer Leverkusen,333741,Stefan Posch,DC,1,95,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,48,41,0,67,1,1,1,0,2,1,2,0
 5881184,2026-10-10,Mainz 05,Bayer Leverkusen,552278,Fabio Gruber,DC,1,95,0,0,0,0,0,5.2,0.0,0.0,0,0.0,0.01,0,0,60,52,0,72,2,1,3,0,1,2,1,0
@@ -1386,7 +1386,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881186,2026-10-10,Eintracht Frankfurt,RB Leipzig,476035,Younes Ebnoutalib,Sub,0,47,0,0,0,0,0,6.0,0.28,0.28,1,0.21,0.0,2,1,9,7,1,21,1,0,0,1,0,0,2,0
 5881186,2026-10-10,Eintracht Frankfurt,RB Leipzig,605345,Love Arrhov,Sub,0,20,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.01,0,0,10,9,0,14,1,0,0,1,0,0,0,0
 5881186,2026-10-10,Eintracht Frankfurt,RB Leipzig,503382,Elias Baum,Sub,0,47,0,0,1,0,0,6.2,0.0,0.0,0,0.0,0.01,0,0,26,23,1,40,2,1,0,0,0,0,1,0
-5881187,2026-10-10,Union Berlin,Elversberg,81842,Frederik Rnnow,GK,1,92,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,34,28,0,48,0,1,2,0,0,2,0,2
+5881187,2026-10-10,Union Berlin,Elversberg,81842,Frederik Ronnow,GK,1,92,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,34,28,0,48,0,1,2,0,0,2,0,2
 5881187,2026-10-10,Union Berlin,Elversberg,110272,Janik Haberer,DR,1,92,0,0,1,0,0,6.2,0.08,0.08,0,0.0,0.0,1,0,35,23,1,57,1,1,1,0,3,4,0,0
 5881187,2026-10-10,Union Berlin,Elversberg,410525,Zeno Van den Bosch,DC,1,92,0,0,0,0,0,7.8,0.06,0.06,0,0.0,0.0,1,0,36,29,0,53,4,4,3,1,1,3,0,0
 5881187,2026-10-10,Union Berlin,Elversberg,320002,Felix Uduokhai,DC,1,92,0,0,0,0,0,7.9,0.06,0.06,0,0.0,0.01,2,1,43,32,0,61,1,4,3,0,0,7,0,0
@@ -1531,7 +1531,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,534072,Jahmai Simpson-Pusey,DC,1,94,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.01,0,0,42,38,0,57,1,2,3,1,0,9,0,0
 5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,270829,Borna Sosa,DL,1,94,0,0,1,0,0,7.7,0.0,0.0,0,0.0,0.2,0,0,54,40,4,95,9,0,2,0,1,7,1,0
 5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,354555,Linton Maina,MC,1,67,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.01,0,0,15,12,1,27,6,1,1,0,0,0,1,0
-5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,367182,Tom Krau,MC,1,94,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.04,0,0,43,30,1,74,12,5,3,0,3,2,1,0
+5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,367182,Tom Krauss,MC,1,94,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.04,0,0,43,30,1,74,12,5,3,0,3,2,1,0
 5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,406062,Isak Johannesson,MC,1,67,0,0,1,0,0,6.1,0.02,0.02,0,0.0,0.0,1,0,26,14,0,34,1,0,1,0,2,1,0,0
 5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,517371,Said El Mala,FW,1,83,0,0,0,0,0,5.8,0.15,0.15,0,0.0,0.0,3,0,10,7,0,30,1,0,0,0,1,0,1,0
 5881191,2026-10-16,1. FC Köln,Eintracht Frankfurt,361419,Marius Bulter,FW,1,94,0,0,0,0,0,6.3,0.64,0.64,2,0.55,0.0,3,3,11,4,0,28,0,0,4,0,1,0,0,0
@@ -1576,14 +1576,14 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,369480,Nicolas Capaldo,DC,1,93,0,0,1,0,0,7.2,0.25,0.25,1,0.21,0.03,2,1,29,17,0,51,2,2,3,1,2,7,0,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,364235,Sebastiaan Bornauw,DC,1,93,0,0,0,0,0,8.1,0.08,0.08,0,0.0,0.03,2,0,21,17,1,39,0,2,6,0,0,9,0,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,405170,Warmed Omari,DC,1,93,0,0,1,0,0,7.2,0.0,0.0,0,0.0,0.02,0,0,51,49,2,67,3,2,1,0,1,5,1,0
-5881193,2026-10-17,Hamburger SV,VfB Stuttgart,415341,David Mller Wolfe,DMR,1,93,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.12,0,0,23,16,2,44,2,0,3,1,2,6,0,0
+5881193,2026-10-17,Hamburger SV,VfB Stuttgart,415341,David Moller Wolfe,DMR,1,93,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.12,0,0,23,16,2,44,2,0,3,1,2,6,0,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,607388,Louis Lemke,DML,1,77,0,0,0,0,0,6.7,0.04,0.04,0,0.0,0.0,1,0,17,9,0,31,3,1,0,1,0,4,1,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,422240,Bilal Nadir,MC,1,83,0,0,0,0,0,7.2,0.06,0.06,0,0.0,0.12,2,0,32,31,1,50,5,0,2,2,0,4,1,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,430308,Martin Adeline,MC,1,77,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.05,0,0,33,28,2,47,5,1,1,2,2,0,0,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,401743,Miro Muheim,MC,1,93,1,0,0,0,0,8.0,0.04,0.04,0,0.0,0.13,1,1,27,22,4,40,2,0,2,0,0,0,0,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,132943,Yussuf Poulsen,FW,1,60,0,0,0,0,0,6.5,0.62,0.62,2,0.57,0.02,3,0,9,6,0,18,2,0,3,0,0,1,0,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,394924,Fabio Vieira,FW,1,77,0,0,0,0,0,6.2,0.52,0.52,1,0.42,0.13,3,1,14,10,1,32,0,0,0,0,2,1,2,0
-5881193,2026-10-17,Hamburger SV,VfB Stuttgart,424809,Albert Grnbk,Sub,0,16,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,2,2,0,6,3,0,0,0,0,0,0,0
+5881193,2026-10-17,Hamburger SV,VfB Stuttgart,424809,Albert Gronbaek,Sub,0,16,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,2,2,0,6,3,0,0,0,0,0,0,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,508286,Otto Stange,Sub,0,33,0,0,1,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,4,2,0,8,0,0,0,0,3,0,1,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,510854,Kofi Amoako,Sub,0,10,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,2,2,0,3,1,0,0,0,0,0,0,0
 5881193,2026-10-17,Hamburger SV,VfB Stuttgart,484526,Zakaria El Ouahdi,Sub,0,16,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,7,6,1,8,0,0,0,0,0,0,0,0
@@ -1636,7 +1636,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881194,2026-10-17,Mainz 05,Schalke 04,103622,Silvan Widmer,Sub,0,4,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,2,1,0,2,0,0,0,0,0,0,0,0
 5881194,2026-10-17,Mainz 05,Schalke 04,352891,Lennard Maloney,Sub,0,4,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,3,2,0,3,0,0,1,0,1,0,0,0
 5881194,2026-10-17,Mainz 05,Schalke 04,389899,Ransford Konigsdorffer,Sub,0,19,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,7,4,0,12,0,0,0,0,0,2,0,0
-5881195,2026-10-17,Union Berlin,Borussia Dortmund,81842,Frederik Rnnow,GK,1,96,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,36,24,0,45,0,0,0,0,0,2,0,2
+5881195,2026-10-17,Union Berlin,Borussia Dortmund,81842,Frederik Ronnow,GK,1,96,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,36,24,0,45,0,0,0,0,0,2,0,2
 5881195,2026-10-17,Union Berlin,Borussia Dortmund,110272,Janik Haberer,DR,1,75,0,0,1,0,0,6.3,0.02,0.02,0,0.0,0.0,1,0,25,14,0,40,1,0,0,0,1,1,0,0
 5881195,2026-10-17,Union Berlin,Borussia Dortmund,410525,Zeno Van den Bosch,DC,1,96,0,0,0,0,0,7.0,0.03,0.03,0,0.0,0.0,1,0,32,26,0,48,2,1,0,0,1,9,0,0
 5881195,2026-10-17,Union Berlin,Borussia Dortmund,320002,Felix Uduokhai,DC,1,96,0,0,0,0,0,6.9,0.36,0.36,1,0.31,0.0,2,0,32,27,0,48,0,0,3,0,1,7,0,0
@@ -1663,7 +1663,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881195,2026-10-17,Borussia Dortmund,Union Berlin,387125,Maximilian Beier,AMC,1,61,0,0,0,0,0,6.1,0.37,0.37,1,0.31,0.23,3,0,15,11,1,22,0,0,1,0,1,1,0,0
 5881195,2026-10-17,Borussia Dortmund,Union Berlin,456771,Ethan Nwaneri,AMC,1,61,0,0,1,0,0,6.4,0.12,0.12,0,0.0,0.0,2,1,27,23,0,41,0,0,2,2,2,0,2,0
 5881195,2026-10-17,Borussia Dortmund,Union Berlin,236506,Serhou Guirassy,FW,1,96,0,0,1,0,0,6.0,0.44,0.44,1,0.31,0.01,3,1,26,21,0,42,0,0,2,0,1,0,0,0
-5881195,2026-10-17,Borussia Dortmund,Union Berlin,471855,Konstantinos Karetsas,Sub,0,35,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,5,4,0,8,1,0,0,0,0,0,0,0
+5881195,2026-10-17,Borussia Dortmund,Union Berlin,471855,Konstantinos Karetsas,Sub,0,8,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,5,4,0,8,1,0,0,0,0,0,0,0
 5881195,2026-10-17,Borussia Dortmund,Union Berlin,380655,Fabio Silva,Sub,0,35,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.02,0,0,11,9,1,15,0,0,0,1,2,0,1,0
 5881195,2026-10-17,Borussia Dortmund,Union Berlin,565462,Mathis Albert,Sub,0,27,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,8,7,0,18,2,0,0,0,1,1,1,0
 5881196,2026-10-17,Werder Bremen,Paderborn,399501,Karl Hein,GK,1,94,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,33,29,0,45,0,0,1,0,0,0,0,2
@@ -1700,7 +1700,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881197,2026-10-24,Augsburg,Union Berlin,353985,Finn Dahmen,GK,1,95,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,34,32,0,41,0,0,0,0,0,2,0,0
 5881197,2026-10-24,Augsburg,Union Berlin,398372,Chrislain Matsima,DC,1,95,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,87,78,1,103,2,1,2,0,0,3,0,0
 5881197,2026-10-24,Augsburg,Union Berlin,445983,Calvin Brackelmann,DC,1,11,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,10,9,0,11,0,0,0,0,0,0,0,0
-5881197,2026-10-24,Augsburg,Union Berlin,513011,Juma Bah,DC,1,95,0,0,0,1,0,6.2,0.06,0.06,0,0.0,0.1,2,0,71,66,1,80,2,1,3,0,1,1,0,0
+5881197,2026-10-24,Augsburg,Union Berlin,513011,Juma Bah,DC,1,62,0,0,0,1,0,6.2,0.06,0.06,0,0.0,0.1,2,0,71,66,1,80,2,1,3,0,1,1,0,0
 5881197,2026-10-24,Augsburg,Union Berlin,312666,Marius Wolf,DMR,1,71,0,0,0,0,0,7.1,0.03,0.03,0,0.0,0.45,1,0,59,52,3,85,0,0,1,0,1,0,1,0
 5881197,2026-10-24,Augsburg,Union Berlin,551088,Hennes Behrens,DML,1,95,0,0,0,0,0,6.8,0.02,0.02,0,0.0,0.05,1,0,50,40,2,77,4,4,1,0,1,1,0,0
 5881197,2026-10-24,Augsburg,Union Berlin,365831,Han-Noah Massengo,MC,1,88,1,0,0,0,0,7.8,0.05,0.05,0,0.0,0.02,1,1,48,43,1,59,3,3,0,0,0,0,0,0
@@ -1713,10 +1713,10 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881197,2026-10-24,Augsburg,Union Berlin,568403,Uchenna Ogundu,Sub,0,7,0,0,0,0,0,6.3,0.05,0.05,0,0.0,0.0,1,0,0,0,0,1,0,0,0,0,0,0,0,0
 5881197,2026-10-24,Augsburg,Union Berlin,434076,Rodrigo Ribeiro,Sub,0,7,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,1,0,0,1,0,0,0,0,0,0,0,0
 5881197,2026-10-24,Augsburg,Union Berlin,474412,Mert Komur,Sub,0,24,0,0,0,0,0,6.1,0.05,0.05,0,0.0,0.0,1,0,6,4,0,10,1,0,1,0,0,0,0,0
-5881197,2026-10-24,Union Berlin,Augsburg,81842,Frederik Rnnow,GK,1,95,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,41,22,0,53,0,0,0,0,0,1,0,4
+5881197,2026-10-24,Union Berlin,Augsburg,81842,Frederik Ronnow,GK,1,95,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,41,22,0,53,0,0,0,0,0,1,0,4
 5881197,2026-10-24,Union Berlin,Augsburg,110272,Janik Haberer,DR,1,95,1,0,1,0,0,6.9,0.56,0.56,0,0.0,0.0,1,1,29,17,1,52,0,0,1,0,0,5,0,0
 5881197,2026-10-24,Union Berlin,Augsburg,410525,Zeno Van den Bosch,DC,1,95,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,42,28,0,59,0,1,1,0,0,9,1,0
-5881197,2026-10-24,Union Berlin,Augsburg,320002,Felix Uduokhai,DC,1,95,0,0,0,1,0,5.4,0.0,0.0,0,0.0,0.0,0,0,15,13,0,20,0,0,1,0,1,2,0,0
+5881197,2026-10-24,Union Berlin,Augsburg,320002,Felix Uduokhai,DC,1,18,0,0,0,1,0,5.4,0.0,0.0,0,0.0,0.0,0,0,15,13,0,20,0,0,1,0,1,2,0,0
 5881197,2026-10-24,Union Berlin,Augsburg,437020,Tom Rothe,DL,1,95,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,33,19,1,63,2,3,2,1,1,5,2,0
 5881197,2026-10-24,Union Berlin,Augsburg,110266,Rani Khedira,DMC,1,95,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,22,16,0,36,2,2,1,0,2,4,1,0
 5881197,2026-10-24,Union Berlin,Augsburg,369687,Andras Schafer,DMC,1,95,0,0,0,0,0,7.7,0.09,0.09,0,0.0,0.0,1,0,34,27,0,64,3,1,4,1,0,8,1,0
@@ -1765,7 +1765,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881199,2026-10-24,1. FC Köln,Schalke 04,404262,Luka Lochoshvili,DC,1,89,0,0,1,0,0,7.8,0.0,0.0,0,0.0,0.0,0,0,94,88,0,115,5,1,7,1,0,7,0,0
 5881199,2026-10-24,1. FC Köln,Schalke 04,534072,Jahmai Simpson-Pusey,DC,1,92,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.01,0,0,88,80,1,103,0,3,1,1,0,5,0,0
 5881199,2026-10-24,1. FC Köln,Schalke 04,270829,Borna Sosa,DL,1,92,0,0,0,0,0,7.3,0.02,0.02,0,0.0,0.08,1,0,82,61,2,119,2,1,3,2,1,5,1,0
-5881199,2026-10-24,1. FC Köln,Schalke 04,367182,Tom Krau,DMC,1,79,0,0,1,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,37,29,1,58,7,3,2,0,1,3,0,0
+5881199,2026-10-24,1. FC Köln,Schalke 04,367182,Tom Krauss,DMC,1,79,0,0,1,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,37,29,1,58,7,3,2,0,1,3,0,0
 5881199,2026-10-24,1. FC Köln,Schalke 04,406062,Isak Johannesson,DMC,1,92,0,0,0,0,0,7.2,0.02,0.02,0,0.0,0.1,1,1,56,50,1,71,3,1,1,0,0,5,0,0
 5881199,2026-10-24,1. FC Köln,Schalke 04,354555,Linton Maina,AMR,1,89,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.18,0,0,13,9,1,28,3,0,0,1,0,0,2,0
 5881199,2026-10-24,1. FC Köln,Schalke 04,526481,Mikey Moore,AMC,1,67,0,0,0,0,0,6.7,0.16,0.16,0,0.0,0.03,3,0,29,24,0,51,0,0,2,4,0,1,3,0
@@ -1825,7 +1825,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,431864,Koki Machida,DC,1,99,0,0,0,0,0,7.4,0.02,0.02,0,0.0,0.0,1,0,42,34,0,55,2,1,2,1,1,8,0,0
 5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,356743,Ozan Kabak,DC,1,99,0,0,0,0,0,8.1,0.13,0.13,0,0.0,0.0,3,0,24,20,1,49,6,4,3,1,3,8,2,0
 5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,475578,Mats Rots,DL,1,99,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.07,0,0,37,28,2,65,4,2,0,0,2,4,0,0
-5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,418588,Alexander Prass,MR,1,99,1,0,2,1,0,6.0,0.46,0.46,0,0.0,0.04,4,1,30,22,1,47,1,1,0,0,2,1,1,0
+5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,418588,Alexander Prass,MR,1,90,1,0,2,1,0,6.0,0.46,0.46,0,0.0,0.04,4,1,30,22,1,47,1,1,0,0,2,1,1,0
 5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,361878,Wouter Burger,MC,1,71,0,0,0,0,0,6.6,0.08,0.08,0,0.0,0.05,1,0,33,28,1,44,2,0,0,0,0,3,1,0
 5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,510234,Leon Avdullahu,MC,1,99,0,0,1,0,0,7.2,0.05,0.05,0,0.0,0.05,2,0,54,48,1,66,1,2,2,1,3,1,0,0
 5881201,2026-10-25,Hoffenheim,Bayer Leverkusen,514499,Adam Daghim,ML,1,83,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.07,0,0,27,18,0,45,1,1,2,2,1,1,0,0
@@ -1903,18 +1903,18 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881203,2026-10-24,Hamburger SV,Paderborn,405170,Warmed Omari,DC,1,94,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.05,0,0,53,42,0,69,2,3,3,0,0,11,0,0
 5881203,2026-10-24,Hamburger SV,Paderborn,602909,Shafiq Nandja,DC,1,94,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,37,21,0,54,2,1,4,1,2,8,0,0
 5881203,2026-10-24,Hamburger SV,Paderborn,484526,Zakaria El Ouahdi,DMR,1,94,0,0,0,0,0,6.9,0.03,0.03,0,0.0,0.0,1,0,26,16,0,54,3,1,0,3,0,3,0,0
-5881203,2026-10-24,Hamburger SV,Paderborn,415341,David Mller Wolfe,DML,1,94,0,0,0,0,0,6.3,0.04,0.04,0,0.0,0.01,1,0,16,13,0,36,1,0,0,1,1,4,0,0
+5881203,2026-10-24,Hamburger SV,Paderborn,415341,David Moller Wolfe,DML,1,94,0,0,0,0,0,6.3,0.04,0.04,0,0.0,0.01,1,0,16,13,0,36,1,0,0,1,1,4,0,0
 5881203,2026-10-24,Hamburger SV,Paderborn,430308,Martin Adeline,MC,1,94,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.04,0,0,39,28,1,63,5,3,3,1,1,2,1,0
 5881203,2026-10-24,Hamburger SV,Paderborn,422240,Bilal Nadir,MC,1,70,0,0,0,0,0,7.1,0.07,0.07,0,0.0,0.0,1,0,25,23,0,41,5,1,1,1,0,1,1,0
 5881203,2026-10-24,Hamburger SV,Paderborn,401743,Miro Muheim,MC,1,70,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.05,0,0,25,17,2,38,2,1,0,0,5,1,0,0
 5881203,2026-10-24,Hamburger SV,Paderborn,132943,Yussuf Poulsen,FW,1,45,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,8,3,1,16,1,0,2,1,2,4,0,0
 5881203,2026-10-24,Hamburger SV,Paderborn,394924,Fabio Vieira,FW,1,12,0,0,0,0,0,6.1,0.03,0.03,0,0.0,0.0,1,0,5,3,0,7,0,0,0,0,0,0,0,0
 5881203,2026-10-24,Hamburger SV,Paderborn,349102,Albert Sambi Lokonga,Sub,0,24,0,0,1,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,13,10,0,13,1,0,0,0,1,0,0,0
-5881203,2026-10-24,Hamburger SV,Paderborn,424809,Albert Grnbk,Sub,0,24,0,0,0,0,0,6.4,0.04,0.04,0,0.0,0.08,1,0,6,3,1,19,0,1,0,0,0,3,0,0
-5881203,2026-10-24,Hamburger SV,Paderborn,508286,Otto Stange,Sub,0,82,0,0,0,0,0,6.5,0.02,0.02,0,0.0,0.0,1,0,5,5,0,27,2,0,1,1,1,1,0,0
+5881203,2026-10-24,Hamburger SV,Paderborn,424809,Albert Gronbaek,Sub,0,24,0,0,0,0,0,6.4,0.04,0.04,0,0.0,0.08,1,0,6,3,1,19,0,1,0,0,0,3,0,0
+5881203,2026-10-24,Hamburger SV,Paderborn,508286,Otto Stange,Sub,0,76,0,0,0,0,0,6.5,0.02,0.02,0,0.0,0.0,1,0,5,5,0,27,2,0,1,1,1,1,0,0
 5881203,2026-10-24,Hamburger SV,Paderborn,400505,Terem Moffi,Sub,0,49,0,0,0,0,0,6.0,0.07,0.07,0,0.0,0.19,1,0,10,8,0,19,0,0,1,0,1,2,2,0
-5881203,2026-10-24,Hamburger SV,Paderborn,527354,Alexander Rssing-Lelesiit,Sub,0,6,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,3,3,0,5,0,0,0,1,0,0,0,0
-5881204,2026-10-24,RB Leipzig,Elversberg,39187,rjan Nyland,GK,1,95,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,42,30,1,55,1,0,1,0,0,0,0,1
+5881203,2026-10-24,Hamburger SV,Paderborn,527354,Alexander Rossing-Lelesiit,Sub,0,6,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,3,3,0,5,0,0,0,1,0,0,0,0
+5881204,2026-10-24,RB Leipzig,Elversberg,39187,Orjan Nyland,GK,1,95,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,42,30,1,55,1,0,1,0,0,0,0,1
 5881204,2026-10-24,RB Leipzig,Elversberg,296769,Benjamin Henrichs,DR,1,95,0,0,0,0,0,7.8,0.0,0.0,0,0.0,0.01,0,0,47,36,0,76,7,3,2,0,2,0,1,0
 5881204,2026-10-24,RB Leipzig,Elversberg,414233,Maxime Esteve,DC,1,95,0,0,0,0,0,7.3,0.09,0.09,0,0.0,0.13,1,0,72,66,1,84,1,0,2,0,0,7,0,0
 5881204,2026-10-24,RB Leipzig,Elversberg,104917,Willi Orban,DC,1,95,0,0,0,0,0,7.6,0.08,0.08,0,0.0,0.0,1,0,77,74,0,93,3,1,2,0,1,7,0,0
@@ -2120,18 +2120,18 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,405170,Warmed Omari,DC,1,98,0,0,1,0,0,5.8,0.31,0.31,1,0.31,0.0,1,0,37,33,0,54,0,3,1,0,1,3,0,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,332120,Jordan Torunarigha,DC,1,98,0,0,0,0,0,6.9,0.02,0.02,0,0.0,0.05,1,0,29,18,0,49,2,4,5,0,0,8,0,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,602909,Shafiq Nandja,DC,1,98,0,0,1,0,0,5.7,0.12,0.12,0,0.0,0.0,3,0,33,25,0,49,6,0,2,0,0,3,0,0
-5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,415341,David Mller Wolfe,DMR,1,98,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.02,0,0,26,16,0,60,2,0,5,0,0,0,3,0
+5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,415341,David Moller Wolfe,DMR,1,98,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.02,0,0,26,16,0,60,2,0,5,0,0,0,3,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,607388,Louis Lemke,DML,1,62,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.06,0,0,18,11,0,48,3,1,0,0,1,2,0,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,349102,Albert Sambi Lokonga,MC,1,79,0,0,0,0,0,6.2,0.04,0.04,0,0.0,0.01,1,0,46,39,1,61,4,2,0,0,1,5,0,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,401743,Miro Muheim,MC,1,98,0,0,0,0,0,6.4,0.03,0.03,0,0.0,0.3,1,0,43,35,5,72,5,1,0,1,0,1,4,0
-5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,424809,Albert Grnbk,AMC,1,87,0,1,0,0,0,6.8,0.08,0.08,0,0.0,0.6,1,0,25,17,2,39,3,0,1,0,1,0,2,0
+5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,424809,Albert Gronbaek,AMC,1,87,0,1,0,0,0,6.8,0.08,0.08,0,0.0,0.6,1,0,25,17,2,39,3,0,1,0,1,0,2,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,430308,Martin Adeline,AMC,1,79,0,0,1,0,0,6.5,0.0,0.0,0,0.0,0.15,0,0,40,31,0,54,3,1,2,1,2,2,2,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,400505,Terem Moffi,FW,1,62,1,0,0,0,0,7.1,0.51,0.51,0,0.0,0.09,1,1,18,14,1,26,1,0,1,0,1,1,0,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,508286,Otto Stange,Sub,0,11,0,0,1,0,0,6.0,0.03,0.03,0,0.0,0.0,1,1,1,0,0,5,0,0,0,0,0,0,0,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,510854,Kofi Amoako,Sub,0,19,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,2,0,0,5,2,0,0,0,0,0,0,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,484526,Zakaria El Ouahdi,Sub,0,36,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.02,0,0,13,11,1,28,3,1,0,2,0,0,1,0
 5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,345560,Patson Daka,Sub,0,36,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.07,0,0,9,4,1,12,0,0,1,0,1,0,1,0
-5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,527354,Alexander Rssing-Lelesiit,Sub,0,19,0,0,0,0,0,7.0,0.14,0.14,0,0.0,0.0,2,1,2,2,0,12,4,0,0,1,2,0,0,0
+5881210,2026-11-01,Hamburger SV,Eintracht Frankfurt,527354,Alexander Rossing-Lelesiit,Sub,0,19,0,0,0,0,0,7.0,0.14,0.14,0,0.0,0.0,2,1,2,2,0,12,4,0,0,1,2,0,0,0
 5881211,2026-10-30,Elversberg,Mainz 05,446532,Nicolas Kristof,GK,1,95,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,48,41,0,62,0,0,1,0,0,2,0,1
 5881211,2026-10-30,Elversberg,Mainz 05,485040,Luca Sirch,DR,1,95,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,48,42,1,63,1,0,2,0,0,5,0,0
 5881211,2026-10-30,Elversberg,Mainz 05,446537,Lukas Pinckert,DC,1,95,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,67,58,0,80,0,0,7,0,0,7,0,0
@@ -2149,7 +2149,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881211,2026-10-30,Elversberg,Mainz 05,513605,Cole Campbell,Sub,0,19,1,0,0,0,0,7.1,0.14,0.14,0,0.0,0.02,2,2,3,2,0,9,0,0,0,0,0,0,1,0
 5881211,2026-10-30,Elversberg,Mainz 05,605523,Raif Adam,Sub,0,8,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,1,1,0,3,0,1,1,0,0,0,0,0
 5881211,2026-10-30,Mainz 05,Elversberg,245634,Robin Zentner,GK,1,95,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.05,0,0,28,19,0,40,0,0,1,0,0,5,0,2
-5881211,2026-10-30,Mainz 05,Elversberg,333741,Stefan Posch,DC,1,95,0,0,2,1,0,4.3,0.07,0.07,0,0.0,0.0,2,0,42,33,0,50,1,0,3,0,3,3,0,0
+5881211,2026-10-30,Mainz 05,Elversberg,333741,Stefan Posch,DC,1,94,0,0,2,1,0,4.3,0.07,0.07,0,0.0,0.0,2,0,42,33,0,50,1,0,3,0,3,3,0,0
 5881211,2026-10-30,Mainz 05,Elversberg,94934,Danny da Costa,DC,1,95,0,0,1,0,0,5.4,0.0,0.0,0,0.0,0.0,0,0,25,20,0,40,0,2,0,0,2,1,0,0
 5881211,2026-10-30,Mainz 05,Elversberg,573881,Kacper Potulski,DC,1,95,0,0,0,0,0,6.1,0.08,0.08,0,0.0,0.0,2,0,35,27,0,51,1,4,3,0,2,3,0,0
 5881211,2026-10-30,Mainz 05,Elversberg,321145,Anthony Caci,DMR,1,95,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.16,0,0,33,17,2,66,5,1,1,1,5,0,0,0
@@ -2195,7 +2195,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881212,2026-10-31,RB Leipzig,Schalke 04,427824,Johan Bakayoko,Sub,0,8,0,0,0,0,0,6.1,0.05,0.05,0,0.0,0.0,1,0,4,4,0,9,1,0,0,0,1,0,1,0
 5881212,2026-10-31,RB Leipzig,Schalke 04,511411,Tidiam Gomis,Sub,0,17,0,0,0,0,0,6.6,0.46,0.46,1,0.43,0.06,2,2,5,3,0,10,1,0,0,1,0,0,0,0
 5881212,2026-10-31,RB Leipzig,Schalke 04,356183,Ridle Baku,Sub,0,17,0,0,0,0,0,6.8,0.09,0.09,0,0.0,0.0,1,1,9,7,0,19,1,0,0,2,0,0,0,0
-5881213,2026-11-01,Union Berlin,1. FC Köln,81842,Frederik Rnnow,GK,1,92,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,38,26,0,44,0,0,0,0,0,0,0,1
+5881213,2026-11-01,Union Berlin,1. FC Köln,81842,Frederik Ronnow,GK,1,92,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,38,26,0,44,0,0,0,0,0,0,0,1
 5881213,2026-11-01,Union Berlin,1. FC Köln,410525,Zeno Van den Bosch,DC,1,92,0,0,1,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,30,21,0,45,4,3,1,0,4,2,0,0
 5881213,2026-11-01,Union Berlin,1. FC Köln,110266,Rani Khedira,DC,1,92,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,30,26,0,44,3,2,3,0,0,6,0,0
 5881213,2026-11-01,Union Berlin,1. FC Köln,144710,Marvin Friedrich,DC,1,92,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,31,24,0,44,6,1,0,0,1,5,0,0
@@ -2217,7 +2217,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881213,2026-11-01,1. FC Köln,Union Berlin,534072,Jahmai Simpson-Pusey,DC,1,92,0,0,1,0,0,6.6,0.0,0.0,0,0.0,0.19,0,0,92,90,1,102,0,0,1,0,1,8,0,0
 5881213,2026-11-01,1. FC Köln,Union Berlin,270829,Borna Sosa,DL,1,92,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.23,0,0,81,69,3,107,0,1,2,0,1,1,0,0
 5881213,2026-11-01,1. FC Köln,Union Berlin,354555,Linton Maina,MR,1,71,0,0,1,0,0,5.8,0.0,0.0,0,0.0,0.04,0,0,32,27,2,43,2,0,0,0,1,1,2,0
-5881213,2026-11-01,1. FC Köln,Union Berlin,367182,Tom Krau,MC,1,92,0,0,0,0,0,7.4,0.02,0.02,0,0.0,0.0,1,0,98,94,0,116,3,4,0,0,0,5,0,0
+5881213,2026-11-01,1. FC Köln,Union Berlin,367182,Tom Krauss,MC,1,92,0,0,0,0,0,7.4,0.02,0.02,0,0.0,0.0,1,0,98,94,0,116,3,4,0,0,0,5,0,0
 5881213,2026-11-01,1. FC Köln,Union Berlin,570078,Paul Okon-Engstler,MC,1,92,0,0,1,0,0,6.7,0.0,0.0,0,0.0,0.05,0,0,78,68,0,90,1,1,2,1,0,3,0,0
 5881213,2026-11-01,1. FC Köln,Union Berlin,406062,Isak Johannesson,ML,1,60,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.01,0,0,26,19,0,29,1,0,1,0,2,0,2,0
 5881213,2026-11-01,1. FC Köln,Union Berlin,517371,Said El Mala,FW,1,92,0,0,0,0,0,6.6,0.39,0.39,1,0.35,0.09,3,0,17,13,1,45,0,1,1,2,0,0,1,0
@@ -2290,7 +2290,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881215,2026-11-07,Elversberg,Borussia Dortmund,513605,Cole Campbell,Sub,0,28,0,0,0,0,0,6.9,0.15,0.15,0,0.0,0.01,2,1,13,10,0,28,0,0,0,5,0,0,2,0
 5881215,2026-11-07,Elversberg,Borussia Dortmund,605523,Raif Adam,Sub,0,17,0,0,0,0,0,6.3,0.07,0.07,0,0.0,0.0,1,1,8,7,0,10,0,0,0,0,0,0,0,0
 5881216,2026-11-08,1. FC Köln,Bayer Leverkusen,249897,Marvin Schwabe,GK,1,95,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,42,36,0,50,0,0,0,0,0,0,0,6
-5881216,2026-11-08,1. FC Köln,Bayer Leverkusen,367182,Tom Krau,DC,1,73,0,0,1,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,59,54,0,70,3,2,1,0,1,3,0,0
+5881216,2026-11-08,1. FC Köln,Bayer Leverkusen,367182,Tom Krauss,DC,1,73,0,0,1,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,59,54,0,70,3,2,1,0,1,3,0,0
 5881216,2026-11-08,1. FC Köln,Bayer Leverkusen,550581,Joel Schmied,DC,1,95,0,0,1,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,43,42,0,53,4,2,0,0,1,1,0,0
 5881216,2026-11-08,1. FC Köln,Bayer Leverkusen,534072,Jahmai Simpson-Pusey,DC,1,95,0,0,1,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,43,39,1,51,0,2,0,0,0,5,0,0
 5881216,2026-11-08,1. FC Köln,Bayer Leverkusen,395374,Sebastian Sebulonsen,DMR,1,83,0,0,0,0,0,6.9,0.33,0.33,1,0.33,0.02,1,1,31,28,2,49,3,2,0,1,0,2,0,0
@@ -2335,7 +2335,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881217,2026-11-08,Freiburg,Union Berlin,111306,Lukas Kubler,Sub,0,11,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,3,2,0,9,0,2,0,0,1,1,0,0
 5881217,2026-11-08,Freiburg,Union Berlin,121192,Vincenzo Grifo,Sub,0,28,0,0,0,0,0,5.8,0.92,0.13,1,0.8,0.0,3,2,7,4,0,11,0,0,0,0,0,0,0,0
 5881217,2026-11-08,Freiburg,Union Berlin,550709,Keisuke Goto,Sub,0,28,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,6,5,1,10,0,0,0,0,1,0,0,0
-5881217,2026-11-08,Union Berlin,Freiburg,81842,Frederik Rnnow,GK,1,95,0,0,0,0,0,9.1,0.0,0.0,0,0.0,0.0,0,0,40,25,0,62,0,0,1,0,0,1,0,8
+5881217,2026-11-08,Union Berlin,Freiburg,81842,Frederik Ronnow,GK,1,95,0,0,0,0,0,9.1,0.0,0.0,0,0.0,0.0,0,0,40,25,0,62,0,0,1,0,0,1,0,8
 5881217,2026-11-08,Union Berlin,Freiburg,110272,Janik Haberer,DR,1,95,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,30,23,0,56,3,1,1,0,4,8,1,0
 5881217,2026-11-08,Union Berlin,Freiburg,410525,Zeno Van den Bosch,DC,1,95,0,0,1,0,0,6.2,0.07,0.07,0,0.0,0.0,1,0,45,38,0,58,1,0,1,0,2,7,0,0
 5881217,2026-11-08,Union Berlin,Freiburg,144710,Marvin Friedrich,DC,1,95,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,53,45,0,71,2,1,3,1,0,7,0,0
@@ -2356,21 +2356,21 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,405170,Warmed Omari,DC,1,94,0,0,1,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,68,60,1,89,4,1,5,1,1,7,0,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,602909,Shafiq Nandja,DC,1,62,1,0,0,0,0,7.0,0.35,0.35,0,0.0,0.0,1,1,35,27,0,43,1,1,1,1,0,1,1,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,484526,Zakaria El Ouahdi,DMR,1,94,0,0,0,0,0,6.9,0.33,0.33,1,0.25,0.33,3,1,29,26,2,54,2,0,0,1,0,0,1,0
-5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,415341,David Mller Wolfe,DML,1,94,0,0,0,0,0,6.8,0.29,0.29,1,0.21,0.09,2,2,55,50,0,81,1,1,2,0,1,3,0,0
+5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,415341,David Moller Wolfe,DML,1,94,0,0,0,0,0,6.8,0.29,0.29,1,0.21,0.09,2,2,55,50,0,81,1,1,2,0,1,3,0,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,349102,Albert Sambi Lokonga,MC,1,79,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.04,0,0,54,48,1,69,2,2,0,0,1,1,1,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,430308,Martin Adeline,MC,1,62,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.07,0,0,32,27,1,38,1,0,1,0,1,0,0,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,401743,Miro Muheim,MC,1,94,1,0,0,0,0,7.3,0.21,0.21,0,0.0,0.01,4,1,72,58,1,88,1,2,1,0,1,0,1,0
-5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,424809,Albert Grnbk,FW,1,79,1,1,0,0,0,9.2,0.12,0.12,0,0.0,0.33,2,1,42,30,4,67,4,1,1,3,0,0,0,0
+5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,424809,Albert Gronbaek,FW,1,79,1,1,0,0,0,9.2,0.12,0.12,0,0.0,0.33,2,1,42,30,4,67,4,1,1,3,0,0,0,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,345560,Patson Daka,FW,1,94,0,0,0,0,0,7.1,0.89,0.89,2,0.76,0.07,4,2,21,16,0,40,1,0,6,0,0,1,1,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,132943,Yussuf Poulsen,Sub,0,15,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.01,0,0,8,8,0,15,1,0,0,1,0,0,2,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,510854,Kofi Amoako,Sub,0,15,0,0,0,0,0,6.2,0.05,0.05,0,0.0,0.01,1,0,9,9,0,12,1,0,0,0,0,0,0,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,400505,Terem Moffi,Sub,0,32,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.07,0,0,8,7,1,14,0,0,1,0,0,0,0,0
 5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,645738,Jason Bissi Mouelle,Sub,0,6,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,4,4,0,4,0,0,2,0,0,0,0,0
-5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,527354,Alexander Rssing-Lelesiit,Sub,0,32,0,0,0,0,0,6.8,0.04,0.04,0,0.0,0.08,1,1,8,6,0,23,1,0,0,3,1,0,0,0
+5881218,2026-11-06,Hamburger SV,Borussia Mönchengladbach,527354,Alexander Rossing-Lelesiit,Sub,0,32,0,0,0,0,0,6.8,0.04,0.04,0,0.0,0.08,1,1,8,6,0,23,1,0,0,3,1,0,0,0
 5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,91023,Daniel Batz,GK,1,94,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,41,24,0,53,0,0,2,0,0,3,0,6
 5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,367534,Philipp Sander,DC,1,94,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.01,0,0,40,34,0,57,3,1,2,0,2,5,0,0
 5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,428499,Fabio Chiarodia,DC,1,94,0,0,0,0,0,6.0,0.04,0.04,0,0.0,0.0,1,0,47,36,0,61,2,0,1,0,1,8,0,0
-5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,369525,Ko Itakura,DC,1,94,0,0,2,1,0,4.8,0.07,0.07,0,0.0,0.0,1,0,30,23,0,42,4,0,1,0,4,4,0,0
+5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,369525,Ko Itakura,DC,1,48,0,0,2,1,0,4.8,0.07,0.07,0,0.0,0.0,1,0,30,23,0,42,4,0,1,0,4,4,0,0
 5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,363069,Joe Scally,DMR,1,94,0,0,0,0,0,5.9,0.51,0.51,1,0.43,0.08,3,1,26,21,3,41,0,0,1,0,1,1,1,0
 5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,444285,Lukas Ullrich,DML,1,80,0,0,0,0,0,6.2,0.04,0.04,0,0.0,0.1,1,0,15,9,1,34,1,1,1,0,1,5,1,0
 5881218,2026-11-06,Borussia Mönchengladbach,Hamburger SV,319448,Florian Neuhaus,MC,1,94,0,0,0,0,0,6.7,0.56,0.56,1,0.43,0.1,5,2,30,24,1,49,4,1,1,0,0,1,1,0
@@ -2460,19 +2460,19 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881221,2026-11-07,Paderborn,Eintracht Frankfurt,408909,Marvin Pieringer,Sub,0,29,1,0,0,0,1,6.9,0.8,0.0,0,0.0,0.0,1,1,7,4,0,13,1,0,0,0,1,1,0,0
 5881221,2026-11-07,Paderborn,Eintracht Frankfurt,625161,Clemens Lippmann,Sub,0,29,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.07,0,0,1,1,1,13,3,0,0,0,1,2,0,0
 5881221,2026-11-07,Paderborn,Eintracht Frankfurt,301066,Steffen Tigges,Sub,0,6,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,1,0,0,2,0,0,2,0,0,1,0,0
-5881221,2026-11-07,Paderborn,Eintracht Frankfurt,528869,Deniz Zeitler,Sub,0,48,0,0,1,0,0,6.0,0.0,0.0,0,0.0,0.08,0,0,14,8,0,25,0,0,0,1,1,1,0,0
+5881221,2026-11-07,Paderborn,Eintracht Frankfurt,528869,Deniz Zeitler,Sub,0,42,0,0,1,0,0,6.0,0.0,0.0,0,0.0,0.08,0,0,14,8,0,25,0,0,0,1,1,1,0,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,428308,Noah Atubolu,GK,1,93,0,0,0,0,0,6.5,0.03,0.03,0,0.0,0.01,1,0,40,35,1,48,0,0,1,0,0,0,0,1
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,403747,Ansgar Knauff,DR,1,45,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,29,17,0,43,2,2,4,1,1,0,0,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,398931,Lilian Brassier,DC,1,93,0,0,0,0,0,6.6,0.06,0.06,0,0.0,0.01,2,0,62,49,0,80,0,1,6,0,1,10,0,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,276205,Robin Koch,DC,1,93,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,59,46,0,75,1,1,4,0,2,8,0,0
-5881221,2026-11-07,Eintracht Frankfurt,Paderborn,503382,Elias Baum,DL,1,93,0,0,2,1,0,5.2,0.01,0.01,0,0.0,0.05,1,0,35,25,1,58,5,1,0,1,2,0,1,0
+5881221,2026-11-07,Eintracht Frankfurt,Paderborn,503382,Elias Baum,DL,1,74,0,0,2,1,0,5.2,0.01,0.01,0,0.0,0.05,1,0,35,25,1,58,5,1,0,1,2,0,1,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,425338,Raphael Onyedika,DMC,1,84,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,39,33,1,51,2,1,1,0,2,3,0,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,512330,Noel Aseko,DMC,1,45,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.02,0,0,11,8,1,15,1,0,1,0,0,0,1,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,343435,Ritsu Doan,AMR,1,63,0,0,0,0,0,6.1,0.14,0.14,0,0.0,0.0,3,0,19,12,0,45,2,0,0,1,2,1,4,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,467776,Can Uzun,AMC,1,63,0,0,0,0,0,6.3,0.05,0.05,0,0.0,0.01,1,0,29,22,0,41,1,1,0,1,1,0,0,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,444725,Fares Chaibi,AML,1,93,0,1,0,0,0,8.0,0.15,0.15,0,0.0,0.44,3,1,35,25,5,60,0,0,2,0,0,1,3,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,363037,Jonathan Burkardt,FW,1,93,2,0,0,0,0,8.2,1.08,1.08,0,0.0,0.06,4,2,28,16,1,42,3,0,6,0,0,1,2,0
-5881221,2026-11-07,Eintracht Frankfurt,Paderborn,492867,Oscar Hjlund,Sub,0,48,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.05,0,0,37,33,1,45,4,0,0,0,0,1,0,0
+5881221,2026-11-07,Eintracht Frankfurt,Paderborn,492867,Oscar Hojlund,Sub,0,48,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.05,0,0,37,33,1,45,4,0,0,0,0,1,0,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,450125,Nnamdi Collins,Sub,0,48,0,0,1,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,31,28,0,47,2,0,1,1,1,1,1,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,476035,Younes Ebnoutalib,Sub,0,30,0,0,0,0,0,6.0,0.03,0.03,0,0.0,0.02,1,0,9,9,0,15,0,1,1,0,0,0,0,0
 5881221,2026-11-07,Eintracht Frankfurt,Paderborn,605345,Love Arrhov,Sub,0,9,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,2,2,0,3,0,0,0,0,0,0,0,0
@@ -2623,7 +2623,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881226,2026-11-20,1. FC Köln,Bayern München,534072,Jahmai Simpson-Pusey,DC,1,92,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,52,47,0,67,1,0,0,2,0,8,0,0
 5881226,2026-11-20,1. FC Köln,Bayern München,395374,Sebastian Sebulonsen,DMR,1,84,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.25,0,0,18,10,1,32,2,0,2,2,0,0,0,0
 5881226,2026-11-20,1. FC Köln,Bayern München,270829,Borna Sosa,DML,1,92,0,0,0,0,0,7.6,0.0,0.0,0,0.0,0.0,0,0,27,22,0,56,8,4,0,0,0,4,0,0
-5881226,2026-11-20,1. FC Köln,Bayern München,367182,Tom Krau,MC,1,92,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,34,29,0,55,8,3,0,0,0,6,0,0
+5881226,2026-11-20,1. FC Köln,Bayern München,367182,Tom Krauss,MC,1,92,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,34,29,0,55,8,3,0,0,0,6,0,0
 5881226,2026-11-20,1. FC Köln,Bayern München,526481,Mikey Moore,MC,1,90,1,0,0,0,0,7.5,0.94,0.94,1,0.43,0.07,2,2,17,14,1,33,4,0,0,3,0,1,1,0
 5881226,2026-11-20,1. FC Köln,Bayern München,570078,Paul Okon-Engstler,MC,1,76,0,0,1,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,18,15,0,29,3,3,1,0,1,0,0,0
 5881226,2026-11-20,1. FC Köln,Bayern München,354555,Linton Maina,AMC,1,76,0,0,0,0,0,6.3,0.07,0.07,0,0.0,0.01,1,1,12,9,0,23,3,0,0,0,0,1,1,0
@@ -2676,14 +2676,14 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,444725,Fares Chaibi,ML,1,94,0,0,0,0,0,7.6,0.22,0.22,0,0.0,0.56,4,2,29,20,4,66,3,2,1,1,2,2,2,0
 5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,363037,Jonathan Burkardt,FW,1,83,1,0,0,0,0,7.3,1.02,0.22,1,0.8,0.0,6,2,22,10,1,46,0,0,2,1,2,2,4,0
 5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,476035,Younes Ebnoutalib,FW,1,83,0,0,0,0,0,6.4,0.84,0.84,3,0.73,0.06,5,1,22,15,1,38,1,0,0,2,0,1,1,0
-5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,492867,Oscar Hjlund,Sub,0,31,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,8,5,0,9,0,1,0,0,1,0,0,0
+5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,492867,Oscar Hojlund,Sub,0,31,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,8,5,0,9,0,1,0,0,1,0,0,0
 5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,606459,Malik Pimpong,Sub,0,11,0,0,1,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,5,5,0,7,0,0,1,0,0,0,0,0
 5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,80382,Mario Gotze,Sub,0,11,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,5,4,0,8,0,0,0,0,0,0,0,0
 5881228,2026-11-21,Eintracht Frankfurt,Hoffenheim,450125,Nnamdi Collins,Sub,0,12,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,6,4,0,9,0,0,1,0,0,0,0,0
 5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,77440,Oliver Baumann,GK,1,94,0,0,0,0,0,8.1,0.0,0.0,0,0.0,0.01,0,0,39,31,0,51,0,0,0,0,0,3,0,5
 5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,111372,Vladimir Coufal,DR,1,94,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.15,0,0,35,29,1,65,1,1,1,2,0,2,0,0
 5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,431864,Koki Machida,DC,1,94,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.0,0,0,63,51,0,83,3,3,4,0,1,14,0,0
-5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,356743,Ozan Kabak,DC,1,94,0,0,0,1,0,6.4,0.05,0.05,0,0.0,0.06,1,0,41,33,2,58,2,2,5,0,3,5,0,0
+5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,356743,Ozan Kabak,DC,1,92,0,0,0,1,0,6.4,0.05,0.05,0,0.0,0.06,1,0,41,33,2,58,2,2,5,0,3,5,0,0
 5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,302588,Bernardo,DL,1,71,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.0,0,0,44,32,0,72,4,0,2,0,2,6,2,0
 5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,361878,Wouter Burger,DMC,1,94,0,0,1,0,0,6.7,0.06,0.06,0,0.0,0.16,2,0,61,48,3,75,3,0,3,0,2,1,2,0
 5881228,2026-11-21,Hoffenheim,Eintracht Frankfurt,510234,Leon Avdullahu,DMC,1,94,0,0,1,0,0,7.1,0.0,0.0,0,0.0,0.01,0,0,68,60,2,84,9,3,0,0,1,4,0,0
@@ -2758,7 +2758,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881230,2026-11-21,VfB Stuttgart,Schalke 04,354241,Josha Vagnoman,Sub,0,14,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.02,0,0,19,18,1,23,0,0,0,0,0,0,0,0
 5881230,2026-11-21,VfB Stuttgart,Schalke 04,433572,Bilal El Khannouss,Sub,0,34,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,23,19,0,29,0,0,0,1,0,0,0,0
 5881230,2026-11-21,VfB Stuttgart,Schalke 04,395850,Tiago Tomas,Sub,0,14,0,0,0,0,0,6.0,0.04,0.04,0,0.0,0.0,1,0,1,1,0,7,1,0,0,0,0,0,0,0
-5881231,2026-11-21,Union Berlin,RB Leipzig,81842,Frederik Rnnow,GK,1,93,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,34,22,0,43,0,0,0,0,0,1,0,5
+5881231,2026-11-21,Union Berlin,RB Leipzig,81842,Frederik Ronnow,GK,1,93,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,34,22,0,43,0,0,0,0,0,1,0,5
 5881231,2026-11-21,Union Berlin,RB Leipzig,110272,Janik Haberer,DR,1,93,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.04,0,0,37,28,0,70,9,4,2,0,0,7,0,0
 5881231,2026-11-21,Union Berlin,RB Leipzig,410525,Zeno Van den Bosch,DC,1,93,0,0,1,0,0,5.3,0.0,0.0,0,0.0,0.0,0,0,29,22,0,50,0,1,0,0,1,8,0,0
 5881231,2026-11-21,Union Berlin,RB Leipzig,144710,Marvin Friedrich,DC,1,93,0,0,0,0,0,6.6,0.02,0.02,0,0.0,0.0,1,0,27,18,0,51,5,1,3,0,0,5,0,0
@@ -2811,14 +2811,14 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881232,2026-11-22,Hamburger SV,Werder Bremen,364235,Sebastiaan Bornauw,DC,1,94,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.0,0,0,33,25,0,43,1,1,3,0,1,4,0,0
 5881232,2026-11-22,Hamburger SV,Werder Bremen,405170,Warmed Omari,DC,1,94,0,0,1,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,59,53,0,77,2,4,1,0,0,6,0,0
 5881232,2026-11-22,Hamburger SV,Werder Bremen,484526,Zakaria El Ouahdi,DMR,1,94,0,0,0,0,0,5.7,0.09,0.09,0,0.0,0.09,1,0,32,28,1,56,3,0,0,0,1,0,1,0
-5881232,2026-11-22,Hamburger SV,Werder Bremen,415341,David Mller Wolfe,DML,1,94,0,0,0,0,0,6.1,0.03,0.03,0,0.0,0.07,1,1,37,30,3,54,0,0,3,0,1,0,0,0
-5881232,2026-11-22,Hamburger SV,Werder Bremen,424809,Albert Grnbk,MC,1,94,0,0,1,0,0,6.1,0.22,0.22,0,0.0,0.16,3,1,41,29,1,63,0,1,1,2,1,0,0,0
+5881232,2026-11-22,Hamburger SV,Werder Bremen,415341,David Moller Wolfe,DML,1,94,0,0,0,0,0,6.1,0.03,0.03,0,0.0,0.07,1,1,37,30,3,54,0,0,3,0,1,0,0,0
+5881232,2026-11-22,Hamburger SV,Werder Bremen,424809,Albert Gronbaek,MC,1,94,0,0,1,0,0,6.1,0.22,0.22,0,0.0,0.16,3,1,41,29,1,63,0,1,1,2,1,0,0,0
 5881232,2026-11-22,Hamburger SV,Werder Bremen,430308,Martin Adeline,MC,1,94,0,0,0,0,0,5.9,0.14,0.14,0,0.0,0.0,3,0,44,39,0,61,0,4,1,0,2,1,1,0
 5881232,2026-11-22,Hamburger SV,Werder Bremen,401743,Miro Muheim,MC,1,18,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,3,3,0,4,0,0,0,0,0,0,0,0
 5881232,2026-11-22,Hamburger SV,Werder Bremen,345560,Patson Daka,FW,1,71,0,0,0,0,0,5.7,0.08,0.08,0,0.0,0.0,1,0,15,8,0,24,1,0,0,0,0,0,0,0
-5881232,2026-11-22,Hamburger SV,Werder Bremen,527354,Alexander Rssing-Lelesiit,FW,1,71,0,0,0,0,0,6.1,0.03,0.03,0,0.0,0.0,1,0,8,4,1,24,2,0,2,0,1,0,1,0
+5881232,2026-11-22,Hamburger SV,Werder Bremen,527354,Alexander Rossing-Lelesiit,FW,1,71,0,0,0,0,0,6.1,0.03,0.03,0,0.0,0.0,1,0,8,4,1,24,2,0,2,0,1,0,1,0
 5881232,2026-11-22,Hamburger SV,Werder Bremen,508286,Otto Stange,Sub,0,23,0,0,0,0,0,6.0,0.46,0.46,1,0.43,0.07,2,0,2,1,1,9,0,0,0,1,0,0,0,0
-5881232,2026-11-22,Hamburger SV,Werder Bremen,510854,Kofi Amoako,Sub,0,76,0,0,0,0,0,6.2,0.37,0.37,1,0.35,0.0,2,0,18,17,0,30,1,2,0,0,0,6,0,0
+5881232,2026-11-22,Hamburger SV,Werder Bremen,510854,Kofi Amoako,Sub,0,53,0,0,0,0,0,6.2,0.37,0.37,1,0.35,0.0,2,0,18,17,0,30,1,2,0,0,0,6,0,0
 5881232,2026-11-22,Hamburger SV,Werder Bremen,400505,Terem Moffi,Sub,0,23,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.13,0,0,3,1,1,6,0,0,1,0,1,0,0,0
 5881232,2026-11-22,Hamburger SV,Werder Bremen,394924,Fabio Vieira,Sub,0,23,0,0,0,0,0,6.4,0.13,0.13,0,0.0,0.21,2,0,10,10,1,17,0,0,0,1,1,0,1,0
 5881233,2026-11-29,Borussia Dortmund,Bayer Leverkusen,336028,Gregor Kobel,GK,1,93,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,31,17,0,41,0,0,0,0,0,0,0,5
@@ -2853,7 +2853,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881233,2026-11-29,Bayer Leverkusen,Borussia Dortmund,353397,Moussa Diaby,Sub,0,33,0,0,0,0,0,6.4,0.36,0.36,1,0.27,0.06,3,1,7,5,0,15,0,0,0,1,0,0,0,0
 5881233,2026-11-29,Bayer Leverkusen,Borussia Dortmund,397465,Malik Tillman,Sub,0,18,0,0,0,0,0,6.5,0.03,0.03,0,0.0,0.0,1,0,2,1,1,6,0,0,1,0,0,1,0,0
 5881234,2026-11-28,1. FC Köln,Elversberg,249897,Marvin Schwabe,GK,1,92,0,0,0,0,0,8.1,0.0,0.0,0,0.0,0.0,0,0,49,38,0,59,0,0,0,0,0,0,0,6
-5881234,2026-11-28,1. FC Köln,Elversberg,367182,Tom Krau,DC,1,77,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,62,53,1,79,2,4,0,0,1,4,0,0
+5881234,2026-11-28,1. FC Köln,Elversberg,367182,Tom Krauss,DC,1,77,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,62,53,1,79,2,4,0,0,1,4,0,0
 5881234,2026-11-28,1. FC Köln,Elversberg,550581,Joel Schmied,DC,1,92,0,1,0,0,0,8.3,0.04,0.04,0,0.0,0.12,1,0,35,31,1,53,7,1,0,0,1,4,0,0
 5881234,2026-11-28,1. FC Köln,Elversberg,534072,Jahmai Simpson-Pusey,DC,1,92,0,0,0,0,0,7.7,0.05,0.05,0,0.0,0.02,1,0,48,47,0,62,0,1,1,0,0,6,0,0
 5881234,2026-11-28,1. FC Köln,Elversberg,570078,Paul Okon-Engstler,DMC,1,92,0,0,0,0,0,7.4,0.04,0.04,0,0.0,0.0,1,0,51,44,0,71,4,1,1,2,0,5,1,0
@@ -2920,11 +2920,11 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881236,2026-11-28,Hamburger SV,Bayern München,364235,Sebastiaan Bornauw,DC,1,93,0,0,0,0,0,7.7,0.36,0.36,1,0.31,0.0,2,1,27,20,0,51,3,1,2,0,0,5,1,0
 5881236,2026-11-28,Hamburger SV,Bayern München,401735,Mario Vuskovic,DC,1,93,0,0,0,0,0,7.4,0.02,0.02,0,0.0,0.0,1,1,32,29,0,42,1,1,3,0,2,4,0,0
 5881236,2026-11-28,Hamburger SV,Bayern München,405170,Warmed Omari,DC,1,93,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,44,41,0,57,4,4,0,0,1,3,0,0
-5881236,2026-11-28,Hamburger SV,Bayern München,415341,David Mller Wolfe,DL,1,93,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,23,19,0,41,1,0,2,2,0,4,0,0
+5881236,2026-11-28,Hamburger SV,Bayern München,415341,David Moller Wolfe,DL,1,93,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,23,19,0,41,1,0,2,2,0,4,0,0
 5881236,2026-11-28,Hamburger SV,Bayern München,430308,Martin Adeline,MC,1,93,0,0,0,0,0,6.4,0.08,0.08,0,0.0,0.01,1,0,38,34,0,53,4,1,1,0,5,3,0,0
 5881236,2026-11-28,Hamburger SV,Bayern München,607388,Louis Lemke,MC,1,63,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.07,0,0,11,5,1,18,4,0,0,0,0,0,0,0
-5881236,2026-11-28,Hamburger SV,Bayern München,527354,Alexander Rssing-Lelesiit,MC,1,64,0,0,0,0,0,7.6,0.02,0.02,0,0.0,0.01,1,0,16,9,0,44,7,3,0,4,1,1,4,0
-5881236,2026-11-28,Hamburger SV,Bayern München,424809,Albert Grnbk,FW,1,93,0,0,0,0,0,7.9,0.05,0.05,0,0.0,0.13,2,1,20,12,3,49,5,2,1,4,1,2,1,0
+5881236,2026-11-28,Hamburger SV,Bayern München,527354,Alexander Rossing-Lelesiit,MC,1,64,0,0,0,0,0,7.6,0.02,0.02,0,0.0,0.01,1,0,16,9,0,44,7,3,0,4,1,1,4,0
+5881236,2026-11-28,Hamburger SV,Bayern München,424809,Albert Gronbaek,FW,1,93,0,0,0,0,0,7.9,0.05,0.05,0,0.0,0.13,2,1,20,12,3,49,5,2,1,4,1,2,1,0
 5881236,2026-11-28,Hamburger SV,Bayern München,345560,Patson Daka,FW,1,75,0,0,0,0,0,6.2,0.06,0.06,0,0.0,0.0,1,0,7,6,0,18,1,0,1,0,1,1,1,0
 5881236,2026-11-28,Hamburger SV,Bayern München,329689,Bakery Jatta,Sub,0,30,0,0,1,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,7,7,0,13,1,1,1,0,1,2,0,0
 5881236,2026-11-28,Hamburger SV,Bayern München,508286,Otto Stange,Sub,0,29,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.03,0,0,6,5,1,15,0,0,0,1,3,1,1,0
@@ -2935,19 +2935,19 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881236,2026-11-28,Bayern München,Hamburger SV,134946,Jonathan Tah,DC,1,93,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.01,0,0,96,93,0,102,0,0,1,0,1,2,0,0
 5881236,2026-11-28,Bayern München,Hamburger SV,370912,Kim Min-Jae,DC,1,93,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.31,0,0,98,92,1,109,5,0,1,2,1,4,0,0
 5881236,2026-11-28,Bayern München,Hamburger SV,413272,Josip Stanisic,DL,1,93,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.03,0,0,78,75,0,101,4,2,0,1,1,2,2,0
-5881236,2026-11-28,Bayern München,Hamburger SV,283323,Joshua Kimmich,DMC,1,93,0,0,0,1,0,5.6,0.05,0.05,0,0.0,0.19,1,0,38,37,0,47,0,1,0,1,1,0,0,0
+5881236,2026-11-28,Bayern München,Hamburger SV,283323,Joshua Kimmich,DMC,1,43,0,0,0,1,0,5.6,0.05,0.05,0,0.0,0.19,1,0,38,37,0,47,0,1,0,1,1,0,0,0
 5881236,2026-11-28,Bayern München,Hamburger SV,481079,Aleksandar Pavlovic,DMC,1,93,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.05,0,0,95,88,3,112,1,1,1,1,0,0,1,0
 5881236,2026-11-28,Bayern München,Hamburger SV,557706,Lennart Karl,AMR,1,51,0,0,0,0,0,6.6,0.05,0.05,0,0.0,0.01,1,0,37,30,2,45,1,1,0,2,0,0,1,0
 5881236,2026-11-28,Bayern München,Hamburger SV,431282,Tom Bischof,AMC,1,93,0,0,0,0,0,6.7,0.14,0.14,0,0.0,0.05,5,0,125,114,1,161,6,1,1,2,0,1,3,0
 5881236,2026-11-28,Bayern München,Hamburger SV,605422,Bara Sapoko Ndiaye,AML,1,45,0,0,0,0,0,6.3,0.35,0.35,1,0.35,0.01,1,0,22,20,1,43,5,1,0,0,0,0,2,0
 5881236,2026-11-28,Bayern München,Hamburger SV,661193,Noah Codjo-Evora,FW,1,93,0,0,0,0,0,6.4,0.03,0.03,0,0.0,0.03,1,0,21,16,0,33,3,0,1,1,1,0,3,0
-5881236,2026-11-28,Bayern München,Hamburger SV,248010,Konrad Laimer,Sub,0,42,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,19,17,0,25,0,0,0,0,0,0,0,0
+5881236,2026-11-28,Bayern München,Hamburger SV,248010,Konrad Laimer,Sub,0,35,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,19,17,0,25,0,0,0,0,0,0,0,0
 5881236,2026-11-28,Bayern München,Hamburger SV,377168,Luis Diaz,Sub,0,48,0,0,0,0,0,5.9,0.02,0.02,0,0.0,0.05,1,0,39,36,0,54,1,0,1,0,2,0,5,0
 5881236,2026-11-28,Bayern München,Hamburger SV,445354,Nathaniel Brown,Sub,0,7,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,1,1,0,2,0,0,0,0,0,0,0,0
 5881237,2026-11-29,Hoffenheim,Augsburg,77440,Oliver Baumann,GK,1,91,0,0,0,0,0,5.5,0.0,0.0,0,0.0,0.0,0,0,28,13,0,35,0,0,0,0,0,0,0,3
 5881237,2026-11-29,Hoffenheim,Augsburg,111372,Vladimir Coufal,DC,1,91,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.11,0,0,58,55,4,88,5,1,0,0,1,4,0,0
 5881237,2026-11-29,Hoffenheim,Augsburg,431864,Koki Machida,DC,1,91,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,51,43,0,65,0,2,8,1,1,5,0,0
-5881237,2026-11-29,Hoffenheim,Augsburg,475578,Mats Rots,DC,1,91,0,0,0,1,0,4.9,0.0,0.0,0,0.0,0.0,0,0,16,15,0,19,0,0,1,0,1,1,0,0
+5881237,2026-11-29,Hoffenheim,Augsburg,475578,Mats Rots,DC,1,19,0,0,0,1,0,4.9,0.0,0.0,0,0.0,0.0,0,0,16,15,0,19,0,0,1,0,1,1,0,0
 5881237,2026-11-29,Hoffenheim,Augsburg,514499,Adam Daghim,DMR,1,91,0,0,0,0,0,6.7,0.08,0.08,0,0.0,0.14,2,1,24,18,1,59,4,1,3,3,2,1,3,0
 5881237,2026-11-29,Hoffenheim,Augsburg,418589,Patrick Wimmer,DML,1,60,0,0,0,0,0,6.7,0.16,0.16,0,0.0,0.01,3,2,31,25,0,54,2,0,2,1,2,3,1,0
 5881237,2026-11-29,Hoffenheim,Augsburg,418588,Alexander Prass,MC,1,91,0,0,0,0,0,7.1,0.05,0.05,0,0.0,0.26,2,0,45,35,3,69,7,2,0,3,2,0,0,0
@@ -2992,7 +2992,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881238,2026-11-28,Mainz 05,Union Berlin,298145,Phillip Tietz,Sub,0,28,1,0,0,0,0,7.4,0.46,0.46,0,0.0,0.06,2,2,6,6,2,11,0,0,1,0,1,0,0,0
 5881238,2026-11-28,Mainz 05,Union Berlin,94934,Danny da Costa,Sub,0,47,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.02,0,0,27,22,0,38,1,0,1,1,0,3,0,0
 5881238,2026-11-28,Mainz 05,Union Berlin,142959,Lee Jae-Sung,Sub,0,16,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,2,2,0,3,0,0,0,0,0,0,0,0
-5881238,2026-11-28,Union Berlin,Mainz 05,81842,Frederik Rnnow,GK,1,93,0,0,1,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,37,16,0,50,0,0,1,0,0,3,0,4
+5881238,2026-11-28,Union Berlin,Mainz 05,81842,Frederik Ronnow,GK,1,93,0,0,1,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,37,16,0,50,0,0,1,0,0,3,0,4
 5881238,2026-11-28,Union Berlin,Mainz 05,110272,Janik Haberer,DR,1,92,1,0,0,0,0,6.9,0.04,0.04,0,0.0,0.03,1,1,41,30,1,55,0,0,1,0,1,1,0,0
 5881238,2026-11-28,Union Berlin,Mainz 05,427502,Leopold Querfeld,DC,1,93,0,0,0,0,0,6.5,0.3,0.3,1,0.21,0.0,3,0,45,34,0,60,0,0,5,0,1,8,0,0
 5881238,2026-11-28,Union Berlin,Mainz 05,144710,Marvin Friedrich,DC,1,93,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.0,0,0,43,35,0,67,2,1,12,0,0,10,0,0
@@ -3130,7 +3130,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881242,2026-12-05,1. FC Köln,Augsburg,361419,Marius Bulter,FW,1,66,0,0,0,0,0,6.8,0.09,0.09,0,0.0,0.11,1,0,8,5,2,19,1,0,1,1,0,1,0,0
 5881242,2026-12-05,1. FC Köln,Augsburg,525732,Malek El Mala,Sub,0,11,0,0,1,0,0,5.9,0.0,0.0,0,0.0,0.0,0,0,1,0,0,4,1,0,0,0,1,0,0,0
 5881242,2026-12-05,1. FC Köln,Augsburg,354555,Linton Maina,Sub,0,27,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.0,0,0,7,6,0,11,0,0,0,0,1,1,0,0
-5881242,2026-12-05,1. FC Köln,Augsburg,367182,Tom Krau,Sub,0,18,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,4,4,0,7,0,1,0,0,0,1,0,0
+5881242,2026-12-05,1. FC Köln,Augsburg,367182,Tom Krauss,Sub,0,18,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,4,4,0,7,0,1,0,0,0,1,0,0
 5881242,2026-12-05,1. FC Köln,Augsburg,148484,Luca Waldschmidt,Sub,0,10,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.0,0,0,5,3,0,7,0,0,0,0,1,0,0,0
 5881242,2026-12-05,1. FC Köln,Augsburg,335756,Ragnar Ache,Sub,0,27,0,0,0,0,0,6.0,0.05,0.05,0,0.0,0.0,1,1,3,2,0,7,0,0,1,0,1,1,1,0
 5881243,2026-12-05,Bayer Leverkusen,Borussia Mönchengladbach,115131,Mark Flekken,GK,1,96,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,25,18,0,34,0,0,0,0,0,0,0,4
@@ -3288,7 +3288,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881247,2026-12-05,Hoffenheim,Freiburg,395001,Tim Lemperle,Sub,0,19,0,0,0,0,0,6.1,0.05,0.05,0,0.0,0.11,1,0,6,3,1,9,0,0,1,0,2,0,0,0
 5881247,2026-12-05,Hoffenheim,Freiburg,433100,Bambase Conte,Sub,0,30,0,0,0,0,0,6.3,0.08,0.08,0,0.0,0.21,1,0,9,8,2,15,0,0,1,0,1,0,0,0
 5881247,2026-12-05,Hoffenheim,Freiburg,631146,Natnael Abraha,Sub,0,30,0,0,0,0,0,6.2,0.25,0.25,1,0.25,0.0,1,1,13,12,0,16,1,0,0,0,0,0,0,0
-5881248,2026-12-05,RB Leipzig,Mainz 05,39187,rjan Nyland,GK,1,95,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,29,23,0,39,0,0,0,0,0,2,0,4
+5881248,2026-12-05,RB Leipzig,Mainz 05,39187,Orjan Nyland,GK,1,95,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,29,23,0,39,0,0,0,0,0,2,0,4
 5881248,2026-12-05,RB Leipzig,Mainz 05,296769,Benjamin Henrichs,DR,1,95,0,0,0,0,0,6.2,0.07,0.07,0,0.0,0.0,3,1,65,57,1,96,4,1,0,1,1,0,1,0
 5881248,2026-12-05,RB Leipzig,Mainz 05,414233,Maxime Esteve,DC,1,54,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,43,42,0,54,2,0,2,0,0,5,1,0
 5881248,2026-12-05,RB Leipzig,Mainz 05,104917,Willi Orban,DC,1,95,0,0,0,0,0,7.0,0.04,0.04,0,0.0,0.02,1,0,76,65,0,99,2,3,3,0,0,8,0,0
@@ -3352,7 +3352,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881249,2026-12-06,Borussia Dortmund,Schalke 04,638914,Jan-Luca Riedl,Sub,0,9,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,1,0,0,4,0,0,2,0,0,1,0,0
 5881249,2026-12-06,Borussia Dortmund,Schalke 04,410639,Carney Chukwuemeka,Sub,0,26,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.02,0,0,18,16,0,28,1,0,1,2,0,0,2,0
 5881249,2026-12-06,Borussia Dortmund,Schalke 04,456771,Ethan Nwaneri,Sub,0,3,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,0,0,0,1,0,0,0,0,1,0,0,0
-5881250,2026-12-05,Union Berlin,Hamburger SV,81842,Frederik Rnnow,GK,1,95,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,22,12,0,37,0,0,0,0,0,0,0,4
+5881250,2026-12-05,Union Berlin,Hamburger SV,81842,Frederik Ronnow,GK,1,95,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,22,12,0,37,0,0,0,0,0,0,0,4
 5881250,2026-12-05,Union Berlin,Hamburger SV,427502,Leopold Querfeld,DC,1,95,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.01,0,0,49,39,0,64,0,4,4,0,2,7,0,0
 5881250,2026-12-05,Union Berlin,Hamburger SV,410525,Zeno Van den Bosch,DC,1,95,0,0,0,0,0,6.6,0.02,0.02,0,0.0,0.05,1,0,45,36,0,58,1,1,3,1,0,4,0,0
 5881250,2026-12-05,Union Berlin,Hamburger SV,437020,Tom Rothe,DC,1,95,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.13,0,0,58,44,1,78,3,2,5,0,2,2,1,0
@@ -3373,11 +3373,11 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881250,2026-12-05,Hamburger SV,Union Berlin,401735,Mario Vuskovic,DC,1,95,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,48,36,0,71,1,2,6,1,2,10,1,0
 5881250,2026-12-05,Hamburger SV,Union Berlin,405170,Warmed Omari,DC,1,95,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,53,49,0,68,0,5,0,0,0,5,1,0
 5881250,2026-12-05,Hamburger SV,Union Berlin,484526,Zakaria El Ouahdi,DMR,1,95,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.01,0,0,42,36,1,70,5,0,1,0,1,1,2,0
-5881250,2026-12-05,Hamburger SV,Union Berlin,415341,David Mller Wolfe,DML,1,95,0,0,0,0,0,6.5,0.31,0.31,1,0.31,0.0,1,1,31,22,1,48,0,1,1,0,0,3,0,0
-5881250,2026-12-05,Hamburger SV,Union Berlin,424809,Albert Grnbk,MC,1,95,0,0,0,0,0,6.7,0.1,0.1,0,0.0,0.19,4,1,36,30,3,62,1,1,0,0,1,5,1,0
+5881250,2026-12-05,Hamburger SV,Union Berlin,415341,David Moller Wolfe,DML,1,95,0,0,0,0,0,6.5,0.31,0.31,1,0.31,0.0,1,1,31,22,1,48,0,1,1,0,0,3,0,0
+5881250,2026-12-05,Hamburger SV,Union Berlin,424809,Albert Gronbaek,MC,1,95,0,0,0,0,0,6.7,0.1,0.1,0,0.0,0.19,4,1,36,30,3,62,1,1,0,0,1,5,1,0
 5881250,2026-12-05,Hamburger SV,Union Berlin,430308,Martin Adeline,MC,1,95,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.04,0,0,63,57,1,85,2,3,1,1,2,2,1,0
 5881250,2026-12-05,Hamburger SV,Union Berlin,394924,Fabio Vieira,AMC,1,93,1,0,0,0,1,6.4,1.7,0.11,1,0.8,0.02,4,2,28,25,1,48,1,0,0,0,0,1,1,0
-5881250,2026-12-05,Hamburger SV,Union Berlin,527354,Alexander Rssing-Lelesiit,AMC,1,78,0,0,1,0,0,7.3,0.15,0.15,0,0.0,0.24,3,0,24,21,2,42,4,0,0,2,3,1,1,0
+5881250,2026-12-05,Hamburger SV,Union Berlin,527354,Alexander Rossing-Lelesiit,AMC,1,78,0,0,1,0,0,7.3,0.15,0.15,0,0.0,0.24,3,0,24,21,2,42,4,0,0,2,3,1,1,0
 5881250,2026-12-05,Hamburger SV,Union Berlin,345560,Patson Daka,FW,1,73,0,0,0,0,0,6.3,0.04,0.04,0,0.0,0.0,1,1,7,4,0,10,0,0,1,0,2,0,0,0
 5881250,2026-12-05,Hamburger SV,Union Berlin,369480,Nicolas Capaldo,Sub,0,17,1,0,0,0,0,6.8,0.7,0.7,0,0.0,0.0,1,1,4,1,0,12,0,0,0,0,1,0,1,0
 5881250,2026-12-05,Hamburger SV,Union Berlin,332120,Jordan Torunarigha,Sub,0,2,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -3445,7 +3445,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881253,2026-12-12,1. FC Köln,RB Leipzig,534072,Jahmai Simpson-Pusey,DC,1,92,0,0,0,0,0,7.1,0.07,0.07,0,0.0,0.0,1,0,32,30,0,51,1,0,1,1,0,6,0,0
 5881253,2026-12-12,1. FC Köln,RB Leipzig,270829,Borna Sosa,DL,1,62,0,1,0,0,0,7.8,0.0,0.0,0,0.0,0.09,0,0,17,11,1,39,5,2,0,0,1,5,0,0
 5881253,2026-12-12,1. FC Köln,RB Leipzig,406062,Isak Johannesson,MR,1,62,0,0,0,0,0,7.6,0.0,0.0,0,0.0,0.21,0,0,13,8,1,31,5,2,0,0,0,4,0,0
-5881253,2026-12-12,1. FC Köln,RB Leipzig,367182,Tom Krau,MC,1,88,0,0,1,0,0,7.4,0.02,0.02,0,0.0,0.02,1,0,25,19,0,43,4,6,0,0,2,2,0,0
+5881253,2026-12-12,1. FC Köln,RB Leipzig,367182,Tom Krauss,MC,1,88,0,0,1,0,0,7.4,0.02,0.02,0,0.0,0.02,1,0,25,19,0,43,4,6,0,0,2,2,0,0
 5881253,2026-12-12,1. FC Köln,RB Leipzig,570078,Paul Okon-Engstler,MC,1,92,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,34,26,0,45,1,1,0,1,1,3,0,0
 5881253,2026-12-12,1. FC Köln,RB Leipzig,354555,Linton Maina,ML,1,75,0,0,0,0,0,7.1,0.51,0.51,1,0.51,0.53,1,0,13,10,4,26,4,0,0,0,0,4,0,0
 5881253,2026-12-12,1. FC Köln,RB Leipzig,517371,Said El Mala,FW,1,75,1,1,0,0,1,8.8,1.56,0.76,2,0.76,0.45,3,3,14,9,4,39,1,2,1,1,1,2,5,0
@@ -3475,9 +3475,9 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881254,2026-12-11,Hamburger SV,Schalke 04,401735,Mario Vuskovic,DC,1,93,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,89,77,0,97,2,0,4,0,2,3,1,0
 5881254,2026-12-11,Hamburger SV,Schalke 04,430308,Martin Adeline,DMC,1,64,0,0,1,0,0,6.2,0.0,0.0,0,0.0,0.09,0,0,73,60,2,88,1,4,2,1,2,2,2,0
 5881254,2026-12-11,Hamburger SV,Schalke 04,484526,Zakaria El Ouahdi,MR,1,93,0,0,1,0,0,6.7,0.21,0.21,0,0.0,0.01,5,3,38,32,0,74,3,1,2,0,1,0,2,0
-5881254,2026-12-11,Hamburger SV,Schalke 04,424809,Albert Grnbk,MC,1,93,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.08,0,0,65,57,3,91,3,1,1,6,0,0,0,0
-5881254,2026-12-11,Hamburger SV,Schalke 04,527354,Alexander Rssing-Lelesiit,MC,1,83,0,0,0,0,0,5.9,0.17,0.17,1,0.14,0.0,2,1,26,19,1,53,0,0,0,2,1,0,2,0
-5881254,2026-12-11,Hamburger SV,Schalke 04,415341,David Mller Wolfe,ML,1,93,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.01,0,0,47,39,0,65,2,0,3,0,1,1,0,0
+5881254,2026-12-11,Hamburger SV,Schalke 04,424809,Albert Gronbaek,MC,1,93,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.08,0,0,65,57,3,91,3,1,1,6,0,0,0,0
+5881254,2026-12-11,Hamburger SV,Schalke 04,527354,Alexander Rossing-Lelesiit,MC,1,83,0,0,0,0,0,5.9,0.17,0.17,1,0.14,0.0,2,1,26,19,1,53,0,0,0,2,1,0,2,0
+5881254,2026-12-11,Hamburger SV,Schalke 04,415341,David Moller Wolfe,ML,1,93,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.01,0,0,47,39,0,65,2,0,3,0,1,1,0,0
 5881254,2026-12-11,Hamburger SV,Schalke 04,508286,Otto Stange,FW,1,64,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.01,0,0,9,9,1,23,2,0,0,1,1,1,0,0
 5881254,2026-12-11,Hamburger SV,Schalke 04,394924,Fabio Vieira,FW,1,93,0,1,0,0,0,7.2,0.06,0.06,0,0.0,0.3,2,0,62,49,4,85,0,1,1,0,0,0,0,0
 5881254,2026-12-11,Hamburger SV,Schalke 04,349102,Albert Sambi Lokonga,Sub,0,10,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,11,9,0,14,1,1,0,0,0,0,0,0
@@ -3611,12 +3611,12 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881258,2026-12-12,VfB Stuttgart,Union Berlin,278125,Grischa Promel,Sub,0,2,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 5881258,2026-12-12,VfB Stuttgart,Union Berlin,379252,Jamie Leweling,Sub,0,25,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.14,0,0,12,10,2,23,0,0,0,1,0,0,1,0
 5881258,2026-12-12,VfB Stuttgart,Union Berlin,499979,Luca Jaquez,Sub,0,26,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,15,13,0,16,1,0,0,0,0,0,0,0
-5881258,2026-12-12,Union Berlin,VfB Stuttgart,81842,Frederik Rnnow,GK,1,95,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,48,24,0,62,0,0,0,0,0,1,0,7
+5881258,2026-12-12,Union Berlin,VfB Stuttgart,81842,Frederik Ronnow,GK,1,95,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,48,24,0,62,0,0,0,0,0,1,0,7
 5881258,2026-12-12,Union Berlin,VfB Stuttgart,427502,Leopold Querfeld,DC,1,95,0,0,0,0,0,6.3,0.05,0.05,0,0.0,0.01,1,0,28,20,0,41,0,0,6,0,1,1,0,0
 5881258,2026-12-12,Union Berlin,VfB Stuttgart,144710,Marvin Friedrich,DC,1,95,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,33,22,0,46,3,1,1,1,1,4,0,0
 5881258,2026-12-12,Union Berlin,VfB Stuttgart,437020,Tom Rothe,DC,1,95,1,0,1,0,0,7.3,0.35,0.35,0,0.0,0.02,1,1,29,18,0,58,6,0,3,2,1,2,4,0
 5881258,2026-12-12,Union Berlin,VfB Stuttgart,110272,Janik Haberer,DMR,1,95,0,0,0,0,0,6.7,0.02,0.02,0,0.0,0.03,1,0,24,18,0,49,5,1,1,0,0,3,0,0
-5881258,2026-12-12,Union Berlin,VfB Stuttgart,400010,Derrick Kohn,DML,1,95,0,0,2,1,0,5.2,0.0,0.0,0,0.0,0.0,0,0,8,4,0,22,1,0,0,1,2,2,0,0
+5881258,2026-12-12,Union Berlin,VfB Stuttgart,400010,Derrick Kohn,DML,1,35,0,0,2,1,0,5.2,0.0,0.0,0,0.0,0.0,0,0,8,4,0,22,1,0,0,1,2,2,0,0
 5881258,2026-12-12,Union Berlin,VfB Stuttgart,369687,Andras Schafer,MC,1,62,0,0,0,0,0,6.2,0.04,0.04,0,0.0,0.0,1,0,17,12,0,31,6,0,2,0,0,0,2,0
 5881258,2026-12-12,Union Berlin,VfB Stuttgart,327702,Michel Aebischer,MC,1,78,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.12,0,0,39,32,1,59,2,1,0,2,1,2,0,0
 5881258,2026-12-12,Union Berlin,VfB Stuttgart,366868,Jeong Woo-Yeong,MC,1,78,0,0,1,0,0,5.2,0.03,0.03,0,0.0,0.0,1,0,24,19,0,32,3,0,1,0,2,1,0,0
@@ -3629,7 +3629,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881258,2026-12-12,Union Berlin,VfB Stuttgart,244303,Oliver Burke,Sub,0,33,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,11,8,0,12,0,0,2,0,0,0,0,0
 5881259,2026-12-13,Werder Bremen,Bayer Leverkusen,399501,Karl Hein,GK,1,92,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,37,26,0,42,0,0,0,0,0,0,0,2
 5881259,2026-12-13,Werder Bremen,Bayer Leverkusen,437724,Arthur,DR,1,59,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.01,0,0,28,22,1,34,2,0,1,0,0,2,0,0
-5881259,2026-12-13,Werder Bremen,Bayer Leverkusen,333227,Marco Friedl,DC,1,92,0,0,2,1,0,5.0,0.0,0.0,0,0.0,0.0,0,0,61,58,1,71,1,1,1,0,1,5,0,0
+5881259,2026-12-13,Werder Bremen,Bayer Leverkusen,333227,Marco Friedl,DC,1,73,0,0,2,1,0,5.0,0.0,0.0,0,0.0,0.0,0,0,61,58,1,71,1,1,1,0,1,5,0,0
 5881259,2026-12-13,Werder Bremen,Bayer Leverkusen,368176,Amos Pieper,DC,1,92,0,0,0,0,0,6.1,0.02,0.02,0,0.0,0.0,1,0,54,51,0,65,3,1,1,0,1,5,0,0
 5881259,2026-12-13,Werder Bremen,Bayer Leverkusen,552363,Mick Schmetgens,DL,1,92,0,0,0,0,0,5.6,0.0,0.0,0,0.0,0.0,0,0,49,44,0,69,3,0,0,0,0,2,1,0
 5881259,2026-12-13,Werder Bremen,Bayer Leverkusen,343436,Ludovit Reis,DMC,1,92,0,0,0,0,0,6.5,0.13,0.13,0,0.0,0.02,2,1,32,30,0,50,3,3,0,0,1,1,0,0
@@ -3708,7 +3708,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,403747,Ansgar Knauff,DR,1,96,0,0,0,0,0,5.4,0.07,0.07,0,0.0,0.0,2,0,25,20,0,51,0,4,0,2,0,2,0,0
 5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,398931,Lilian Brassier,DC,1,96,0,0,0,0,0,5.3,0.04,0.04,0,0.0,0.0,1,0,61,53,0,71,0,0,2,0,2,5,0,0
 5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,568298,Jeremiaha Maluze,DC,1,96,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,55,46,0,71,0,0,1,0,1,9,1,0
-5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,503382,Elias Baum,DL,1,96,0,0,0,1,0,5.1,0.0,0.0,0,0.0,0.02,0,0,27,23,1,41,0,0,0,1,1,2,0,0
+5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,503382,Elias Baum,DL,1,62,0,0,0,1,0,5.1,0.0,0.0,0,0.0,0.02,0,0,27,23,1,41,0,0,0,1,1,2,0,0
 5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,425338,Raphael Onyedika,DMC,1,96,0,0,1,0,0,6.2,0.07,0.07,0,0.0,0.0,1,0,43,40,1,56,3,1,0,1,2,0,0,0
 5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,512330,Noel Aseko,DMC,1,83,0,0,0,0,0,6.0,0.07,0.07,0,0.0,0.02,1,0,35,30,1,48,1,2,0,0,2,0,2,0
 5881261,2026-12-19,Eintracht Frankfurt,Bayer Leverkusen,343435,Ritsu Doan,AMR,1,70,0,0,1,0,0,5.7,0.0,0.0,0,0.0,0.01,0,0,19,13,1,27,1,0,0,0,1,0,0,0
@@ -3768,11 +3768,11 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881263,2026-12-19,Hamburger SV,Elversberg,401735,Mario Vuskovic,DC,1,87,0,0,1,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,26,21,0,40,1,2,0,0,2,10,0,0
 5881263,2026-12-19,Hamburger SV,Elversberg,332120,Jordan Torunarigha,DC,1,94,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.01,0,0,36,28,0,51,2,1,1,0,2,7,1,0
 5881263,2026-12-19,Hamburger SV,Elversberg,484526,Zakaria El Ouahdi,DMR,1,94,0,1,1,0,0,7.2,0.0,0.0,0,0.0,0.3,0,0,16,10,1,48,3,0,2,1,2,5,3,0
-5881263,2026-12-19,Hamburger SV,Elversberg,415341,David Mller Wolfe,DML,1,94,0,0,1,0,0,6.4,0.0,0.0,0,0.0,0.04,0,0,31,22,0,50,3,1,0,0,0,1,0,0
+5881263,2026-12-19,Hamburger SV,Elversberg,415341,David Moller Wolfe,DML,1,94,0,0,1,0,0,6.4,0.0,0.0,0,0.0,0.04,0,0,31,22,0,50,3,1,0,0,0,1,0,0
 5881263,2026-12-19,Hamburger SV,Elversberg,369480,Nicolas Capaldo,MC,1,94,0,0,0,0,0,6.7,0.03,0.03,0,0.0,0.0,1,0,27,15,1,47,1,3,1,0,1,3,0,0
 5881263,2026-12-19,Hamburger SV,Elversberg,430308,Martin Adeline,MC,1,64,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.02,0,0,21,16,0,30,1,1,0,1,1,0,0,0
-5881263,2026-12-19,Hamburger SV,Elversberg,527354,Alexander Rssing-Lelesiit,MC,1,64,0,0,1,0,0,6.1,0.04,0.04,0,0.0,0.0,1,0,17,12,0,39,3,0,1,1,3,1,2,0
-5881263,2026-12-19,Hamburger SV,Elversberg,424809,Albert Grnbk,FW,1,73,1,0,0,0,0,7.2,0.43,0.43,0,0.0,0.2,1,1,16,12,1,32,0,1,0,1,0,3,1,0
+5881263,2026-12-19,Hamburger SV,Elversberg,527354,Alexander Rossing-Lelesiit,MC,1,64,0,0,1,0,0,6.1,0.04,0.04,0,0.0,0.0,1,0,17,12,0,39,3,0,1,1,3,1,2,0
+5881263,2026-12-19,Hamburger SV,Elversberg,424809,Albert Gronbaek,FW,1,73,1,0,0,0,0,7.2,0.43,0.43,0,0.0,0.2,1,1,16,12,1,32,0,1,0,1,0,3,1,0
 5881263,2026-12-19,Hamburger SV,Elversberg,345560,Patson Daka,FW,1,64,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,17,15,0,24,1,0,1,0,2,0,1,0
 5881263,2026-12-19,Hamburger SV,Elversberg,349102,Albert Sambi Lokonga,Sub,0,21,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,11,7,0,15,1,0,1,0,0,1,0,0
 5881263,2026-12-19,Hamburger SV,Elversberg,132943,Yussuf Poulsen,Sub,0,7,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -3800,7 +3800,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881264,2026-12-20,VfB Stuttgart,Freiburg,507717,Finn Jeltsch,DC,1,95,0,0,0,0,0,6.8,0.07,0.07,0,0.0,0.04,1,1,39,36,1,58,3,0,2,0,1,9,0,0
 5881264,2026-12-20,VfB Stuttgart,Freiburg,499979,Luca Jaquez,DC,1,69,0,0,0,0,0,7.0,0.06,0.06,0,0.0,0.0,1,0,38,38,0,52,1,4,2,0,0,5,0,0
 5881264,2026-12-20,VfB Stuttgart,Freiburg,261020,Maximilian Mittelstadt,DL,1,95,1,0,0,0,0,8.5,0.04,0.04,0,0.0,0.16,1,1,63,56,2,104,3,2,0,0,0,6,0,0
-5881264,2026-12-20,VfB Stuttgart,Freiburg,407476,Angelo Stiller,DMC,1,95,0,0,2,1,0,5.2,0.0,0.0,0,0.0,0.02,0,0,71,62,1,83,1,2,0,0,1,2,0,0
+5881264,2026-12-20,VfB Stuttgart,Freiburg,407476,Angelo Stiller,DMC,1,88,0,0,2,1,0,5.2,0.0,0.0,0,0.0,0.02,0,0,71,62,1,83,1,2,0,0,1,2,0,0
 5881264,2026-12-20,VfB Stuttgart,Freiburg,347884,Atakan Karazor,DMC,1,95,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.12,0,0,45,39,1,65,2,0,2,0,1,7,0,0
 5881264,2026-12-20,VfB Stuttgart,Freiburg,395850,Tiago Tomas,AMR,1,69,0,0,0,0,0,6.6,0.19,0.19,0,0.0,0.01,3,0,11,11,1,22,0,1,1,2,0,0,0,0
 5881264,2026-12-20,VfB Stuttgart,Freiburg,433572,Bilal El Khannouss,AMC,1,91,0,0,0,0,0,7.0,0.07,0.07,0,0.0,0.52,1,0,48,45,3,66,2,0,0,1,0,0,1,0
@@ -3831,7 +3831,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881265,2026-12-19,1. FC Köln,Mainz 05,404262,Luka Lochoshvili,DC,1,93,0,0,0,0,0,7.4,0.04,0.04,0,0.0,0.0,1,0,73,67,0,95,4,4,5,0,0,7,0,0
 5881265,2026-12-19,1. FC Köln,Mainz 05,534072,Jahmai Simpson-Pusey,DC,1,93,0,1,0,0,0,7.5,0.0,0.0,0,0.0,0.01,0,0,76,70,1,96,0,2,6,1,0,11,0,0
 5881265,2026-12-19,1. FC Köln,Mainz 05,270829,Borna Sosa,DL,1,83,0,0,0,0,0,6.6,0.05,0.05,0,0.0,0.1,1,1,57,42,2,86,1,0,0,0,1,4,0,0
-5881265,2026-12-19,1. FC Köln,Mainz 05,367182,Tom Krau,DMC,1,58,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,30,29,0,38,0,0,0,0,0,1,1,0
+5881265,2026-12-19,1. FC Köln,Mainz 05,367182,Tom Krauss,DMC,1,58,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,30,29,0,38,0,0,0,0,0,1,1,0
 5881265,2026-12-19,1. FC Köln,Mainz 05,570078,Paul Okon-Engstler,DMC,1,93,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,77,68,0,91,3,2,2,0,1,3,1,0
 5881265,2026-12-19,1. FC Köln,Mainz 05,406062,Isak Johannesson,AMC,1,93,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.01,0,0,31,24,1,44,3,1,0,0,0,4,1,0
 5881265,2026-12-19,1. FC Köln,Mainz 05,526481,Mikey Moore,AMC,1,77,0,0,0,0,0,6.1,0.06,0.06,0,0.0,0.03,1,0,13,8,0,31,0,0,0,2,0,0,3,0
@@ -3839,7 +3839,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881265,2026-12-19,1. FC Köln,Mainz 05,335756,Ragnar Ache,FW,1,58,0,0,0,0,0,6.8,0.09,0.09,0,0.0,0.02,2,1,10,8,1,23,1,0,2,1,1,1,1,0
 5881265,2026-12-19,1. FC Köln,Mainz 05,354555,Linton Maina,Sub,0,35,0,0,0,0,0,6.3,0.03,0.03,0,0.0,0.02,1,0,10,7,1,18,1,0,0,0,0,0,0,0
 5881265,2026-12-19,1. FC Köln,Mainz 05,361419,Marius Bulter,Sub,0,16,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.04,0,0,5,3,1,6,1,0,1,0,0,0,0,0
-5881265,2026-12-19,1. FC Köln,Mainz 05,389376,Jan Thielmann,Sub,0,35,0,0,1,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,7,4,0,19,4,1,0,0,1,1,0,0
+5881265,2026-12-19,1. FC Köln,Mainz 05,389376,Jan Thielmann,Sub,0,25,0,0,1,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,7,4,0,19,4,1,0,0,1,1,0,0
 5881265,2026-12-19,1. FC Köln,Mainz 05,525732,Malek El Mala,Sub,0,10,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
 5881265,2026-12-19,1. FC Köln,Mainz 05,402749,Gideon Mensah,Sub,0,10,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,7,6,0,9,0,0,2,0,0,0,0,0
 5881266,2026-12-19,RB Leipzig,Borussia Dortmund,365332,Maarten Vandevoordt,GK,1,92,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,21,21,0,27,0,0,0,0,0,1,0,0
@@ -3859,9 +3859,9 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881266,2026-12-19,RB Leipzig,Borussia Dortmund,428330,Romulo,Sub,0,8,0,0,0,0,0,5.9,0.43,0.43,1,0.43,0.0,1,0,5,4,0,6,0,0,0,0,0,0,0,0
 5881266,2026-12-19,Borussia Dortmund,RB Leipzig,345363,Alexander Meyer,GK,1,92,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.01,0,0,31,18,0,46,0,0,0,0,0,2,0,6
 5881266,2026-12-19,Borussia Dortmund,RB Leipzig,513664,Joane Gadou,DC,1,92,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.0,0,0,41,36,0,55,3,1,1,0,2,6,1,0
-5881266,2026-12-19,Borussia Dortmund,RB Leipzig,296768,Waldemar Anton,DC,1,92,0,0,0,1,0,5.2,0.07,0.07,0,0.0,0.0,1,0,17,15,0,25,1,0,0,0,0,5,0,0
+5881266,2026-12-19,Borussia Dortmund,RB Leipzig,296768,Waldemar Anton,DC,1,35,0,0,0,1,0,5.2,0.07,0.07,0,0.0,0.0,1,0,17,15,0,25,1,0,0,0,0,5,0,0
 5881266,2026-12-19,Borussia Dortmund,RB Leipzig,371275,Nico Schlotterbeck,DC,1,92,0,0,0,0,0,6.8,0.04,0.04,0,0.0,0.02,1,0,37,32,1,52,5,0,3,0,1,5,0,0
-5881266,2026-12-19,Borussia Dortmund,RB Leipzig,320436,Julian Ryerson,DMR,1,92,0,0,2,1,0,5.5,0.0,0.0,0,0.0,0.24,0,0,34,27,1,61,9,0,0,1,2,2,0,0
+5881266,2026-12-19,Borussia Dortmund,RB Leipzig,320436,Julian Ryerson,DMR,1,78,0,0,2,1,0,5.5,0.0,0.0,0,0.0,0.24,0,0,34,27,1,61,9,0,0,1,2,2,0,0
 5881266,2026-12-19,Borussia Dortmund,RB Leipzig,387125,Maximilian Beier,DML,1,83,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,21,13,0,38,2,2,0,0,1,4,0,0
 5881266,2026-12-19,Borussia Dortmund,RB Leipzig,382556,Joey Veerman,MC,1,92,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.01,0,0,37,30,1,56,4,0,2,0,2,3,0,0
 5881266,2026-12-19,Borussia Dortmund,RB Leipzig,422365,Jobe Bellingham,MC,1,92,0,0,0,0,0,6.5,0.02,0.02,0,0.0,0.01,1,0,62,44,1,81,3,2,1,0,3,2,0,0
@@ -3904,7 +3904,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5881267,2026-12-20,Borussia Mönchengladbach,Schalke 04,566743,Jan Leszczynski,Sub,0,48,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,36,29,0,44,1,3,2,2,0,2,0,0
 5881267,2026-12-20,Borussia Mönchengladbach,Schalke 04,450295,Hugo Bolin,Sub,0,48,0,0,0,0,0,6.4,0.13,0.13,0,0.0,0.15,2,0,29,24,3,40,1,0,0,0,1,1,1,0
 5881267,2026-12-20,Borussia Mönchengladbach,Schalke 04,284451,Isac Lidberg,Sub,0,13,0,0,0,0,0,6.0,0.05,0.05,0,0.0,0.0,1,0,3,3,1,4,0,0,1,0,0,0,0,0
-5881268,2026-12-20,Union Berlin,Hoffenheim,81842,Frederik Rnnow,GK,1,93,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,27,13,0,43,0,0,1,0,0,0,0,6
+5881268,2026-12-20,Union Berlin,Hoffenheim,81842,Frederik Ronnow,GK,1,93,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,27,13,0,43,0,0,1,0,0,0,0,6
 5881268,2026-12-20,Union Berlin,Hoffenheim,427502,Leopold Querfeld,DC,1,93,1,0,0,0,0,6.8,0.08,0.08,0,0.0,0.0,2,2,27,18,0,43,3,1,6,0,2,4,1,0
 5881268,2026-12-20,Union Berlin,Hoffenheim,410525,Zeno Van den Bosch,DC,1,93,0,0,1,0,0,5.4,0.03,0.03,0,0.0,0.0,1,1,20,11,0,35,2,0,1,0,3,6,0,0
 5881268,2026-12-20,Union Berlin,Hoffenheim,144710,Marvin Friedrich,DC,1,45,0,0,0,0,0,5.7,0.05,0.05,0,0.0,0.0,1,0,11,8,0,19,0,1,0,0,1,3,0,0

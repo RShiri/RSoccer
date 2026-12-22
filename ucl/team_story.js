@@ -10,12 +10,7 @@
   // Points against expected points (each game's xG turned into win/draw/loss odds with two
   // independent Poisson counts), the runs, home and away, how the points came (from behind / thrown
   // away, from the goal timeline), first half of the games against the second, best and worst results.
-  function pois(l, k) { var f = 1; for (var i = 2; i <= k; i++) f *= i; return Math.pow(l, k) * Math.exp(-l) / f; }
-  function xPts(xf, xa) {
-    var w = 0, d = 0;
-    for (var i = 0; i <= 10; i++) for (var j = 0; j <= 10; j++) { var p = pois(xf, i) * pois(xa, j); if (i > j) w += p; else if (i === j) d += p; }
-    return 3 * w + d;
-  }
+  function xPts(xf, xa) { return window.RS_U.xpts(xf, xa)[0]; }   // util.js
   window.TEAM_STORY = function (host, D, team, opts) {
     opts = opts || {};
     var all = (D.matches || []).filter(function (m) { return m.played && m.hs != null && m.as != null; })

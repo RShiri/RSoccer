@@ -336,8 +336,8 @@
     var sitDefs = {}; Object.keys(SIT).forEach(function (k) { sitDefs[k] = SIT[k]; });
     var html = '<div class="tp-sum-total"><b>' + total + "</b> " + (conceded ? bi("goals conceded", "שערים שנספגו") : bi("goals scored", "שערים שנכבשו")) +
       " · <b>" + (sum.head || 0) + "</b> " + bi("headers", "בראש") + gapNote(total, conceded) + "</div>" +
-      '<h4 class="tp-h4">' + bi("By zone", "לפי אזור") + "</h4>" + bars(sum.zone || {}, ZONE, leagueSum.zone) +
-      '<h4 class="tp-h4">' + bi("By situation", "לפי מצב") + "</h4>" + bars(sum.sit || {}, sitDefs, leagueSum.sit) +
+      '<h3 class="tp-h4">' + bi("By zone", "לפי אזור") + "</h3>" + bars(sum.zone || {}, ZONE, leagueSum.zone) +
+      '<h3 class="tp-h4">' + bi("By situation", "לפי מצב") + "</h3>" + bars(sum.sit || {}, sitDefs, leagueSum.sit) +
       '<p class="tp-note">' + (CUP ? bi("Thin mark = share across every club.", "הקו הדק = החלק בכל המועדונים.") : bi("Thin mark = league-wide share.", "הקו הדק = החלק בכל הליגה.")) + "</p>";
     document.getElementById(hostId).innerHTML = html;
   }
@@ -445,7 +445,7 @@
     });
     if (len) {
       var pl = l / len * 100, pd = d / len * 100, pt = tr / len * 100;
-      document.getElementById("tpState").innerHTML = '<h4 class="tp-h4">' + bi("Match time ahead · level · behind", "זמן משחק ביתרון · בתיקו · בפיגור") + "</h4>" +
+      document.getElementById("tpState").innerHTML = '<h3 class="tp-h4">' + bi("Match time ahead · level · behind", "זמן משחק ביתרון · בתיקו · בפיגור") + "</h3>" +
         '<div class="gs-bar tp-gs"><i class="gs-lead" style="width:' + pl.toFixed(2) + '%"></i><i class="gs-level" style="width:' + pd.toFixed(2) + '%"></i><i class="gs-trail" style="width:' + pt.toFixed(2) + '%"></i></div>' +
         '<div class="tp-gs-l"><span>' + bi("Ahead", "ביתרון") + " <b>" + Math.round(pl) + "%</b> · " + Math.round(l / me.mp) + "′</span><span>" + bi("Level", "בתיקו") + " <b>" + Math.round(pd) + "%</b> · " + Math.round(d / me.mp) +
         "′</span><span>" + bi("Behind", "בפיגור") + " <b>" + Math.round(pt) + "%</b> · " + Math.round(tr / me.mp) + "′</span></div>";
@@ -600,7 +600,7 @@
     document.getElementById("teamSel").addEventListener("change", function (e) { team = e.target.value; renderAll(); window.scrollTo({ top: 0 }); });
     document.addEventListener("pointermove", function (e) {
       var t = e.target && e.target.closest && e.target.closest("[data-tip]");
-      if (t) { tooltip.textContent = t.getAttribute("data-tip"); tooltip.style.opacity = "1"; tooltip.style.left = (e.clientX + 14) + "px"; tooltip.style.top = (e.clientY + 14) + "px"; }
+      if (t) { tooltip.textContent = t.getAttribute("data-tip"); tooltip.style.opacity = "1"; window.RS_U.placeTip(tooltip, e); }
       else tooltip.style.opacity = "0";
     });
     // a pasted link / edited hash on the open page switches club and season too

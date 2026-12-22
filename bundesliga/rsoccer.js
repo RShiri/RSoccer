@@ -26,6 +26,12 @@
     "text-decoration:none;font:700 14px/1 var(--rs-display,'Barlow Condensed','Arial Narrow',sans-serif);letter-spacing:.08em;" +
     "text-transform:uppercase;color:var(--rs-muted,#8b929d);border-bottom:3px solid transparent}" +
     ".rs-bar.rsc .rsc-nav a:hover,.rs-bar.rsc .rsc-nav a:focus-visible{color:var(--rs-ink,#eceef1);outline:none;background:var(--rs-accent-soft,rgba(255,255,255,.03))}" +
+    // keyboard focus shows as a ring inside the link (the bar scrolls sideways, so a ring outside it would be cut)
+    ".rs-bar.rsc .rsc-nav a:focus-visible{outline:2px solid var(--rs-accent,#d7ff3a);outline-offset:-3px}" +
+    // "Skip to content": the first stop of the Tab key on every page, shown only while it has the focus
+    ".rsc-skip{position:absolute;top:0;inset-inline-start:0;z-index:100;padding:10px 14px;background:var(--rs-accent,#d7ff3a);color:var(--rs-accent-ink,#0c0d10);" +
+    "font:700 14px/1 var(--rs-display,'Barlow Condensed','Arial Narrow',sans-serif);text-decoration:none;transform:translateY(-120%)}" +
+    ".rsc-skip:focus{transform:none;outline:2px solid var(--rs-ink,#eceef1);outline-offset:2px}" +
     ".rs-bar.rsc .rsc-nav a.on{color:var(--rs-ink,#eceef1);border-bottom-color:var(--acc)}" +
     ".rsc-nav .dot{width:8px;height:8px;background:var(--acc);transform:skewX(-12deg)}html[data-site-style=c] .rsc-nav .dot{transform:none}" +
     ".rs-bar.rsc .rsc-nav a.rsc-home{color:var(--rs-ink,#eceef1);font-weight:800;font-style:italic;letter-spacing:.02em;font-size:17px}html[data-site-style=c] .rs-bar.rsc .rsc-nav a.rsc-home{font-style:normal;font-weight:700;letter-spacing:.08em;font-size:15px}" +
@@ -72,12 +78,21 @@
       .replace(/[\u05f3\u2019`]/g, "'").replace(/[\u05f4\u201d]/g, '"')
       .replace(/[\u05da\u05dd\u05df\u05e3\u05e5]/g, function (c) { return { "\u05da": "\u05db", "\u05dd": "\u05de", "\u05df": "\u05e0", "\u05e3": "\u05e4", "\u05e5": "\u05e6" }[c]; });
   }
+  // search.js's version: its content hash when make_pages writes one (RS_SEARCH_V, leagues.js), else the build
+  // version of this page's data, else the hour, so a cached copy is never older than that
+  function searchV() {
+    var v = window.RS_SEARCH_V || (window.LL_INDEX && window.LL_INDEX.v) || (window.RS_HUB && window.RS_HUB.generated);
+    return v ? String(v) : String(Math.floor(Date.now() / 36e5));
+  }
+  var waiting = [];
   function loadIndex(cb) {
     if (window.RS_SEARCH) { cb(); return; }
+    waiting.push(cb);   // every caller while it loads is called back once it is in
     if (loading) return; loading = true;
-    var sc = document.createElement("script"); sc.src = base + "search.js?v=" + Date.now().toString(36).slice(0, -4);
-    sc.onload = function () { loading = false; failed = false; cb(); };
-    sc.onerror = function () { loading = false; failed = true; sc.remove(); cb(); };   // typing again retries
+    var sc = document.createElement("script"); sc.src = base + "search.js?v=" + encodeURIComponent(searchV());
+    function done() { loading = false; var l = waiting; waiting = []; l.forEach(function (f) { f(); }); }
+    sc.onload = function () { failed = false; done(); };
+    sc.onerror = function () { failed = true; sc.remove(); done(); };   // typing again retries
     document.head.appendChild(sc);
   }
   function entries() {
@@ -193,10 +208,30 @@
     }
     nav.setAttribute("aria-label", he() ? "תחרויות" : "Competitions");
     nav.innerHTML = links();
+    skipLink();
     var lb = bar.querySelector(".rs-bar__lang");
     if (lb) lb.hidden = false;
     wireSearch(bar);
     wireStyle(bar);
+  }
+  // a "Skip to content" link before the bar, to the page's <main>
+  function skipLink() {
+    var main = document.querySelector("main");
+    if (!main) return;
+    if (!main.id) main.id = "main";
+    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");   // so the jump moves the keyboard focus too
+    var a = document.getElementById("rscSkip");
+    if (!a) {
+      a = document.createElement("a"); a.id = "rscSkip"; a.className = "rsc-skip";
+      document.body.insertBefore(a, document.body.firstChild);
+    }
+    a.href = "#" + main.id;
+    a.textContent = he() ? "דלגו לתוכן" : "Skip to content";
+    if (!a._w) {
+      a._w = 1;
+      // the pages keep their own state in the address (#season/tab): move the focus without touching it
+      a.addEventListener("click", function (e) { e.preventDefault(); main.focus({ preventScroll: false }); main.scrollIntoView(); });
+    }
   }
   /* ---- the design switch ---- */
   var STYLES = [["c", "HUD", "HUD"], ["a", "Matchday", "יום משחק"], ["d", "Daylight", "אור יום"]];
@@ -257,6 +292,87 @@
   if ("serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href)) {
     window.addEventListener("load", function () { navigator.serviceWorker.register(base + "sw.js", { scope: base || "./" }).catch(function () {}); });
   }
+
+  /* ---- Hebrew: the whole page reads right to left (lang + dir on <html>) and the tab title follows ----
+     The pages' head scripts set lang/dir before the first paint; this keeps them in step with the language switch.
+     Pitches and charts stay left to right (styles.css / home.css: svg, canvas {direction: ltr}). */
+  var titleEn = null, titleSet = null;
+  var TITLE_HE = [[/ v /g, " נגד "], [/Match Centre/g, "מרכז המשחק"], [/Club comparison/g, "השוואת קבוצות"], [/Team page/g, "עמוד קבוצה"],
+    [/Player Lab/g, "מעבדת שחקנים"], [/ Dashboard/g, ""], [/Football stats/g, "סטטיסטיקת כדורגל"]];
+  function heTitle(t) {
+    LEAGUES.forEach(function (l) { if (l.he) t = t.split(l.name).join(l.he); });
+    TITLE_HE.forEach(function (r) { t = t.replace(r[0], r[1]); });
+    return t;
+  }
+  function applyLang() {
+    var h = he(), lg = h ? "he" : "en", d = h ? "rtl" : "ltr";
+    if (root.getAttribute("lang") !== lg) root.setAttribute("lang", lg);
+    if (root.getAttribute("dir") !== d) root.setAttribute("dir", d);
+    if (document.title !== titleSet) titleEn = document.title;     // a page script set a new (English) title
+    titleSet = h ? heTitle(titleEn) : titleEn;
+    if (document.title !== titleSet) document.title = titleSet;
+  }
+  /* In Hebrew, text the scripts draw gets two fixes on the fly (and is put back on the way to English):
+     0. a text that matches one of window.RS_I18N_RX's patterns ([regex, replacement], whole text; site/i18n_he.js) is translated;
+     1. dates ("Sat 19 Dec", "20 Dec 2026") and "Matchday 17" are written the Hebrew way;
+     2. numbers that must read left to right inside right-to-left text (a sign "+53" / "−4", a score or range "7–6",
+        "2026-27", a time "00:50") are wrapped in invisible isolates (U+2066 ... U+2069), so "+53" doesn't show as "53+".
+     brand.js's own swaps (RS_I18N keys, data-he) come first; a node it swapped, or one still waiting for its data-he, is left alone. */
+  var WD = { Sun: "א׳", Mon: "ב׳", Tue: "ג׳", Wed: "ד׳", Thu: "ה׳", Fri: "ו׳", Sat: "ש׳" };
+  var MO = { Jan: "ינו׳", Feb: "פבר׳", Mar: "מרץ", Apr: "אפר׳", May: "מאי", Jun: "יוני", Jul: "יולי", Aug: "אוג׳", Sep: "ספט׳", Sept: "ספט׳",
+    Oct: "אוק׳", Nov: "נוב׳", Dec: "דצמ׳" };
+  var DATE_RX = /\b(?:(Sun|Mon|Tue|Wed|Thu|Fri|Sat),? )?(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b(,? \d{4})?/g;
+  var ISO_RX = /(^|[^\w.\u2066])((?:[+\-−–]\d[\d.,]*|\d[\d.,]*(?=\s?[–\-−:\/]\s?[+\-−]?\d)|\d+(?=[′']))(?:[%′'σ])?(?:\s?[–\-−:\/]\s?[+\-−]?\d[\d.,]*(?:[%′'σ])?)*)/g;
+  function heText(s) {
+    var t = s.replace(DATE_RX, function (m, wd, d, mo, y) {
+      return (wd ? "יום " + WD[wd] + ", " : "") + d + " ב" + MO[mo] + (y ? " " + y.replace(/\D/g, "") : "");
+    }).replace(/\bMatchday (\d+)\b/g, "מחזור $1");
+    return t.replace(ISO_RX, function (m, pre, num) { return pre + "\u2066" + num + "\u2069"; });
+  }
+  var touched = [], dict = function () { return window.RS_I18N || {}; };
+  function fixNode(n) {
+    var p = n.parentElement;
+    if (!p || n.__rsOrig != null || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/.test(p.tagName)) return;
+    if (p.closest("[data-he]:not([data-en]), [data-he-html]:not([dir=rtl]), .rs-bar, [translate=no]")) return;
+    var src = n.__rsSrc != null && n.nodeValue === n.__rsOut ? n.__rsSrc : n.nodeValue;
+    var key = src.trim();
+    if (!key || Object.prototype.hasOwnProperty.call(dict(), key)) return;
+    var out = src, rx = window.RS_I18N_RX || [];
+    for (var i = 0; i < rx.length; i++) if (rx[i][0].test(key)) { out = src.replace(key, key.replace(rx[i][0], rx[i][1])); break; }
+    if (/\d/.test(out)) out = heText(out);
+    if (out === src) { if (n.__rsSrc != null && n.nodeValue !== n.__rsOut) n.__rsSrc = null; return; }
+    if (n.__rsSrc == null) touched.push(n);
+    n.__rsSrc = src; n.__rsOut = out;
+    if (n.nodeValue !== out) n.nodeValue = out;
+  }
+  function fixTree(el) {
+    if (el.nodeType === 3) { fixNode(el); return; }
+    if (el.nodeType !== 1) return;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) fixNode(n);
+  }
+  function unfix() {
+    touched.forEach(function (n) { if (n.__rsSrc != null && n.nodeValue === n.__rsOut) n.nodeValue = n.__rsSrc; n.__rsSrc = n.__rsOut = null; });
+    touched = [];
+  }
+  var fixMo = new MutationObserver(function (ms) {
+    if (!he()) return;
+    ms.forEach(function (m) {
+      if (m.type === "characterData") fixNode(m.target);
+      else m.addedNodes.forEach(fixTree);
+    });
+    if (touched.length > 4000) touched = touched.filter(function (n) { return n.isConnected; });
+  });
+  function fixAll() { if (he()) { if (document.body) fixTree(document.body); } else unfix(); }
+  window.RS_HE_TEXT = heText;     // for scripts that write Hebrew into a canvas or an attribute
+  function startFix() { fixAll(); fixMo.observe(document.body, { childList: true, subtree: true, characterData: true }); }
+
+  applyLang();
+  new MutationObserver(function () { applyLang(); fixAll(); }).observe(root, { attributes: true, attributeFilter: ["data-site-lang"] });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startFix); else startFix();
+  window.addEventListener("load", fixAll);
+  var titleEl = document.querySelector("head > title");
+  if (titleEl) new MutationObserver(applyLang).observe(titleEl, { childList: true, characterData: true, subtree: true });
 
   // brand.js builds its bar on DOMContentLoaded; this listener is added later, so it runs after it
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();

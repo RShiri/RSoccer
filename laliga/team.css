@@ -1,7 +1,7 @@
 /* Team page (team.html) — sits on top of styles.css tokens (Broadcast Kinetic skin). */
 .tp { max-width: 1240px; margin: 0 auto; padding: 18px 20px 60px; }
 .tp-h { margin: 34px 0 4px; font-size: 20px; }
-.tp-h4 { margin: 14px 0 6px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: var(--muted); }
+.tp-h4, .card h3.tp-h4 { margin: 14px 0 6px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: var(--muted); }
 .tp-note { color: var(--muted-2); font-size: var(--fs-micro); margin: 8px 0 0; }
 .tp-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 @media (max-width: 860px) { .tp-grid2 { grid-template-columns: 1fr; } }

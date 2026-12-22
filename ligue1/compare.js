@@ -818,7 +818,7 @@
     document.getElementById("mapY").addEventListener("change", function (e) { mapY = e.target.value; preset = null; renderMap(); });
     document.addEventListener("pointermove", function (e) {
       var t = e.target && e.target.closest && e.target.closest("[data-tip]");
-      if (t) { tooltip.textContent = t.getAttribute("data-tip"); tooltip.style.opacity = "1"; tooltip.style.left = (e.clientX + 14) + "px"; tooltip.style.top = (e.clientY + 14) + "px"; }
+      if (t) { tooltip.textContent = t.getAttribute("data-tip"); tooltip.style.opacity = "1"; window.RS_U.placeTip(tooltip, e); }
       else tooltip.style.opacity = "0";
     });
     // labels drawn in JS (axis names, select options) follow the language toggle
