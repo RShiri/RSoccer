@@ -8,7 +8,7 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = """
-global.window = {}; global.document = {documentElement: {getAttribute: () => null}};
+global.window = {}; global.document = {documentElement: {getAttribute: () => null}, readyState: "complete", querySelector: () => null, querySelectorAll: () => [], addEventListener() {}};
 require(process.argv[1]);
 const [rows, games, h2h] = JSON.parse(process.argv[2]);
 console.log(JSON.stringify(window.RS_U.rank(rows, games, h2h).map(r => r.t)));

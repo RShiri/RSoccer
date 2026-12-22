@@ -78,7 +78,7 @@ def test_every_role_metric_is_in_the_data():
 
 
 JS = """
-global.window = {}; global.document = {documentElement: {getAttribute: () => null}};
+global.window = {}; global.document = {documentElement: {getAttribute: () => null}, readyState: "complete", querySelector: () => null, querySelectorAll: () => [], addEventListener() {}};
 require(process.argv[1]);
 const R = window.RS_U.roles, list = JSON.parse(process.argv[2]), thr = +process.argv[3];
 const reg = R.regions(list, thr), C = [{x: 205, y: 392, r: 168}, {x: 320, y: 190, r: 168}, {x: 435, y: 392, r: 168}];

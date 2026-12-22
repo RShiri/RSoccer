@@ -6,9 +6,11 @@ when something needs a look, 0 when all is well.
 
 Run every morning by .github/workflows/health.yml, which opens an issue (a phone notification through
 the GitHub app) and closes it again once the problem is gone. It reads only what the site publishes:
-  run.json     the last scraping run (tools/sync_all.py write_run): a competition whose update failed
-  health.json  per competition (tools/build_hub.js): played matches still without a match file, and
-               matches whose kick-off passed with no result
+  run.json     each competition's latest run (tools/sync_all.py write_run): one whose last update failed. A
+               failure counts until that competition's next good run (a scrape, or fixtures_update.py's rebuild)
+  health.json  per competition (tools/build_hub.js): played matches still without a match file, matches
+               whose kick-off passed with no result, and matches saved from FotMob alone (no WhoScored data)
+               for more than PARTIAL_DAYS
   git          the last commit: nothing published for days means the computer or its tasks are stopped
 The scraper runs on Mondays (RSoccer_Monday), so a match only counts as late when it was played before
 the latest Monday and is still not analysed.
@@ -24,6 +26,7 @@ NAMES = {"laliga": "הליגה הספרדית", "epl": "הפרמייר ליג", 
          "ligue1": "הליגה הצרפתית", "bundesliga": "הליגה הגרמנית"}
 STALE_DAYS = 4          # no commit for this long: the updates have stopped
 OVERDUE_MIN = 3         # one postponed match is normal; three games with no result means fixtures stopped
+PARTIAL_DAYS = 21       # sync_all.py retries a FotMob-only match for 21 days (PARTIAL_WINDOW); older = given up
 
 
 def load(name):
@@ -32,6 +35,14 @@ def load(name):
             return json.load(fh)
     except (OSError, ValueError):
         return None
+
+
+def when(s):
+    try:
+        t = datetime.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)
 
 
 def last_commit():
@@ -45,14 +56,13 @@ def last_commit():
 def problems(now):
     out = []
     nm = lambda k: NAMES.get(k, k)
-    run = load("run.json")
-    if run and run.get("time"):
-        t = datetime.datetime.fromisoformat(run["time"].replace("Z", "+00:00"))
-        if now - t <= datetime.timedelta(days=8):
-            for k, r in (run.get("leagues") or {}).items():
-                if r.get("rc"):
-                    out.append(f"העדכון של {nm(k)} נכשל בריצה של {t:%d.%m %H:%M} UTC ({r.get('note', '')}). "
-                               "הפרטים ב־update.log במחשב.")
+    run = load("run.json") or {}
+    for k, r in (run.get("leagues") or {}).items():
+        # each competition's own latest result: a failure clears with that competition's next good run
+        t = when(r.get("time") or run.get("time")) if isinstance(r, dict) else None
+        if t and r.get("rc") and now - t <= datetime.timedelta(days=8):
+            out.append(f"העדכון של {nm(k)} נכשל בריצה של {t:%d.%m %H:%M} UTC ({r.get('note', '')}). "
+                       "הפרטים ב־update.log במחשב.")
     today = now.date()
     monday = today - datetime.timedelta(days=today.weekday() or 7)     # the latest Monday before today
     for lg in (load("health.json") or {}).get("leagues", []):
@@ -60,6 +70,10 @@ def problems(now):
         if lg.get("waiting") and old and old < monday.isoformat():
             out.append(f"{nm(lg['key'])}: {lg['waiting']} משחקים בלי ניתוח, הוותיק מ־{old} "
                        f"(שוחק לפני יום שני {monday:%d.%m}, אז הסריקה הייתה צריכה לתפוס אותו).")
+        po = lg.get("oldest_partial")
+        if lg.get("partial") and po and po < (today - datetime.timedelta(days=PARTIAL_DAYS)).isoformat():
+            out.append(f"{nm(lg['key'])}: {lg['partial']} משחקים נשמרו מ־FotMob בלבד (בלי נתוני WhoScored), הוותיק מ־{po}, "
+                       f"יותר מ־{PARTIAL_DAYS} יום: העדכון האוטומטי כבר לא ינסה להשלים אותו.")
         if (lg.get("overdue") or 0) >= OVERDUE_MIN:
             out.append(f"{nm(lg['key'])}: {lg['overdue']} משחקים שזמנם עבר בלי תוצאה (עדכון המשחקים מ־FotMob נתקע?).")
     lc = last_commit()
@@ -69,14 +83,18 @@ def problems(now):
 
 
 def main():
+    for st in (sys.stdout, sys.stderr):     # Hebrew on a cp1255 console or a pipe
+        if hasattr(st, "reconfigure"):
+            st.reconfigure(encoding="utf-8", errors="replace")
     now = datetime.datetime.now(datetime.timezone.utc)
     p = problems(now)
     run = load("run.json") or {}
     if p:
         print("בדיקת הבריאות של RSoccer מצאה:\n")
         print("\n".join("- " + x for x in p))
-        if run.get("whoscored_paused_until"):
-            print(f"\nל־WhoScored יש הפסקה עד {run['whoscored_paused_until'][:16].replace('T', ' ')} UTC; "
+        pause = when(run.get("whoscored_paused_until"))
+        if pause and pause > now:          # an old pause is no news
+            print(f"\nל־WhoScored יש הפסקה עד {pause:%Y-%m-%d %H:%M} UTC; "
                   "בינתיים משחקים נשמרים מ־FotMob בלבד.")
         print(f"\n_נבדק {now:%Y-%m-%d %H:%M} UTC. ה־issue ייסגר לבד כשהבעיה תיפתר._")
         return 1

@@ -29,6 +29,10 @@ Also: how every shot's chance was made (chance_class(): penalty, corner, other s
 high turnover, cutback, cross, through ball, solo / loose ball, other open play), per club for and
 against -> pv/chances_<key>_<season>.js.
 
+The two models are kept in %LOCALAPPDATA%/RSoccer/pv_models, named by a hash of everything they are fitted on
+(training matches, their feature rows and labels, the parameters, MODEL_V, LightGBM's version): a publish whose
+training seasons did not change only scores (the same numbers, byte for byte). --refit trains anew.
+
 Output: pv/model.json (test results, repeatability, calibration) and
 pv/<key>_<season>.js -> window.LL_PV[key][season]["Team @@ Player"] =
     [mins, pv_moves, pv_all, n_moves, pv_def, n_def, moves by zone (24), defending by zone (24)]
@@ -37,8 +41,8 @@ pv/<key>_<season>.js -> window.LL_PV[key][season]["Team @@ Player"] =
 from __future__ import annotations
 
 import argparse
-import unicodedata
 import glob
+import hashlib
 import json
 import math
 import os
@@ -48,21 +52,17 @@ from collections import defaultdict
 
 import numpy as np
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rs_common  # noqa: E402
+
+rs_common.console_utf8()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def live_leagues():
     """Every live competition (leagues/<key>/league.json), so a new league needs no change here."""
-    out = []
-    for p in glob.glob(os.path.join(ROOT, "leagues", "*", "league.json")):
-        with open(p, encoding="utf-8") as fh:
-            lg = json.load(fh)
-        if lg.get("status") == "live":
-            out.append((lg.get("order", 99), os.path.basename(os.path.dirname(p))))
-    return [k for _, k in sorted(out)]
+    return [lg["key"] for lg in rs_common.leagues("live", ROOT)]
 
 
 LEAGUES = live_leagues()
@@ -83,7 +83,9 @@ DEF_SUB = {"Tackle": 1, "Interception": 2, "BallRecovery": 3, "BlockedPass": 4, 
 WINS = {1, 2, 3, 7}            # these win the ball when they work (a block or a clearance need not)
 ALWAYS_OK = {2, 3, 4, 7, 9}    # the feed marks them, they have no failed form worth reading
 CACHE = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "RSoccer", "pv_raw")
-RAW_V = 1
+RAW_V = 2          # 2: names spelled out before the accents go (ascii_name: "Højlund" -> "Hojlund", was "Hjlund")
+MODEL_CACHE = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "RSoccer", "pv_models")
+MODEL_V = 1        # change it when the meaning of a feature or a label changes without the numbers showing it
 
 
 def raw_dirs():
@@ -100,7 +102,44 @@ def raw_dirs():
 
 
 def fold_name(n):
-    return unicodedata.normalize("NFKD", n or "").encode("ASCII", "ignore").decode("ASCII").strip()
+    """The match files' spelling of a raw WhoScored name (the builders' xg_model.ascii_name)."""
+    return rs_common.ascii_name(n)
+
+
+def write_atomic(path, text):
+    """Write a whole file at once (a run cut off never leaves half a file the site would load), LF line ends."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+    os.replace(tmp, path)
+
+
+def fit_or_load(lgb, Xtr, ystr, yctr, params, train_ids, refit=False):
+    """(P(score) booster, P(concede) booster, "cached" | "trained"). The boosters are saved under a hash of what they
+    are fitted on, so a run with the same training data loads them instead of fitting (LightGBM's text model
+    keeps every number exactly: the predictions are the same to the last bit)."""
+    h = hashlib.sha1(json.dumps([MODEL_V, lgb.__version__, params, FEATURES, sorted(train_ids)]).encode("utf-8"))
+    for a in (Xtr, ystr, yctr):
+        h.update(np.ascontiguousarray(a).tobytes())
+    key = h.hexdigest()[:16]
+    paths = [os.path.join(MODEL_CACHE, f"{key}_{lab}.txt") for lab in ("score", "concede")]
+    if not refit and all(os.path.exists(p) for p in paths):
+        try:
+            return lgb.Booster(model_file=paths[0]), lgb.Booster(model_file=paths[1]), "cached"
+        except Exception as e:      # noqa: BLE001  (a damaged file: fit again)
+            print("model cache unreadable, fitting again:", e)
+    boosters = [lgb.LGBMClassifier(**params).fit(Xtr, y).booster_ for y in (ystr, yctr)]
+    os.makedirs(MODEL_CACHE, exist_ok=True)
+    for b, p in zip(boosters, paths):
+        b.save_model(p + ".tmp")
+        os.replace(p + ".tmp", p)
+    old = sorted(glob.glob(os.path.join(MODEL_CACHE, "*_score.txt")), key=os.path.getmtime)[:-3]
+    for p in old:                  # keep the newest three models
+        for q in (p, p[:-len("_score.txt")] + "_concede.txt"):
+            if os.path.exists(q):
+                os.remove(q)
+    return boosters[0], boosters[1], "trained"
 
 
 def raw_tokens(path):
@@ -590,7 +629,11 @@ def chance_reliability(ch, seasons=("2022-23", "2023-24", "2024-25", "2025-26"))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true", help="fit and test only; write nothing")
+    ap.add_argument("--refit", action="store_true", help="fit the two models again, whatever is saved")
+    ap.add_argument("--past-seasons", action="store_true", help="rewrite past seasons' files too (frozen otherwise)")
     args = ap.parse_args()
+    if args.past_seasons:
+        rs_common.allow_past_seasons()
     import warnings
     warnings.filterwarnings("ignore", message="X does not have valid feature names")
     import lightgbm as lgb
@@ -609,8 +652,10 @@ def main():
 
     params = dict(n_estimators=400, learning_rate=0.05, num_leaves=63, min_child_samples=200, subsample=0.8,
                   subsample_freq=1, colsample_bytree=0.8, random_state=0, verbose=-1)
-    m_s = lgb.LGBMClassifier(**params).fit(Xtr, ystr)
-    m_c = lgb.LGBMClassifier(**params).fit(Xtr, yctr)
+    import time
+    t0 = time.time()
+    m_s, m_c, how = fit_or_load(lgb, Xtr, ystr, yctr, params, [t[2] for t in tr], args.refit)
+    print(f"models {how} ({time.time() - t0:.0f} s)")
 
     # baselines, fitted on train: one goal rate per 2 m distance band, and one per 16 x 12 zone
     fi = {f: i for i, f in enumerate(FEATURES)}
@@ -619,7 +664,7 @@ def main():
     res = {"train_seasons": sorted(TRAIN), "test_season": TEST, "horizon_actions": HORIZON,
            "train_actions": int(len(Xtr)), "test_actions": int(len(Xte)), "test_matches": len(te)}
     for lab, ytr, yte, m in (("score", ystr, yste, m_s), ("concede", yctr, ycte, m_c)):
-        p = m.predict_proba(Xte)[:, 1]
+        p = m.predict(Xte)
         res[lab] = {
             "rate": round(float(yte.mean()), 5),
             "model": scores(yte, p),
@@ -632,7 +677,7 @@ def main():
             print(f"   predicted {c['predicted']:.4f}  observed {c['observed']:.4f}")
 
     # player values: one model scores every season (train seasons are in-sample, said so in model.json)
-    preds = [(m_s.predict_proba(t[4])[:, 1], m_c.predict_proba(t[4])[:, 1]) for t in tables]
+    preds = [(m_s.predict(t[4]), m_c.predict(t[4])) for t in tables]
     sv = start_values([t for t in tables if t[1] in TRAIN], [p for t, p in zip(tables, preds) if t[1] in TRAIN])
     tab = defaultdict(lambda: [0, 0.0, 0.0, 0, 0.0, 0, [0.0] * 24, [0.0] * 24])
     ch = defaultdict(lambda: {"m": defaultdict(int), "f": defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0])),
@@ -699,7 +744,7 @@ def main():
                                           "pv_def": repeatability(tab, a, b, 4)}
                             for a, b in (("2023-24", "2024-25"), ("2024-25", "2025-26"))}
     print("repeatability", json.dumps(res["repeatability"]))
-    imp = sorted(zip(FEATURES, m_s.booster_.feature_importance("gain")), key=lambda t: -t[1])
+    imp = sorted(zip(FEATURES, m_s.feature_importance("gain")), key=lambda t: -t[1])
     res["top_features_score"] = [f for f, _ in imp[:8]]
     print("top features", res["top_features_score"])
 
@@ -717,18 +762,27 @@ def main():
 
     out_dir = os.path.join(ROOT, "pv")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "model.json"), "w", encoding="utf-8") as fh:
-        json.dump(res, fh, indent=1)
+    # past seasons are frozen (the user's rule, 2026-12-22): only each competition's newest season is written
+    newest = {}
+    for t in tables:
+        newest[t[0]] = max(newest.get(t[0], t[1]), t[1])
+    season_of = {(t[0], t[2]): t[1] for t in tables}
+    keep = lambda key, season, path: rs_common.frozen(season, newest.get(key)) and os.path.exists(path)
+    write_atomic(os.path.join(out_dir, "model.json"), json.dumps(res, indent=1))
     by_file = defaultdict(dict)
     for (key, season, team, name), (mins, mv, al, n, df, ndf, gm, gd) in tab.items():
         by_file[(key, season)][team + " @@ " + name] = [mins, round(mv, 3), round(al, 3), n, round(df, 3), ndf,
                                                         [round(x * 1000) for x in gm], [round(x * 1000) for x in gd]]
     for (key, season), d in sorted(by_file.items()):
-        with open(os.path.join(out_dir, f"{key}_{season}.js"), "w", encoding="utf-8") as fh:
-            fh.write("window.LL_PV=window.LL_PV||{};window.LL_PV[%s]=window.LL_PV[%s]||{};window.LL_PV[%s][%s]=%s;\n" % (
-                json.dumps(key), json.dumps(key), json.dumps(key), json.dumps(season),
-                json.dumps(d, separators=(",", ":"), ensure_ascii=False)))
+        if keep(key, season, os.path.join(out_dir, f"{key}_{season}.js")):
+            continue
+        write_atomic(os.path.join(out_dir, f"{key}_{season}.js"),
+                     "window.LL_PV=window.LL_PV||{};window.LL_PV[%s]=window.LL_PV[%s]||{};window.LL_PV[%s][%s]=%s;\n" % (
+                         json.dumps(key), json.dumps(key), json.dumps(key), json.dumps(season),
+                         json.dumps(d, separators=(",", ":"), ensure_ascii=False)))
     for (key, season), C in sorted(ch.items()):
+        if keep(key, season, os.path.join(out_dir, f"chances_{key}_{season}.js")):
+            continue
         lg = defaultdict(lambda: [0, 0.0, 0])
         for team in C["f"]:
             for c, r in C["f"][team].items():
@@ -741,13 +795,15 @@ def main():
         for team, w in C["w"].items():
             if team in out["t"] and sum(w):
                 out["t"][team].update({"w": w, "wx": round(C["wx"][team] / sum(w), 1), "op": C["op"][team], "wm": C["wm"][team]})
-        with open(os.path.join(out_dir, f"chances_{key}_{season}.js"), "w", encoding="utf-8") as fh:
-            fh.write("window.LL_CH=window.LL_CH||{};window.LL_CH[%s]=window.LL_CH[%s]||{};window.LL_CH[%s][%s]=%s;\n" % (
-                json.dumps(key), json.dumps(key), json.dumps(key), json.dumps(season),
-                json.dumps(out, separators=(",", ":"), ensure_ascii=False)))
+        write_atomic(os.path.join(out_dir, f"chances_{key}_{season}.js"),
+                     "window.LL_CH=window.LL_CH||{};window.LL_CH[%s]=window.LL_CH[%s]||{};window.LL_CH[%s][%s]=%s;\n" % (
+                         json.dumps(key), json.dumps(key), json.dumps(key), json.dumps(season),
+                         json.dumps(out, separators=(",", ":"), ensure_ascii=False)))
     # the move before every shot, one file per match (written only when it changed)
     n_ch = 0
     for (key, mid), lst in chains.items():
+        if keep(key, season_of.get((key, mid)), os.path.join(out_dir, "chains", key, mid + ".js")):
+            continue
         names = []
         for c in lst:
             for a in c["a"]:
@@ -765,8 +821,7 @@ def main():
             with open(fp, encoding="utf-8") as fh:
                 old = fh.read()
         if old != txt:
-            with open(fp, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(txt)
+            write_atomic(fp, txt)
             n_ch += 1
     print(f"wrote pv/model.json, {len(by_file)} season files, {len(ch)} chance files, {n_ch} of {len(chains)} chain files changed")
 

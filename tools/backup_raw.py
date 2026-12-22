@@ -9,25 +9,41 @@ One zip per competition and season (<key>_<season>.zip). Each zip carries SHA256
 file) so the copy on the drive can be checked later, and BACKUP_MANIFEST.txt next to the zips lists
 every zip with its file count and size. A zip that already exists with the same file list and hashes
 is left alone. The backup folder is outside OneDrive on purpose (GBs of JSON should not sync).
+
+The competitions come from leagues/*/league.json ("source" + "pkg"), so a new one is backed up by itself.
+A changed zip replaces the old one only if no file name went missing and the raw size did not shrink by
+more than 10% (a source folder emptied by mistake must not wipe the backup); the old zip is kept as
+<zip>.prev. A refused zip is reported and the run exits 1.
 """
 import argparse
+import glob
 import hashlib
+import json
 import os
 import sys
 import zipfile
 
-DESK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SOURCES = [   # (zip prefix, folder holding <season>/ subfolders, or a flat folder with season given)
-    ("laliga", os.path.join(DESK, "XLALIGA", "laliga", "matches"), None),
-    ("epl", os.path.join(DESK, "XEPL", "epl", "matches"), None),
-    ("ucl", os.path.join(DESK, "XUCL", "ucl", "matches"), None),
-    ("seriea", os.path.join(DESK, "XSERIEA", "seriea", "matches"), None),
-    ("ligue1", os.path.join(DESK, "XLIGUE1", "ligue1", "matches"), None),
-    ("bundesliga", os.path.join(DESK, "XBUNDESLIGA", "bundesliga", "matches"), None),
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DESK = os.path.dirname(ROOT)
+EXTRA = [   # not on RSoccer, still backed up: (zip prefix, folder, season of a flat folder or None)
     ("wc", os.path.join(DESK, "XWORLDCUPTWIT", "wc2026", "matches"), "2026"),
     # an older-format copy of La Liga 2025/26 left in the World Cup repo: kept as its own zip
     ("laliga-xworldcuptwit-copy", os.path.join(DESK, "XWORLDCUPTWIT", "laliga", "matches"), None),
 ]
+SHRINK = 0.10      # a new zip may hold up to 10% less raw data than the one it replaces, never fewer names
+
+
+def sources(root=ROOT):
+    """(zip prefix, folder holding <season>/ subfolders, or a flat folder with season given), one per competition
+    in leagues/*/league.json (its pipeline's <repo>/<pkg>/matches), then EXTRA."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(root, "leagues", "*", "league.json"))):
+        with open(p, encoding="utf-8") as fh:
+            lg = json.load(fh)
+        if lg.get("source") and not lg.get("static"):
+            repo = os.path.dirname(os.path.normpath(os.path.join(root, lg["source"])))
+            out.append((lg["key"], os.path.join(repo, lg.get("pkg") or lg["key"], "matches"), None))
+    return out + EXTRA
 
 
 def sha(path):
@@ -39,7 +55,7 @@ def sha(path):
 
 
 def jobs():
-    for prefix, folder, flat in SOURCES:
+    for prefix, folder, flat in sources():
         if not os.path.isdir(folder):
             continue
         if flat:
@@ -64,9 +80,31 @@ def existing_ok(zp, sums):
         return False
 
 
+def zip_contents(zp):
+    """{name: raw size} of a zip's data files (SHA256SUMS.txt left out), or None if unreadable."""
+    try:
+        with zipfile.ZipFile(zp) as z:
+            return {i.filename: i.file_size for i in z.infolist() if i.filename != "SHA256SUMS.txt"}
+    except (OSError, zipfile.BadZipFile):
+        return None
+
+
+def replace_ok(old, new):
+    """(ok, why) for replacing a zip holding `old` ({name: size}) with one holding `new`."""
+    if old is None:
+        return True, ""
+    lost = sorted(set(old) - set(new))
+    if lost:
+        return False, f"{len(lost)} file(s) would be lost (e.g. {lost[0]})"
+    a, b = sum(old.values()), sum(new.values())
+    if a and b < a * (1 - SHRINK):
+        return False, f"raw size would shrink {a / 1e6:.0f} -> {b / 1e6:.0f} MB"
+    return True, ""
+
+
 def make(out):
     os.makedirs(out, exist_ok=True)
-    rows = []
+    rows, refused = [], []
     for prefix, season, folder in jobs():
         names = files_of(folder)
         if not names:
@@ -76,11 +114,19 @@ def make(out):
         if existing_ok(zp, sums):
             state = "unchanged"
         else:
+            ok, why = replace_ok(zip_contents(zp) if os.path.exists(zp) else None,
+                                 {n: os.path.getsize(os.path.join(folder, n)) for n in names})
+            if not ok:
+                print(f"  {os.path.basename(zp)}: NOT replaced, {why}; the old zip is kept", flush=True)
+                refused.append(os.path.basename(zp))
+                continue
             tmp = zp + ".part"
             with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
                 z.writestr("SHA256SUMS.txt", sums)
                 for n in names:
                     z.write(os.path.join(folder, n), n)
+            if os.path.exists(zp):
+                os.replace(zp, zp + ".prev")     # one older copy, in case the new one is wrong after all
             os.replace(tmp, zp)
             state = "written"
         raw = sum(os.path.getsize(os.path.join(folder, n)) for n in names)
@@ -92,6 +138,9 @@ def make(out):
         for z, n, raw, size, folder in rows:
             fh.write(f"{z}\t{n} files\traw {raw / 1e6:.0f} MB\tzip {size / 1e6:.0f} MB\tfrom {folder}\n")
     print(f"backup_raw: {len(rows)} zips in {out}, {sum(r[3] for r in rows) / 1e9:.2f} GB")
+    if refused:
+        print(f"backup_raw: {len(refused)} zip(s) refused: {', '.join(refused)}")
+    return refused
 
 
 def verify(out):
@@ -116,7 +165,7 @@ def main():
     a = ap.parse_args()
     if a.verify:
         sys.exit(1 if verify(a.out) else 0)
-    make(a.out)
+    sys.exit(1 if make(a.out) else 0)
 
 
 if __name__ == "__main__":

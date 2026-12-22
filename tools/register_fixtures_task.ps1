@@ -7,7 +7,7 @@ $pyw = (& py -c "import sys,os;print(os.path.join(os.path.dirname(sys.executable
 $action = New-ScheduledTaskAction -Execute $pyw -Argument "tools\fixtures_update.py" -WorkingDirectory $root
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(10) -RepetitionInterval (New-TimeSpan -Hours 3)
 $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable `
-  -ExecutionTimeLimit (New-TimeSpan -Hours 1) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+  -ExecutionTimeLimit (New-TimeSpan -Hours 3) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskPath "\RSoccer\" -TaskName "RSoccer_Fixtures" -Action $action -Trigger $trigger `
   -Settings $settings -Description "RSoccer: fixtures and results from FotMob only (no scraping). tools/fixtures_update.py" -Force | Out-Null
 Get-ScheduledTask -TaskPath "\RSoccer\" | Select-Object TaskName, State

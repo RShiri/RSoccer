@@ -14,9 +14,15 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.dirname(__dirname);
+// a page-less stand-in for site/util.js and match_preview.js: enough DOM for their top level to run in node
+function fakeDocument() {
+  const el = () => ({ setAttribute() {}, getAttribute: () => null, appendChild() {}, addEventListener() {}, style: {}, classList: { add() {}, remove() {} } });
+  return { documentElement: Object.assign(el(), { clientWidth: 1200 }), readyState: "complete", head: el(), body: el(),
+    querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, createElement: el, addEventListener() {} };
+}
 
 function load(files) {
-  const ctx = { window: {} };
+  const ctx = { window: {}, document: fakeDocument(), location: { pathname: "/", search: "" } };
   vm.createContext(ctx);
   for (const f of files) vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: f });
   return ctx.window;
@@ -86,12 +92,15 @@ function league(lg) {
   const overdue = D.matches.filter(m => !m.played && m.date < today).length;   // kicked off, no result yet
   // played but no match file yet (no WhoScored scrape): the result is shown, the analysis waits
   const waiting = played.filter(m => !m.has_events).sort((a, b) => (b.kickoff || b.date).localeCompare(a.kickoff || a.date));
+  // saved from FotMob alone (no WhoScored events): the result and the shots, no passes or player data yet
+  const partial = played.filter(m => Array.isArray(m.sources) && m.sources.indexOf("whoscored") < 0)
+    .sort((a, b) => (a.kickoff || a.date).localeCompare(b.kickoff || b.date));
   const byDate = (a, b) => (a.kickoff || a.date).localeCompare(b.kickoff || b.date);
   const last = played.slice().sort(byDate).reverse().slice(0, 12).map(matchRow);
   const next = upcoming.slice().sort(byDate).slice(0, 12).map(m => Object.assign(matchRow(m), { o: oddsOf(m, D) }));
   const c = D.counts || {};
   const maxMins = Math.max(0, ...players.map(p => p.mins || 0));
-  return {
+  const out = {
     key: lg.key, name: lg.name, he: lg.name_he, short: lg.short || lg.name, accent: lg.accent, format: lg.format, country: lg.country || "",
     country_he: lg.country_he || "", season: s, status: D.status || "", stageNow: D.stageNow || null,
     counts: { played: c.played, total: c.total, xg: c.with_xg, full: played.filter(m => !m.sources || m.sources.includes("whoscored")).length, md: Math.max(0, ...(D.standings || []).map(r => r.P || 0)), mds: c.matchdays },
@@ -106,6 +115,11 @@ function league(lg) {
     leaders: leaders(players, Math.round(maxMins * 0.3)),
     seasons: Object.keys(IDX.seasons || {}).sort(),
   };
+  // for health.json only (not in hub.js): the oldest of ALL the waiting matches (wait keeps the 12 newest)
+  Object.defineProperty(out, "_health", { enumerable: false, value: {
+    oldest_waiting: waiting.length ? waiting[waiting.length - 1].date : null,
+    partial: partial.length, oldest_partial: partial.length ? partial[0].date : null } });
+  return out;
 }
 
 /* expected-goals table: xG for / against per team over the played matches that have xG */
@@ -140,7 +154,8 @@ function main() {
   if (strip(old) !== strip(text)) fs.writeFileSync(p, text);
   // health.json: the same state for a machine (a phone alert, a check from another session)
   const health = { leagues: out.map(l => ({ key: l.key, season: l.season, played: l.counts.played, analysed: l.counts.played - l.waitN,
-    waiting: l.waitN, oldest_waiting: l.wait.length ? l.wait[l.wait.length - 1].d : null, overdue: l.overdue, data_updated: l.updated })) };
+    waiting: l.waitN, oldest_waiting: l._health.oldest_waiting, partial: l._health.partial, oldest_partial: l._health.oldest_partial,
+    overdue: l.overdue, data_updated: l.updated })) };
   const hp = path.join(ROOT, "health.json"), htext = JSON.stringify(health, null, 1) + "\n";
   if (!fs.existsSync(hp) || fs.readFileSync(hp, "utf8") !== htext) fs.writeFileSync(hp, htext);
   console.log("  hub.js: " + out.length + " competitions, " + Math.round(text.length / 1024) + " KB" +

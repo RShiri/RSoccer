@@ -47,6 +47,8 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import rs_common as R  # noqa: E402
 PY = sys.executable
 PY_CON = os.path.join(os.path.dirname(PY), "python.exe")      # the task runs pythonw; children need python
 if not os.path.exists(PY_CON):
@@ -88,12 +90,15 @@ def log(msg):
         fh.write(line + "\n")
 
 
-def run(args, cwd=ROOT, check=False):
-    log("$ " + " ".join(args))
-    r = subprocess.run(args, cwd=cwd, text=True, encoding="utf-8", errors="replace",
+def run(args, cwd=None, check=False, quiet=False):
+    cwd = cwd or ROOT                         # at call time (the tests point ROOT at a scratch repo)
+    if not quiet:
+        log("$ " + " ".join(args))
+    # children print club names: UTF-8 whatever the console's code page (cp1255 crashed them, 2026-12-21)
+    r = subprocess.run(args, cwd=cwd, text=True, encoding="utf-8", errors="replace", env=R.child_env(),
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=NO_WINDOW)
     tail = "\n".join(r.stdout.strip().splitlines()[-6:])
-    if tail:
+    if tail and not quiet:
         log(tail)
     if check and r.returncode:
         raise SystemExit(f"failed ({r.returncode}): {' '.join(args)}")
@@ -105,7 +110,7 @@ def run_logged(args, cwd, env=None, timeout=None):
     is ended together with the processes it started (its Chrome too); then the return code is 124."""
     log(f"$ {' '.join(args)}   (in {cwd})")
     with open(LOG_FILE, "a", encoding="utf-8") as fh:
-        p = subprocess.Popen(args, cwd=cwd, env=env, stdout=fh, stderr=subprocess.STDOUT, creationflags=NO_WINDOW)
+        p = subprocess.Popen(args, cwd=cwd, env=R.child_env(env), stdout=fh, stderr=subprocess.STDOUT, creationflags=NO_WINDOW)
         try:
             return p.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
@@ -116,15 +121,8 @@ def run_logged(args, cwd, env=None, timeout=None):
 
 
 def leagues():
-    out = []
-    for k in sorted(os.listdir(os.path.join(ROOT, "leagues"))):
-        p = os.path.join(ROOT, "leagues", k, "league.json")
-        if os.path.exists(p):
-            with open(p, encoding="utf-8") as fh:
-                lg = json.load(fh)
-            if lg.get("status") != "planned":           # tools/new_league.py: not live yet
-                out.append(lg)
-    return sorted(out, key=lambda l: (l.get("order", 99), l["key"]))
+    """Every competition on the site, in "order" ("planned" ones, tools/new_league.py, are not live yet)."""
+    return R.leagues("site", ROOT)
 
 
 def pipeline(lg):
@@ -134,9 +132,13 @@ def pipeline(lg):
     return repo, os.path.join(repo, lg.get("pkg") or lg["key"])
 
 
-def newest_season(pkg):
+def seasons_on_disk(pkg):
     d = os.path.join(pkg, "schedules")
-    names = sorted(f[9:-5] for f in os.listdir(d) if f.startswith("SCHEDULE_") and f.endswith(".json")) if os.path.isdir(d) else []
+    return sorted(f[9:-5] for f in os.listdir(d) if f.startswith("SCHEDULE_") and f.endswith(".json")) if os.path.isdir(d) else []
+
+
+def newest_season(pkg):
+    names = seasons_on_disk(pkg)
     return names[-1] if names else None
 
 
@@ -183,7 +185,8 @@ def ws_paused(st, now):
 
 def due_matches(lg, now, paused=False):
     """(season, [match ...]) over and not scraped yet, oldest first; also, unless WhoScored is
-    cooling down, recent matches saved from FotMob alone (the pipeline's --redo-partial completes them)."""
+    cooling down, recent matches saved from FotMob alone (the pipeline's --redo-partial completes them).
+    The newest season only: past seasons are frozen (the user's rule, 2026-12-22; see rs_common.past_allowed)."""
     repo, pkg = pipeline(lg)
     season = newest_season(pkg)
     if not season:
@@ -234,6 +237,11 @@ def save_state(st):
         json.dump(st, fh, indent=1)
 
 
+def backoff(s):
+    """How long to wait after the attempts so far at the same thing: 30 min, 1 h, 2 h ... 24 h."""
+    return min(BACKOFF_FIRST * 2 ** max(s.get("attempts", 1) - 1, 0), BACKOFF_MAX)
+
+
 def decide(lg, st, now):
     """('run' | 'wait' | 'idle', reason, season, due ids)."""
     season, due = due_matches(lg, now, bool(ws_paused(st, now)))
@@ -242,7 +250,10 @@ def decide(lg, st, now):
     ids = [m["fotmob_id"] for m in due]
     s = st.get(lg["key"], {})
     last = datetime.datetime.fromisoformat(s["last_run"]) if s.get("last_run") else None
-    if rebuild_pending(lg) and not (s.get("rc") and last and now - last < BACKOFF_FIRST):
+    if rebuild_pending(lg):
+        # a build that failed again backs off like any other failure (it used to retry every 30 min forever)
+        if s.get("rc") and last and now < last + backoff(s):
+            return "wait", f"{len(ids)} due, unfinished build, retry after {(last + backoff(s)).astimezone():%a %H:%M}", season, ids
         return "run", f"{len(ids)} due, unfinished build", season, ids
     if ids and ws_left(st) <= 0 and not ws_paused(st, now):
         return "wait", f"{len(ids)} due, today's {WS_DAILY_CAP} WhoScored matches are used up", season, ids
@@ -251,7 +262,7 @@ def decide(lg, st, now):
             return "run", "fixture refresh", season, ids
         return "idle", "nothing due", season, ids
     if s.get("ids") == ids and last:                # tried this exact list already: back off
-        wait = min(BACKOFF_FIRST * 2 ** max(s.get("attempts", 1) - 1, 0), BACKOFF_MAX)
+        wait = backoff(s)
         if now < last + wait:
             return "wait", f"{len(ids)} due, retry after {(last + wait).astimezone():%a %H:%M}", season, ids
     return "run", f"{len(ids)} due (first: {due[0].get('home')} v {due[0].get('away')})", season, ids
@@ -264,8 +275,15 @@ def lock_held(lg):
         return False
     try:
         fh = open(p, "a+")
-    except OSError:
-        return True
+    except OSError as e:
+        # can't even open it (permissions, a folder of that name...): that is not a scrape running. Held only while
+        # it is fresh, so a broken file can't block the competition for ever (it used to return True every time)
+        try:
+            fresh = time.time() - os.path.getmtime(p) < LEAGUE_END
+        except OSError:
+            fresh = False
+        log(f"{lg['key']}: can't read its scrape lock {p} ({e}): " + ("treated as held (recent)" if fresh else "ignored (old)"))
+        return fresh
     try:
         import msvcrt
         fh.seek(0)
@@ -324,7 +342,7 @@ def update_league(lg, season, started, now):
         rep = {}
     if rep.get("asked"):
         st["_ws_day"] = {"date": f"{datetime.date.today()}", "asked": WS_DAILY_CAP - ws_left(st) + rep["asked"]}
-        note += f", {rep['ok']} saved, {rep['failed']} failed, WhoScored today {st['_ws_day']['asked']}/{WS_DAILY_CAP}"
+        note += f", {rep.get('ok', '?')} saved, {rep.get('failed', '?')} failed, WhoScored today {st['_ws_day']['asked']}/{WS_DAILY_CAP}"
     if rep.get("blocked"):
         until = now_utc() + WS_PAUSE
         st["_ws_pause_until"] = until.isoformat()
@@ -351,8 +369,44 @@ def on_main():
 
 # Files people edit by hand. Uncommitted changes there mean someone is mid-edit: publishing then would
 # build pages from half-done code and commit it under "[RSoccer] update", so the run waits.
-HAND_EDITED = ["site", "tools", "tests", "home.js", "home.css", "cross.js", "CLAUDE.md", "PLAN.md", "README.md",
-               "README_HE.md", "ARCHIVE_PLAN.md", "sw.js", "leagues/seriea/site", ":(glob)leagues/*/league.json", "leagues/teams_he.json"]
+HAND_EDITED = ["site", "tools", "tests", ".github", "assets", ".gitignore", ".nojekyll", "home.js", "home.css", "cross.js",
+               "sw.js", "404.html", "CLAUDE.md", "PLAN.md", "README.md", "README_HE.md", "ARCHIVE_PLAN.md", "DEVELOPMENT.md",
+               "PROGRESS.md", "leagues/seriea/site", ":(glob)leagues/*/league.json", "leagues/teams_he.json",
+               "leagues/roles.json", "leagues/player_photos.json"]
+# index.html is both: written by hand, and make_pages.py re-versions its links (?v=) and its <!--rs-meta--> block.
+# A change beyond those is a hand edit (index_hand_edited()).
+
+
+def generated_paths():
+    """What the publish commits: the files the tools write, nothing else (a stray file or a half-done hand edit
+    elsewhere is never swept into an "[RSoccer] update" commit, as `git add -A` did).
+      import_league.py   <key>/, team_logos/<key>/, leagues/<key>/site/ (own_files)
+      possession_value / live_extra / roles   pv/, roles/
+      make_pages.py      <key>/, sitemap.xml, leagues.js, search.js, rsoccer.js, index.html (versions only),
+                         hub.js + health.json (build_hub.js), cross/ + cross_index.js (build_cross.js)
+      write_run()        run.json"""
+    keys = [lg["key"] for lg in R.read_leagues(ROOT)]
+    out = keys + ["team_logos", "pv", "roles", "cross", "cross_index.js", "hub.js", "health.json", "run.json", "search.js",
+                  "leagues.js", "rsoccer.js", "sitemap.xml", "index.html"]
+    out += [f"leagues/{k}/site" for k in keys if k != "seriea"]       # Serie A's own files are hand-edited (HAND_EDITED)
+    return out
+
+
+def _strip_generated(t):
+    import re
+    t = re.sub(r"\n?<!--rs-meta-->.*?<!--/rs-meta-->", "", t, flags=re.S)
+    return re.sub(r"\?v=[0-9a-f]*", "", t).replace("\r\n", "\n")
+
+
+def index_hand_edited():
+    """index.html differs from the commit in more than make_pages.py's versions and meta block."""
+    rc, head = run(["git", "show", "HEAD:index.html"], quiet=True)
+    try:
+        with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
+            now = fh.read()
+    except OSError:
+        return False
+    return rc == 0 and _strip_generated(now) != _strip_generated(head)
 
 
 class _PublishLock:
@@ -384,12 +438,71 @@ def safe_to_publish():
     if os.path.exists(os.path.join(ROOT, ".git", "MERGE_HEAD")):
         log("publish: a merge is unfinished in RSoccer (.git/MERGE_HEAD) -- not publishing")
         return False
-    _, dirty = run(["git", "status", "--porcelain", "--", *HAND_EDITED])
-    if (dirty or "").strip():
-        log("publish: uncommitted hand edits (" + ", ".join(l[3:] for l in dirty.splitlines() if l.strip())[:200]
-            + ") -- not publishing until they are committed")
+    rc, dirty = run(["git", "status", "--porcelain", "--", *HAND_EDITED])
+    if rc:
+        log(f"publish: git status failed (rc={rc}) -- not publishing")
+        return False
+    dirty = [l[3:] for l in (dirty or "").splitlines() if l.strip()]
+    if index_hand_edited():
+        dirty.append("index.html")
+    if dirty:
+        log("publish: uncommitted hand edits (" + ", ".join(dirty)[:200] + ") -- not publishing until they are committed")
         return False
     return True
+
+
+INDEX_LOCK_STALE = 30 * 60      # seconds
+
+
+def git_running():
+    """Is any git process running on this computer (Windows)?"""
+    try:
+        r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq git.exe", "/NH"], capture_output=True, text=True,
+                           creationflags=NO_WINDOW, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return True                                  # can't tell: assume it is
+    return "git.exe" in (r.stdout or "").lower()
+
+
+def clear_index_lock():
+    """True when git may write its index. A .git/index.lock left by a git that died (a shutdown) blocks every
+    later `git add` / commit: one older than 30 min with no git running is removed (and logged); otherwise False."""
+    p = os.path.join(ROOT, ".git", "index.lock")
+    if not os.path.exists(p):
+        return True
+    try:
+        age = time.time() - os.path.getmtime(p)
+    except OSError:
+        return not os.path.exists(p)
+    if age < INDEX_LOCK_STALE or git_running():
+        log(f"publish: .git/index.lock is held ({age / 60:.0f} min old, git {'running' if git_running() else 'not running'}) -- not publishing")
+        return False
+    try:
+        os.remove(p)
+    except OSError as e:
+        log(f"publish: could not remove a stale .git/index.lock ({e}) -- not publishing")
+        return False
+    log(f"publish: removed a stale .git/index.lock ({age / 60:.0f} min old, no git running)")
+    return True
+
+
+def stage_generated():
+    """git add only the generated paths (generated_paths()): the list staged, or None (logged) if git refused."""
+    paths = []
+    for p in generated_paths():
+        if os.path.exists(os.path.join(ROOT, p)):
+            paths.append(p)
+        else:                                        # gone from disk: stage the removal if git knows it
+            _, known = run(["git", "ls-files", "--", p], quiet=True)
+            if (known or "").strip():
+                paths.append(p)
+    if not paths:
+        return []
+    rc, out = run(["git", "add", "-A", "--", *paths])
+    if rc:
+        log(f"publish: git add failed (rc={rc}) -- not committing")
+        return None
+    return paths
 
 
 def publish(push, notes):
@@ -431,15 +544,20 @@ def _publish(push, notes):
     if rc:
         notes.append(f"live_extra rc={rc}")
     run([PY, os.path.join(HERE, "make_pages.py")], check=True)
-    run(["git", "add", "-A"])
-    rc, _ = run(["git", "diff", "--cached", "--quiet"])
+    # make_pages takes minutes: someone may have started a hand edit meanwhile, or a dead git left its lock
+    paths = safe_to_publish() and clear_index_lock() and stage_generated()
+    if paths is None or paths is False:
+        notes.append("not committed (see update.log)")
+        return False
+    # only those paths: anything someone else staged by hand stays out of the update commit
+    rc, _ = run(["git", "diff", "--cached", "--quiet", "--", *paths]) if paths else (0, "")
     if rc == 0:
         log("publish: nothing changed")
         return push_if_ahead(push)
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     # what the run did goes in the commit message (and update.log), not in a PROGRESS.md line per publish
     msg = f"[RSoccer] update {stamp}" + (f"\n\n{'; '.join(notes)}" if notes else "")
-    run(["git", "commit", "-q", "-m", msg], check=True)
+    run(["git", "commit", "-q", "-m", msg, "--", *paths], check=True)
     return push_if_ahead(push)
 
 
@@ -467,22 +585,50 @@ def push_if_ahead(push):
     return True
 
 
-def write_run(results, now):
-    """run.json at the site root: how the last scraping run went, per competition. It is committed with the
-    publish, and the GitHub Action .github/workflows/health.yml (tools/health_check.py) opens an issue when
-    a competition failed, so a failed Monday reaches the phone without this computer doing anything."""
+def _iso(t):
+    return t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def write_run(results, now, keep_failed_only=False):
+    """run.json at the site root: how each competition's latest run went, {rc, note, time} per competition. It is
+    committed with the publish, and the GitHub Action .github/workflows/health.yml (tools/health_check.py) opens an
+    issue when a competition failed, so a failed Monday reaches the phone without this computer doing anything.
+    Merged with the file already there: a competition this run did not touch keeps its own last result, and a
+    failure stays until that competition's next good run. keep_failed_only: a success only replaces a failed (or
+    missing) entry (fixtures_update.py: a clean FotMob rebuild shows the pipeline works again, but is no news over a
+    good scrape); a failure is always written."""
+    p = os.path.join(ROOT, "run.json")
+    try:
+        with open(p, encoding="utf-8") as fh:
+            old = json.load(fh)
+    except (OSError, ValueError):
+        old = {}
+    leagues_ = {}
+    for k, r in (old.get("leagues") or {}).items():
+        if isinstance(r, dict):
+            leagues_[k] = dict(r, time=r.get("time") or old.get("time"))     # files from before 2026-12-22: one time for all
+    for k, r in results.items():
+        if keep_failed_only and not r.get("rc") and k in leagues_ and not leagues_[k].get("rc"):
+            continue
+        leagues_[k] = {"rc": r.get("rc"), "note": r.get("note", ""), "time": _iso(now)}
     blk = None
     try:
         with open(WS_BLOCK_FILE, encoding="utf-8") as fh:
-            blk = json.load(fh).get("until")
-    except (OSError, ValueError, AttributeError):
-        pass
+            blk = datetime.datetime.fromisoformat(str(json.load(fh).get("until")))
+        if blk.tzinfo is None:
+            blk = blk.replace(tzinfo=datetime.timezone.utc)
+    except (OSError, ValueError, AttributeError, TypeError):
+        blk = None
     pause = ws_paused(load_state(), now_utc())
-    blk = pause.strftime("%Y-%m-%dT%H:%M:%SZ") if pause else blk
-    out = {"time": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "leagues": results, "whoscored_paused_until": blk}
-    with open(os.path.join(ROOT, "run.json"), "w", encoding="utf-8", newline="\n") as fh:
+    blk = pause or blk
+    out = {"time": _iso(now), "leagues": dict(sorted(leagues_.items())),
+           # only a pause still running: an old one would show in the health report as if it were now
+           "whoscored_paused_until": _iso(blk) if blk and blk > now_utc() else None}
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
+    os.replace(tmp, p)
 
 
 def backup():
@@ -500,10 +646,13 @@ def main():
     ap.add_argument("--only", nargs="*", help="competition keys to update (default: all)")
     ap.add_argument("--no-scrape", action="store_true", help="no league update, import + publish only")
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--past-seasons", action="store_true",
+                    help="also rewrite past seasons' files (frozen otherwise: the user's rule, 2026-12-22)")
     ap.add_argument("--match-days", action="store_true", help=argparse.SUPPRESS)   # old task flag = --auto
     a = ap.parse_args()
-    if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="replace")          # club names with accents on a cp1255 console
+    R.console_utf8()                          # club names with accents on a cp1255 console
+    if a.past_seasons or R.past_allowed():
+        R.allow_past_seasons(log)             # children (import_league, make_pages, pv, roles) inherit it
     started = time.time()                     # before the waits below: the task's own time limit counts them
     auto = a.auto or a.match_days or a.catchup
     held = []                                 # locks, kept until this process ends

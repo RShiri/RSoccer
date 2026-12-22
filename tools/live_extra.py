@@ -15,10 +15,10 @@ import os
 import re
 import sys
 import time
-import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import possession_value as pv  # noqa: E402
+import rs_common  # noqa: E402
 
 ROOT = pv.ROOT
 OUT = os.path.join(ROOT, "pv", "live")
@@ -31,7 +31,9 @@ def kind(v):
 
 
 def fold(s):
-    return "".join(c for c in unicodedata.normalize("NFD", s or "") if not unicodedata.combining(c))
+    """Raw WhoScored names against the line-ups' (already plain ASCII): one rule for both, rs_common.ascii_name, so
+    "Højlund" meets "Hojlund" (NFD alone kept the "ø" and the two never matched)."""
+    return rs_common.ascii_name(s)
 
 
 def defending(D, raw):

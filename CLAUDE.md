@@ -51,7 +51,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   any held `<pkg>_scrape.lock` (a scrape started by hand) skips the tick. `--check` shows what is due. State + log:
   `%LOCALAPPDATA%\RSoccer\update_state.json`, `update.log`. The per-site tasks (LaLiga_AutoUpdate, LaLiga_WeeklyUpdate,
   UCL_AutoUpdate, EPL_WeeklyUpdate, RSoccer_Sync) are disabled; don't re-enable them, or two scrapes collide.
-* **FotMob-only fixtures: `\RSoccer\RSoccer_Fixtures`** (every 3 h, `pythonw tools\fixtures_update.py`, registered by
+* **FotMob-only fixtures: `\RSoccer\RSoccer_Fixtures`** (every 3 h, time limit 3 h since 2026-12-22, `pythonw tools\fixtures_update.py`, registered by
   `tools/register_fixtures_task.ps1`, 2026-12-15 with the user's OK). Per competition: `build_schedule.py` (no browser), and only
   if the schedule changed (ignoring `generated_utc`) `build_site.py`, commit + push in the source repo, then `sync_all.publish()`.
   RSoccer_Update (the scraping updater) is disabled by the user's choice since 2026-12-13: ask before enabling it.
@@ -134,6 +134,17 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * Raw scrapes are git-ignored in each source repo (`<pkg>/matches/`). Backup: `py tools/backup_raw.py` writes one zip per
   competition-season to `C:\Users\<you>\RSoccer_backup` (outside OneDrive) with SHA256SUMS; `--verify` checks them.
 * Pushes: never force. If rejected: `git pull --no-rebase`, resolve, push. Commit trailer per the user's rules.
+* **Past seasons are frozen** (the user's rule, 2026-12-22): routine runs (sync_all, fixtures_update, import_league, make_pages, possession_value,
+  roles, build_cross) write only each competition's newest season; a past season's files (data/<s>.js, team/player pages, player_lab/<s>/, its match
+  files, stars, m/ stubs, pv/roles/cross files) are neither rewritten nor removed, and data/index.js / players_all.js / player_lab/_index.js keep
+  their past entries. Only `--past-seasons` (or `RSOCCER_PAST_SEASONS=1`, inherited by children) changes them, logged loudly. `rs_common.frozen()`.
+* **Publish commits only generated paths** (2026-12-22, `sync_all.generated_paths()`: `<key>/`, team_logos, pv, roles, cross, run/health/hub/search/leagues/rsoccer.js,
+  sitemap, index.html's versions); `HAND_EDITED` (also .github, assets, 404.html, roles/player_photos.json) blocks it, re-checked after make_pages; a stale
+  `.git/index.lock` (30 min+, no git running) is removed. Children run with `PYTHONUTF8=1` (`rs_common.child_env`). `tools/rs_common.py`: one league filter
+  (`leagues("site"|"updating"|"live")`) and one name fold (`ascii_name`: ø→o before NFKD). `run.json` keeps each competition's latest `{rc, note, time}`;
+  a fixtures rebuild that works clears an earlier failure. health.json has `partial` / `oldest_partial` (alert past 21 days).
+  possession_value caches its two models (`%LOCALAPPDATA%\RSoccer\pv_models`, `--refit`),
+  import_league skips unchanged match files (`import_stamps`, `--no-stamps`). Every page's rs-meta block sets `window.RS_SEARCH_V` (search.js's hash).
 * **Per-competition table zones**: league.json `"zones"` (list of `{cls, from, to, en, he}`, negative places count from the
   bottom; classes z-ucl, z-uclq, z-uel, z-uecl, z-po, z-rel) is written into app.js (`/*ZONES*/`) by make_pages; without it
   La Liga's are used. The projection's "relegated" column uses the z-rel places.

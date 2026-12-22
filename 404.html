@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0c0d10" />
+<meta name="robots" content="noindex" />
+<title>Page not found · RSoccer</title>
+<link rel="icon" href="/RSoccer/assets/icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&display=swap" />
+<!-- Hand-written (GitHub Pages shows it for any missing address, at any depth: every link is absolute).
+     The site's own look: carbon ground, one lime signal colour, cut corners. English, then Hebrew. -->
+<style>
+  :root { --ground: #0c0d10; --plate: #131519; --line: #242830; --ink: #eceef1; --muted: #8b929d; --lime: #d7ff3a;
+          --cond: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Barlow", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--ground); color: var(--ink); font: 16px/1.5 var(--body);
+         display: flex; align-items: center; justify-content: center; padding: 32px 18px; }
+  main { width: 100%; max-width: 620px; }
+  .code { margin: 0; font: italic 800 clamp(72px, 18vw, 140px)/.85 var(--cond); letter-spacing: .01em; }
+  .code span { color: var(--lime); }
+  h1 { margin: 18px 0 4px; font: 700 26px/1.1 var(--cond); text-transform: uppercase; letter-spacing: .04em; }
+  h1::before { content: "// "; color: var(--lime); }
+  p { margin: 0 0 6px; color: var(--muted); }
+  .he { direction: rtl; text-align: right; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .he h1::before { content: ""; }
+  .he h1::after { content: " //"; color: var(--lime); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  nav a { display: inline-block; padding: 9px 14px; background: var(--plate); border: 1px solid var(--line); color: var(--ink);
+          text-decoration: none; font: 700 14px/1 var(--cond); text-transform: uppercase; letter-spacing: .08em;
+          clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+  nav a:hover, nav a:focus-visible { border-color: var(--lime); color: var(--lime); outline: none; }
+  nav a.home { background: var(--lime); border-color: var(--lime); color: #0c0d10; }
+  nav a.home:hover, nav a.home:focus-visible { color: #0c0d10; filter: brightness(1.08); }
+  /* design D "Daylight" (daylight.css on the other pages): white page, dark ink */
+  [data-site-style="d"] { --ground: #f6f7f4; --plate: #ffffff; --line: #d9dcd4; --ink: #15171b; --muted: #5b616b; }
+  [data-site-style="d"] .code span, [data-site-style="d"] h1::before, [data-site-style="d"] .he h1::after { color: #4f6b00; }
+  [data-site-style="d"] nav a:hover, [data-site-style="d"] nav a:focus-visible { border-color: #4f6b00; color: #4f6b00; }
+</style>
+<script>try { if (localStorage.getItem("rsoccer-style") === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) {}</script>
+</head>
+<body>
+<main>
+  <p class="code" aria-hidden="true">4<span>0</span>4</p>
+  <h1>Page not found</h1>
+  <p>This address is not on RSoccer. The match or page may have moved, or the link is cut short.</p>
+  <div class="he" lang="he">
+    <h1>הדף לא נמצא</h1>
+    <p>הכתובת הזו לא קיימת ב־RSoccer. ייתכן שהמשחק או הדף עברו, או שהקישור נקטע.</p>
+  </div>
+  <nav aria-label="RSoccer">
+    <a class="home" href="/RSoccer/">RSoccer · ראשי</a>
+    <a href="/RSoccer/laliga/">La Liga · לה ליגה</a>
+    <a href="/RSoccer/epl/">Premier League · פרמייר ליג</a>
+    <a href="/RSoccer/ucl/">Champions League · ליגת האלופות</a>
+    <a href="/RSoccer/seriea/">Serie A · סרייה A</a>
+    <a href="/RSoccer/bundesliga/">Bundesliga · בונדסליגה</a>
+    <a href="/RSoccer/ligue1/">Ligue 1 · ליגה 1</a>
+  </nav>
+</main>
+</body>
+</html>

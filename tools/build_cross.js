@@ -17,9 +17,15 @@ const vm = require("vm");
 const crypto = require("crypto");
 
 const ROOT = path.dirname(__dirname);
+// a page-less stand-in for site/util.js and match_preview.js: enough DOM for their top level to run in node
+function fakeDocument() {
+  const el = () => ({ setAttribute() {}, getAttribute: () => null, appendChild() {}, addEventListener() {}, style: {}, classList: { add() {}, remove() {} } });
+  return { documentElement: Object.assign(el(), { clientWidth: 1200 }), readyState: "complete", head: el(), body: el(),
+    querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, createElement: el, addEventListener() {} };
+}
 // RS_U.rank (site/util.js): the same tiebreak as the league tables (head-to-head in Spain and Italy)
 const UTIL = (function () {
-  const ctx = { window: {}, document: { documentElement: { getAttribute: () => null } }, location: { pathname: "/", search: "" } };
+  const ctx = { window: {}, document: fakeDocument(), location: { pathname: "/", search: "" } };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "site", "util.js"), "utf8"), ctx);
   return ctx.window.RS_U;
@@ -33,13 +39,16 @@ const ZONES_CUP = [{ cls: "z-ucl", from: 1, to: 8, en: "Round of 16", he: "שמ�
   { cls: "z-uel", from: 9, to: 24, en: "Knockout play-off", he: "פלייאוף" },
   { cls: "z-rel", from: 25, to: 36, en: "Eliminated", he: "הודחו" }];
 
-// a seeded random number generator, so the projection file only changes when the data does
-function rng(seedStr) {
-  let h = 1779033703 ^ seedStr.length;
-  for (let i = 0; i < seedStr.length; i++) { h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
-  let a = h >>> 0;
-  return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+// The projection's random numbers: mulberry32 seeded with FNV-1a (32-bit) of "<competition key>|<season>", the same
+// generator and seed site/app.js runProjection() uses, so the home page and the competition's Projection tab show
+// the same odds (one generator R for everything, its numbers drawn in app.js's order).
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fnv1a(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return h >>> 0;
 }
+const projSeed = (key, season) => fnv1a(key + "|" + season);
 /* The season projection of site/app.js (computeStrengths + runProjection): home/away attack and defence from
    60% xG + 40% goals, shrunk toward last season's strengths (data/priors.js), 3,000 simulated seasons for the
    odds and 2,000 with 12% noise on each strength for the likely range. Per club: [projected points, P(1st),
@@ -47,7 +56,7 @@ function rng(seedStr) {
 function project(D, prior, cup, h2h, zones, seed) {
   const first = m => !cup || m.stage === "group" || m.stage === "league";
   const mix = (xg, g) => (xg == null ? g : 0.6 * xg + 0.4 * g);
-  let played = (D.matches || []).filter(m => m.played && first(m) && m.hs != null);
+  let played = (D.matches || []).filter(m => m.played && first(m));     // app.js computeStrengths' filter
   if (played.length < 20) return null;
   const pm = played.map(m => ({ home: m.home, away: m.away, hs: mix(m.xg_home, m.hs), as: mix(m.xg_away, m.as) }));
   let hg = 0, ag = 0; pm.forEach(m => { hg += m.hs; ag += m.as; });
@@ -63,7 +72,7 @@ function project(D, prior, cup, h2h, zones, seed) {
                 atkA: ((x.gfA + w * lgA * q("atkA")) / (x.nA + w)) / lgA, defA: ((x.gaA + w * lgH * q("defA")) / (x.nA + w)) / lgH };
   });
   const lam = (h, a) => (str[h] && str[a] ? [lgH * str[h].atkH * str[a].defA, lgA * str[a].atkA * str[h].defH] : null);
-  const R = rng(seed);
+  const R = mulberry32(seed);
   const pois = l => { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= R(); } while (p > L); return k - 1; };
   const base = {}, gd0 = {}, gf0 = {};
   (D.standings || []).forEach(r => { base[r.team] = r.Pts; gd0[r.team] = r.GD; gf0[r.team] = r.GF; });
@@ -159,7 +168,8 @@ function build() {
       const counts = D.counts || {};
       S.comps.push({ k: lg.key, n: lg.name, he: lg.name_he || lg.he || lg.name, acc: lg.accent, short: lg.short || lg.name,
         fmt: lg.format || "round_robin", st: D.status || "", pl: counts.played || 0, tot: counts.total || 0,
-        md: Math.max(0, ...(D.standings || []).map(r => r.P || 0)),   // games played by the busiest club, as on the home page mds: counts.matchdays || 0, tb: lg.tiebreak || "",
+        md: Math.max(0, ...(D.standings || []).map(r => r.P || 0)),   // games played by the busiest club, as on the home page
+        mds: counts.matchdays || 0, tb: lg.tiebreak || "",
         zones: lg.zones || (lg.format === "cup" ? ZONES_CUP : ZONES_LEAGUE),
         avg: CLUB_KEYS.map(k => rnd((TP.league || {})[k], 3)) });
       // every match: [comp, id, date, kickoff, matchday, stage, home, away, hs, as, xG home, xG away, played, analysed, FotMob only]
@@ -171,7 +181,7 @@ function build() {
       if (D.status === "in_progress") {
         const pr = load([path.join(ROOT, lg.key, "data", "priors.js")]).LL_PRIORS;
         const P = project(D, lg.format === "cup" ? null : (pr && pr[s]) || null, lg.format === "cup", lg.tiebreak === "h2h",
-          lg.zones || (lg.format === "cup" ? ZONES_CUP : ZONES_LEAGUE), lg.key + s + (counts.played || 0));
+          lg.zones || (lg.format === "cup" ? ZONES_CUP : ZONES_LEAGUE), projSeed(lg.key, s));
         if (P) { P.c = ci; S.proj.push(P); }
       }
       const stand = {};
@@ -189,16 +199,23 @@ function build() {
         const pm = pv && pv[0] > 0 ? 90 / pv[0] : 0;
         S.players.push([ci, p.name, p.team, p.pos || "", id ? +id[1] : (ph || 0)].concat(
           PCOLS.map(c => { const v = p[c[1]]; return v == null ? null : rnd(+v, c[2]); }),
-          [pv ? rnd(pv[1] * pm, 3) : null, pv ? rnd(pv[4] * pm, 3) : null]));
+          [pv ? rnd(pv[1] * pm, 3) : null, pv ? rnd(pv[4] * pm, 3) : null,
+           // the position he started in most (team pages' ppos): "Sub" as pos is often a regular's last match
+           (((TP.teams || {})[p.team] || {}).ppos || {})[p.name] || null]));
       });
     });
   });
   return bySeason;
 }
 
+// Past seasons are frozen (the user's rule, 2026-12-22): cross/<season>.js of a season before the newest one is left as it
+// is (its version is read from the file), unless RSOCCER_PAST_SEASONS=1 (make_pages.py --past-seasons).
+const PAST_OK = process.env.RSOCCER_PAST_SEASONS === "1";
 function main() {
   const by = build();
-  const fields = ["c", "n", "t", "pos", "ph"].concat(PCOLS.map(c => c[0]), ["pvm", "pvd"]);
+  const newest = Object.keys(by).sort().slice(-1)[0];
+  const frozen = s => !PAST_OK && s < newest;
+  const fields = ["c", "n", "t", "pos", "ph"].concat(PCOLS.map(c => c[0]), ["pvm", "pvd", "ppos"]);
   const index = { seasons: {}, def: null, clubKeys: CLUB_KEYS, fields };
   let wrote = 0;
   Object.keys(by).sort().forEach(s => {
@@ -209,19 +226,21 @@ function main() {
     // matches and the projection: a second file, for the Matches / xG / Projection / Data tabs only
     const mtxt = "// AUTO-GENERATED by tools/build_cross.js: every competition's matches of one season and the season projection (cross.js).\n" +
       "window.RS_XM=window.RS_XM||{};window.RS_XM[" + JSON.stringify(s) + "]=" + JSON.stringify(M) + ";\n";
-    if (writeIfChanged(path.join(OUT, s + ".js"), txt)) wrote++;
-    if (writeIfChanged(path.join(OUT, s + "_m.js"), mtxt)) wrote++;
     const hash = x => crypto.createHash("sha1").update(x).digest("hex").slice(0, 10);
-    index.seasons[s] = { v: hash(txt), vm: hash(mtxt), comps: S.comps.map(c => c.k) };
+    const keep = (f, t) => (frozen(s) && fs.existsSync(f) ? fs.readFileSync(f, "utf8") : (writeIfChanged(f, t) && wrote++, t));
+    const t1 = keep(path.join(OUT, s + ".js"), txt), t2 = keep(path.join(OUT, s + "_m.js"), mtxt);
+    index.seasons[s] = { v: hash(t1), vm: hash(t2), comps: S.comps.map(c => c.k) };
   });
   // the default season: the newest one that most competitions are playing
   const ss = Object.keys(index.seasons).sort();
   index.def = ss.slice().sort((a, b) => index.seasons[b].comps.length - index.seasons[a].comps.length || b.localeCompare(a))[0] || null;
   // seasons that no competition ships any more
-  if (fs.existsSync(OUT)) fs.readdirSync(OUT).forEach(f => { if (/\.js$/.test(f) && !index.seasons[f.replace(/(_m)?\.js$/, "")]) fs.unlinkSync(path.join(OUT, f)); });
+  if (fs.existsSync(OUT)) fs.readdirSync(OUT).forEach(f => { const s = f.replace(/(_m)?\.js$/, "");
+    if (/\.js$/.test(f) && !index.seasons[s] && !frozen(s)) fs.unlinkSync(path.join(OUT, f)); });
   const itxt = "// AUTO-GENERATED by tools/build_cross.js: seasons of cross/<season>.js and their versions.\nwindow.RS_XI=" + JSON.stringify(index) + ";\n";
   const wi = writeIfChanged(path.join(ROOT, "cross_index.js"), itxt);
   const sizes = Object.keys(by).map(s => s + " " + Math.round((fs.statSync(path.join(OUT, s + ".js")).size + fs.statSync(path.join(OUT, s + "_m.js")).size) / 1024) + " KB").join(", ");
   console.log("  cross/: " + wrote + " season file(s) written" + (wi ? ", cross_index.js written" : "") + " (" + sizes + ")");
 }
-main();
+if (require.main === module) main();
+module.exports = { mulberry32, fnv1a, projSeed, project };

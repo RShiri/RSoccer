@@ -19,26 +19,21 @@ Output:
 from __future__ import annotations
 
 import argparse
-import glob
 import json
 import os
 import sys
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rs_common  # noqa: E402
+
+rs_common.console_utf8()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "roles")
 
 
 def live_leagues():
-    out = []
-    for p in glob.glob(os.path.join(ROOT, "leagues", "*", "league.json")):
-        with open(p, encoding="utf-8") as fh:
-            lg = json.load(fh)
-        if lg.get("status") == "live":
-            out.append((lg.get("order", 99), os.path.basename(os.path.dirname(p))))
-    return [k for _, k in sorted(out)]
+    return [lg["key"] for lg in rs_common.leagues("live", ROOT)]
 
 
 def load_defs(path=None):
@@ -151,7 +146,10 @@ def write_if_changed(path, text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true", help="print only, write nothing")
+    ap.add_argument("--past-seasons", action="store_true", help="rewrite past seasons too (frozen otherwise)")
     args = ap.parse_args()
+    if args.past_seasons:
+        rs_common.allow_past_seasons()
     cfg = load_defs()
     changed = 0
     if not args.report:
@@ -174,6 +172,8 @@ def main():
                 continue
             if not n:
                 continue
+            if rs_common.frozen(season, max(read_players(key))) and os.path.exists(os.path.join(OUT, f"{key}_{season}.js")):
+                continue                          # past seasons are frozen (the user's rule, 2026-12-22)
             changed += write_if_changed(os.path.join(OUT, f"{key}_{season}.js"), js_for(key, season, res))
     if not args.report:
         print(f"roles: {changed} file(s) written")
