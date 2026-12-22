@@ -341,3 +341,5 @@ html[data-site-style="d"] main .rv-wrap [fill="#3b82f6"] { fill: #3b82f6; }
 html[data-site-style="d"] main .rv-wrap [stroke="#3b82f6"] { stroke: #3b82f6; }
 html[data-site-style="d"] main .rv-wrap .rv-svg circle[fill="#ffffff"] { stroke: #0c0d10; stroke-width: .9; }
 html[data-site-style="d"] .rv-wrap { background: #11140f; }
+
+html[data-site-style="d"] main .col-info { color: var(--deep); } html[data-site-style="d"] main .col-note { color: #4d5447; }

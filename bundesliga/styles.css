@@ -304,6 +304,11 @@ table.standings td.c-x { color: var(--muted); font-variant-numeric: tabular-nums
 .col-btn::before { content: "+ "; } .col-btn.on::before { content: "✓ "; }
 .col-btn.on { color: var(--text); border-color: var(--accent); }
 .col-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.col-info { background: none; border: 0; color: var(--accent); font: 600 13px var(--font-body, inherit); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; padding: 0 4px; }
+.col-info::before { content: "ⓘ "; text-decoration: none; display: inline-block; }
+.col-info:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.col-note { flex: 0 0 100%; width: 100%; margin: 2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.col-note b { color: var(--text); font-weight: 600; }
 .metrics-help { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .metrics-help summary { cursor: pointer; color: var(--text); font-weight: 600; }
 .metrics-help b { color: var(--text); } .metrics-help p { margin: 10px 0 0; max-width: 78ch; }

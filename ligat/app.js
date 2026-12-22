@@ -547,9 +547,13 @@
     if (!tableHasX) return "";
     var hx = siteHe();
     return "<div class='col-pick' role='group' aria-label='" + (hx ? "עמודות בטבלה" : "Table columns") + "'><span class='minlab'>" + (hx ? "עמודות" : "Columns") + "</span>" +
-      [["xpts", "xPts"], ["fair", hx ? "נקודות הוגנות" : "Fair Pts"]].map(function (c) {
-        return "<button type='button' class='col-btn" + (COLS[c[0]] ? " on" : "") + "' data-col='" + c[0] + "' aria-pressed='" + COLS[c[0]] + "'>" + c[1] + "</button>";
-      }).join("") + "</div>";
+      [["xpts", "xPts", "Expected points: what each match's chances (xG) were worth, on average", "נקודות צפויות: כמה נקודות היו שוות ההזדמנויות (xG) בכל משחק, בממוצע"],
+       ["fair", hx ? "נקודות הוגנות" : "Fair Pts", "Fair points: 3, 1 or 0 by who should have won each match on the chances", "נקודות הוגנות: ניצחון, תיקו או הפסד לפי מי שהיה צריך לנצח בכל משחק לפי ההזדמנויות"]].map(function (c) {
+        return "<button type='button' class='col-btn" + (COLS[c[0]] ? " on" : "") + "' data-col='" + c[0] + "' aria-pressed='" + COLS[c[0]] + "' title='" + (hx ? c[3] : c[2]) + "'>" + c[1] + "</button>";
+      }).join("") + "<button type='button' class='col-info' aria-label='" + (hx ? "מה זה xPts ונקודות הוגנות?" : "What are xPts and Fair Pts?") + "'>" + (hx ? "מה זה?" : "What are these?") + "</button>" +
+      "<p class='col-note'>" + (hx
+        ? "<b>xPts</b>: כמה נקודות היו שוות ההזדמנויות (xG) בכל משחק, בממוצע. <b>נקודות הוגנות</b>: ניצחון, תיקו או הפסד לפי מי שהיה צריך לנצח בכל משחק. המספר הקטן: נקודות בפועל פחות המדד."
+        : "<b>xPts</b>: what each match's chances (xG) were worth in points, on average. <b>Fair Pts</b>: 3, 1 or 0 by who should have won each match. The small number: actual points minus the metric.") + "</p></div>";
   }
   function metricsHelp() {
     if (!tableHasX) return "";
@@ -621,6 +625,8 @@
   }
   function tableCard(inner) { return '<div class="card" style="padding:0;overflow:hidden"><div class="table-scroll">' + inner + "</div></div>"; }
   document.addEventListener("click", function (e) {
+    var info = e.target.closest && e.target.closest("#standings .col-info");
+    if (info) { var d = document.querySelector("#standings .metrics-help"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); d.querySelector("summary").focus(); } return; }
     var b = e.target.closest && e.target.closest("#standings .col-btn"), open, k;
     if (!b) return;
     k = b.getAttribute("data-col"); COLS[k] = !COLS[k];
