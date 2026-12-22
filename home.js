@@ -216,7 +216,9 @@
     segment("leadSeg", Object.keys(STAT).map(function (k) { return [k, T(STAT[k].en, STAT[k].he)]; }), state.lead,
       function (v) { state.lead = v; leaders(); });
     var S = STAT[state.lead], rows = [];
-    LIVE.forEach(function (l) { if (!thin(l)) (l.leaders[state.lead] || []).forEach(function (p) { rows.push([l, p]); }); });
+    // a list across the leagues leaves out cross:false competitions (Ligat HaAl, the user's rule); its own focus shows them
+    var mixed = LIVE.length > 1;
+    LIVE.forEach(function (l) { if (!thin(l) && !(mixed && l.nocross)) (l.leaders[state.lead] || []).forEach(function (p) { rows.push([l, p]); }); });
     var left = LIVE.filter(thin);
     rows.sort(function (a, b) { return S.f(b[1]) - S.f(a[1]) || a[1].min - b[1].min; });
     rows = rows.slice(0, 15);

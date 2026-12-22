@@ -102,6 +102,7 @@ function league(lg) {
   const maxMins = Math.max(0, ...players.map(p => p.mins || 0));
   const out = {
     key: lg.key, name: lg.name, he: lg.name_he, short: lg.short || lg.name, accent: lg.accent, format: lg.format, country: lg.country || "",
+    nocross: lg.cross === false ? 1 : 0,     // league.json cross:false (Ligat HaAl): never in a list that mixes the leagues
     country_he: lg.country_he || "", season: s, status: D.status || "", stageNow: D.stageNow || null,
     counts: { played: c.played, total: c.total, xg: c.with_xg, full: played.filter(m => !m.sources || m.sources.includes("whoscored")).length, md: Math.max(0, ...(D.standings || []).map(r => r.P || 0)), mds: c.matchdays },
     champion: D.champion || null, overdue,
