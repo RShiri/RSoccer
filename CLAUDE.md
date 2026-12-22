@@ -63,6 +63,11 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   which is now disabled). Nothing missing = it ends in seconds; otherwise only the competitions with a missing match run.
   Scraping runs hold `rsoccer_update.lock` and wait for `rsoccer_fixtures.lock`; the fixtures task skips while one is going.
   A failed rebuild/push/publish is retried next run (`%LOCALAPPDATA%\RSoccer\fixtures_state.json`); schedules are compared with the committed copy.
+* **Ligat HaAl: its own updater `\RSoccer\RSoccer_Ligat`** (2026-12-22, the user's choice; daily 10:00, `pythonw XLIGAT\ligat\round_update.py`, registered by
+  `tools/register_ligat_task.ps1`). Once per round, two days after its last match: imports the Sofascore round file the user saves by hand
+  (`XLIGAT/ligat/sofascore_saver.js` -> Downloads), builds, `sync_all.publish()`; no file = a Windows notification. league.json `"scrape": "manual"` keeps it
+  out of sync_all's scraping, fixtures_update and the health alert; `"cross": false` out of the cross views; `events_source: sofascore` -> `data-untimed="1"`
+  hides the views that need the order of play (`.needs-time`, `D.untimed`). Never WhoScored.
 * **Health alert** (2026-12-17, the user's request): every run that scraped writes `run.json` (rc per competition) and then
   zips the raw scrapes (`backup_raw.py`, ~45 s). `.github/workflows/health.yml` runs `tools/health_check.py` daily at 05:00 UTC
   and opens one `site-health` issue (GitHub app notification) when an update failed, a match played before the latest
