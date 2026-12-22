@@ -139,6 +139,62 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 1000015313,2026-11-07,Beitar Jerusalem,Ironi Tiberias,away,1,1,75,26,7,715,87,2,2,3,0,61,1.84
 1000015316,2026-11-08,Hapoel Beer Sheva,Hapoel Tel Aviv,home,0,1,57,10,2,510,80,4,4,1,0,42,1.98
 1000015316,2026-11-08,Hapoel Tel Aviv,Hapoel Beer Sheva,away,1,0,43,12,2,387,79,3,2,2,0,58,1.81
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,home,2,0,35,11,2,328,77,2,1,3,0,48,1.74
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,away,0,2,65,14,3,604,85,4,4,0,0,52,2.68
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,home,1,0,30,11,4,271,76,2,2,5,0,51,0.91
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,away,0,1,70,23,5,622,84,4,4,3,0,49,2.37
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,home,1,0,39,15,6,335,76,4,3,5,0,32,1.77
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,away,0,1,61,25,5,526,83,0,0,5,0,68,1.18
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,home,1,1,65,29,6,569,85,2,2,4,0,59,1.82
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,away,1,1,35,9,5,305,79,1,0,5,0,41,0.42
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,home,3,1,52,20,7,494,82,6,4,2,0,44,2.97
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,away,1,3,48,5,3,456,87,1,0,5,0,56,0.49
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,home,3,1,79,13,9,750,91,4,2,3,0,33,1.65
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,away,1,3,21,14,4,194,58,4,3,6,0,67,1.63
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,home,4,0,62,25,11,558,92,6,4,0,0,55,3.37
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,away,0,4,38,7,0,336,78,1,1,7,0,45,0.6
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,home,1,0,56,23,8,543,86,2,1,3,0,57,1.73
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,away,0,1,44,13,3,434,76,2,2,7,0,43,1.39
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,home,1,1,46,15,2,462,80,3,2,2,0,38,1.85
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,away,1,1,54,7,3,539,86,1,1,1,0,62,0.51
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,home,1,2,34,6,2,319,75,1,0,4,0,63,0.63
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,away,2,1,66,25,6,620,86,3,2,1,0,37,2.25
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,home,1,3,35,9,1,294,76,1,1,8,0,44,0.87
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,away,3,1,65,29,11,544,84,6,4,0,0,56,3.64
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,home,2,2,44,13,7,412,77,2,0,2,0,58,1.27
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,away,2,2,56,15,4,515,83,1,0,5,0,42,1.21
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,home,0,0,76,21,3,667,87,3,3,2,0,34,2.0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,away,0,0,24,11,2,216,68,1,1,3,0,66,0.8
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,home,5,1,41,20,10,423,81,5,2,4,0,53,2.57
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,away,1,5,59,11,5,611,86,2,2,5,0,47,1.64
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,home,2,0,57,24,10,478,85,4,3,4,0,52,3.53
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,away,0,2,43,16,4,366,82,1,1,8,0,48,1.18
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,home,0,0,40,8,2,349,75,1,1,10,0,36,0.51
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,away,0,0,60,29,10,534,82,1,1,2,0,64,1.86
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,home,0,0,47,11,3,448,81,2,2,4,0,42,1.15
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,away,0,0,53,13,4,498,83,1,1,3,0,58,0.97
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,home,0,2,48,8,1,461,79,1,1,2,0,36,0.75
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,away,2,0,52,13,4,491,81,5,3,1,0,64,2.24
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,home,0,2,48,16,4,347,72,3,3,2,0,43,1.62
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,away,2,0,52,11,4,380,74,5,3,4,0,57,2.44
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,home,3,1,53,11,3,596,87,3,1,1,0,57,1.65
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,away,1,3,47,5,2,537,83,1,0,0,0,43,0.5
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,home,0,0,28,4,3,257,67,0,0,5,0,30,0.21
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,away,0,0,72,16,5,674,83,5,5,3,0,70,2.31
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,home,3,3,50,13,5,425,80,2,1,4,0,41,1.46
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,away,3,3,50,12,7,432,79,2,1,2,0,59,1.71
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,home,0,0,34,10,1,334,75,2,2,5,0,27,0.7
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,away,0,0,66,19,5,654,89,3,3,1,0,73,1.71
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,home,0,2,49,13,5,490,81,1,1,5,0,47,0.88
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,away,2,0,51,20,7,512,85,0,0,5,0,53,0.87
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,home,0,0,68,21,5,617,84,3,3,1,0,52,1.98
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,away,0,0,32,5,1,289,71,0,0,5,0,48,0.26
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,home,0,0,72,12,1,695,86,0,0,4,0,65,0.68
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,away,0,0,28,8,4,270,70,1,1,1,0,35,0.95
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,home,1,3,35,14,6,340,72,3,2,2,0,50,1.65
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,away,3,1,65,22,5,626,85,7,7,5,0,50,4.27
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,home,1,0,67,23,6,542,85,1,1,1,0,56,1.52
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,away,0,1,33,3,1,271,62,1,1,5,0,44,0.39
 1000015350,2026-12-18,Hapoel Jerusalem FC,Hapoel Petah Tikva,home,0,1,58,21,5,532,83,3,3,2,0,66,2.07
 1000015350,2026-12-18,Hapoel Petah Tikva,Hapoel Jerusalem FC,away,1,0,42,6,3,379,84,2,1,5,0,34,0.9
 1000015347,2026-12-19,Hapoel Tel Aviv,Hapoel Haifa,home,1,1,60,19,4,520,80,1,1,0,0,67,1.18

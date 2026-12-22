@@ -6,7 +6,7 @@
    (index / team / compare). tools/make_pages.py fills LEAGUES and writes a copy at the site root for the
    home page. */
 (function () {
-  var LEAGUES = [{"key": "laliga", "name": "La Liga", "he": "לה ליגה", "status": "live", "accent": "#d7ff3a"}, {"key": "epl", "name": "Premier League", "he": "פרמייר ליג", "status": "live", "accent": "#a855f7"}, {"key": "ucl", "name": "Champions League", "he": "ליגת האלופות", "status": "live", "accent": "#3b82f6"}, {"key": "seriea", "name": "Serie A", "he": "סרייה A", "status": "live", "accent": "#3fa9f5"}, {"key": "bundesliga", "name": "Bundesliga", "he": "בונדסליגה", "status": "live", "accent": "#e2231a"}, {"key": "ligue1", "name": "Ligue 1", "he": "ליגה 1", "status": "live", "accent": "#1e9bff"}];
+  var LEAGUES = [{"key": "laliga", "name": "La Liga", "he": "לה ליגה", "status": "live", "accent": "#d7ff3a"}, {"key": "epl", "name": "Premier League", "he": "פרמייר ליג", "status": "live", "accent": "#a855f7"}, {"key": "ucl", "name": "Champions League", "he": "ליגת האלופות", "status": "live", "accent": "#3b82f6"}, {"key": "seriea", "name": "Serie A", "he": "סרייה A", "status": "live", "accent": "#3fa9f5"}, {"key": "bundesliga", "name": "Bundesliga", "he": "בונדסליגה", "status": "live", "accent": "#e2231a"}, {"key": "ligue1", "name": "Ligue 1", "he": "ליגה 1", "status": "live", "accent": "#1e9bff"}, {"key": "ligat", "name": "Ligat HaAl", "he": "ליגת העל", "status": "live", "accent": "#22d3c5"}];
   var root = document.documentElement;
   var here = root.getAttribute("data-league") || "home";
   var base = here === "home" ? "" : "../";

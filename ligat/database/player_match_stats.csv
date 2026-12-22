@@ -2168,6 +2168,878 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 1000015316,2026-11-08,Hapoel Tel Aviv,Hapoel Beer Sheva,993377,Roy Korine,Sub,0,16,0,0,1,0,0,6.7,0.04,0.04,0,0.0,0.0,1,0,3,1,0,7,2,0,0,0,2,0,0,0
 1000015316,2026-11-08,Hapoel Tel Aviv,Hapoel Beer Sheva,2055040,Mor Buskila,Sub,0,5,0,0,0,0,0,,0.0,0.0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 1000015316,2026-11-08,Hapoel Tel Aviv,Hapoel Beer Sheva,810670,Anas Mahamid,Sub,0,5,0,0,0,0,0,,0.0,0.0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,963673,Dor Hevron,GK,1,97,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.0,0,0,42,20,0,49,0,0,0,0,0,3,0,3
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,1214851,Guy Deznet,DMR,1,97,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,23,16,0,37,1,1,0,0,1,0,2,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,811672,Eloge Yao,DR,1,97,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,30,27,0,38,0,1,0,0,0,2,0,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,64817,Eitan Tibi,DC,1,97,0,0,0,0,0,8.2,0.0,0.0,0,0.0,0.0,0,0,31,28,0,39,4,0,0,0,0,3,0,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,1862710,Bashar Abdach,DL,1,97,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,46,39,0,64,1,2,0,1,1,5,1,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,1990912,Itay Baruch,DML,1,69,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,21,18,0,39,0,0,0,1,0,3,0,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,795744,Guy Hadida,MR,1,69,1,0,0,0,1,7.3,0.83,0.04,0,0.0,0.05,2,1,24,20,0,31,0,0,0,1,1,0,0,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,1645434,Ido Cohen,MC,1,97,0,1,0,0,0,7.1,0.49,0.49,1,0.45,0.07,2,0,32,26,3,43,2,2,3,0,1,4,1,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,1089323,Eyal Einbrom,MC,1,85,0,0,1,0,0,6.6,0.05,0.05,0,0.0,0.02,1,0,24,22,1,44,2,3,0,0,1,2,3,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,886763,Jose Cortes,ML,1,77,0,0,0,0,0,6.9,0.13,0.13,0,0.0,0.02,2,0,16,11,0,37,3,1,1,0,0,1,1,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,1426343,Liran Hazan,FW,1,85,0,0,0,0,0,6.1,0.05,0.05,0,0.0,0.0,1,0,14,11,1,27,1,0,2,1,4,1,1,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,938514,Aviv Salem,Sub,0,28,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.09,0,0,7,4,2,13,1,0,0,0,0,1,0,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,847096,Kyle Spence,Sub,0,28,1,0,0,0,0,7.7,0.08,0.08,0,0.0,0.0,1,1,3,2,0,11,0,0,0,3,0,1,0,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,1511112,Ibrahima Soumah,Sub,0,20,0,0,0,0,0,7.1,0.11,0.11,0,0.0,0.0,2,0,5,4,0,13,3,1,0,0,0,0,1,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,1605340,Lior Kasa,Sub,0,12,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,4,4,0,4,0,0,0,0,1,0,0,0
+1000015317,2026-11-27,Maccabi Petach Tikva,Hapoel Tel Aviv,1000184,Adar Ratner,Sub,0,12,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,0,0,0,9,0,0,0,1,1,0,2,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,842008,Assaf Tzur,GK,1,97,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,27,23,0,30,0,0,0,0,0,0,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,850355,Shahar Piven,DR,1,79,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.16,0,0,60,51,0,75,2,0,2,0,2,2,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,857267,Fernand Mayembo,DC,1,97,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,101,91,0,110,0,1,5,1,1,2,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,877904,Chico,DC,1,97,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.16,0,0,120,107,1,129,2,0,0,0,0,1,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,996982,Yannick Leliendal,DL,1,61,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.32,0,0,28,25,2,44,1,0,0,0,1,0,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,979343,Falcao,DMC,1,97,0,0,1,0,0,7.5,0.9,0.9,1,0.85,0.03,2,0,66,62,0,88,8,1,1,1,6,0,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,857374,Andrian Kraev,DMC,1,46,0,0,0,0,0,6.6,0.32,0.32,1,0.27,0.3,2,0,28,25,1,39,1,3,1,1,2,0,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,1916326,Douglas Owusu,AMR,1,61,0,0,0,0,0,6.6,0.38,0.38,1,0.35,0.01,2,0,38,33,0,50,0,1,2,0,1,1,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,1432411,Roee Alkokin,AMC,1,97,0,0,0,0,0,7.1,0.67,0.67,1,0.56,0.07,2,1,34,30,0,56,4,0,0,1,0,0,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,136723,Omri Altman,AML,1,75,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,19,14,0,30,0,0,0,0,0,1,1,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,2076760,Daniel Dappa,FW,1,97,0,0,0,0,0,6.7,0.14,0.14,0,0.0,0.0,2,1,6,4,0,23,0,0,1,0,0,2,1,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,993377,Roy Korine,Sub,0,51,0,0,0,0,0,7.1,0.2,0.2,0,0.0,0.2,3,1,26,23,2,41,4,0,1,0,0,0,1,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,1605231,Amit Lemkin,Sub,0,36,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,13,12,1,21,0,0,0,0,1,0,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,2055040,Mor Buskila,Sub,0,36,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.07,0,0,6,5,0,9,0,0,0,0,0,0,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,580392,Emmanuel Boateng,Sub,0,22,0,0,0,0,0,6.5,0.06,0.06,0,0.0,0.0,1,0,1,0,0,4,0,0,0,0,0,0,0,0
+1000015317,2026-11-27,Hapoel Tel Aviv,Maccabi Petach Tikva,1899816,Yonatan Ferber,Sub,0,18,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.24,0,0,5,4,1,8,1,0,0,0,0,0,1,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,988242,Samuel Silva,GK,1,93,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,19,17,0,26,0,0,0,0,0,0,0,1
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,1137573,Alon Azugi,DR,1,93,0,1,0,0,0,8.5,0.09,0.09,0,0.0,0.65,3,1,59,55,4,80,2,0,0,1,2,1,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,1002899,Karm Jaber,DC,1,93,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,62,58,0,71,1,2,1,0,0,4,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,1990883,Benny Feldman,DC,1,93,0,0,0,0,0,7.4,0.02,0.02,0,0.0,0.0,1,0,64,64,0,78,5,0,0,0,2,4,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,138447,Grigori Morozov,DL,1,93,0,0,0,0,0,7.7,0.36,0.36,1,0.33,0.09,2,1,71,66,2,97,4,2,0,0,2,1,1,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,989070,Aziz Ouattara Mohammed,DMC,1,93,0,0,0,0,0,7.8,0.05,0.05,0,0.0,0.02,1,0,65,61,2,82,2,1,0,1,0,3,1,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,849788,Gabriel Simion,DMC,1,60,0,0,1,0,0,7.0,0.0,0.0,0,0.0,0.01,0,0,45,45,0,52,1,1,1,0,1,3,1,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,1029589,Oz Bilu,AMR,1,71,1,0,0,0,0,8.2,0.2,0.2,0,0.0,0.22,4,2,32,29,1,47,0,0,0,0,0,1,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,1135920,Basam Zaarura,AMC,1,60,1,1,1,0,0,7.8,0.45,0.45,1,0.4,0.01,2,1,23,19,2,32,0,0,0,1,1,2,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,1464519,Isaac,AML,1,90,0,0,0,0,0,6.9,0.54,0.54,1,0.43,0.13,3,1,26,24,6,54,1,1,2,2,2,1,1,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,981695,Matheus Davo,FW,1,78,0,0,0,0,0,6.7,0.63,0.63,1,0.56,0.23,2,0,14,11,2,31,0,0,0,2,0,1,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,981414,Nadav Nidam,Sub,0,18,0,0,1,0,0,6.6,0.09,0.09,0,0.0,0.0,1,1,6,3,0,10,2,1,0,0,0,0,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,1033811,Maor Levi,Sub,0,33,0,1,0,0,0,7.5,0.05,0.05,0,0.0,0.1,1,1,25,24,2,29,0,0,0,0,1,0,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,937621,Eylon Almog,Sub,0,22,1,0,0,0,0,7.8,0.3,0.3,0,0.0,0.02,2,1,12,12,1,18,0,0,0,1,0,0,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,308054,Wylan Cyprien,Sub,0,15,0,0,0,0,0,7.0,0.09,0.09,0,0.0,0.01,1,1,17,16,0,19,0,0,0,1,0,0,0,0
+1000015318,2026-11-30,Maccabi Netanya,Hapoel Beer Sheva,357790,Dor Hugi,Sub,0,15,1,0,0,0,0,7.0,0.5,0.5,0,0.0,0.06,2,1,6,6,1,8,0,0,0,0,0,0,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,872137,Marco Wolff,GK,1,93,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.0,0,0,23,16,0,35,0,0,0,0,0,1,0,7
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,1096219,Yoni Stoyanov,DR,1,77,0,0,0,0,0,5.8,0.0,0.0,0,0.0,0.0,0,0,36,25,0,59,0,1,0,2,1,0,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,1140851,Djibril Diop,DC,1,93,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.06,0,0,43,39,1,54,1,0,0,0,2,7,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,30031,Miguel Vitor,DC,1,4,0,0,0,1,0,3.0,0.0,0.0,0,0.0,0.0,0,0,5,3,0,5,0,0,0,0,1,0,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,927038,Pedro Amador,DL,1,93,0,0,0,0,0,6.3,0.03,0.03,0,0.0,0.27,1,0,49,41,4,65,3,1,0,1,0,0,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,1113141,Forson Amankwah,MR,1,66,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,20,16,0,26,0,0,0,0,0,0,1,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,1214869,Niv Yehoshua,MC,1,93,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,43,36,0,55,1,0,0,1,0,2,1,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,921821,Hamode Kanaan,ML,1,46,0,0,0,0,0,6.5,0.01,0.01,0,0.0,0.0,1,0,7,5,0,17,2,1,1,0,2,1,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,843835,Igor Zlatanovic,FW,1,77,0,0,0,0,0,6.6,0.03,0.03,0,0.0,0.0,1,0,6,5,0,16,1,0,1,0,0,1,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,846366,Adrian Ugarriza,FW,1,93,0,0,0,0,0,6.5,0.51,0.51,1,0.43,0.05,3,0,22,16,0,47,1,1,0,2,0,0,4,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,1417863,Amir Chaim Ganah,FW,1,46,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,14,12,0,27,1,0,0,0,0,0,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,2936829,Jonathan Besser,Sub,0,47,0,0,1,0,0,6.7,0.03,0.03,0,0.0,0.11,1,0,24,21,0,30,3,0,0,0,1,1,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,1430779,Mohamad Abu Rumi,Sub,0,47,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,16,15,0,25,2,0,0,0,1,1,0,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,980326,Javon East,Sub,0,27,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,9,7,0,16,1,0,0,1,0,0,2,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,921826,Yonas Malede,Sub,0,16,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,2,1,0,8,0,0,0,0,0,0,1,0
+1000015318,2026-11-30,Hapoel Beer Sheva,Maccabi Netanya,2228586,Amit Ohana,Sub,0,16,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,2,2,0,4,0,0,0,0,0,0,0,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1218864,Raul Balbarau,GK,1,97,0,0,0,0,0,8.1,0.0,0.0,0,0.0,0.12,0,0,27,14,0,39,0,0,1,0,0,2,0,5
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,318581,Leeroy Owusu,DMR,1,97,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.05,0,0,21,16,1,41,3,2,0,1,0,3,1,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,967756,Ori Dahan,DR,1,97,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.06,0,0,33,29,1,49,4,1,0,0,0,6,1,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,359222,Iyad Abu Abaid,DC,1,97,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.0,0,0,29,21,0,41,2,1,2,0,0,8,0,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1063560,Maron Ghantous,DL,1,97,0,0,0,0,0,7.1,0.09,0.09,0,0.0,0.0,1,0,22,17,1,35,3,1,1,0,0,7,1,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1011590,Sana Gomes,DML,1,97,0,1,1,0,0,7.7,0.37,0.37,2,0.34,0.02,3,1,24,15,1,55,3,1,0,2,2,1,1,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1101283,Mathew Anim Cudjoe,MR,1,89,0,0,0,0,0,6.7,0.07,0.07,0,0.0,0.0,1,0,19,14,0,41,2,1,1,2,2,0,3,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,319751,Modestas Vorobjovas,MC,1,97,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.01,0,0,18,12,0,27,1,2,1,0,1,1,0,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1393288,Ahmed Taha,MC,1,97,0,0,0,0,0,7.5,0.05,0.05,0,0.0,0.13,1,1,27,27,1,48,4,2,0,1,1,2,0,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1384812,Ahmad Salman,ML,1,75,1,0,0,0,0,7.7,0.19,0.19,0,0.0,0.0,2,1,18,14,1,35,1,1,0,1,1,0,3,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1092984,Daniel Paraschiv,FW,1,67,0,0,0,0,0,7.0,0.07,0.07,0,0.0,0.0,1,1,13,11,1,26,0,0,2,0,0,2,0,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1462008,Loai Halaf,Sub,0,30,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.03,0,0,10,8,1,22,0,0,1,2,2,1,0,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1435405,Ilay Hajaj,Sub,0,22,0,0,0,0,0,6.7,0.04,0.04,0,0.0,0.03,1,0,2,2,1,12,0,2,0,0,0,0,1,0
+1000015319,2026-11-28,Bnei Sakhnin,Maccabi Haifa,1903395,Jubayer Bushnaq,Sub,0,8,0,0,0,0,0,6.5,0.04,0.04,0,0.0,0.0,1,0,1,1,0,7,0,0,0,1,1,0,1,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,985352,Omer Niron,GK,1,97,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,14,12,0,22,0,0,0,0,0,0,0,3
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,127846,Eli Dasa,DR,1,65,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.53,0,0,55,46,3,72,2,0,0,0,1,2,0,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,1141663,Nigel Lonwijk,DC,1,97,0,0,1,0,0,7.2,0.0,0.0,0,0.0,0.09,0,0,101,88,1,108,0,0,2,1,3,3,0,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,2302665,Noam Sztejfman,DC,1,97,0,0,0,0,0,7.3,0.14,0.14,0,0.0,0.05,2,0,82,80,1,91,1,0,1,0,4,2,0,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,594972,Kenny Saief,DL,1,97,0,0,0,0,0,6.9,0.0,0.0,0,0.0,1.11,0,0,53,47,7,88,5,2,1,0,3,2,1,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,856468,Ali Mohamed,DMC,1,65,0,0,1,0,0,7.4,0.0,0.0,0,0.0,0.05,0,0,77,68,0,92,2,2,2,1,2,0,1,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,1145675,Yarin Levi,DMC,1,97,0,0,0,0,0,7.1,0.11,0.11,0,0.0,0.13,3,1,45,38,2,62,2,0,0,2,1,0,0,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,981535,Pedro Brazao,AMR,1,65,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.02,0,0,36,31,0,54,2,0,0,1,2,1,0,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,1036096,Ethane Azoulay,AMC,1,97,0,0,0,0,0,6.5,0.96,0.96,2,0.67,0.22,8,1,33,30,1,49,0,0,1,0,1,0,1,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,923949,Bruninho,AML,1,17,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,5,4,0,9,0,0,0,0,0,0,0,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,792135,Andrija Novakovich,FW,1,97,0,0,0,0,0,6.1,0.47,0.47,1,0.35,0.05,3,1,14,11,1,32,1,0,1,1,0,0,1,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,1598148,Cedric Franck Emmanuel Don,Sub,0,62,0,0,0,0,0,5.9,0.59,0.59,1,0.43,0.02,4,0,23,17,0,35,0,1,0,1,0,0,2,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,1481232,Iyad Khalaili,Sub,0,32,0,0,1,0,0,7.0,0.0,0.0,0,0.0,0.02,0,0,13,11,0,19,2,0,0,0,0,1,0,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,2305646,Navot Ratner,Sub,0,32,0,0,1,0,0,7.2,0.04,0.04,0,0.0,0.01,1,0,28,25,0,35,2,0,0,0,1,0,0,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,796142,Kenji Gorre,Sub,0,32,0,0,0,0,0,6.7,0.08,0.08,0,0.0,0.01,2,2,9,7,0,19,0,0,0,1,2,0,1,0
+1000015319,2026-11-28,Maccabi Haifa,Bnei Sakhnin,1031211,Ayi Silva Kangani,Sub,0,18,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,1,1,0,2,0,0,0,0,0,0,0,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,587354,Miguel Silva,GK,1,93,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,49,44,0,64,0,0,1,0,0,2,0,3
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,1010066,Roey Elimelech,DR,1,46,0,0,1,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,41,40,0,46,0,0,1,0,2,0,1,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,974303,Brayan Carabali,DC,1,93,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,118,110,0,134,0,3,3,1,1,7,1,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,902540,Luka Gadrani,DC,1,80,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,129,123,0,137,0,2,0,1,0,1,1,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,1065513,Nana Antwi,DL,1,93,0,0,0,0,0,6.8,0.21,0.21,1,0.21,0.08,1,1,76,69,1,111,1,3,2,0,0,1,3,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,972579,Alexis Serna,DMC,1,93,0,1,0,0,0,7.3,0.0,0.0,0,0.0,0.05,0,0,69,66,1,81,0,1,2,1,0,5,1,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,1091737,Timothy Muzie,AMR,1,93,0,0,0,0,0,7.1,0.03,0.03,0,0.0,0.0,1,0,61,54,1,81,3,0,0,0,1,1,0,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,973858,Tomer Yosefi,AMC,1,93,1,1,1,0,0,7.9,0.73,0.73,1,0.27,0.16,3,3,38,28,1,60,1,0,0,1,5,0,2,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,1214480,Adi Menachem Yona,AMC,1,46,0,0,0,0,0,5.6,0.0,0.0,0,0.0,0.0,0,0,16,15,0,27,1,0,0,0,0,0,1,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,360880,Eugene Ansah,AML,1,73,1,1,0,0,0,8.0,0.05,0.05,0,0.0,0.1,1,1,16,16,1,26,1,0,1,0,1,0,1,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,856147,Yarden Shua,FW,1,60,0,0,0,0,0,7.3,0.08,0.08,0,0.0,0.46,2,2,23,19,1,36,0,0,1,1,1,0,1,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,979211,Boris Enow,Sub,0,47,0,0,0,0,0,6.6,0.09,0.09,0,0.0,0.0,1,0,41,39,1,45,0,0,1,0,1,0,0,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,1605370,Ori Azo,Sub,0,47,1,0,0,0,0,7.9,0.47,0.47,0,0.0,0.21,4,2,24,20,1,34,0,0,0,2,0,0,1,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,1434390,Daniel Worko,Sub,0,33,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.03,0,0,20,19,1,23,0,0,0,0,0,1,0,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,790817,Shon Weissman,Sub,0,20,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.16,0,0,7,5,1,8,1,0,0,0,0,0,0,0
+1000015320,2026-11-28,Beitar Jerusalem,Hapoel Jerusalem FC,935674,Gil Cohen,Sub,0,13,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,15,15,0,15,0,0,0,0,0,0,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,1063156,Nadav Zamir,GK,1,93,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,32,10,0,41,0,0,0,0,0,0,0,6
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,1138047,Omer Agvadish,DR,1,46,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.02,0,0,6,4,0,9,0,0,0,0,0,2,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,1138045,Noam Gil Melamud,DC,1,93,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,10,9,0,15,1,2,0,0,0,0,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,2186561,Tamir Haimovich,DC,1,93,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.02,0,0,17,8,0,37,4,2,4,2,3,2,1,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,1031315,Li On Mizrahi,DL,1,46,0,0,0,0,0,6.5,0.03,0.03,0,0.0,0.07,1,0,8,5,0,19,2,0,1,0,1,0,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,881135,Edward Chilufya,MR,1,64,0,0,1,0,0,6.0,0.0,0.0,0,0.0,0.17,0,0,12,7,2,19,0,0,3,0,3,0,1,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,1034245,Ilay Madmon,MC,1,64,0,0,0,0,0,6.7,0.09,0.09,0,0.0,0.07,1,1,16,10,2,31,5,0,0,0,0,0,2,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,928496,Christ Junior Tiehi,MC,1,93,1,0,0,0,0,7.5,0.36,0.36,0,0.0,0.0,2,1,18,12,0,29,2,1,0,0,1,0,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,1610867,Andrew Idoko,ML,1,93,0,0,1,0,0,6.8,0.31,0.31,1,0.31,0.01,1,0,23,9,1,44,4,2,3,2,5,0,1,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,1858317,Nadim Vrasana,FW,1,73,0,0,0,0,0,7.0,0.26,0.26,1,0.21,0.02,2,0,5,4,0,15,3,0,2,0,0,0,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,856749,Vitalie Damascan,FW,1,93,0,0,1,0,0,6.7,0.43,0.43,1,0.27,0.19,3,1,7,5,2,19,1,0,1,0,2,0,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,801829,Idan Cohen,Sub,0,47,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,4,4,0,11,1,0,0,0,0,0,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,2602116,Hilay Sharabi Melman,Sub,0,47,0,0,0,0,0,6.0,0.01,0.01,0,0.0,0.0,1,1,10,9,0,17,0,1,0,0,0,3,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,998471,Sharani Zuberu,Sub,0,29,0,0,0,0,0,6.3,0.11,0.11,0,0.0,0.0,2,0,4,2,0,9,0,0,0,0,2,0,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,2675254,Hamza Mohammed,Sub,0,29,0,0,0,0,0,6.6,0.04,0.04,0,0.0,0.0,1,0,6,4,0,9,0,2,0,0,0,0,0,0
+1000015320,2026-11-28,Hapoel Jerusalem FC,Beitar Jerusalem,1899815,Omer Abuhav,Sub,0,20,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,5,5,1,7,0,0,0,0,0,0,0,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,1130592,Yoav Gerafi,GK,1,93,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,20,18,0,30,0,0,0,0,0,0,0,4
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,921168,Noam Cohen,DR,1,59,0,0,1,0,0,6.4,0.21,0.21,1,0.21,0.0,1,0,38,35,1,49,2,0,1,0,1,0,0,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,1137574,George Diba,DC,1,93,0,0,1,0,0,6.4,0.18,0.18,0,0.0,0.01,3,0,74,68,0,87,1,1,1,0,3,4,0,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,799151,Ivan Kricak,DC,1,93,0,0,0,0,0,6.5,0.07,0.07,0,0.0,0.0,1,0,73,66,1,83,0,2,1,0,1,3,0,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,940371,Arial Mendy,DL,1,93,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.58,0,0,38,30,3,73,0,2,0,0,1,0,0,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,810348,Naor Sabag,DMC,1,93,0,0,0,0,0,7.4,0.05,0.05,0,0.0,0.1,1,0,60,52,2,75,4,2,1,0,2,0,1,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,2662624,Cheick Keita,DMC,1,59,0,0,0,0,0,6.8,0.02,0.02,0,0.0,0.02,1,0,61,53,0,72,2,1,1,0,1,1,1,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,2035237,Yaad Gonen,AMR,1,90,0,0,0,0,0,6.5,0.11,0.11,0,0.0,0.07,3,1,22,21,2,35,0,1,1,0,0,0,1,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,1525041,Israel Fahima,AMC,1,59,0,0,0,0,0,7.1,0.35,0.35,1,0.25,0.26,3,3,23,20,4,34,1,0,0,0,0,0,0,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,796286,Liran Rotman,AML,1,93,0,0,0,0,0,6.7,0.31,0.31,0,0.0,0.04,7,0,47,43,3,68,0,0,0,3,1,1,1,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,1063318,William Agada,FW,1,79,1,0,0,0,0,7.6,0.26,0.26,0,0.0,0.01,5,2,16,13,1,29,0,0,2,0,1,0,1,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,54661,Dor Malul,Sub,0,34,0,1,0,0,0,7.0,0.0,0.0,0,0.0,0.15,0,0,19,17,3,28,0,1,0,0,0,0,0,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,864394,Shay Elias,Sub,0,34,0,0,0,0,0,6.6,0.15,0.15,0,0.0,0.03,2,0,19,18,0,27,2,0,0,0,0,0,1,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,1464129,Cheickna Diakite,Sub,0,34,0,0,0,0,0,6.7,0.03,0.03,0,0.0,0.19,1,0,11,10,1,24,0,0,0,3,0,1,0,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,95417,Alon Turgeman,Sub,0,14,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.15,0,0,5,5,1,6,0,0,0,0,0,0,0,0
+1000015321,2026-11-28,Hapoel Haifa,Ironi Tiberias,1566248,Itay Zafrani,Sub,0,3,0,0,0,0,0,,0.08,0.08,0,0.0,0.0,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,1010116,Ido Sharon,GK,1,93,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,28,25,0,39,0,0,0,0,0,2,0,5
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,312634,David Keltjens,DR,1,93,0,0,0,0,0,7.5,0.07,0.07,0,0.0,0.0,2,1,31,22,0,54,3,2,2,0,0,6,0,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,838195,Ondrej Baco,DC,1,93,0,0,0,0,0,7.6,0.0,0.0,0,0.0,0.0,0,0,40,37,0,57,1,1,0,0,0,9,0,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,994442,Ziv Morgan,DL,1,93,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,41,37,0,49,0,0,0,0,0,3,0,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,1033808,Ron Unger,DMC,1,93,1,0,0,0,0,8.6,0.09,0.09,0,0.0,0.24,1,1,18,15,3,50,0,0,2,1,1,7,0,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,967228,Chris Kouakou,DMC,1,93,0,0,0,0,0,6.7,0.06,0.06,0,0.0,0.01,2,1,27,20,0,42,0,0,1,1,4,3,3,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,186955,Eden Shamir,DMC,1,75,0,0,0,0,0,6.2,0.16,0.16,0,0.0,0.0,2,1,16,11,0,29,1,2,1,0,2,3,0,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,1089324,Daniel Joulani,DMC,1,93,0,1,0,0,0,6.9,0.0,0.0,0,0.0,0.07,0,0,25,20,3,37,1,1,0,0,0,2,0,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,1393302,Niv Gotlieb,AMC,1,60,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.07,0,0,16,13,1,25,1,2,3,0,1,1,1,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,1082360,Kayes Ganem,FW,1,75,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,12,10,0,31,1,1,2,0,0,3,1,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,1202111,Nene Gbamble,FW,1,87,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.05,0,0,28,19,0,40,0,0,0,2,0,1,1,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,1903396,Mansour Badjie,Sub,0,33,0,0,0,0,0,6.3,0.02,0.02,0,0.0,0.0,1,1,5,4,0,10,0,0,0,0,0,0,0,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,984905,Bar Cohen,Sub,0,18,0,0,0,0,0,6.9,0.02,0.02,0,0.0,0.01,1,0,6,6,1,13,3,0,0,0,0,0,0,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,190477,Artur Miranyan,Sub,0,18,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,2,1,0,5,0,0,0,0,0,0,1,0
+1000015321,2026-11-28,Ironi Tiberias,Hapoel Haifa,1214577,Ariel Cohen,Sub,0,6,0,0,0,0,0,,0.0,0.0,0,0.0,0.0,0,0,2,0,0,5,0,0,0,0,0,1,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,2055038,Amit Raif,GK,1,93,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.0,0,0,36,21,0,46,0,0,1,0,0,2,0,5
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1426363,Noam Schwartz,DR,1,74,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,23,18,0,56,2,1,0,0,1,5,2,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,987565,Jota Goncalves,DC,1,93,0,0,0,0,0,7.0,0.15,0.15,0,0.0,0.13,2,1,25,23,1,34,0,0,1,0,2,3,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1103059,Marcio Silva,DC,1,93,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,25,21,0,30,0,0,1,0,1,2,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1481228,Daniel Tishler,DL,1,93,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.01,0,0,20,16,0,45,3,2,1,0,1,2,2,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,98436,Srdan Mijailovic,DMC,1,93,0,0,0,0,0,7.1,0.02,0.02,0,0.0,0.09,1,0,36,25,0,52,1,3,2,0,0,3,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1138050,Goni Naor,DMC,1,74,0,0,1,0,0,7.0,0.22,0.22,0,0.0,0.13,2,0,24,22,1,29,0,0,0,0,2,3,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1395825,Christopher Boniface,AMR,1,90,1,0,0,0,0,7.6,0.21,0.21,0,0.0,0.1,1,1,23,22,0,41,1,0,1,1,2,2,2,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,790789,Maxim Plakushchenko,AMC,1,67,0,1,0,0,0,7.6,0.08,0.08,0,0.0,0.33,2,1,31,20,4,49,1,1,2,0,1,1,1,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,2450276,David Asanka,AML,1,93,0,0,0,0,0,7.9,0.73,0.73,2,0.69,0.14,3,2,29,25,3,47,2,0,0,1,0,1,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1199434,Luan,FW,1,93,0,0,0,0,0,6.6,0.25,0.25,1,0.25,0.02,1,1,18,13,0,30,0,0,0,0,2,0,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1985562,Moshe Semel,Sub,0,26,0,0,0,0,0,6.8,0.09,0.09,0,0.0,0.34,2,0,10,10,1,17,0,0,0,0,1,0,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1428564,Getachew Yabelo,Sub,0,19,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,13,10,1,24,2,1,0,0,1,5,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1064183,Tamir Glazer,Sub,0,19,0,0,0,0,0,6.8,0.03,0.03,0,0.0,0.0,1,0,6,5,0,10,1,1,0,0,0,0,0,0
+1000015322,2026-11-28,Hapoel Ramat Gan,Hapoel Ironi Kiryat Shmona,1130331,Omer Itzhaki,Sub,0,3,0,0,0,0,0,,0.0,0.0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,609732,Daniel Tenenbaum,GK,1,93,0,0,0,0,0,8.2,0.0,0.0,0,0.0,0.0,0,0,17,11,0,25,0,0,0,0,0,1,0,5
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,875249,Ovadia Dervish,DR,1,93,0,0,1,0,0,6.3,0.0,0.0,0,0.0,0.01,0,0,42,38,0,57,0,2,0,0,1,0,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,879351,Nemanja Ljubisavljevic,DC,1,93,0,0,0,0,0,7.3,0.07,0.07,0,0.0,0.01,1,0,83,81,1,91,0,1,1,0,0,2,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,827421,Shay Ben David,DC,1,93,0,0,1,0,0,7.8,0.11,0.11,0,0.0,0.41,4,0,93,80,1,114,3,0,1,0,1,8,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,2620811,Shay Refael Sabah,DL,1,46,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.1,0,0,26,19,1,40,1,1,0,0,1,0,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,982318,Amadou Sagna,MR,1,93,0,0,0,0,0,6.6,0.04,0.04,0,0.0,0.12,1,0,34,24,4,60,0,1,1,2,3,4,1,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,2037671,Alex Sola,MC,1,46,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.03,0,0,24,21,1,34,1,0,0,0,2,0,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,1002360,Talles Costa,MC,1,76,0,0,0,1,0,6.2,0.16,0.16,0,0.0,0.04,3,0,55,49,0,69,1,1,0,0,1,1,1,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,2055041,Mor Siman Tov,ML,1,46,0,0,0,0,0,6.5,0.02,0.02,0,0.0,0.0,1,0,14,11,1,29,3,1,0,1,0,0,2,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,839694,Alexandru Pop,FW,1,74,0,0,0,0,0,6.6,0.14,0.14,0,0.0,0.12,3,2,14,12,2,22,0,0,1,1,4,0,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,2324733,Niv Gabay,FW,1,46,0,0,0,0,0,6.5,0.08,0.08,0,0.0,0.0,2,0,2,2,0,7,0,0,1,0,0,1,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,1493287,Bilal Shaheen,Sub,0,47,0,0,1,0,0,6.6,0.04,0.04,0,0.0,0.0,1,1,22,19,1,38,0,1,1,0,2,0,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,1087602,Ariel Sharetzky,Sub,0,47,0,0,0,0,0,6.9,0.2,0.2,0,0.0,0.13,3,0,20,14,4,32,0,1,0,1,0,0,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,1393296,Ofir Benbenishti,Sub,0,47,0,0,0,0,0,7.8,0.02,0.02,0,0.0,0.31,1,0,30,27,2,40,2,0,1,1,0,1,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,908908,Rufat Abdullazada,Sub,0,47,0,0,0,0,0,7.3,0.17,0.17,0,0.0,0.34,3,1,17,17,4,27,1,0,0,1,1,0,0,0
+1000015322,2026-11-28,Hapoel Ironi Kiryat Shmona,Hapoel Ramat Gan,2058647,Jwan Al Halabi,Sub,0,19,0,0,0,0,0,6.7,0.15,0.15,0,0.0,0.04,2,1,2,2,0,8,1,0,1,0,0,0,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1214872,Ofek Melika,GK,1,95,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,23,17,0,32,0,0,0,0,0,0,0,2
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,126074,James Tavernier,DR,1,95,0,0,1,0,0,7.2,0.0,0.0,0,0.0,0.24,0,0,59,52,3,91,1,1,2,0,1,2,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1010130,Itai Ben Hamo,DC,1,95,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,74,66,0,79,1,2,1,0,1,1,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,861825,Raz Shlomo,DC,1,95,0,0,0,0,0,7.3,0.21,0.21,1,0.21,0.01,1,0,84,77,0,95,1,0,4,1,0,3,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1513792,Sagiv Jehezkel,DL,1,95,0,0,0,0,0,5.9,0.05,0.05,0,0.0,0.09,1,0,31,28,0,52,0,0,0,1,1,0,1,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1104948,Issouf Sissokho,DMC,1,95,0,0,0,0,0,7.6,0.0,0.0,0,0.0,0.06,0,0,45,42,1,56,1,1,1,0,1,2,1,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1002898,Hisham Layous,AMR,1,57,0,0,1,0,0,6.4,0.09,0.09,0,0.0,0.02,1,0,19,18,0,29,2,0,0,1,1,0,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,186953,Dor Peretz,AMC,1,80,0,0,0,0,0,6.7,0.43,0.43,1,0.35,0.28,2,0,22,18,1,38,3,0,1,0,0,1,1,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,856417,Gabi Kanichowsky,AMC,1,57,0,0,0,0,0,7.6,0.18,0.18,0,0.0,0.09,4,2,30,26,2,44,4,0,0,0,1,1,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1094395,Helio Varela,AML,1,80,0,0,1,0,0,6.5,0.1,0.1,0,0.0,0.1,3,1,25,18,2,43,1,0,0,1,2,0,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,862199,Ester Sokler,FW,1,72,0,0,0,0,0,6.3,0.81,0.81,2,0.73,0.0,3,1,5,3,0,15,1,2,1,1,2,0,2,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1004222,Osher Davida,Sub,0,38,1,0,0,0,0,7.2,0.43,0.43,0,0.0,0.01,2,1,17,15,2,26,1,0,0,0,0,0,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1048267,Ido Shahar,Sub,0,38,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,8,6,1,9,0,1,0,0,0,0,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1434753,Elad Madmon,Sub,0,23,1,0,0,0,0,7.4,0.67,0.67,0,0.0,0.0,3,2,5,3,0,13,1,0,1,0,0,1,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1494612,Noam Ben Harosh,Sub,0,15,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.06,0,0,2,1,1,3,0,0,0,0,0,0,0,0
+1000015323,2026-11-28,Maccabi Tel Aviv,Hapoel Petah Tikva,1002078,Itamar Noy,Sub,0,15,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.05,0,0,8,7,1,10,0,0,0,0,1,0,0,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,864811,Omer Katz,GK,1,95,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,57,43,0,65,0,0,0,0,0,0,0,5
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,1393842,Stav Israeli,DR,1,95,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,45,42,0,60,1,2,0,0,0,3,0,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,1141425,Alex Moussounda,DC,1,67,0,0,0,0,0,7.8,0.0,0.0,0,0.0,0.0,0,0,37,35,0,51,3,2,3,0,0,5,0,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,1158555,Or Israelov,DC,1,95,0,0,0,0,0,8.3,0.0,0.0,0,0.0,0.05,0,0,70,67,0,96,3,4,4,0,0,14,0,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,971462,Harel Shalom,DL,1,95,0,0,0,0,0,5.8,0.05,0.05,0,0.0,0.0,1,0,27,26,0,51,1,0,1,0,0,7,1,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,1822429,Boni Amian,DMC,1,77,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,38,36,1,50,0,1,1,0,1,2,2,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,1426364,Etai Ehud,DMC,1,95,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,39,35,1,51,0,2,1,0,0,1,1,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,965235,Roy Levy,AMR,1,95,0,1,0,0,0,7.0,0.02,0.02,0,0.0,0.29,1,1,31,22,2,51,3,1,2,3,1,0,2,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,2199109,Roee David,AML,1,67,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.02,0,0,10,7,0,26,2,0,1,2,1,2,3,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,2228155,Noam Cohen,FW,1,67,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,19,16,0,29,0,0,0,2,1,0,5,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,1151076,Cle,FW,1,54,0,0,1,0,0,6.8,0.08,0.08,0,0.0,0.0,2,1,12,8,0,21,0,0,2,0,0,0,0,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,1481921,Yves Erick Bile,Sub,0,41,1,0,0,0,0,7.4,0.34,0.34,0,0.0,0.0,1,1,8,8,0,11,0,0,0,1,1,0,0,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,1066389,Yazen Nassar,Sub,0,28,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,9,7,0,20,1,2,0,0,0,3,0,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,1394438,Karim Kimvuidi,Sub,0,28,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,17,14,0,24,0,0,0,1,0,0,0,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,829610,Hamidou Keyta,Sub,0,28,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,10,9,0,13,0,0,0,1,0,0,0,0
+1000015323,2026-11-28,Hapoel Petah Tikva,Maccabi Tel Aviv,865304,Tomer Altman,Sub,0,18,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,19,17,0,23,0,0,0,1,0,0,0,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,963673,Dor Hevron,GK,1,90,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,23,11,0,33,0,0,0,0,0,0,0,2
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,1214851,Guy Deznet,DMR,1,90,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.36,0,0,30,23,3,47,1,0,0,0,1,1,0,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,811672,Eloge Yao,DR,1,90,0,1,0,0,0,7.1,0.0,0.0,0,0.0,0.37,0,0,54,49,2,70,0,2,2,0,1,6,0,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,64817,Eitan Tibi,DC,1,90,0,0,0,0,0,6.6,0.01,0.01,0,0.0,0.0,1,0,63,55,0,74,1,0,2,1,2,5,0,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,1862710,Bashar Abdach,DL,1,90,0,0,0,0,0,6.8,0.06,0.06,0,0.0,0.0,1,0,71,63,0,77,1,1,4,0,0,1,0,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,938514,Aviv Salem,DML,1,90,0,0,0,0,0,7.9,0.0,0.0,0,0.0,0.37,0,0,39,32,2,64,1,0,2,0,0,2,0,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,795744,Guy Hadida,MR,1,72,1,0,0,0,0,7.7,0.99,0.99,1,0.43,0.49,3,2,31,23,5,53,0,0,2,1,0,2,1,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,1645434,Ido Cohen,MC,1,90,0,0,0,0,0,6.7,0.12,0.12,0,0.0,0.02,2,0,46,42,0,58,1,0,1,0,0,2,1,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,1089323,Eyal Einbrom,MC,1,73,0,0,0,0,0,6.6,0.27,0.27,1,0.23,0.0,2,0,21,17,0,35,4,0,0,1,0,1,1,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,886763,Jose Cortes,ML,1,73,0,0,0,0,0,6.5,0.07,0.07,0,0.0,0.12,1,0,12,6,1,26,1,1,1,1,0,0,1,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,1426343,Liran Hazan,FW,1,82,0,0,1,0,0,6.2,0.21,0.21,0,0.0,0.0,3,0,17,13,1,38,1,0,2,0,1,0,3,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,799122,Samuel Owusu,Sub,0,18,0,0,0,0,0,6.6,0.03,0.03,0,0.0,0.0,1,0,10,10,0,13,0,1,0,0,1,0,0,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,1511112,Ibrahima Soumah,Sub,0,17,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,15,11,0,17,0,0,0,0,0,0,1,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,847096,Kyle Spence,Sub,0,17,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,4,3,0,7,0,0,0,0,0,0,1,0
+1000015324,2026-12-01,Maccabi Petach Tikva,Hapoel Petah Tikva,1000184,Adar Ratner,Sub,0,8,0,0,0,0,0,6.2,0.09,0.09,0,0.0,0.0,1,0,1,0,0,3,0,0,0,0,1,0,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,864811,Omer Katz,GK,1,90,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,42,29,0,46,0,0,0,0,0,0,0,1
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,1393842,Stav Israeli,DR,1,46,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,22,20,0,32,0,0,1,0,0,4,1,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,1141425,Alex Moussounda,DC,1,73,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,76,75,0,88,2,0,0,0,1,4,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,1158555,Or Israelov,DC,1,90,0,0,0,0,0,7.8,0.0,0.0,0,0.0,0.01,0,0,104,95,1,123,1,2,4,1,0,8,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,971462,Harel Shalom,DL,1,90,0,1,0,0,0,6.9,0.0,0.0,0,0.0,0.02,0,0,51,46,1,68,1,1,0,0,0,4,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,865304,Tomer Altman,DMC,1,90,1,0,0,0,0,7.4,0.05,0.05,0,0.0,0.01,1,1,69,59,0,85,0,0,1,0,0,3,1,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,1822429,Boni Amian,DMC,1,90,0,0,0,0,0,7.1,0.05,0.05,0,0.0,0.03,1,0,39,39,1,52,3,0,0,1,2,2,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,802466,Guy Badash,AMR,1,58,0,0,0,0,0,6.6,0.04,0.04,0,0.0,0.0,1,0,18,15,0,29,1,0,0,1,0,2,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,2199109,Roee David,AMC,1,58,0,0,1,0,0,6.4,0.28,0.28,1,0.21,0.01,2,1,14,11,0,31,3,0,0,0,1,3,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,965235,Roy Levy,AML,1,90,0,0,0,0,0,6.9,0.07,0.07,0,0.0,0.18,1,1,32,23,0,47,1,0,3,1,0,0,1,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,1481921,Yves Erick Bile,FW,1,89,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,14,9,0,27,1,1,4,0,1,0,2,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,1066389,Yazen Nassar,Sub,0,44,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.07,0,0,20,15,0,32,0,1,1,0,1,1,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,1394438,Karim Kimvuidi,Sub,0,32,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,13,12,0,16,1,0,0,0,0,0,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,829610,Hamidou Keyta,Sub,0,32,0,0,0,0,0,6.8,0.03,0.03,0,0.0,0.02,1,0,9,7,1,17,1,1,0,1,0,0,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,1002075,Moshe Meir,Sub,0,17,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,5,5,0,8,0,1,0,0,0,1,0,0
+1000015324,2026-12-01,Hapoel Petah Tikva,Maccabi Petach Tikva,2536327,Omri Cohen,Sub,0,1,0,0,1,0,0,,0.0,0.0,0,0.0,0.0,0,0,0,0,0,1,0,0,0,0,1,0,1,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,609732,Daniel Tenenbaum,GK,1,93,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.0,0,0,34,17,0,51,0,0,2,0,0,1,0,8
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,875249,Ovadia Dervish,DR,1,93,0,0,0,0,0,6.3,0.04,0.04,0,0.0,0.0,1,0,21,18,0,45,4,2,1,0,1,2,0,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,879351,Nemanja Ljubisavljevic,DC,1,93,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,36,32,0,51,0,2,0,0,3,9,0,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,827421,Shay Ben David,DC,1,93,0,0,0,0,0,6.0,0.02,0.02,0,0.0,0.0,1,0,46,33,0,64,1,1,1,0,1,7,0,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,2620811,Shay Refael Sabah,DL,1,60,0,1,0,0,0,6.7,0.0,0.0,0,0.0,0.33,0,0,11,8,1,32,2,0,1,1,0,1,0,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,2037671,Alex Sola,DMC,1,93,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.01,0,0,39,36,0,55,3,3,0,0,1,3,1,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,1393296,Ofir Benbenishti,DMC,1,70,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,16,13,0,28,1,0,0,1,0,5,2,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,982318,Amadou Sagna,AMR,1,93,0,0,0,0,0,6.5,0.43,0.43,1,0.43,0.16,1,0,16,15,4,42,2,0,1,0,1,0,2,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,1087602,Ariel Sharetzky,AMC,1,70,1,0,0,0,0,7.5,0.25,0.25,0,0.0,0.0,4,1,25,21,0,39,2,0,0,1,1,0,0,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,1493287,Bilal Shaheen,AML,1,70,0,0,0,0,0,6.5,0.05,0.05,0,0.0,0.0,1,0,7,3,0,24,3,0,1,1,0,3,1,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,2324733,Niv Gabay,FW,1,51,0,0,1,0,0,6.2,0.08,0.08,0,0.0,0.0,1,0,3,2,0,12,0,0,0,0,2,2,0,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,908908,Rufat Abdullazada,Sub,0,42,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,8,8,0,16,1,0,0,1,0,0,0,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,839694,Alexandru Pop,Sub,0,33,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,2,1,0,3,0,0,1,0,0,0,1,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,1517578,Itzik Sholmyster,Sub,0,23,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,8,7,0,14,0,0,0,1,0,1,1,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,2055041,Mor Siman Tov,Sub,0,23,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,0,0,0,10,1,0,0,0,0,0,1,0
+1000015325,2026-12-01,Hapoel Ironi Kiryat Shmona,Maccabi Tel Aviv,1898467,Nadav Markovitch,Sub,0,23,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,9,6,0,11,0,0,0,0,0,1,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1214872,Ofek Melika,GK,1,93,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,37,35,0,40,0,0,0,0,0,1,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,126074,James Tavernier,DR,1,73,0,0,1,0,0,7.0,0.04,0.04,0,0.0,0.41,1,0,48,40,3,73,1,1,0,0,1,1,1,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1010130,Itai Ben Hamo,DC,1,93,0,0,0,0,0,7.1,0.03,0.03,0,0.0,0.01,1,0,60,57,1,75,1,2,2,0,0,8,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,861825,Raz Shlomo,DC,1,93,0,0,0,0,0,7.8,0.04,0.04,0,0.0,0.0,1,0,74,68,0,91,1,2,4,0,1,9,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1513792,Sagiv Jehezkel,DL,1,93,0,0,0,0,0,7.8,0.17,0.17,0,0.0,0.83,3,2,60,49,4,90,1,0,0,3,2,4,1,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1002078,Itamar Noy,DMC,1,93,0,1,0,0,0,7.2,0.18,0.18,0,0.0,0.13,2,1,63,56,2,73,2,1,0,0,1,1,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1004222,Osher Davida,AMR,1,57,0,0,0,0,0,6.9,0.04,0.04,0,0.0,0.13,1,0,17,14,0,32,0,0,0,3,1,0,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,186953,Dor Peretz,AMC,1,82,1,0,0,0,0,8.0,1.37,1.37,3,1.13,0.04,7,2,26,21,4,41,2,1,4,1,0,0,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,856417,Gabi Kanichowsky,AMC,1,73,0,0,0,0,0,7.2,0.03,0.03,0,0.0,0.06,1,0,33,26,1,44,4,0,0,1,0,0,2,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1094395,Helio Varela,AML,1,93,0,0,0,0,0,7.8,0.21,0.21,0,0.0,0.35,5,2,39,36,2,71,0,0,1,2,1,0,1,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,862199,Ester Sokler,FW,1,73,2,0,1,0,0,8.2,1.35,1.35,1,0.34,0.07,4,3,10,9,2,21,0,0,1,0,2,0,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1002898,Hisham Layous,Sub,0,36,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.45,0,0,14,13,1,22,2,0,0,1,0,0,2,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1494612,Noam Ben Harosh,Sub,0,20,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,13,9,0,23,2,1,1,2,0,1,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1048267,Ido Shahar,Sub,0,20,0,0,0,0,0,6.8,0.2,0.2,0,0.0,0.08,3,1,10,9,5,19,1,0,0,0,0,0,0,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,1434753,Elad Madmon,Sub,0,20,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.01,0,0,3,3,0,8,0,0,0,0,1,0,1,0
+1000015325,2026-12-01,Maccabi Tel Aviv,Hapoel Ironi Kiryat Shmona,801381,Dan Glazer,Sub,0,11,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,3,3,0,4,0,0,0,0,1,0,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1010116,Ido Sharon,GK,1,93,0,0,1,0,0,8.1,0.0,0.0,0,0.0,0.0,0,0,15,11,0,22,0,0,0,0,0,3,0,3
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1033808,Ron Unger,DR,1,93,0,0,0,0,0,7.7,0.02,0.02,0,0.0,0.63,1,0,60,57,3,86,3,0,1,0,0,7,1,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,838195,Ondrej Baco,DC,1,93,0,0,0,0,0,8.4,0.07,0.07,0,0.0,0.14,1,1,88,83,0,104,0,1,4,0,1,7,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,994442,Ziv Morgan,DC,1,93,0,0,0,0,0,8.0,0.07,0.07,0,0.0,0.04,1,0,87,81,1,96,0,1,1,1,0,3,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1096604,Guy Sanker,DL,1,66,0,0,0,0,0,7.0,0.52,0.52,1,0.43,0.14,3,2,34,31,3,55,0,1,0,1,0,2,1,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,312634,David Keltjens,DMC,1,66,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.09,0,0,40,34,3,53,0,1,0,0,1,4,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,967228,Chris Kouakou,DMC,1,78,0,0,0,0,0,7.1,0.06,0.06,0,0.0,0.06,2,1,47,41,2,56,1,1,1,0,0,0,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1393302,Niv Gotlieb,AMR,1,93,0,0,0,0,0,6.7,0.15,0.15,0,0.0,0.06,4,1,35,27,0,54,2,1,2,1,3,2,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1202111,Nene Gbamble,AMC,1,93,0,0,0,0,0,8.1,0.19,0.19,0,0.0,0.2,5,2,39,32,3,72,2,0,2,4,0,1,2,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1903396,Mansour Badjie,AML,1,65,0,0,0,0,0,6.8,0.06,0.06,0,0.0,0.14,2,0,22,18,1,34,0,2,3,0,0,0,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1082360,Kayes Ganem,FW,1,76,1,0,1,0,0,6.9,0.6,0.6,0,0.0,0.01,4,1,12,9,0,26,1,2,3,0,5,0,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,984905,Bar Cohen,Sub,0,28,0,0,1,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,10,10,0,19,0,1,0,0,1,1,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1089324,Daniel Joulani,Sub,0,27,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,12,10,0,16,1,0,0,0,0,0,1,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,186955,Eden Shamir,Sub,0,27,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,6,5,0,9,0,1,0,0,0,1,0,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1837437,Samir Farhud,Sub,0,17,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.01,0,0,2,2,1,5,0,0,0,0,1,1,1,0
+1000015326,2026-12-01,Ironi Tiberias,Hapoel Ramat Gan,1214577,Ariel Cohen,Sub,0,15,0,0,1,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,3,3,0,6,0,0,0,0,1,0,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,2055038,Amit Raif,GK,1,93,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,58,36,0,77,0,0,0,0,0,4,0,8
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,1426363,Noam Schwartz,DR,1,66,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.19,0,0,21,18,2,34,2,0,3,0,0,3,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,987565,Jota Goncalves,DC,1,93,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.01,0,0,74,65,0,84,1,1,1,1,0,3,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,1103059,Marcio Silva,DC,1,82,0,0,1,0,0,7.0,0.04,0.04,0,0.0,0.0,1,0,33,27,0,52,0,1,2,0,1,8,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,1481228,Daniel Tishler,DL,1,93,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.13,0,0,25,20,1,49,0,0,0,0,2,3,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,98436,Srdan Mijailovic,DMC,1,82,0,0,1,0,0,6.7,0.03,0.03,0,0.0,0.55,1,0,33,25,3,57,2,2,0,0,3,2,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,1138050,Goni Naor,DMC,1,93,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.01,0,0,49,43,0,55,0,0,3,0,0,3,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,1395825,Christopher Boniface,AMR,1,19,0,0,0,1,0,3.3,0.11,0.11,0,0.0,0.02,2,0,6,4,0,10,1,0,1,0,1,0,1,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,790789,Maxim Plakushchenko,AMC,1,35,0,0,0,0,0,6.8,0.09,0.09,0,0.0,0.09,1,1,13,8,1,20,0,1,0,0,0,1,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,2450276,David Asanka,AML,1,93,0,0,0,0,0,6.3,0.26,0.26,0,0.0,0.01,4,0,27,21,0,45,1,0,0,0,0,1,1,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,1199434,Luan,FW,1,93,0,0,0,0,0,6.2,0.81,0.81,2,0.76,0.09,3,2,17,9,1,27,0,0,2,0,2,0,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,1891109,Amit Zur,Sub,0,58,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.23,0,0,25,20,1,40,1,0,0,3,0,1,1,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,863203,Marius Noubissi,Sub,0,27,0,0,0,0,0,6.4,0.05,0.05,0,0.0,0.0,1,0,7,4,1,11,0,2,0,0,0,1,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,1130331,Omer Itzhaki,Sub,0,11,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,20,18,0,21,0,0,0,0,0,0,0,0
+1000015326,2026-12-01,Hapoel Ramat Gan,Ironi Tiberias,801832,Matan Hozez,Sub,0,11,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.04,0,0,7,6,1,8,0,0,0,0,0,0,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,1063156,Nadav Zamir,GK,1,91,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,40,21,0,49,0,0,0,0,0,3,0,4
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,2602116,Hilay Sharabi Melman,DR,1,91,0,0,0,0,0,7.0,0.02,0.02,0,0.0,0.13,1,1,24,19,1,55,3,2,1,2,1,5,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,1138045,Noam Gil Melamud,DC,1,91,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,35,31,0,45,0,1,0,0,1,2,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,2186561,Tamir Haimovich,DC,1,91,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,36,28,0,51,0,2,1,0,1,10,1,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,1031315,Li On Mizrahi,DL,1,76,0,1,0,0,0,7.0,0.0,0.0,0,0.0,0.31,0,0,23,19,1,36,1,0,0,0,0,3,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,998471,Sharani Zuberu,MR,1,67,1,0,0,0,0,7.6,0.42,0.42,0,0.0,0.01,1,1,17,13,0,32,1,0,1,3,0,1,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,1899815,Omer Abuhav,MC,1,67,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,13,12,1,21,2,0,0,1,1,3,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,928496,Christ Junior Tiehi,MC,1,91,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.08,0,0,40,34,0,54,2,1,0,1,1,1,2,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,1610867,Andrew Idoko,ML,1,55,0,0,0,0,0,6.6,0.03,0.03,0,0.0,0.02,1,0,11,6,0,22,0,0,0,0,1,1,1,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,881135,Edward Chilufya,FW,1,45,0,0,0,1,0,5.5,0.0,0.0,0,0.0,0.0,0,0,16,11,0,21,0,0,1,1,1,0,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,856749,Vitalie Damascan,FW,1,67,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,12,8,0,18,0,1,2,0,3,1,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,1858317,Nadim Vrasana,Sub,0,36,0,0,1,0,0,7.1,0.04,0.04,0,0.0,0.32,1,0,7,4,1,14,2,0,1,1,2,0,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,1034245,Ilay Madmon,Sub,0,24,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.08,0,0,10,10,0,17,2,0,0,0,1,1,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,1652574,Ohad Almagor,Sub,0,24,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.29,0,0,8,6,1,11,0,0,0,0,1,0,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,2222521,Israel Daphah,Sub,0,24,0,0,0,0,0,6.7,0.12,0.12,0,0.0,0.0,2,0,7,5,0,12,2,0,3,0,0,0,0,0
+1000015327,2026-12-01,Hapoel Jerusalem FC,Hapoel Haifa,1145718,Yonatan Kay Laish,Sub,0,15,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,8,8,0,8,0,0,0,0,0,0,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,1130592,Yoav Gerafi,GK,1,91,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,21,18,0,33,0,0,0,0,0,1,0,1
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,54661,Dor Malul,DR,1,83,0,1,0,0,0,7.1,0.0,0.0,0,0.0,0.08,0,0,67,55,4,96,2,1,0,1,0,0,1,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,1137574,George Diba,DC,1,61,0,0,1,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,55,52,0,60,1,0,0,0,1,2,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,799151,Ivan Kricak,DC,1,91,0,0,0,0,0,7.1,0.06,0.06,0,0.0,0.0,1,0,92,90,1,102,1,1,2,0,0,6,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,940371,Arial Mendy,DL,1,91,0,0,0,0,0,7.2,0.09,0.09,0,0.0,0.52,3,0,62,53,4,97,1,1,3,0,0,2,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,810348,Naor Sabag,DMC,1,91,0,0,0,0,0,7.0,0.16,0.16,0,0.0,0.01,3,1,79,73,4,99,4,1,0,0,1,2,1,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,2662624,Cheick Keita,DMC,1,91,0,0,0,0,0,7.3,0.13,0.13,0,0.0,0.02,4,0,77,72,0,91,2,0,2,0,0,2,1,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,2035237,Yaad Gonen,AMR,1,61,0,0,0,0,0,6.5,0.07,0.07,0,0.0,0.0,1,0,27,22,0,32,0,0,0,0,1,0,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,864394,Shay Elias,AMC,1,46,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,9,9,0,18,0,0,0,2,1,0,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,796286,Liran Rotman,AML,1,91,1,0,0,0,0,7.5,0.13,0.13,0,0.0,0.29,4,1,42,38,4,58,1,0,0,0,1,1,1,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,1063318,William Agada,FW,1,70,0,0,0,0,0,6.2,0.07,0.07,0,0.0,0.0,1,1,10,8,0,16,0,0,1,0,1,0,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,95417,Alon Turgeman,Sub,0,45,1,0,0,0,0,7.3,1.42,1.42,2,0.78,0.17,5,3,12,9,1,25,0,0,0,1,0,0,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,1525041,Israel Fahima,Sub,0,30,0,0,0,0,0,6.7,0.04,0.04,0,0.0,0.19,1,0,16,15,0,26,0,1,0,0,0,0,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,1464129,Cheickna Diakite,Sub,0,30,0,0,0,0,0,6.6,0.07,0.07,0,0.0,0.02,1,0,7,6,0,15,0,0,0,1,1,0,0,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,1566248,Itay Zafrani,Sub,0,21,0,0,0,0,0,6.4,0.02,0.02,0,0.0,0.0,1,0,3,3,0,7,0,0,0,0,1,1,1,0
+1000015327,2026-12-01,Hapoel Haifa,Hapoel Jerusalem FC,921168,Noam Cohen,Sub,0,8,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,6,4,0,8,0,1,0,0,0,0,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,985352,Omer Niron,GK,1,94,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,33,26,0,38,0,0,0,0,0,0,0,2
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,889387,Jelle Bataille,DR,1,94,0,0,1,0,0,6.6,0.0,0.0,0,0.0,0.04,0,0,48,41,0,71,3,1,1,1,2,3,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,1141663,Nigel Lonwijk,DC,1,94,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.01,0,0,54,42,2,62,1,2,1,0,0,3,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,973912,Wenderson Tsunami,DC,1,94,2,0,0,0,0,8.9,0.69,0.69,0,0.0,0.0,3,3,46,34,0,59,1,1,4,0,0,7,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,594972,Kenny Saief,DL,1,58,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,22,15,0,38,0,0,0,2,0,1,1,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,981535,Pedro Brazao,MR,1,74,0,0,0,0,0,6.3,0.1,0.1,0,0.0,0.04,2,1,22,18,1,51,2,1,0,2,5,0,1,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,1145675,Yarin Levi,MC,1,94,0,0,1,0,0,6.8,0.09,0.09,0,0.0,0.26,1,0,33,28,1,55,2,1,1,1,2,2,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,856468,Ali Mohamed,MC,1,74,0,0,1,0,0,8.0,0.0,0.0,0,0.0,0.03,0,0,52,45,0,75,8,3,0,1,4,1,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,1598148,Cedric Franck Emmanuel Don,ML,1,58,0,0,0,0,0,6.4,0.07,0.07,0,0.0,0.01,1,0,20,16,0,37,4,1,0,1,1,0,2,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,1036096,Ethane Azoulay,FW,1,94,0,2,1,0,0,7.5,0.08,0.08,0,0.0,0.6,2,0,24,16,4,44,1,1,0,2,1,0,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,792135,Andrija Novakovich,FW,1,46,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.1,0,0,8,4,1,13,0,0,0,0,0,0,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,1031211,Ayi Silva Kangani,Sub,0,48,0,0,0,0,0,6.2,0.05,0.05,0,0.0,0.0,1,1,5,3,1,16,1,0,0,0,0,0,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,127846,Eli Dasa,Sub,0,36,0,0,1,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,14,9,0,23,0,0,0,1,1,0,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,1481232,Iyad Khalaili,Sub,0,36,0,0,0,0,0,6.6,0.05,0.05,0,0.0,0.02,1,1,5,4,0,11,0,0,0,0,0,1,0,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,2305646,Navot Ratner,Sub,0,20,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.07,0,0,5,5,0,11,2,0,0,0,0,0,3,0
+1000015328,2026-12-02,Maccabi Haifa,Beitar Jerusalem,796142,Kenji Gorre,Sub,0,20,0,0,0,0,0,6.9,0.15,0.15,0,0.0,0.0,2,1,5,3,0,11,0,0,0,1,0,0,0,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,587354,Miguel Silva,GK,1,94,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,42,33,0,54,0,0,0,0,0,0,0,5
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,1065513,Nana Antwi,DR,1,94,0,0,0,0,0,6.7,0.03,0.03,0,0.0,0.01,1,0,55,46,1,83,0,2,0,2,0,4,0,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,974303,Brayan Carabali,DC,1,94,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,67,60,0,76,0,1,5,0,3,5,0,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,902540,Luka Gadrani,DC,1,36,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,32,30,0,34,0,0,0,0,0,0,0,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,1091737,Timothy Muzie,DL,1,94,0,0,0,0,0,7.8,0.03,0.03,0,0.0,0.02,1,0,42,36,0,77,5,2,0,1,2,4,2,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,973858,Tomer Yosefi,MR,1,94,0,1,1,0,0,6.7,0.12,0.12,0,0.0,0.23,3,1,30,23,4,58,2,0,1,0,1,0,1,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,979211,Boris Enow,MR,1,94,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.01,0,0,50,46,0,67,7,1,1,1,2,0,3,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,972579,Alexis Serna,MC,1,94,0,0,1,0,0,6.9,0.08,0.08,0,0.0,0.01,2,0,60,53,0,75,4,0,2,0,2,4,3,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,1434390,Daniel Worko,ML,1,58,0,0,1,0,0,6.3,0.0,0.0,0,0.0,0.01,0,0,25,18,1,43,0,1,0,1,2,1,4,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,360880,Eugene Ansah,ML,1,58,1,0,0,0,0,7.6,0.58,0.58,0,0.0,0.0,3,2,14,11,0,32,1,0,1,0,0,1,3,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,790817,Shon Weissman,FW,1,94,0,0,0,0,0,6.4,0.12,0.12,0,0.0,0.01,2,0,20,16,2,33,0,0,0,1,1,0,0,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,935674,Gil Cohen,Sub,0,58,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,32,27,0,46,4,1,2,0,0,3,0,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,1214480,Adi Menachem Yona,Sub,0,36,0,0,0,0,0,6.7,0.08,0.08,0,0.0,0.02,1,0,18,16,1,23,0,0,0,1,0,1,0,0
+1000015328,2026-12-02,Beitar Jerusalem,Maccabi Haifa,1605370,Ori Azo,Sub,0,36,1,0,0,0,0,7.9,0.16,0.16,0,0.0,0.12,2,1,9,8,1,20,1,0,0,1,1,0,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,872137,Marco Wolff,GK,1,95,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,19,19,0,29,0,0,0,0,0,1,0,2
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,1130328,Guy Mizrahi,DR,1,95,0,0,0,0,0,7.5,0.03,0.03,0,0.0,0.23,1,0,80,74,1,107,0,0,0,1,1,3,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,1140851,Djibril Diop,DC,1,37,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.01,0,0,36,34,0,37,0,0,0,0,1,1,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,1002056,Itay Rotman,DC,1,76,0,0,1,0,0,7.7,0.07,0.07,0,0.0,0.01,1,0,78,74,0,90,1,0,1,0,4,4,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,927038,Pedro Amador,DL,1,95,0,0,1,0,0,8.4,0.05,0.05,0,0.0,1.14,1,0,71,61,3,93,1,1,4,1,0,1,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,1113141,Forson Amankwah,MR,1,56,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.01,0,0,21,20,0,25,1,0,0,0,0,0,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,1214869,Niv Yehoshua,MC,1,95,0,0,0,0,0,7.4,0.02,0.02,0,0.0,0.09,1,0,83,78,2,91,0,0,3,0,0,1,2,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,837216,Eliel Peretz,ML,1,95,0,0,0,0,0,7.7,0.09,0.09,0,0.0,0.87,2,0,79,66,3,98,2,0,2,0,2,0,1,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,1430779,Mohamad Abu Rumi,FW,1,56,0,0,0,0,0,6.2,0.36,0.36,1,0.31,0.05,2,0,16,14,0,26,0,0,1,0,2,1,1,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,846366,Adrian Ugarriza,FW,1,56,0,0,0,0,0,6.2,0.15,0.15,0,0.0,0.14,2,0,9,5,1,19,0,0,1,0,0,0,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,1417863,Amir Chaim Ganah,FW,1,95,0,0,0,0,0,7.1,0.08,0.08,0,0.0,0.06,2,1,40,39,2,62,3,0,0,2,0,0,1,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,827424,Idan Nachmias,Sub,0,58,0,0,0,0,0,7.8,0.06,0.06,0,0.0,0.06,2,0,62,58,1,71,1,2,4,0,2,1,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,921821,Hamode Kanaan,Sub,0,39,0,0,0,0,0,6.4,0.05,0.05,0,0.0,0.0,1,0,10,7,0,20,0,0,1,0,0,2,1,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,980326,Javon East,Sub,0,39,0,0,1,0,0,6.0,0.53,0.53,1,0.42,0.01,3,1,8,8,0,14,0,0,0,0,1,1,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,2228586,Amit Ohana,Sub,0,39,0,0,0,0,0,6.2,0.51,0.51,1,0.35,0.0,3,1,3,2,0,8,0,0,1,0,2,1,0,0
+1000015329,2026-12-03,Hapoel Beer Sheva,Bnei Sakhnin,1508615,Zahi Ahmed,Sub,0,19,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.01,0,0,14,12,0,20,0,0,0,0,1,2,1,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1218864,Raul Balbarau,GK,1,95,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,26,11,0,33,0,0,0,0,0,0,0,3
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,318581,Leeroy Owusu,DMR,1,95,0,0,1,0,0,7.5,0.03,0.03,0,0.0,0.09,1,0,21,17,2,45,2,1,0,1,1,7,0,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,967756,Ori Dahan,DR,1,95,0,0,0,0,0,7.1,0.05,0.05,0,0.0,0.0,1,0,19,11,0,33,1,1,2,1,1,3,0,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,359222,Iyad Abu Abaid,DC,1,95,0,0,0,0,0,7.6,0.05,0.05,0,0.0,0.0,1,0,23,18,0,44,0,1,1,0,1,12,0,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1063560,Maron Ghantous,DL,1,95,0,0,1,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,15,10,0,27,2,0,1,0,0,5,0,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1011590,Sana Gomes,DML,1,95,0,0,1,0,0,7.3,0.03,0.03,0,0.0,0.0,1,1,18,11,1,52,1,0,0,5,1,7,1,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1101283,Mathew Anim Cudjoe,MR,1,81,0,0,0,0,0,7.3,0.09,0.09,0,0.0,0.07,2,1,15,13,1,30,4,0,0,1,1,0,0,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,319751,Modestas Vorobjovas,MC,1,95,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.37,0,0,23,20,1,31,1,1,2,0,0,2,0,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1393288,Ahmed Taha,MC,1,95,0,0,1,0,0,6.7,0.08,0.08,0,0.0,0.13,1,0,12,11,1,31,1,0,1,0,1,4,1,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1384812,Ahmad Salman,ML,1,68,0,0,0,0,0,6.8,0.45,0.45,1,0.33,0.02,3,0,15,12,1,29,2,1,0,3,1,0,1,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1092984,Daniel Paraschiv,FW,1,68,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,10,7,1,19,0,0,0,0,1,0,1,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1435405,Ilay Hajaj,Sub,0,27,0,0,0,0,0,6.8,0.02,0.02,0,0.0,0.0,1,0,1,0,0,8,1,0,0,0,0,1,0,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1462008,Loai Halaf,Sub,0,27,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,5,3,1,9,0,0,2,0,0,2,0,0
+1000015329,2026-12-03,Bnei Sakhnin,Hapoel Beer Sheva,1048243,Itamar Shviro,Sub,0,14,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,2,2,0,3,0,0,0,0,0,0,1,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,842008,Assaf Tzur,GK,1,94,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,23,15,0,31,0,0,1,0,0,1,0,4
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,785418,Marcus Coco,DR,1,94,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.1,0,0,66,51,1,87,3,3,1,1,2,4,3,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,857267,Fernand Mayembo,DC,1,94,0,0,1,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,41,37,0,53,0,2,1,1,2,3,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,877904,Chico,DC,1,94,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.21,0,0,50,46,2,61,0,1,0,0,1,6,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,996982,Yannick Leliendal,DL,1,94,1,0,1,0,0,8.0,0.35,0.35,0,0.0,0.45,2,2,45,40,3,71,4,1,0,0,0,1,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,979343,Falcao,DMC,1,94,1,0,0,0,0,8.3,0.27,0.27,0,0.0,0.03,4,1,37,31,0,49,1,2,1,1,1,0,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,1119860,El Yam Kancepolsky,DMC,1,56,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,21,15,0,33,2,1,0,0,1,2,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,1063151,Stav Turiel,AMR,1,56,0,1,0,0,0,7.3,0.0,0.0,0,0.0,0.15,0,0,13,11,1,20,0,0,0,0,1,1,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,1432411,Roee Alkokin,AMC,1,82,1,1,0,0,0,8.4,0.36,0.36,0,0.0,0.32,2,2,31,23,3,46,3,0,0,1,1,0,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,1605231,Amit Lemkin,AML,1,66,1,0,0,0,0,7.5,0.43,0.43,0,0.0,0.02,1,1,13,10,1,27,2,0,0,1,0,2,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,2076760,Daniel Dappa,FW,1,82,1,2,0,0,0,8.4,0.52,0.52,1,0.33,0.16,4,2,11,7,3,24,0,0,1,0,0,0,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,857374,Andrian Kraev,Sub,0,38,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.02,0,0,28,27,2,31,1,0,0,0,1,0,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,136723,Omri Altman,Sub,0,38,0,0,0,0,0,6.6,0.03,0.03,0,0.0,0.0,1,1,8,5,0,17,0,1,0,1,0,0,1,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,1916326,Douglas Owusu,Sub,0,28,0,0,0,0,0,6.7,0.07,0.07,0,0.0,0.0,1,0,11,11,0,18,0,1,0,1,0,0,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,993377,Roy Korine,Sub,0,12,0,0,0,0,0,6.6,0.21,0.21,0,0.0,0.01,3,0,4,3,0,9,0,0,0,0,0,0,0,0
+1000015330,2026-12-03,Hapoel Tel Aviv,Maccabi Netanya,2055040,Mor Buskila,Sub,0,12,0,0,0,0,0,6.6,0.35,0.35,1,0.31,0.0,2,1,3,3,0,6,0,0,0,0,0,0,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,988242,Samuel Silva,GK,1,94,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,33,27,0,49,0,0,0,0,0,2,0,5
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,1137573,Alon Azugi,DR,1,94,0,0,0,0,0,5.5,0.0,0.0,0,0.0,0.0,0,0,77,72,0,97,0,3,0,0,0,2,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,1002899,Karm Jaber,DC,1,33,0,0,1,0,0,5.9,0.0,0.0,0,0.0,0.0,0,0,32,30,0,33,0,0,0,0,1,1,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,1990883,Benny Feldman,DC,1,94,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.01,0,0,85,77,0,93,2,1,0,1,1,1,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,138447,Grigori Morozov,DL,1,94,0,0,0,0,0,6.2,0.03,0.03,0,0.0,0.01,1,1,75,59,0,98,4,0,2,0,1,2,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,989070,Aziz Ouattara Mohammed,DMC,1,94,0,0,0,0,0,7.2,0.05,0.05,0,0.0,0.01,1,0,44,42,0,62,0,2,2,0,1,5,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,849788,Gabriel Simion,DMC,1,33,0,0,1,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,17,16,1,19,0,0,0,0,0,1,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,1029589,Oz Bilu,AMR,1,66,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.03,0,0,42,36,1,52,0,0,0,1,0,0,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,1135920,Basam Zaarura,AMC,1,94,0,0,0,0,0,6.9,0.74,0.74,1,0.71,0.01,2,1,43,39,0,57,1,0,1,3,1,1,1,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,1464519,Isaac,AML,1,79,0,0,0,0,0,6.5,0.06,0.06,0,0.0,0.37,1,0,28,25,1,56,1,1,0,1,2,0,6,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,981695,Matheus Davo,FW,1,79,0,1,0,0,0,7.0,0.22,0.22,0,0.0,0.04,3,1,20,16,2,34,0,1,0,3,1,1,1,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,889680,Olivier Verdon,Sub,0,61,0,0,0,0,0,5.8,0.43,0.43,1,0.43,0.0,1,0,46,43,0,51,0,0,1,0,1,1,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,1033811,Maor Levi,Sub,0,61,1,0,0,0,0,8.5,0.12,0.12,0,0.0,0.57,2,2,39,32,5,59,1,1,1,0,1,0,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,937621,Eylon Almog,Sub,0,28,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,4,2,0,7,0,0,0,0,0,1,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,808835,Dolev Haziza,Sub,0,15,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,6,4,0,6,0,0,0,0,0,0,0,0
+1000015330,2026-12-03,Maccabi Netanya,Hapoel Tel Aviv,357790,Dor Hugi,Sub,0,15,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,2,2,0,2,0,0,0,0,0,0,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,988242,Samuel Silva,GK,1,94,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,34,27,0,43,0,0,1,0,0,0,0,1
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,1137573,Alon Azugi,DR,1,94,0,1,0,0,0,7.1,0.0,0.0,0,0.0,0.3,0,0,49,45,1,69,4,2,1,0,1,2,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,889680,Olivier Verdon,DC,1,94,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,81,76,0,89,0,0,0,0,0,5,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,1990883,Benny Feldman,DC,1,94,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,71,65,0,84,2,3,2,0,1,6,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,138447,Grigori Morozov,DL,1,94,0,0,1,0,0,6.6,0.05,0.05,0,0.0,0.06,1,0,77,60,0,108,2,2,0,2,2,4,2,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,1135920,Basam Zaarura,MR,1,83,0,0,0,0,0,6.6,0.48,0.48,1,0.43,0.01,2,0,44,41,0,54,2,0,1,0,1,0,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,989070,Aziz Ouattara Mohammed,MC,1,94,0,0,0,0,0,6.8,0.04,0.04,0,0.0,0.04,1,0,65,60,0,76,2,0,0,0,1,1,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,1033811,Maor Levi,ML,1,66,0,0,0,0,0,7.4,0.11,0.11,0,0.0,0.42,2,0,58,52,2,72,2,0,1,1,0,0,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,1029589,Oz Bilu,FW,1,83,1,0,1,0,0,8.0,0.42,0.42,0,0.0,0.07,1,1,35,28,2,43,1,0,0,1,2,0,1,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,981695,Matheus Davo,FW,1,76,1,1,0,0,0,7.8,0.48,0.48,0,0.0,0.01,2,1,14,12,2,21,0,0,1,0,1,1,1,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,1464519,Isaac,FW,1,66,0,0,0,0,0,7.0,0.02,0.02,0,0.0,0.01,1,0,26,22,0,51,6,0,1,0,0,1,3,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,808835,Dolev Haziza,Sub,0,28,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,11,8,0,22,1,2,0,1,1,1,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,308054,Wylan Cyprien,Sub,0,28,0,1,1,0,0,6.7,0.0,0.0,0,0.0,0.01,0,0,13,12,1,13,0,0,0,0,1,0,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,357790,Dor Hugi,Sub,0,18,1,0,0,0,0,7.7,0.05,0.05,0,0.0,0.0,1,1,1,0,0,4,2,0,0,0,0,0,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,849788,Gabriel Simion,Sub,0,11,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,3,2,0,5,0,0,0,0,0,2,0,0
+1000015331,2026-12-07,Maccabi Netanya,Maccabi Petach Tikva,937621,Eylon Almog,Sub,0,11,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,4,4,0,8,2,0,0,0,1,0,0,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,963673,Dor Hevron,GK,1,94,0,0,0,0,0,5.0,0.0,0.0,0,0.0,0.0,0,0,25,22,0,28,0,0,1,0,0,0,0,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,1214851,Guy Deznet,DMR,1,94,0,0,1,0,0,5.2,0.0,0.0,0,0.0,0.0,0,0,29,21,0,51,5,1,0,0,3,1,4,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,811672,Eloge Yao,DR,1,81,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.02,0,0,72,56,0,90,0,1,2,1,0,3,0,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,64817,Eitan Tibi,DC,1,94,1,0,0,0,0,7.6,0.35,0.35,0,0.0,0.0,1,1,80,74,0,88,1,0,1,0,0,1,0,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,1862710,Bashar Abdach,DL,1,94,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.0,0,0,76,72,0,86,0,2,1,0,1,3,2,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,938514,Aviv Salem,DML,1,46,0,1,0,0,0,6.2,0.0,0.0,0,0.0,0.17,0,0,21,16,1,35,1,1,0,0,0,5,0,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,795744,Guy Hadida,MR,1,70,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.01,0,0,29,24,0,39,1,0,0,0,0,1,1,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,1645434,Ido Cohen,MC,1,94,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.01,0,0,76,67,0,81,1,0,0,0,0,0,1,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,1089323,Eyal Einbrom,MC,1,94,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.01,0,0,39,33,1,61,2,4,0,0,1,1,3,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,886763,Jose Cortes,ML,1,81,0,0,0,0,0,6.3,0.04,0.04,0,0.0,0.0,1,1,7,5,0,26,1,1,2,2,1,2,3,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,1426343,Liran Hazan,FW,1,46,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,12,9,1,18,0,0,2,0,0,0,1,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,1990912,Itay Baruch,Sub,0,48,0,0,0,0,0,6.2,0.07,0.07,0,0.0,0.0,2,0,20,20,0,30,0,0,0,1,1,1,0,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,799122,Samuel Owusu,Sub,0,48,0,0,0,0,0,6.6,0.05,0.05,0,0.0,0.13,1,0,20,14,1,34,1,0,0,1,0,0,1,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,1000184,Adar Ratner,Sub,0,24,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,3,2,0,6,0,0,0,1,0,0,0,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,1605340,Lior Kasa,Sub,0,13,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,6,6,0,11,0,0,0,0,0,0,1,0
+1000015331,2026-12-07,Maccabi Petach Tikva,Maccabi Netanya,847096,Kyle Spence,Sub,0,13,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,5,4,0,8,0,0,0,1,0,0,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1218864,Raul Balbarau,GK,1,90,0,0,0,0,0,8.4,0.0,0.0,0,0.0,0.0,0,0,21,10,0,37,0,0,1,0,0,3,0,5
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,318581,Leeroy Owusu,DMR,1,90,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.09,0,0,19,14,0,39,0,0,0,0,0,3,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,967756,Ori Dahan,DR,1,90,0,0,0,0,0,7.2,0.02,0.02,0,0.0,0.0,1,1,36,30,1,57,2,2,2,0,1,10,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,359222,Iyad Abu Abaid,DC,1,90,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,39,21,0,54,0,0,0,0,1,12,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1063560,Maron Ghantous,DL,1,90,0,0,1,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,25,21,0,40,2,2,1,0,1,8,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1426348,Amit Karadi,DML,1,90,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,15,11,0,44,3,4,0,0,3,2,1,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1101283,Mathew Anim Cudjoe,MR,1,73,0,0,1,0,0,7.3,0.14,0.14,0,0.0,0.0,2,2,11,9,0,18,1,0,0,0,0,0,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,319751,Modestas Vorobjovas,MC,1,84,0,0,0,1,0,6.3,0.0,0.0,0,0.0,0.0,0,0,18,13,0,26,1,3,1,0,2,0,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1393288,Ahmed Taha,MC,1,90,0,0,1,0,0,6.5,0.05,0.05,0,0.0,0.0,1,0,25,19,0,42,2,2,1,1,1,2,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1384812,Ahmad Salman,ML,1,68,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,14,10,0,27,0,0,1,0,1,1,1,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1092984,Daniel Paraschiv,FW,1,79,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.06,0,0,17,10,2,26,0,1,2,0,2,2,1,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1435405,Ilay Hajaj,Sub,0,22,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,4,0,0,11,1,0,0,0,0,2,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1462008,Loai Halaf,Sub,0,17,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,6,2,0,16,4,0,1,0,0,1,0,0
+1000015332,2026-12-07,Bnei Sakhnin,Hapoel Tel Aviv,1048243,Itamar Shviro,Sub,0,11,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,4,2,0,7,0,0,0,0,0,0,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,842008,Assaf Tzur,GK,1,90,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.0,0,0,21,19,0,26,0,0,0,0,0,0,0,3
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,785418,Marcus Coco,DR,1,90,0,0,0,0,0,7.1,0.03,0.03,0,0.0,0.01,1,0,82,69,0,121,1,1,2,0,0,2,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,1155169,Tal Archel,DC,1,90,0,0,1,0,0,7.4,0.42,0.42,1,0.42,0.15,1,0,101,95,1,111,1,0,2,1,2,3,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,877904,Chico,DC,1,90,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.07,0,0,101,89,1,112,0,0,0,1,0,2,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,996982,Yannick Leliendal,DL,1,71,0,0,1,0,0,7.0,0.03,0.03,0,0.0,0.21,1,0,37,33,2,58,1,1,0,0,1,2,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,979343,Falcao,DMC,1,90,0,0,0,0,0,7.3,0.21,0.21,1,0.21,0.3,1,0,84,75,1,99,1,1,3,0,2,1,2,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,857374,Andrian Kraev,DMC,1,60,0,0,0,0,0,7.2,0.06,0.06,0,0.0,0.01,2,0,69,64,0,75,1,0,1,0,1,1,1,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,1063151,Stav Turiel,AMR,1,60,0,0,0,0,0,7.0,0.08,0.08,0,0.0,0.52,1,0,29,21,3,42,1,0,0,0,2,0,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,1432411,Roee Alkokin,AMC,1,90,0,0,0,0,0,6.5,0.05,0.05,0,0.0,0.02,1,1,39,26,1,60,2,1,0,2,0,1,2,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,136723,Omri Altman,AML,1,78,0,0,0,0,0,7.1,0.1,0.1,0,0.0,0.2,2,0,19,18,1,37,2,1,0,1,0,0,1,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,2076760,Daniel Dappa,FW,1,71,0,0,0,0,0,6.8,1.26,1.26,3,1.18,0.09,4,3,5,4,0,13,0,0,0,0,0,0,1,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,2055040,Mor Buskila,Sub,0,30,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,14,11,0,25,0,0,0,0,0,0,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,993377,Roy Korine,Sub,0,30,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,13,12,0,19,1,0,0,0,0,0,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,1605231,Amit Lemkin,Sub,0,19,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.16,0,0,14,11,0,27,0,1,1,3,1,0,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,580392,Emmanuel Boateng,Sub,0,19,0,0,0,0,0,6.5,0.07,0.07,0,0.0,0.03,2,1,3,2,0,9,0,0,1,1,0,0,0,0
+1000015332,2026-12-07,Hapoel Tel Aviv,Bnei Sakhnin,1916326,Douglas Owusu,Sub,0,12,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,3,3,0,6,0,0,0,0,0,0,0,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,587354,Miguel Silva,GK,1,30,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,14,6,0,16,0,0,0,0,0,0,0,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,1065513,Nana Antwi,DR,1,100,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.01,0,0,41,34,2,76,4,0,0,2,0,2,0,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,974303,Brayan Carabali,DC,1,100,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,50,44,1,70,1,2,3,0,1,7,1,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,935674,Gil Cohen,DC,1,64,0,0,1,0,0,5.8,0.07,0.07,0,0.0,0.0,1,0,18,12,0,31,0,3,0,0,1,2,0,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,1091737,Timothy Muzie,DL,1,100,0,0,1,0,0,6.3,0.04,0.04,0,0.0,0.37,1,0,21,16,1,43,1,1,0,0,1,1,2,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,973858,Tomer Yosefi,MR,1,64,0,0,0,0,0,6.7,0.02,0.02,0,0.0,0.29,1,0,16,12,1,34,2,0,0,0,1,1,2,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,972579,Alexis Serna,MC,1,68,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.01,0,0,20,17,1,29,1,1,0,0,2,0,2,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,979211,Boris Enow,ML,1,100,0,0,0,0,0,6.7,0.05,0.05,0,0.0,0.01,1,0,31,23,0,46,2,3,1,1,1,2,1,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,292823,Omer Atzili,FW,1,65,0,0,0,0,0,6.4,0.11,0.11,0,0.0,0.1,2,1,13,5,2,29,1,1,0,0,0,0,0,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,360880,Eugene Ansah,FW,1,100,0,0,1,0,0,6.8,0.85,0.85,2,0.77,0.0,5,3,8,8,0,23,2,0,4,0,2,2,2,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,1605370,Ori Azo,FW,1,100,0,0,1,0,0,7.2,0.33,0.33,1,0.25,0.23,3,0,23,14,2,38,2,1,0,0,2,0,2,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,2197171,Yehonatan Ozer,Sub,0,70,0,0,0,0,0,6.0,0.0,0.0,0,0.0,0.0,0,0,24,16,1,31,0,0,0,0,0,0,0,2
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,1172418,Liel Deri,Sub,0,36,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,26,22,0,32,0,0,0,0,0,3,0,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,1434390,Daniel Worko,Sub,0,36,0,0,0,0,0,6.2,0.08,0.08,0,0.0,0.0,1,0,9,5,0,18,0,0,0,0,0,0,1,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,1193072,Johnbosco Samuel Kalu,Sub,0,35,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.07,0,0,4,3,1,19,1,0,0,1,2,0,1,0
+1000015333,2026-12-06,Beitar Jerusalem,Hapoel Beer Sheva,1403358,Ziv Ben Shimol,Sub,0,32,0,0,0,0,0,6.5,0.08,0.08,0,0.0,0.0,1,0,9,8,1,13,0,0,0,1,0,0,0,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,872137,Marco Wolff,GK,1,100,0,0,0,0,0,7.9,0.0,0.0,0,0.0,0.0,0,0,37,28,0,45,0,0,0,0,0,0,0,5
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,1130328,Guy Mizrahi,DR,1,100,0,1,0,0,0,7.7,0.0,0.0,0,0.0,0.48,0,0,34,18,2,61,1,1,2,0,1,5,1,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,827424,Idan Nachmias,DC,1,100,0,0,1,0,0,6.7,0.03,0.03,0,0.0,0.0,1,1,39,32,0,52,0,2,2,0,1,6,1,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,30031,Miguel Vitor,DC,1,100,0,0,1,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,48,39,0,58,3,0,1,0,1,3,0,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,927038,Pedro Amador,DL,1,90,0,0,0,0,0,7.8,0.1,0.1,0,0.0,0.12,2,0,38,27,0,75,4,3,1,1,0,3,0,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,1113141,Forson Amankwah,MR,1,90,0,0,1,0,0,7.2,0.07,0.07,0,0.0,0.11,1,0,34,32,1,48,2,3,0,0,2,1,1,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,1214869,Niv Yehoshua,MC,1,100,0,0,1,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,39,32,0,55,4,0,0,0,1,0,1,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,1508615,Zahi Ahmed,ML,1,100,1,1,0,0,0,9.0,0.5,0.5,0,0.0,0.46,2,1,29,19,1,70,4,3,1,4,4,4,3,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,1430779,Mohamad Abu Rumi,FW,1,90,0,0,0,0,0,7.6,0.0,0.0,0,0.0,0.12,0,0,22,17,1,46,3,0,4,1,2,1,0,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,980326,Javon East,FW,1,90,1,0,1,0,0,7.4,1.0,1.0,1,0.35,0.0,3,2,6,6,0,15,2,1,0,0,0,0,1,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,921826,Yonas Malede,FW,1,66,0,0,0,0,0,6.3,0.42,0.42,1,0.42,0.13,1,0,9,7,0,22,1,0,1,0,1,2,1,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,837216,Eliel Peretz,Sub,0,34,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.09,0,0,17,13,1,24,0,0,1,0,0,1,0,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,788831,Matan Baltaxa,Sub,0,10,0,0,0,0,0,,0.0,0.0,0,0.0,0.0,0,0,2,1,0,4,0,0,0,0,0,0,0,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,846366,Adrian Ugarriza,Sub,0,10,0,0,0,0,0,6.7,0.33,0.33,1,0.33,0.0,1,0,3,1,0,4,0,0,0,0,0,0,0,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,2228586,Amit Ohana,Sub,0,10,0,0,1,0,0,,0.0,0.0,0,0.0,0.0,0,0,2,2,0,2,0,0,0,0,2,0,0,0
+1000015333,2026-12-06,Hapoel Beer Sheva,Beitar Jerusalem,1117051,Joao Victor,Sub,0,10,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,6,5,1,8,1,1,0,0,0,0,0,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,1130592,Yoav Gerafi,GK,1,94,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,31,21,0,44,0,0,0,1,0,1,0,2
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,54661,Dor Malul,DR,1,81,0,0,0,0,0,7.1,0.02,0.02,0,0.0,0.1,1,0,48,38,0,74,2,2,0,0,0,1,2,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,1137574,George Diba,DC,1,94,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.01,0,0,51,51,0,61,4,1,1,0,1,3,0,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,799151,Ivan Kricak,DC,1,94,0,0,0,0,0,6.2,0.04,0.04,0,0.0,0.0,1,0,63,52,0,74,1,1,1,0,0,3,0,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,940371,Arial Mendy,DL,1,94,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.1,0,0,20,16,2,56,1,4,1,0,0,1,1,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,810348,Naor Sabag,DMC,1,73,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.01,0,0,38,28,1,46,2,1,1,1,0,0,1,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,2662624,Cheick Keita,DMC,1,94,0,0,0,0,0,7.2,0.04,0.04,0,0.0,0.01,1,0,69,59,0,98,4,3,1,1,1,3,1,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,2035237,Yaad Gonen,AMR,1,94,0,0,0,0,0,6.9,0.11,0.11,0,0.0,0.08,2,1,32,28,2,60,3,1,0,0,1,1,2,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,864394,Shay Elias,AMC,1,87,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,25,19,0,43,3,2,0,0,6,0,0,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,796286,Liran Rotman,AML,1,46,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,15,11,0,23,1,0,0,0,0,0,0,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,95417,Alon Turgeman,FW,1,73,0,0,0,0,0,6.3,0.12,0.12,0,0.0,0.0,2,0,14,12,0,24,1,0,0,0,0,0,1,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,1063318,William Agada,Sub,0,48,0,0,0,0,0,6.5,0.43,0.43,1,0.43,0.0,1,0,5,3,0,12,0,0,2,0,1,0,1,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,1525041,Israel Fahima,Sub,0,21,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,6,5,0,10,0,0,0,0,0,0,1,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,1566248,Itay Zafrani,Sub,0,21,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,3,3,0,5,1,0,0,0,0,0,0,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,921168,Noam Cohen,Sub,0,13,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.04,0,0,14,12,0,22,4,0,0,0,0,0,0,0
+1000015334,2026-12-05,Hapoel Haifa,Maccabi Haifa,1598158,Anis  Forat Ayias,Sub,0,7,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,4,3,0,8,1,0,0,0,0,1,0,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,985352,Omer Niron,GK,1,94,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,33,25,0,42,0,0,0,0,0,1,0,1
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,889387,Jelle Bataille,DR,1,46,0,0,1,0,0,6.7,0.0,0.0,0,0.0,0.04,0,0,30,20,1,53,1,1,0,1,1,1,0,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,1141663,Nigel Lonwijk,DC,1,94,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.01,0,0,69,61,0,82,0,1,0,0,1,4,0,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,973912,Wenderson Tsunami,DC,1,94,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,60,52,0,71,2,2,3,0,3,4,1,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,594972,Kenny Saief,DL,1,58,0,0,1,0,0,6.9,0.0,0.0,0,0.0,0.29,0,0,21,13,1,43,2,2,2,3,2,1,1,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,1145675,Yarin Levi,DMC,1,94,0,1,0,0,0,7.6,0.0,0.0,0,0.0,0.04,0,0,51,46,2,75,3,2,0,2,1,1,3,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,856468,Ali Mohamed,DMC,1,94,0,0,1,0,0,7.5,0.0,0.0,0,0.0,0.01,0,0,83,74,1,104,3,4,1,5,4,0,0,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,1031211,Ayi Silva Kangani,AMR,1,71,0,1,0,0,0,7.1,0.02,0.02,0,0.0,0.13,1,0,16,11,1,23,2,0,0,0,1,0,1,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,1036096,Ethane Azoulay,AMC,1,83,0,0,0,0,0,6.6,0.67,0.67,1,0.56,0.16,4,1,19,15,1,36,0,0,2,0,2,0,3,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,1493286,Yair Mordechai,AML,1,58,0,0,0,0,0,6.2,0.44,0.44,1,0.35,0.01,3,0,16,10,1,26,0,0,1,1,0,0,1,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,792135,Andrija Novakovich,FW,1,94,1,0,0,0,0,7.1,0.49,0.49,0,0.0,0.03,2,1,20,16,3,35,1,0,4,0,1,0,3,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,127846,Eli Dasa,Sub,0,48,0,0,0,0,0,7.6,0.0,0.0,0,0.0,0.29,0,0,22,19,1,37,3,0,0,0,0,1,0,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,2302665,Noam Sztejfman,Sub,0,36,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,9,9,0,16,1,1,0,0,0,3,0,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,1481232,Iyad Khalaili,Sub,0,36,1,0,0,0,0,8.8,0.27,0.27,0,0.0,0.06,2,2,17,15,0,37,3,0,1,2,0,1,2,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,1598148,Cedric Franck Emmanuel Don,Sub,0,23,0,0,0,0,0,6.5,0.35,0.35,1,0.35,0.0,1,0,6,4,0,9,0,0,0,0,0,1,0,0
+1000015334,2026-12-05,Maccabi Haifa,Hapoel Haifa,2305646,Navot Ratner,Sub,0,11,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,6,6,0,8,0,0,0,0,0,0,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,2055038,Amit Raif,GK,1,94,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,45,35,0,55,0,0,0,0,0,0,0,4
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,987565,Jota Goncalves,DR,1,94,0,0,0,0,0,7.2,0.08,0.08,0,0.0,0.01,1,0,44,40,0,66,0,1,0,0,1,7,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1103059,Marcio Silva,DC,1,94,0,0,0,0,0,7.4,0.21,0.21,1,0.21,0.0,1,1,49,46,0,67,2,1,1,0,2,8,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1130331,Omer Itzhaki,DL,1,94,0,0,0,0,0,7.4,0.02,0.02,0,0.0,0.02,1,0,59,50,0,72,0,0,0,0,1,4,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1426363,Noam Schwartz,MR,1,94,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.07,0,0,20,19,1,34,0,1,0,0,1,0,1,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,790789,Maxim Plakushchenko,MC,1,74,0,0,0,0,0,7.0,0.04,0.04,0,0.0,0.01,1,0,55,46,1,66,0,0,1,0,0,4,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1138050,Goni Naor,MC,1,84,0,0,0,0,0,7.1,0.03,0.03,0,0.0,0.07,1,0,52,46,1,60,0,1,1,0,3,2,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1481228,Daniel Tishler,ML,1,94,0,0,0,0,0,6.9,0.04,0.04,0,0.0,0.07,1,1,29,20,1,53,2,0,3,0,1,3,1,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,801832,Matan Hozez,FW,1,61,0,0,0,0,0,6.5,0.55,0.55,1,0.51,0.03,2,0,21,15,0,33,1,0,1,0,1,0,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1199434,Luan,FW,1,94,0,0,0,0,0,6.0,0.02,0.02,0,0.0,0.0,1,0,20,13,1,30,1,0,0,0,3,0,1,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,2450276,David Asanka,FW,1,84,0,0,0,0,0,6.8,0.09,0.09,0,0.0,0.01,1,0,26,18,1,46,3,0,0,3,1,0,1,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1985562,Moshe Semel,Sub,0,33,0,0,0,0,0,6.6,0.08,0.08,0,0.0,0.13,1,1,4,3,1,18,0,0,0,0,1,2,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1064183,Tamir Glazer,Sub,0,20,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,4,4,0,6,0,0,0,0,0,0,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1426347,Ido Oli,Sub,0,10,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,2,1,0,4,1,0,0,0,0,1,0,0
+1000015335,2026-12-05,Hapoel Ramat Gan,Hapoel Jerusalem FC,1862995,Idan Baranes,Sub,0,10,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,7,6,0,8,0,0,0,0,1,0,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,1063156,Nadav Zamir,GK,1,94,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,20,16,0,26,0,0,0,0,0,0,0,3
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,2602116,Hilay Sharabi Melman,DR,1,94,0,0,0,0,0,7.0,0.08,0.08,0,0.0,0.02,2,1,52,43,1,84,0,6,1,1,1,2,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,1138045,Noam Gil Melamud,DC,1,94,0,0,0,0,0,7.6,0.0,0.0,0,0.0,0.0,0,0,68,63,0,78,2,0,1,0,1,6,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,2186561,Tamir Haimovich,DC,1,94,0,0,0,0,0,7.8,0.0,0.0,0,0.0,0.01,0,0,87,79,0,106,3,2,1,0,1,5,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,1031315,Li On Mizrahi,DL,1,80,0,0,0,0,0,7.3,0.06,0.06,0,0.0,0.46,2,0,51,43,2,72,2,0,1,0,0,1,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,1858317,Nadim Vrasana,MR,1,80,0,0,0,0,0,6.6,0.43,0.43,1,0.43,0.15,1,0,15,9,2,32,0,2,3,0,0,2,1,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,2222519,Netanel Shprauo,MC,1,61,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.01,0,0,25,20,1,33,2,1,1,0,2,0,1,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,928496,Christ Junior Tiehi,MC,1,94,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.01,0,0,61,59,0,75,0,1,1,0,2,0,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,1610867,Andrew Idoko,ML,1,69,0,0,0,0,0,6.8,0.08,0.08,0,0.0,0.01,2,1,17,11,0,24,0,0,2,0,1,2,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,2222521,Israel Daphah,FW,1,61,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,12,6,1,18,0,0,4,0,3,2,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,856749,Vitalie Damascan,FW,1,94,0,0,0,0,0,7.7,0.23,0.23,0,0.0,0.0,4,2,22,17,0,41,2,0,4,3,2,2,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,998471,Sharani Zuberu,Sub,0,33,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.03,0,0,13,12,0,17,0,0,1,0,0,1,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,1034245,Ilay Madmon,Sub,0,33,0,0,0,0,0,6.9,0.06,0.06,0,0.0,0.11,1,0,16,15,0,27,0,0,0,1,0,1,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,1652574,Ohad Almagor,Sub,0,25,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.05,0,0,6,6,1,12,1,0,0,0,1,0,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,994447,Ofek Nadir,Sub,0,14,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,7,7,0,13,0,3,0,0,0,0,0,0
+1000015335,2026-12-05,Hapoel Jerusalem FC,Hapoel Ramat Gan,1899815,Omer Abuhav,Sub,0,14,0,0,0,0,0,6.7,0.04,0.04,0,0.0,0.0,1,0,2,2,0,5,0,1,0,0,0,0,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,1214872,Ofek Melika,GK,1,39,0,0,0,1,0,5.7,0.0,0.0,0,0.0,0.0,0,0,6,5,0,7,0,0,0,0,1,0,0,1
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,126074,James Tavernier,DR,1,93,0,0,0,0,0,8.6,0.15,0.15,0,0.0,0.7,3,1,61,56,4,97,3,2,0,0,1,2,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,881038,Mohamed Camara,DC,1,93,1,0,1,0,0,7.9,0.11,0.11,0,0.0,0.0,2,2,61,56,0,70,0,0,1,0,2,5,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,861825,Raz Shlomo,DC,1,93,0,0,1,0,0,8.1,0.07,0.07,0,0.0,0.02,1,0,66,58,1,85,2,2,1,0,1,8,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,1513792,Sagiv Jehezkel,DL,1,93,0,0,0,0,0,8.6,0.03,0.03,0,0.0,0.74,1,0,31,28,2,51,0,0,0,0,2,1,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,1104948,Issouf Sissokho,DMC,1,93,0,0,0,0,0,7.1,0.03,0.03,0,0.0,0.01,1,0,63,62,0,77,0,2,0,1,1,0,1,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,1002898,Hisham Layous,AMR,1,19,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.97,0,0,8,8,3,11,0,0,0,0,0,0,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,186953,Dor Peretz,AMC,1,93,1,0,0,0,1,6.5,1.92,1.13,2,1.08,0.05,4,2,28,25,3,46,0,1,0,0,2,0,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,1002078,Itamar Noy,AMC,1,80,0,1,0,0,0,7.5,0.16,0.16,0,0.0,0.04,2,1,38,36,1,61,3,0,1,1,0,1,2,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,1094395,Helio Varela,AML,1,93,0,0,0,0,0,7.7,0.24,0.24,0,0.0,0.25,5,2,32,26,0,56,1,0,0,3,0,1,1,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,862199,Ester Sokler,FW,1,41,0,0,0,0,0,6.6,0.72,0.72,1,0.56,0.0,3,2,5,5,0,9,0,0,1,0,1,0,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,1004222,Osher Davida,Sub,0,61,0,0,1,0,0,7.2,0.12,0.12,0,0.0,0.1,2,0,23,17,1,38,2,0,0,2,2,1,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,138515,Roi Mishpati,Sub,0,52,0,0,0,0,0,7.6,0.0,0.0,0,0.0,0.0,0,0,24,15,0,33,0,0,0,0,0,2,0,3
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,1494612,Noam Ben Harosh,Sub,0,13,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.01,0,0,5,2,0,13,1,0,0,0,0,0,0,0
+1000015336,2026-12-05,Maccabi Tel Aviv,Ironi Tiberias,801381,Dan Glazer,Sub,0,13,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,3,1,0,7,1,1,0,0,0,0,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,1010116,Ido Sharon,GK,1,93,0,0,0,0,0,9.0,0.0,0.0,0,0.0,0.0,0,0,26,16,0,50,0,1,0,0,0,3,0,8
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,1033808,Ron Unger,DR,1,80,0,0,0,0,0,5.9,0.05,0.05,0,0.0,0.15,1,0,16,11,2,40,0,0,1,0,3,3,1,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,838195,Ondrej Baco,DC,1,93,0,0,0,0,0,7.3,0.05,0.05,0,0.0,0.05,1,0,68,62,1,77,1,0,1,0,1,3,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,994442,Ziv Morgan,DC,1,93,0,0,1,0,0,6.6,0.13,0.13,0,0.0,0.01,2,1,70,62,0,82,0,0,2,0,1,2,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,1089324,Daniel Joulani,DL,1,93,0,0,0,0,0,6.4,0.05,0.05,0,0.0,0.0,1,0,27,27,0,37,0,1,0,1,0,2,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,312634,David Keltjens,DMC,1,51,0,0,1,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,17,15,0,29,1,1,0,0,1,2,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,967228,Chris Kouakou,DMC,1,93,0,0,0,0,0,6.9,0.05,0.05,0,0.0,0.02,2,1,35,27,0,49,1,2,0,0,1,3,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,1202111,Nene Gbamble,AMR,1,93,0,0,1,0,0,6.8,0.03,0.03,0,0.0,0.41,1,0,15,13,4,44,2,0,0,4,1,0,3,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,186955,Eden Shamir,AMC,1,46,0,0,0,0,0,6.5,0.04,0.04,0,0.0,0.0,1,0,9,7,0,15,1,0,1,0,1,1,1,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,1393302,Niv Gotlieb,AML,1,77,0,0,0,0,0,6.9,0.53,0.53,1,0.31,0.09,4,1,18,15,1,32,0,1,0,1,1,0,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,1082360,Kayes Ganem,FW,1,93,0,0,0,0,0,6.0,0.16,0.16,0,0.0,0.0,2,0,12,9,0,27,0,0,1,1,4,1,1,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,1903396,Mansour Badjie,Sub,0,47,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.11,0,0,15,14,2,20,0,0,0,0,3,0,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,1214577,Ariel Cohen,Sub,0,42,0,0,0,0,0,7.0,0.09,0.09,0,0.0,0.0,1,1,14,12,0,17,0,0,0,0,0,0,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,1096604,Guy Sanker,Sub,0,16,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.13,0,0,3,2,1,8,1,0,0,0,0,0,0,0
+1000015336,2026-12-05,Ironi Tiberias,Maccabi Tel Aviv,984905,Bar Cohen,Sub,0,13,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,3,2,0,8,1,1,0,0,1,0,0,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,864811,Omer Katz,GK,1,95,0,0,0,0,0,9.2,0.0,0.0,0,0.0,0.0,0,0,50,25,0,64,0,0,0,0,0,0,0,10
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,1393842,Stav Israeli,DR,1,95,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,31,24,0,50,3,1,1,0,2,3,0,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,1141425,Alex Moussounda,DC,1,95,0,0,0,0,0,7.8,0.0,0.0,0,0.0,0.0,0,0,44,41,0,65,5,2,1,0,0,4,1,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,1158555,Or Israelov,DC,1,95,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,47,41,0,58,1,1,1,0,0,4,0,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,971462,Harel Shalom,DL,1,95,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.0,0,0,36,28,1,60,2,1,1,1,0,4,0,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,1822429,Boni Amian,DMC,1,95,0,0,0,0,0,6.9,0.26,0.26,1,0.21,0.0,2,1,31,27,1,51,1,4,1,0,2,4,3,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,1426364,Etai Ehud,DMC,1,77,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,25,19,0,39,2,3,0,0,1,1,0,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,802466,Guy Badash,AMR,1,57,0,0,0,0,0,6.8,0.05,0.05,0,0.0,0.0,1,0,21,17,0,29,1,1,0,0,1,1,1,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,1394438,Karim Kimvuidi,AMC,1,55,0,0,0,1,0,6.1,0.0,0.0,0,0.0,0.07,0,0,15,11,2,23,0,1,0,0,2,0,1,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,965235,Roy Levy,AML,1,90,0,0,0,0,0,6.2,0.04,0.04,0,0.0,0.04,1,0,21,12,0,43,4,0,0,0,3,1,3,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,1481921,Yves Erick Bile,FW,1,77,0,0,0,0,0,6.2,0.05,0.05,0,0.0,0.01,2,0,6,4,1,23,0,0,4,0,0,1,3,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,829610,Hamidou Keyta,Sub,0,38,0,0,0,0,0,6.9,0.02,0.02,0,0.0,0.07,1,0,7,6,1,23,2,0,2,2,0,1,3,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,552982,Avishai Cohen,Sub,0,18,0,0,0,0,0,6.5,0.08,0.08,0,0.0,0.0,1,1,3,3,0,5,0,0,0,0,1,0,0,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,865304,Tomer Altman,Sub,0,18,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,2,1,0,4,0,0,1,0,0,1,0,0
+1000015337,2026-12-05,Hapoel Petah Tikva,Hapoel Ironi Kiryat Shmona,2536327,Omri Cohen,Sub,0,5,0,0,0,0,0,,0.0,0.0,0,0.0,0.0,0,0,1,0,0,3,0,0,0,0,0,0,0,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,609732,Daniel Tenenbaum,GK,1,95,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,32,27,0,41,0,0,0,0,0,1,0,2
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,875249,Ovadia Dervish,DR,1,95,0,0,0,0,0,7.5,0.05,0.05,0,0.0,0.17,2,0,54,46,3,84,3,1,1,0,0,2,0,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,879351,Nemanja Ljubisavljevic,DC,1,95,0,0,0,0,0,7.9,0.12,0.12,0,0.0,0.02,3,0,67,60,1,87,5,1,3,0,1,3,1,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,827421,Shay Ben David,DC,1,95,0,0,0,0,0,7.9,0.05,0.05,0,0.0,0.2,2,1,72,59,2,86,1,1,0,0,1,1,0,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,1493287,Bilal Shaheen,DL,1,83,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.09,0,0,34,31,2,48,1,0,1,1,2,1,0,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,2037671,Alex Sola,DMC,1,83,0,0,0,0,0,7.2,0.04,0.04,0,0.0,0.0,1,0,57,46,2,79,3,0,3,2,1,0,1,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,1002360,Talles Costa,DMC,1,95,0,0,0,0,0,7.3,0.17,0.17,0,0.0,0.37,3,2,54,47,6,75,3,1,0,0,4,0,0,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,908908,Rufat Abdullazada,AMR,1,83,0,0,1,0,0,7.0,0.12,0.12,0,0.0,0.36,2,1,33,28,4,50,3,0,0,0,3,0,1,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,1087602,Ariel Sharetzky,AMC,1,88,0,0,1,0,0,6.7,0.37,0.37,0,0.0,0.08,6,1,26,23,1,46,1,0,1,0,2,0,1,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,982318,Amadou Sagna,AML,1,95,0,0,0,0,0,6.7,0.39,0.39,0,0.0,0.1,6,3,43,30,4,71,1,0,1,2,1,0,4,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,2058647,Jwan Al Halabi,FW,1,65,0,0,0,0,0,7.0,0.49,0.49,1,0.43,0.0,2,1,6,6,0,15,0,0,1,0,0,1,1,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,2324733,Niv Gabay,Sub,0,30,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,1,1,0,1,0,0,0,0,1,0,0,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,2620811,Shay Refael Sabah,Sub,0,12,0,0,0,0,0,6.7,0.04,0.04,0,0.0,0.0,1,0,7,6,0,13,0,0,0,1,0,0,0,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,1393296,Ofir Benbenishti,Sub,0,12,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,15,14,0,19,0,0,0,0,0,0,0,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,1174703,Awajo Asefa,Sub,0,12,0,0,0,0,0,6.8,0.02,0.02,0,0.0,0.01,1,1,8,7,1,12,1,0,0,1,0,0,0,0
+1000015337,2026-12-05,Hapoel Ironi Kiryat Shmona,Hapoel Petah Tikva,1898467,Nadav Markovitch,Sub,0,7,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,3,2,0,4,0,0,0,0,0,0,0,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,609732,Daniel Tenenbaum,GK,1,91,0,0,0,0,0,7.6,0.0,0.0,0,0.0,0.0,0,0,27,23,0,32,0,0,0,0,0,0,0,1
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,875249,Ovadia Dervish,DR,1,91,0,0,0,0,0,7.3,0.09,0.09,0,0.0,0.02,2,0,49,46,0,82,3,1,1,0,1,0,1,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,879351,Nemanja Ljubisavljevic,DC,1,91,0,0,0,0,0,7.9,0.0,0.0,0,0.0,0.01,0,0,93,83,0,108,3,1,6,2,3,2,0,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,827421,Shay Ben David,DC,1,91,0,0,0,0,0,7.5,0.12,0.12,0,0.0,0.05,3,1,84,74,3,97,0,2,1,0,1,1,0,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,1493287,Bilal Shaheen,DL,1,46,0,0,1,0,0,6.6,0.0,0.0,0,0.0,0.1,0,0,23,19,1,34,0,0,0,0,2,0,0,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,2037671,Alex Sola,DMC,1,80,0,0,0,0,0,7.8,0.02,0.02,0,0.0,0.1,1,0,62,53,2,76,1,1,1,1,1,2,1,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,1002360,Talles Costa,DMC,1,91,0,0,0,0,0,6.7,0.11,0.11,0,0.0,0.04,3,1,77,72,2,101,1,3,1,0,2,1,0,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,908908,Rufat Abdullazada,AMR,1,77,0,0,0,0,0,7.4,0.05,0.05,0,0.0,0.13,1,1,44,35,2,57,0,0,1,1,2,0,1,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,1087602,Ariel Sharetzky,AMC,1,70,0,0,0,0,0,6.9,0.49,0.49,1,0.43,0.0,3,1,34,28,0,43,1,0,0,0,0,1,2,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,982318,Amadou Sagna,AML,1,91,0,0,0,0,0,6.7,0.98,0.98,2,0.92,0.03,4,0,36,29,2,67,1,0,0,3,1,0,4,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,2058647,Jwan Al Halabi,FW,1,46,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,8,6,1,11,0,0,2,0,1,0,1,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,2620811,Shay Refael Sabah,Sub,0,45,0,0,1,0,0,7.1,0.09,0.09,0,0.0,0.17,3,1,33,28,1,49,1,1,1,1,1,0,1,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,2324733,Niv Gabay,Sub,0,45,0,0,1,0,0,6.4,0.03,0.03,0,0.0,0.0,1,0,4,2,0,13,1,1,0,0,1,0,1,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,839694,Alexandru Pop,Sub,0,21,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,2,1,0,5,1,0,1,0,1,0,0,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,1174703,Awajo Asefa,Sub,0,14,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.02,0,0,9,8,0,10,0,0,0,0,0,0,0,0
+1000015338,2026-12-12,Hapoel Ironi Kiryat Shmona,Maccabi Petach Tikva,1155168,Shon Edri,Sub,0,11,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,7,4,0,7,0,0,1,0,0,0,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,963673,Dor Hevron,GK,1,91,0,0,0,0,0,8.2,0.0,0.0,0,0.0,0.0,0,0,37,13,1,50,0,0,0,0,0,1,0,5
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,1214851,Guy Deznet,DMR,1,91,0,0,1,0,0,6.9,0.05,0.05,0,0.0,0.0,1,0,25,17,0,44,6,3,0,0,1,2,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,811672,Eloge Yao,DR,1,45,0,0,0,1,0,5.7,0.0,0.0,0,0.0,0.0,0,0,11,8,0,15,0,0,0,0,1,2,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,64817,Eitan Tibi,DC,1,91,0,0,0,0,0,7.2,0.07,0.07,0,0.0,0.0,1,1,36,26,0,52,3,4,1,0,0,5,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,1862710,Bashar Abdach,DL,1,91,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,37,35,0,54,0,2,1,0,3,7,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,938514,Aviv Salem,DML,1,91,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,27,19,0,52,2,3,2,0,1,6,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,795744,Guy Hadida,MR,1,64,0,0,0,0,0,6.9,0.07,0.07,0,0.0,0.38,1,0,25,19,1,36,2,1,1,0,2,0,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,1645434,Ido Cohen,MC,1,91,0,0,0,0,0,6.7,0.05,0.05,0,0.0,0.0,1,0,27,22,0,40,1,1,1,0,0,3,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,1481233,Yehonatan Oz,MC,1,46,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,10,8,0,17,0,4,0,0,1,0,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,1000184,Adar Ratner,ML,1,46,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,4,2,1,9,0,0,1,0,0,1,0,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,1426343,Liran Hazan,FW,1,84,0,0,0,0,0,6.2,0.02,0.02,0,0.0,0.0,1,0,15,12,0,31,1,0,1,1,0,0,2,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,886763,Jose Cortes,Sub,0,45,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,7,5,0,20,3,0,0,2,3,1,2,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,1089323,Eyal Einbrom,Sub,0,45,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,11,9,0,24,1,0,0,0,0,1,1,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,1511112,Ibrahima Soumah,Sub,0,27,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,8,5,0,14,1,0,0,0,0,0,1,0
+1000015338,2026-12-12,Maccabi Petach Tikva,Hapoel Ironi Kiryat Shmona,1990912,Itay Baruch,Sub,0,7,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.0,0,0,2,2,0,6,0,0,0,0,0,1,0,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,864811,Omer Katz,GK,1,94,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,42,27,0,50,0,0,0,0,0,2,0,4
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,1393842,Stav Israeli,DR,1,94,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.0,0,0,31,26,1,54,1,2,0,0,1,2,0,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,1141425,Alex Moussounda,DC,1,94,0,0,0,0,0,5.7,0.0,0.0,0,0.0,0.0,0,0,62,57,0,73,2,1,1,0,4,3,1,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,1158555,Or Israelov,DC,1,94,0,0,0,0,0,6.4,0.02,0.02,0,0.0,0.01,1,1,55,50,0,67,1,2,1,0,1,5,0,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,971462,Harel Shalom,DL,1,69,0,0,0,0,0,5.9,0.0,0.0,0,0.0,0.01,0,0,24,19,1,40,0,2,2,0,3,2,0,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,865304,Tomer Altman,DMC,1,94,0,0,1,0,0,6.9,0.04,0.04,0,0.0,0.37,1,0,50,45,1,67,0,1,0,2,1,4,1,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,1822429,Boni Amian,DMC,1,94,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.15,0,0,38,31,2,52,1,2,0,1,3,1,1,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,1929806,Edmond Asante,AMR,1,46,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.14,0,0,11,9,1,19,0,0,0,1,0,1,1,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,2228155,Noam Cohen,AMC,1,69,1,1,1,0,0,7.7,0.27,0.27,0,0.0,0.02,4,1,21,19,1,34,0,0,0,1,1,0,1,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,965235,Roy Levy,AML,1,89,1,2,0,0,0,8.6,0.07,0.07,0,0.0,0.31,1,1,30,20,5,42,0,1,2,0,2,1,1,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,1481921,Yves Erick Bile,FW,1,81,1,0,0,0,0,7.9,0.61,0.61,0,0.0,0.0,4,1,11,7,0,29,0,0,0,3,1,1,3,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,552982,Avishai Cohen,Sub,0,48,0,0,1,0,0,5.7,0.03,0.03,0,0.0,0.05,1,0,15,12,1,23,0,0,0,1,1,4,0,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,1066389,Yazen Nassar,Sub,0,25,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.01,0,0,10,5,0,27,1,0,0,0,0,4,0,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,2199109,Roee David,Sub,0,25,0,0,0,0,0,6.4,0.43,0.43,1,0.43,0.0,1,1,4,2,0,6,1,0,0,0,0,0,0,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,2536327,Omri Cohen,Sub,0,13,0,0,1,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,2,2,0,5,0,0,0,0,1,0,1,0
+1000015339,2026-12-11,Hapoel Petah Tikva,Ironi Tiberias,829610,Hamidou Keyta,Sub,0,5,0,0,0,0,0,,0.0,0.0,0,0.0,0.0,0,0,1,0,0,1,0,0,0,0,0,0,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,1010116,Ido Sharon,GK,1,94,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,28,20,0,34,0,0,1,0,0,1,0,2
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,1033808,Ron Unger,DR,1,94,0,0,1,0,0,6.4,0.33,0.33,1,0.33,0.07,1,1,49,41,0,75,0,3,2,2,1,3,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,838195,Ondrej Baco,DC,1,94,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.02,0,0,68,61,0,85,1,2,1,1,1,5,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,994442,Ziv Morgan,DC,1,94,0,0,1,0,0,5.9,0.02,0.02,0,0.0,0.24,1,0,62,53,0,75,4,1,1,0,0,1,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,1089324,Daniel Joulani,DL,1,79,0,0,0,0,0,5.6,0.03,0.03,0,0.0,0.0,1,1,17,14,0,29,0,2,0,1,1,2,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,967228,Chris Kouakou,DMC,1,94,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.08,0,0,39,34,1,56,3,1,0,0,4,0,2,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,1903396,Mansour Badjie,AMR,1,53,0,0,0,0,0,6.3,0.05,0.05,0,0.0,0.0,1,0,8,7,0,15,0,0,0,1,0,0,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,1393302,Niv Gotlieb,AMC,1,53,0,0,0,0,0,6.6,0.11,0.11,0,0.0,0.03,2,2,14,12,1,26,3,1,0,0,1,1,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,186955,Eden Shamir,AMC,1,46,0,0,0,0,0,6.7,0.04,0.04,0,0.0,0.02,1,0,21,17,1,30,2,1,0,1,1,2,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,1202111,Nene Gbamble,AML,1,94,0,1,0,0,0,6.7,0.0,0.0,0,0.0,0.17,0,0,40,30,3,56,2,0,1,0,0,0,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,1082360,Kayes Ganem,FW,1,94,2,0,1,0,1,8.7,1.02,0.23,0,0.0,0.08,4,2,18,12,2,40,0,0,0,4,2,1,2,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,312634,David Keltjens,Sub,0,48,1,0,0,0,0,8.6,0.09,0.09,0,0.0,0.02,1,1,19,13,0,31,2,2,1,0,0,2,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,1096604,Guy Sanker,Sub,0,41,0,1,0,0,0,6.6,0.0,0.0,0,0.0,0.45,0,0,17,13,2,33,0,0,0,1,0,0,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,190477,Artur Miranyan,Sub,0,41,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.08,0,0,6,6,0,12,0,0,1,0,0,0,0,0
+1000015339,2026-12-11,Ironi Tiberias,Hapoel Petah Tikva,984905,Bar Cohen,Sub,0,15,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,3,3,0,8,0,0,0,0,1,0,0,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,138515,Roi Mishpati,GK,1,100,0,0,0,0,0,8.2,0.0,0.0,0,0.0,0.0,0,0,19,18,0,34,0,0,0,0,0,0,0,4
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,126074,James Tavernier,DR,1,100,0,0,0,0,0,7.7,0.1,0.1,0,0.0,0.94,2,1,86,74,4,119,2,1,1,0,1,4,0,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,881038,Mohamed Camara,DC,1,100,0,0,0,0,0,7.5,0.08,0.08,0,0.0,0.09,2,0,117,112,1,131,2,0,3,0,2,4,0,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,1010130,Itai Ben Hamo,DC,1,100,0,0,0,0,0,8.1,0.05,0.05,0,0.0,0.01,1,0,122,117,0,139,0,1,4,0,2,8,0,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,1494612,Noam Ben Harosh,DL,1,87,0,0,1,0,0,6.7,0.0,0.0,0,0.0,0.02,0,0,57,51,0,77,3,1,1,0,1,2,1,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,1104948,Issouf Sissokho,DMC,1,100,0,0,0,0,0,7.6,0.03,0.03,0,0.0,0.02,1,0,72,65,2,87,2,0,1,2,1,0,2,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,1513792,Sagiv Jehezkel,AMR,1,100,0,0,0,0,0,7.0,0.14,0.14,0,0.0,0.21,2,0,35,29,0,65,0,0,3,0,3,0,1,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,186953,Dor Peretz,AMC,1,100,0,0,0,0,0,6.6,0.08,0.08,0,0.0,0.01,1,0,24,18,1,40,1,0,2,0,1,1,1,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,1002078,Itamar Noy,AMC,1,46,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.03,0,0,20,19,0,26,0,0,2,1,3,0,0,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,1002898,Hisham Layous,AML,1,79,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.05,0,0,38,30,2,56,0,0,0,4,0,0,1,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,862199,Ester Sokler,FW,1,100,0,0,0,0,0,6.2,0.08,0.08,0,0.0,0.0,1,0,8,5,0,20,0,0,1,1,2,5,0,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,856417,Gabi Kanichowsky,Sub,0,54,0,0,0,0,0,7.3,0.07,0.07,0,0.0,0.05,1,0,43,42,1,49,1,0,1,1,0,0,0,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,1434753,Elad Madmon,Sub,0,21,0,0,0,0,0,6.5,0.07,0.07,0,0.0,0.0,1,0,7,5,0,12,0,0,1,0,0,0,0,0
+1000015340,2026-12-12,Maccabi Tel Aviv,Hapoel Jerusalem FC,1976037,Ilay Ben Simon,Sub,0,13,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.04,0,0,7,6,1,11,0,0,0,1,0,0,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,1063156,Nadav Zamir,GK,1,100,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.19,0,0,30,16,0,40,0,0,1,0,0,2,0,1
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,2602116,Hilay Sharabi Melman,DR,1,71,0,0,0,0,0,7.9,0.0,0.0,0,0.0,0.04,0,0,21,14,1,48,7,2,0,1,1,5,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,1138045,Noam Gil Melamud,DC,1,100,0,0,0,0,0,7.8,0.0,0.0,0,0.0,0.0,0,0,29,26,0,41,1,0,0,0,0,9,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,2186561,Tamir Haimovich,DC,1,100,0,0,1,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,38,29,0,47,0,0,1,0,0,5,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,1031315,Li On Mizrahi,DL,1,46,0,0,1,0,0,6.5,0.0,0.0,0,0.0,0.01,0,0,14,9,0,25,0,0,0,0,2,2,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,881135,Edward Chilufya,MR,1,55,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.03,0,0,4,2,1,10,1,0,2,1,1,0,2,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,1034245,Ilay Madmon,MC,1,83,0,0,0,0,0,7.0,0.13,0.13,0,0.0,0.19,2,1,23,18,1,37,1,2,0,0,1,2,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,928496,Christ Junior Tiehi,MC,1,100,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,35,33,2,45,0,0,0,1,0,2,1,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,998471,Sharani Zuberu,ML,1,71,0,0,0,0,0,7.2,0.09,0.09,0,0.0,0.0,2,1,10,6,0,27,2,0,1,0,1,3,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,1858317,Nadim Vrasana,FW,1,100,0,0,0,0,0,7.2,0.71,0.71,1,0.56,0.0,3,2,7,3,0,32,3,1,3,0,1,5,1,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,856749,Vitalie Damascan,FW,1,100,0,0,0,0,0,6.3,0.02,0.02,0,0.0,0.0,1,0,13,10,1,25,0,0,1,0,3,4,1,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,994447,Ofek Nadir,Sub,0,54,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,7,4,1,28,0,3,0,0,0,7,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,1610867,Andrew Idoko,Sub,0,45,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,9,6,0,15,0,1,0,0,0,0,1,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,1138047,Omer Agvadish,Sub,0,29,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,8,4,0,19,1,2,2,0,0,2,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,1652574,Ohad Almagor,Sub,0,29,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,0,0,0,7,0,0,0,0,1,3,0,0
+1000015340,2026-12-12,Hapoel Jerusalem FC,Maccabi Tel Aviv,1899815,Omer Abuhav,Sub,0,17,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,5,5,0,8,0,1,0,0,0,2,0,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,2055038,Amit Raif,GK,1,94,0,0,0,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,39,24,0,56,1,0,2,0,0,2,0,5
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,1426363,Noam Schwartz,DMR,1,67,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,19,13,0,33,1,0,0,2,1,3,1,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,987565,Jota Goncalves,DR,1,94,0,0,0,0,0,7.3,0.31,0.31,1,0.31,0.01,1,1,59,52,0,79,1,3,0,0,1,8,0,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,1103059,Marcio Silva,DC,1,84,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,44,41,0,56,1,0,2,0,1,3,0,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,1481228,Daniel Tishler,DL,1,94,0,0,0,0,0,6.9,0.07,0.07,0,0.0,0.06,2,0,38,31,0,58,1,0,2,0,0,1,0,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,2450276,David Asanka,DML,1,61,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,22,18,0,36,0,0,0,2,0,1,1,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,1395825,Christopher Boniface,MR,1,94,0,0,1,0,0,6.1,0.08,0.08,0,0.0,0.01,1,0,22,19,1,37,0,0,1,0,3,0,2,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,98436,Srdan Mijailovic,MC,1,94,0,0,0,0,0,7.0,0.03,0.03,0,0.0,0.18,1,1,53,48,1,67,2,0,0,0,2,2,0,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,1138050,Goni Naor,MC,1,94,0,0,0,0,0,7.4,0.04,0.04,0,0.0,0.03,1,1,71,61,1,89,1,2,1,2,1,4,0,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,1199434,Luan,ML,1,94,0,0,0,0,0,6.4,0.03,0.03,0,0.0,0.11,1,0,26,22,3,35,0,0,0,1,0,0,0,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,1985562,Moshe Semel,FW,1,84,0,0,0,0,0,7.0,0.04,0.04,0,0.0,0.01,1,1,27,22,1,41,3,0,1,0,1,0,2,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,1862995,Idan Baranes,Sub,0,33,0,0,0,0,0,6.4,0.14,0.14,0,0.0,0.0,2,0,3,1,0,9,0,0,0,0,0,1,1,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,790789,Maxim Plakushchenko,Sub,0,27,0,0,1,0,0,6.4,0.07,0.07,0,0.0,0.01,2,1,30,25,1,36,0,0,1,0,1,0,0,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,1428564,Getachew Yabelo,Sub,0,10,0,0,0,0,0,6.2,0.08,0.08,0,0.0,0.0,1,0,5,5,0,9,0,0,0,0,0,0,0,0
+1000015341,2026-12-12,Hapoel Ramat Gan,Maccabi Haifa,801832,Matan Hozez,Sub,0,10,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.07,0,0,12,12,1,13,0,0,0,0,0,0,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,985352,Omer Niron,GK,1,94,0,0,0,0,0,8.3,0.0,0.0,0,0.0,0.0,0,0,19,12,0,32,0,0,0,0,0,0,0,5
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,127846,Eli Dasa,DR,1,88,0,0,0,0,0,7.6,0.05,0.05,0,0.0,0.13,2,0,46,33,1,80,1,2,0,1,1,3,1,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,1141663,Nigel Lonwijk,DC,1,94,0,0,0,0,0,8.1,0.0,0.0,0,0.0,0.02,0,0,59,55,1,81,2,3,1,0,1,9,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,973912,Wenderson Tsunami,DC,1,94,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.01,0,0,66,58,1,76,3,2,0,0,0,2,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,594972,Kenny Saief,DL,1,94,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.52,0,0,70,66,7,94,1,1,2,0,0,1,1,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,1145675,Yarin Levi,DMC,1,94,0,0,0,0,0,7.1,0.07,0.07,0,0.0,0.01,2,1,59,53,0,73,0,0,1,1,0,3,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,856468,Ali Mohamed,DMC,1,67,0,0,0,0,0,8.1,0.08,0.08,0,0.0,0.21,2,0,67,63,2,81,2,2,1,3,1,0,1,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,1031211,Ayi Silva Kangani,AMR,1,46,0,0,0,0,0,6.3,0.13,0.13,0,0.0,0.0,2,0,10,9,0,19,0,2,0,0,0,0,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,1036096,Ethane Azoulay,AMC,1,94,1,0,0,0,0,7.6,0.08,0.08,0,0.0,0.18,2,1,15,9,1,26,0,0,0,1,3,2,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,923949,Bruninho,AML,1,72,1,0,0,0,0,8.6,0.16,0.16,0,0.0,0.11,4,2,34,31,1,60,1,1,2,2,0,0,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,792135,Andrija Novakovich,FW,1,67,0,1,1,0,0,6.1,0.15,0.15,0,0.0,0.01,3,2,15,12,1,25,0,0,0,0,3,0,1,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,1481232,Iyad Khalaili,Sub,0,48,0,1,0,0,0,6.8,0.05,0.05,0,0.0,0.01,1,0,15,13,1,28,2,1,2,0,2,1,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,1598148,Cedric Franck Emmanuel Don,Sub,0,27,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.01,0,0,4,3,2,7,0,0,0,0,0,1,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,2076727,Adam Grimberg,Sub,0,27,0,0,0,0,0,6.7,0.08,0.08,0,0.0,0.0,1,1,3,3,0,8,0,0,0,0,0,0,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,1493286,Yair Mordechai,Sub,0,22,0,0,0,0,0,6.9,0.04,0.04,0,0.0,0.0,1,0,9,7,0,13,0,1,0,0,0,2,0,0
+1000015341,2026-12-12,Maccabi Haifa,Hapoel Ramat Gan,2302665,Noam Sztejfman,Sub,0,6,0,0,0,0,0,,0.0,0.0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,1130592,Yoav Gerafi,GK,1,90,0,0,0,0,0,5.5,0.0,0.0,0,0.0,0.0,0,0,30,9,0,38,0,0,0,0,0,0,0,2
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,2035237,Yaad Gonen,DMR,1,43,0,0,0,0,0,6.0,0.1,0.1,0,0.0,0.0,2,1,17,11,0,33,1,1,1,1,0,0,1,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,921168,Noam Cohen,DR,1,90,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.27,0,0,42,36,2,64,2,0,1,0,1,3,0,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,137090,Dario Zuparic,DC,1,90,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,33,29,0,44,0,3,2,0,2,6,0,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,1137574,George Diba,DL,1,90,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.0,0,0,32,25,0,51,3,2,2,0,0,4,0,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,940371,Arial Mendy,DML,1,90,0,0,0,0,0,6.3,0.02,0.02,0,0.0,0.13,1,0,23,15,1,50,1,2,0,2,0,3,1,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,864394,Shay Elias,MR,1,63,0,0,0,0,0,6.3,0.07,0.07,0,0.0,0.19,2,0,24,21,1,46,0,0,0,2,0,0,0,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,810348,Naor Sabag,MC,1,90,0,0,0,0,0,6.3,0.0,0.0,0,0.0,0.02,0,0,23,17,0,41,2,2,0,0,0,2,1,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,2662624,Cheick Keita,ML,1,90,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.04,0,0,49,38,1,74,3,3,0,0,0,1,0,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,1063318,William Agada,FW,1,43,0,0,0,0,0,6.4,0.43,0.43,1,0.43,0.0,1,0,5,3,0,8,0,0,0,0,0,0,0,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,95417,Alon Turgeman,FW,1,78,0,0,0,0,0,6.7,0.14,0.14,0,0.0,0.19,3,1,19,17,1,34,1,0,0,0,0,0,2,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,1525041,Israel Fahima,Sub,0,47,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.07,0,0,13,9,1,21,1,0,0,1,0,0,0,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,1138043,Wahib Habiballa,Sub,0,47,1,0,0,0,0,7.0,0.35,0.35,0,0.0,0.07,1,1,5,5,1,19,0,1,0,2,0,0,2,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,1598158,Anis  Forat Ayias,Sub,0,27,0,0,0,0,0,6.7,0.13,0.13,0,0.0,0.01,2,1,6,4,1,19,1,1,0,2,0,0,0,0
+1000015342,2026-12-14,Hapoel Haifa,Hapoel Beer Sheva,1566248,Itay Zafrani,Sub,0,12,0,0,0,0,0,7.0,0.4,0.4,1,0.35,0.0,2,2,3,2,0,6,0,0,1,0,0,1,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,872137,Marco Wolff,GK,1,90,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.0,0,0,52,44,0,66,0,0,0,0,0,1,0,5
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,1130328,Guy Mizrahi,DR,1,90,0,0,0,0,0,8.1,0.07,0.07,0,0.0,1.23,1,0,56,49,4,76,0,0,0,0,1,1,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,1140851,Djibril Diop,DC,1,90,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.01,0,0,94,89,0,100,0,1,3,0,0,0,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,30031,Miguel Vitor,DC,1,80,0,0,1,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,72,69,0,84,1,3,0,0,2,4,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,927038,Pedro Amador,DL,1,90,0,0,0,0,0,7.4,0.35,0.35,1,0.27,0.35,3,0,62,49,1,101,6,3,4,0,1,4,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,1113141,Forson Amankwah,MR,1,59,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.01,0,0,21,17,0,28,1,0,1,0,0,0,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,1214869,Niv Yehoshua,MC,1,66,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.12,0,0,44,41,1,52,1,0,1,0,1,1,1,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,1508615,Zahi Ahmed,ML,1,90,0,1,0,0,0,6.2,0.61,0.61,1,0.43,0.03,4,0,48,37,2,68,1,3,2,1,4,0,1,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,1430779,Mohamad Abu Rumi,FW,1,59,0,0,0,0,0,6.4,0.76,0.76,2,0.67,0.0,3,1,27,19,0,39,2,0,1,2,3,0,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,843835,Igor Zlatanovic,FW,1,66,1,0,0,0,0,6.9,0.55,0.55,1,0.51,0.09,2,1,15,11,1,21,0,0,0,0,3,0,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,1417863,Amir Chaim Ganah,FW,1,90,2,0,0,0,0,10.0,0.32,0.32,0,0.0,0.93,4,3,44,36,4,72,2,0,0,4,1,1,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,837216,Eliel Peretz,Sub,0,31,0,0,1,0,0,6.1,0.51,0.51,1,0.51,0.2,1,0,18,15,1,24,0,0,0,0,1,1,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,980326,Javon East,Sub,0,31,0,0,0,0,0,6.1,0.95,0.95,1,0.85,0.02,2,0,9,8,1,16,1,1,0,0,0,1,0,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,879934,Lucas Ventura,Sub,0,24,0,0,0,0,0,6.5,0.07,0.07,0,0.0,0.0,1,0,20,20,0,23,0,0,0,0,1,0,1,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,846366,Adrian Ugarriza,Sub,0,24,0,0,0,0,0,6.3,0.09,0.09,0,0.0,0.0,1,0,10,7,0,21,1,0,1,1,2,0,1,0
+1000015342,2026-12-14,Hapoel Beer Sheva,Hapoel Haifa,788831,Matan Baltaxa,Sub,0,10,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.01,0,0,20,19,0,21,0,0,0,0,0,0,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,2197171,Yehonatan Ozer,GK,1,94,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.0,0,0,23,17,0,28,0,0,0,0,0,1,0,1
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,1065513,Nana Antwi,DR,1,94,1,0,0,0,0,8.2,0.07,0.07,0,0.0,0.09,2,1,43,38,2,66,1,0,1,2,3,1,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,974303,Brayan Carabali,DC,1,94,0,0,0,0,0,7.9,0.11,0.11,0,0.0,0.0,3,0,87,80,0,112,2,3,3,1,0,8,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,902540,Luka Gadrani,DC,1,94,0,0,0,0,0,7.7,0.08,0.08,0,0.0,0.03,1,0,73,69,1,89,1,1,1,0,2,1,1,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,1091737,Timothy Muzie,DL,1,94,0,0,1,0,0,7.2,0.02,0.02,0,0.0,0.08,1,0,64,59,3,93,1,2,0,0,3,3,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,1405920,Noam Muche,MR,1,61,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,23,17,0,33,2,0,0,1,1,1,1,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,979211,Boris Enow,MC,1,94,0,0,0,0,0,7.5,0.11,0.11,0,0.0,0.09,3,0,70,63,2,95,4,4,2,3,1,3,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,1434390,Daniel Worko,ML,1,66,0,0,0,0,0,6.6,0.13,0.13,0,0.0,0.01,2,1,29,26,0,47,2,1,2,1,5,1,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,292823,Omer Atzili,FW,1,58,0,0,0,0,0,6.7,0.15,0.15,0,0.0,0.09,3,1,30,21,1,43,1,0,0,1,1,0,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,1193072,Johnbosco Samuel Kalu,FW,1,65,0,0,0,0,0,6.4,0.11,0.11,0,0.0,0.0,2,1,11,8,1,24,0,0,1,1,2,0,1,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,1605370,Ori Azo,FW,1,85,0,0,0,0,0,6.5,0.45,0.45,1,0.43,0.51,2,1,25,19,3,54,3,0,1,3,3,1,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,360880,Eugene Ansah,Sub,0,36,0,0,0,0,0,7.2,0.0,0.0,0,0.0,0.38,0,0,13,8,1,20,0,1,0,3,0,0,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,790817,Shon Weissman,Sub,0,33,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,3,3,0,7,0,0,0,0,0,0,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,973858,Tomer Yosefi,Sub,0,29,0,1,0,0,0,6.7,0.1,0.1,0,0.0,0.01,2,1,12,9,1,19,0,0,0,0,0,0,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,1403358,Ziv Ben Shimol,Sub,0,28,0,0,0,0,0,6.7,0.09,0.09,0,0.0,0.0,1,0,17,16,0,25,1,1,0,0,1,1,0,0
+1000015343,2026-12-14,Beitar Jerusalem,Hapoel Tel Aviv,1214480,Adi Menachem Yona,Sub,0,9,0,0,0,0,0,6.7,0.09,0.09,0,0.0,0.0,1,0,4,3,0,9,1,1,0,0,0,1,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,842008,Assaf Tzur,GK,1,94,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.01,0,0,40,18,0,49,0,0,0,0,0,0,0,5
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,785418,Marcus Coco,DR,1,94,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.11,0,0,38,26,1,70,6,1,1,1,1,0,1,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,857267,Fernand Mayembo,DC,1,94,0,0,0,0,0,6.6,0.04,0.04,0,0.0,0.09,1,0,31,25,1,44,0,0,2,0,0,4,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,877904,Chico,DC,1,33,0,0,0,1,0,5.5,0.0,0.0,0,0.0,0.0,0,0,11,9,0,11,0,0,0,0,1,0,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,996982,Yannick Leliendal,DL,1,94,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,18,9,0,49,4,3,1,0,1,3,1,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,979343,Falcao,DMC,1,79,0,0,1,0,0,6.9,0.0,0.0,0,0.0,0.0,0,0,21,18,0,40,4,0,0,1,3,0,1,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,857374,Andrian Kraev,DMC,1,64,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,23,16,0,36,2,1,2,1,1,2,1,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,1063151,Stav Turiel,AMR,1,64,0,0,0,0,0,6.5,0.04,0.04,0,0.0,0.02,1,0,8,4,0,30,0,0,0,2,0,1,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,1432411,Roee Alkokin,AMC,1,94,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.0,0,0,22,15,0,45,7,1,0,0,1,2,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,1916326,Douglas Owusu,AML,1,35,0,0,1,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,4,1,0,10,0,0,1,0,1,0,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,2076760,Daniel Dappa,FW,1,79,0,0,1,0,0,6.2,0.0,0.0,0,0.0,0.0,0,0,8,4,0,22,0,0,0,1,1,2,3,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,1155169,Tal Archel,Sub,0,59,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,12,6,0,19,1,0,2,0,0,4,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,1119860,El Yam Kancepolsky,Sub,0,30,0,0,0,0,0,6.7,0.31,0.31,1,0.31,0.0,1,1,5,3,0,9,0,1,0,0,3,0,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,1605231,Amit Lemkin,Sub,0,30,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,9,6,0,21,1,0,1,1,0,0,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,136723,Omri Altman,Sub,0,15,0,0,0,0,0,6.4,0.0,0.0,0,0.0,0.0,0,0,3,2,0,7,0,0,0,1,2,0,0,0
+1000015343,2026-12-14,Hapoel Tel Aviv,Beitar Jerusalem,810670,Anas Mahamid,Sub,0,15,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.0,0,0,3,2,0,3,0,0,0,0,0,0,0,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1218864,Raul Balbarau,GK,1,95,0,0,0,0,0,8.7,0.0,0.0,0,0.0,0.0,0,0,20,9,0,33,0,0,0,0,0,2,0,5
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,318581,Leeroy Owusu,DMR,1,95,0,0,0,0,0,6.5,0.03,0.03,0,0.0,0.02,1,0,29,23,1,50,1,0,0,1,1,1,1,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,967756,Ori Dahan,DR,1,95,0,0,0,0,0,7.2,0.38,0.38,1,0.35,0.0,2,0,50,40,1,66,3,0,4,0,0,4,1,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,359222,Iyad Abu Abaid,DC,1,95,0,0,1,0,0,7.0,0.03,0.03,0,0.0,0.0,1,0,51,41,0,63,0,0,2,0,1,8,0,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1426348,Amit Karadi,DL,1,95,0,0,0,0,0,7.6,0.02,0.02,0,0.0,0.09,1,0,29,26,1,46,2,1,0,1,0,2,0,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1011590,Sana Gomes,DML,1,95,0,0,0,0,0,7.0,0.03,0.03,0,0.0,0.01,1,0,28,25,1,52,0,2,0,1,2,2,3,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1101283,Mathew Anim Cudjoe,MR,1,73,0,0,0,0,0,7.1,0.06,0.06,0,0.0,0.1,2,0,17,13,2,34,1,0,0,0,1,0,2,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1462008,Loai Halaf,MC,1,95,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,19,15,0,34,2,1,0,0,3,2,0,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1393288,Ahmed Taha,MC,1,95,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.21,0,0,36,28,1,47,2,0,1,0,0,1,0,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1384812,Ahmad Salman,ML,1,60,0,0,0,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,8,8,0,17,2,0,0,1,0,0,2,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1092984,Daniel Paraschiv,FW,1,60,0,0,0,0,0,6.9,0.11,0.11,1,0.11,0.0,1,1,10,6,0,19,0,0,2,0,0,0,0,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1435405,Ilay Hajaj,Sub,0,35,0,0,0,0,0,6.4,0.04,0.04,0,0.0,0.0,1,0,10,8,0,11,0,0,0,0,0,0,0,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,1048243,Itamar Shviro,Sub,0,35,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.0,0,0,6,3,0,11,0,1,1,0,0,1,0,0
+1000015344,2026-12-12,Bnei Sakhnin,Maccabi Netanya,796042,Antonio Sefer,Sub,0,22,0,0,0,0,0,6.5,0.0,0.0,0,0.0,0.02,0,0,3,1,1,8,0,0,0,0,0,1,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,988242,Samuel Silva,GK,1,95,0,0,0,0,0,7.4,0.0,0.0,0,0.0,0.0,0,0,25,21,0,30,0,0,0,0,0,0,0,1
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,1137573,Alon Azugi,DR,1,95,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.27,0,0,72,67,1,103,1,3,3,0,1,5,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,889680,Olivier Verdon,DC,1,95,0,0,0,0,0,7.5,0.0,0.0,0,0.0,0.0,0,0,106,101,0,119,0,1,1,0,1,5,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,1990883,Benny Feldman,DC,1,95,0,0,0,0,0,7.7,0.02,0.02,0,0.0,0.0,1,0,94,88,0,103,0,1,2,0,1,5,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,1002899,Karm Jaber,DL,1,95,0,0,0,0,0,6.5,0.46,0.46,1,0.35,0.21,3,1,47,45,2,69,1,0,2,0,4,1,3,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,1033811,Maor Levi,DMC,1,71,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.02,0,0,50,45,2,68,2,0,0,2,6,0,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,849788,Gabriel Simion,DMC,1,95,0,0,0,0,0,7.5,0.14,0.14,0,0.0,0.08,3,0,81,76,2,88,1,0,3,0,0,2,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,1029589,Oz Bilu,AMR,1,82,0,0,0,0,0,6.9,0.52,0.52,1,0.35,0.01,5,0,32,27,0,42,1,0,1,0,0,2,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,1135920,Basam Zaarura,AMC,1,71,0,0,0,0,0,6.4,0.07,0.07,0,0.0,0.01,1,0,26,23,1,40,2,1,0,0,4,2,1,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,1464519,Isaac,AML,1,90,0,0,0,0,0,7.8,0.14,0.14,0,0.0,0.09,3,3,28,26,3,59,6,0,0,0,4,0,4,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,981695,Matheus Davo,FW,1,82,0,0,0,0,0,6.7,0.31,0.31,1,0.27,0.15,2,1,11,6,1,19,0,0,0,1,1,0,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,808835,Dolev Haziza,Sub,0,24,0,0,0,0,0,6.9,0.0,0.0,0,0.0,0.39,0,0,16,12,3,22,0,0,0,3,1,1,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,308054,Wylan Cyprien,Sub,0,24,0,0,0,0,0,6.8,0.05,0.05,0,0.0,0.02,1,0,22,22,0,29,1,0,0,1,0,0,1,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,937621,Eylon Almog,Sub,0,13,0,0,1,0,0,6.8,0.0,0.0,0,0.0,0.0,0,0,13,9,0,19,0,0,0,4,1,0,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,357790,Dor Hugi,Sub,0,13,0,0,0,0,0,6.6,0.0,0.0,0,0.0,0.01,0,0,2,2,0,3,0,0,0,0,1,0,0,0
+1000015344,2026-12-12,Maccabi Netanya,Bnei Sakhnin,2465190,Yarin Abihazira,Sub,0,5,0,0,0,0,0,,0.0,0.0,0,0.0,0.0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
 1000015345,2026-12-19,Maccabi Petach Tikva,Bnei Sakhnin,963673,Dor Hevron,GK,1,94,0,0,0,0,0,6.1,0.0,0.0,0,0.0,0.0,0,0,24,19,0,24,0,0,0,0,0,0,0,0
 1000015345,2026-12-19,Maccabi Petach Tikva,Bnei Sakhnin,1214851,Guy Deznet,DMR,1,94,0,0,0,0,0,5.9,0.17,0.17,0,0.0,0.01,4,1,54,47,0,84,0,1,1,0,1,3,3,0
 1000015345,2026-12-19,Maccabi Petach Tikva,Bnei Sakhnin,1645434,Ido Cohen,DR,1,94,0,0,0,0,0,7.0,0.0,0.0,0,0.0,0.03,0,0,92,87,0,103,2,0,0,1,2,4,0,0
