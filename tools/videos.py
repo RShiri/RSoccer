@@ -147,6 +147,11 @@ def read_saved(path):
             n = re.search(r'\btitle="([^"]+)"', tag) or re.search(r'aria-label="([^"]+)"', tag)
             if n and TITLE.search(html.unescape(n.group(1))):
                 out[v] = html.unescape(n.group(1))
+        # the drawn page, 2026 layout: <h3 ... title="..."><a href="https://www.youtube.com/watch?v=ID" ...>
+        for n, v in re.findall(r'\btitle="([^"]+)"\s*>\s*<a\b[^>]*?watch\?v=([\w-]{11})', t):
+            n = html.unescape(n)
+            if TITLE.search(n):
+                out.setdefault(v, n)
         # the page's own data (ytInitialData): "videoId":"ID" ... "title":{"runs":[{"text":"..."}]} or {"content":"..."}
         for v, n in re.findall(r'"(?:videoId|contentId)":"([\w-]{11})".{0,1500}?"title":\{(?:"runs":\[\{"text"|"content"):"((?:[^"\\]|\\.)*)"', t, re.S):
             try:
@@ -186,12 +191,14 @@ def by_title(matches, uploads, new, he):
             continue
         score, best = sorted((r["hs"], r["as"])), None
         for v, rnd, kind, h, a, sc in ups:
-            if sc != score:
-                continue
             s1, s2 = sim(h, r["home"], he), sim(a, r["away"], he)
             if min(s1, s2) < .6:                     # "מכבי פ"ת" v Hapoel Petah Tikva is 0.5: not the same club
                 continue
-            rank = (rnd == r.get("matchday"), -KINDS.index(kind), s1 + s2)
+            # another score only in the same round with both clubs named exactly: a result awarded later (0-3) keeps
+            # the video of the game that was played
+            if sc != score and not (rnd == r.get("matchday") and min(s1, s2) >= .9):
+                continue
+            rank = (rnd == r.get("matchday"), sc == score, -KINDS.index(kind), s1 + s2)
             if best is None or rank > best[0]:
                 best = (rank, v)
         if best:

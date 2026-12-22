@@ -21,15 +21,17 @@ def test_by_title_round_clubs_score_extended_first():
     ms = [{"id": 1, "matchday": 15, "home": "Hapoel Beer Sheva", "away": "Hapoel Ramat Gan", "hs": 1, "as": 3},
           {"id": 2, "matchday": 15, "home": "Maccabi Petach Tikva", "away": "Bnei Sakhnin", "hs": 2, "as": 2},
           {"id": 3, "matchday": 15, "home": "Hapoel Petah Tikva", "away": "Bnei Sakhnin", "hs": 2, "as": 2},   # wrong Petah Tikva
-          {"id": 4, "matchday": 15, "home": "Maccabi Netanya", "away": "Beitar Jerusalem", "hs": 0, "as": 0}]  # other score
+          {"id": 4, "matchday": 14, "home": "Maccabi Netanya", "away": "Beitar Jerusalem", "hs": 0, "as": 0},  # other score, other round
+          {"id": 5, "matchday": 15, "home": "Maccabi Netanya", "away": "Beitar Jerusalem", "hs": 0, "as": 3}]  # awarded later: same round
     got = videos.by_title(ms, UP, {}, HE)
     assert got["1"] == "72laoaJAI_A" and got["2"] == "QnWTZiqvitU"
-    assert "3" not in got and "4" not in got
+    assert "3" not in got and "4" not in got and got["5"] == "wA6b5618Lgc"
 
 
 def test_read_saved_mhtml_and_html():
     page = ('<a id="video-title-link" href="/watch?v=72laoaJAI_A" title="מחזור 15 | תקציר מורחב: הפועל ב&quot;ש - הפועל ר&quot;ג 3-1">x</a>'
             '<a href="/watch?v=zzzzzzzzzzz" title="Something else">y</a>'
+            '<h3 class="h" title="מחזור 15 | תקציר מורחב: מכבי נתניה - בית&quot;ר ירושלים 1-3"><a href="https://www.youtube.com/watch?v=wA6b5618Lgc" aria-label="x 3 דקות">t</a></h3>'
             '<script>var ytInitialData={"videoId":"QnWTZiqvitU","x":1,"title":{"runs":[{"text":"מחזור 15 | תקציר מורחב: מכבי פ\\"ת - בני סכנין 2-2"}]}}</script>')
     with tempfile.TemporaryDirectory() as d:
         h = os.path.join(d, "v.html")
@@ -43,4 +45,4 @@ def test_read_saved_mhtml_and_html():
                      "Content-Type: text/html; charset=utf-8\nContent-Transfer-Encoding: quoted-printable\n\n" + body + "\n--B--\n")
         for p in (h, m):
             got = videos.read_saved(p)
-            assert set(got) == {"72laoaJAI_A", "QnWTZiqvitU"}, (p, got)
+            assert set(got) == {"72laoaJAI_A", "QnWTZiqvitU", "wA6b5618Lgc"}, (p, got)
