@@ -535,6 +535,35 @@
     if (hasGoals) buildGoalReplays(D);
     if (hasShootout) buildShootout(D);
     wireLive(D, hasWinProb);
+    wireVideo(D);
+  }
+
+  /* ---- official highlights (../pv/video/<key>.js, tools/videos.py): a link next to "Download image" ----
+     It opens the official video on YouTube in a new tab. Not played inside the page: LaLiga blocks its videos on other
+     sites ("blocked it from display on this website"), and nothing from YouTube loads here. Every competition has the
+     file (an empty {} where there are no videos), so a match without one simply shows no link. */
+  function wireVideo(D) {
+    var id = String(D.id || qid()), key = location.pathname.split("/").slice(-2)[0];
+    loadScript("../pv/video/" + encodeURIComponent(key) + ".js" + VER, function () {
+      var v = (window.LL_VID || {})[id], top = document.querySelector("#matchRoot .match-top");
+      if (!v || !/^[\w-]{11}$/.test(v.y || "") || !top || document.getElementById("mvVideoBtn")) return;
+      var url = "https://www.youtube.com/watch?v=" + v.y;
+      function link(cls, en, he) {
+        var a = el("a", cls, '▶ <span data-he="' + esc(he) + '">' + esc(en) + "</span>");
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        return a;
+      }
+      var btn = link("png-btn png-btn-alt", "Match highlights", "תקציר המשחק");
+      btn.id = "mvVideoBtn";
+      top.insertBefore(btn, top.firstChild);
+      // the goals block: one line to the same video (it has every goal; there is no clip per goal)
+      var gh = document.getElementById("mv-goals");
+      if (gh && gh.parentNode && gh.parentNode.style.display !== "none") {
+        var line = el("p", "mv-video-goals");
+        line.appendChild(link("", "All the goals in the official highlights (YouTube)", "כל השערים בתקציר הרשמי (YouTube)"));
+        gh.insertBefore(line, gh.firstChild);
+      }
+    }, function () {});
   }
 
   /* ---- the live pitch (live_pitch.js): an optional view, off until the reader picks it ----

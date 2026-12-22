@@ -197,6 +197,12 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   Also `pv/chains/<key>/<id>.js` (`LL_CHAIN`, `chain_of()`): the move before each goal / 0.1+ xG chance, valued action by action, for
   the Match Centre block "The move before the shot" (match.js `buildChain`); the chances file's `w` (12x8 ball wins per club, `op`
   opponent passes, `wx` mean height) feeds the team page "Where they win the ball". Player Lab "Against his position" = `plStrips()`.
+* **Official highlights** (2026-12-22, the user's choice: La Liga 2026-27, Real Madrid and Barcelona only): `tools/videos.py` (sync_all runs it after live_extra) reads
+  FotMob's match page field `content.matchFacts.highlights` (a YouTube link), keeps it only if YouTube's oEmbed answers and the channel is in league.json
+  `"videos": {"teams": {season: [clubs]}, "channels": ["@LaLiga"]}`, and writes `pv/video/<key>.js` (`LL_VID`, match id -> `{y, ch}`; every competition gets one,
+  `{}` when empty). A missing video is asked again until 7 days after the match (`--all` for older ones). match.js `wireVideo()`: a "Match highlights" link next to
+  "Download image" and one line in Goal replays, both opening YouTube in a new tab. No player in the page: LaLiga blocks its videos on other sites. No clip per goal exists. Research:
+  most leagues have one (EPL: club channels, some not embeddable); UCL none. Ask before adding clubs or leagues. Never download or re-upload video.
 * Matches saved from FotMob alone (`sources` without "whoscored") show a "Partial data · FotMob" tag (Matches tab, home cards via hub.js `fo`).
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.
 * **Hebrew = right to left** (2026-12-22): the head script of every page and `rsoccer.js applyLang()` set `<html lang="he" dir="rtl">` (and a Hebrew tab

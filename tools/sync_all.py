@@ -381,7 +381,7 @@ def generated_paths():
     """What the publish commits: the files the tools write, nothing else (a stray file or a half-done hand edit
     elsewhere is never swept into an "[RSoccer] update" commit, as `git add -A` did).
       import_league.py   <key>/, team_logos/<key>/, leagues/<key>/site/ (own_files)
-      possession_value / live_extra / roles   pv/, roles/
+      possession_value / live_extra / roles / videos   pv/, roles/
       make_pages.py      <key>/, sitemap.xml, leagues.js, search.js, rsoccer.js, index.html (versions only),
                          hub.js + health.json (build_hub.js), cross/ + cross_index.js (build_cross.js)
       write_run()        run.json"""
@@ -543,6 +543,10 @@ def _publish(push, notes):
     rc, _ = run([PY, os.path.join(HERE, "live_extra.py")])
     if rc:
         notes.append(f"live_extra rc={rc}")
+    # official highlights links (pv/video/), for the clubs in league.json "videos"; a failure keeps the old files
+    rc, _ = run([PY, os.path.join(HERE, "videos.py")])
+    if rc:
+        notes.append(f"videos rc={rc}")
     run([PY, os.path.join(HERE, "make_pages.py")], check=True)
     # make_pages takes minutes: someone may have started a hand edit meanwhile, or a dead git left its lock
     paths = safe_to_publish() and clear_index_lock() and stage_generated()

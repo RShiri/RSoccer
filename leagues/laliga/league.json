@@ -20,6 +20,18 @@
   "live_pitch": [
     "2026-27"
   ],
+  "videos": {
+    "_doc": "Official highlights in the Match Centre (tools/videos.py): only these clubs' matches, only these YouTube channels. The user's choice, 2026-12-22.",
+    "teams": {
+      "2026-27": [
+        "Real Madrid",
+        "Barcelona"
+      ]
+    },
+    "channels": [
+      "@LaLiga"
+    ]
+  },
   "accent": "#d7ff3a",
   "palette": {
     "accent": "#d7ff3a",
