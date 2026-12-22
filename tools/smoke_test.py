@@ -9,8 +9,11 @@ page fails, 0 when all is well.
 Run by .github/workflows/smoke.yml after every GitHub Pages build and once a day. Per competition it opens
 the Standings, Matches, Player Lab, Team Lab and xG tabs, the latest analysed match, one team page and the
 club comparison, plus the home page; a page fails on a JavaScript error, a file of the site that doesn't
-load (404 / 5xx), a page that stays empty, or (phone size) a page wider than the screen. A 5xx is retried
-once: GitHub's servers sometimes answer 503 for a minute right after a deploy.
+load (404 / 5xx), a page that stays empty, or (phone size) a page wider than the screen. Every tab is also
+opened at phone size. A 5xx is retried once: GitHub's servers sometimes answer 503 for a minute right after a deploy.
+Language: pages opened in Hebrew and switched to English fail when Hebrew stays on screen; pages opened in English
+and switched to Hebrew only REPORT the English labels left (a section at the end, not a failure, until the Hebrew
+pass is done).
 """
 import glob
 import json
@@ -52,6 +55,9 @@ READY = {
     "teamlab": "document.querySelectorAll('th[data-k]').length > 0",
     "xg": "(document.getElementById('view-xg')||document.querySelector('main')).innerText.length > 300",
     "projection": "document.querySelectorAll('table.proj .prange').length > 0",
+    "players": "document.querySelectorAll('#view-players tbody tr').length > 0",
+    "teams": "document.querySelectorAll('#teamsGrid > *').length > 0",
+    "data": "document.querySelectorAll('#dataTable tr').length > 1",
     "standouts": "document.querySelectorAll('#playerBoards .fin-row').length > 0",
     "match": "document.querySelectorAll('main svg').length > 2 && (!document.getElementById('mv-chain') || document.querySelectorAll('#mv-chain .ch-chip, #mv-chain .stat-note').length > 0)",
     "live": "document.querySelectorAll('.lp .list button').length > 0 && document.querySelectorAll('.lp .stg svg circle').length > 3 && document.querySelectorAll('.lp .tw svg path').length > 1",
@@ -84,6 +90,21 @@ LANG_LEFT = r"""() => {
         return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; } });
     while (w.nextNode() && out.length < 4) out.push(w.currentNode.nodeValue.trim().slice(0, 50));
     return out; }"""
+
+# English left on screen after switching to Hebrew. Club and player names stay in Latin letters in Hebrew too, so
+# only text with an English function word (the, and, of, per...) or a common label word counts. -> [count, samples]
+EN_LEFT = r"""() => {
+    const word = /\b(the|and|of|to|in|per|for|with|from|by|is|are|on|than|this|that|each|every|all|more|less|no|not|show|games?|goals?|shots?|players?|matches|season|minutes|points|average|league|club|clubs|table|chance|chances|played|scored|conceded|home|away|loading|pick|open|click|tap|how|what|where|who|why|rank|percentile|position)\b/i;
+    const out = []; let n = 0;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: x => {
+        const p = x.parentElement;
+        if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/.test(p.tagName) || p.closest('.rs-bar, .rs-about, [hidden], [aria-hidden=true], svg, [translate=no], .src-credit')) return NodeFilter.FILTER_REJECT;
+        const t = x.nodeValue.trim();
+        if (t.length < 4 || !/[A-Za-z]{3}/.test(t) || /[\u0590-\u05FF]/.test(t) || !word.test(t)) return NodeFilter.FILTER_SKIP;
+        const r = p.getBoundingClientRect(), cs = getComputedStyle(p);
+        return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; } });
+    while (w.nextNode()) { n++; if (out.length < 5) out.push(w.currentNode.nodeValue.trim().replace(/\s+/g, ' ').slice(0, 50)); }
+    return [n, out]; }"""
 
 
 class Checker:
@@ -134,6 +155,23 @@ class Checker:
             ctx.close()
         return problems
 
+    def check_lang_he(self, url, kind):
+        """Open the page in English, switch to Hebrew, and return (problems, [count, samples]) of English left.
+        Report only: the caller does not count the English as a failure."""
+        problems, page, ctx, _ = self.open(url, kind)
+        left = [0, []]
+        try:
+            if not problems:
+                page.evaluate("window.RSBrand ? RSBrand.setLang('he') : document.documentElement.setAttribute('data-site-lang', 'he')")
+                page.wait_for_timeout(1500)
+                if page.evaluate("document.documentElement.getAttribute('data-site-lang') !== 'he'"):
+                    problems.append("did not switch to Hebrew")
+                else:
+                    left = page.evaluate(EN_LEFT)
+        finally:
+            ctx.close()
+        return problems, left
+
     def check(self, url, kind, phone=False):
         for attempt in (1, 2):
             problems, page, ctx, only5xx = self.open(url, kind, phone)
@@ -146,9 +184,22 @@ class Checker:
 
 def main():
     report, failed, n = [], 0, 0
+    en_left = []          # report only: English labels left after switching to Hebrew
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         c = Checker(browser)
+
+        def run_he(label, url, kind):
+            nonlocal failed, n
+            n += 1
+            p, left = c.check_lang_he(url, kind)
+            if p:
+                failed += 1
+                report.append(f"* **{label}** ({url})\n" + "".join(f"  * `{x}`\n" for x in p[:6]))
+            elif left[0]:
+                en_left.append(f"* {label}: {left[0]} · " + " | ".join(f"`{x}`" for x in left[1]) + "\n")
+            print(("FAIL " if p else "ok   ") + label + ("" if p or not left[0] else f"  (English left: {left[0]})"), *p[:3],
+                  sep="\n     " if p else "", file=sys.stderr)
 
         def run(label, url, kind, phone=False, lang=False):
             nonlocal failed, n
@@ -186,9 +237,10 @@ def main():
                 continue
             s = info["s"]
             for tab, he in (("standings", "טבלה"), ("matches", "משחקים"), ("playerlab", "Player Lab"), ("teamlab", "Team Lab"), ("xg", "xG"),
-                            ("projection", "תחזית"), ("standouts", "בולטים")):
+                            ("projection", "תחזית"), ("standouts", "בולטים"), ("players", "שחקנים"), ("teams", "קבוצות"), ("data", "נתונים")):
                 run(f"{nm} · {he}", f"{BASE}{key}/index.html?smoke={BUST}#{s}/{tab}", tab)
-            run(f"{nm} · טבלה (טלפון)", f"{BASE}{key}/index.html?smoke={BUST}#{s}/standings", "standings", phone=True)
+                # every tab at phone size too: nothing may be wider than the screen
+                run(f"{nm} · {he} (טלפון)", f"{BASE}{key}/index.html?smoke={BUST}#{s}/{tab}", tab, phone=True)
             if info.get("id"):
                 u = f"{BASE}{key}/match.html?season={s}&id={info['id']}&smoke={BUST}"
                 run(f"{nm} · עמוד משחק", u, "match")
@@ -213,6 +265,8 @@ def main():
                 sw.append(("team", f"{BASE}{key}/team.html?lang=he&smoke={BUST}#{s}/{info['team']}", "עמוד קבוצה"))
             for kind, u, he in sw:
                 run(f"{nm} · {he} (מעברית לאנגלית)", u, kind, lang=True)
+                # the other way: opened in English, switched to Hebrew (report only)
+                run_he(f"{nm} · {he} (מאנגלית לעברית)", u.replace("lang=he&", "lang=en&"), kind)
         browser.close()
 
     stamp = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
@@ -222,6 +276,10 @@ def main():
         print("".join(report))
     else:
         print(f"## בדיקת האתר: כל {n} העמודים תקינים\n")
+    if en_left:
+        print("\n### לידיעה בלבד: אנגלית שנשארה אחרי מעבר לעברית\n")
+        print("לא נחשב לכישלון עד שתסתיים העבודה על העברית.\n")
+        print("".join(en_left))
     print(f"_נבדק {stamp} UTC מול {BASE}_")
     return 1 if failed else 0
 
