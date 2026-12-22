@@ -807,6 +807,8 @@ body.is-loading main > *:not(.footer-note) { opacity: 0.55; pointer-events: none
 
 /* ---- A cup (html[data-format="cup"], app.js CUP): group tables + knockout bracket ---- */
 html:not([data-format="cup"]) .cup-only, html[data-format="cup"] .league-only { display: none !important; }
+/* views that need the order of play: hidden where actions have no real time (data-untimed, Ligat HaAl) */
+html[data-untimed="1"] .needs-time { display: none !important; }
 html:not([data-tiebreak="h2h"]) .tb-h2h, html[data-tiebreak="h2h"] .tb-gd { display: none !important; }
 /* ---- Folding sections on a phone, and "show all" buttons (util.js folds(), more()) ---- */
 .fold-h > button { display: none; }

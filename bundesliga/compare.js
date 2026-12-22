@@ -76,6 +76,8 @@
     ["long", "style", "n", "Long balls", "כדורים ארוכים", "% of open-play passes", "% מהמסירות במשחק פתוח", 1],
     ["gkShort", "style", "n", "Short goal kicks", "בעיטות שער קצרות", "% that stay in own third", "% שנשארות בשליש שלה", 0]
   ];
+  // a competition whose actions have no real time (data-untimed, Ligat HaAl): no counter-press or press-to-shot
+  if (document.documentElement.getAttribute("data-untimed") === "1") C = C.filter(function (m) { return m[0] !== "cpress" && m[0] !== "pressShot"; });
   var BY = {}; C.forEach(function (c) { BY[c[0]] = { k: c[0], g: c[1], dir: c[2], en: c[3], he: c[4], uen: c[5], uhe: c[6], dp: c[7] }; });
   function fmt(k, v) { return v == null ? "–" : (Math.round(v * Math.pow(10, BY[k].dp)) / Math.pow(10, BY[k].dp)).toFixed(BY[k].dp); }
   function avail() { return C.map(function (c) { return c[0]; }).filter(function (k) { return TP.league[k] != null; }); }

@@ -13,13 +13,13 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 1000015255,2026-08-29,,,Beitar Jerusalem,Maccabi Netanya,1,4,0.94,3.66,1
 1000015256,2026-08-30,,,Hapoel Haifa,Hapoel Tel Aviv,0,0,0.28,2.35,1
 1000015258,2026-08-31,,,Maccabi Tel Aviv,Maccabi Haifa,3,1,2.07,2.22,1
-1000015261,2026-09-05,,,Maccabi Petach Tikva,Ironi Tiberias,1,2,,,0
-1000015262,2026-09-05,,,Hapoel Jerusalem FC,Hapoel Ironi Kiryat Shmona,4,2,,,0
-1000015263,2026-09-05,,,Maccabi Haifa,Hapoel Petah Tikva,2,1,,,0
-1000015266,2026-09-07,,,Maccabi Netanya,Hapoel Haifa,1,1,,,0
-1000015265,2026-09-07,,,Hapoel Tel Aviv,Hapoel Ramat Gan,4,0,,,0
-1000015267,2026-09-07,,,Bnei Sakhnin,Beitar Jerusalem,0,1,,,0
-1000015264,2026-09-07,,,Hapoel Beer Sheva,Maccabi Tel Aviv,1,4,,,0
+1000015261,2026-09-05,,,Maccabi Petach Tikva,Ironi Tiberias,1,2,3.2,1.81,1
+1000015262,2026-09-05,,,Hapoel Jerusalem FC,Hapoel Ironi Kiryat Shmona,4,2,1.19,1.98,1
+1000015263,2026-09-05,,,Maccabi Haifa,Hapoel Petah Tikva,2,1,1.81,1.59,1
+1000015266,2026-09-07,,,Maccabi Netanya,Hapoel Haifa,1,1,1.73,2.85,1
+1000015265,2026-09-07,,,Hapoel Tel Aviv,Hapoel Ramat Gan,4,0,3.86,0.36,1
+1000015267,2026-09-07,,,Bnei Sakhnin,Beitar Jerusalem,0,1,0.68,2.34,1
+1000015264,2026-09-07,,,Hapoel Beer Sheva,Maccabi Tel Aviv,1,4,0.54,4.57,1
 1000015272,2026-09-13,,,Hapoel Petah Tikva,Hapoel Beer Sheva,0,2,,,0
 1000015269,2026-09-14,,,Hapoel Haifa,Bnei Sakhnin,3,1,,,0
 1000015270,2026-09-14,,,Hapoel Ramat Gan,Maccabi Netanya,2,0,,,0
