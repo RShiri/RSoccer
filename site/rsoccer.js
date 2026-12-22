@@ -293,6 +293,87 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register(base + "sw.js", { scope: base || "./" }).catch(function () {}); });
   }
 
+  /* ---- Hebrew: the whole page reads right to left (lang + dir on <html>) and the tab title follows ----
+     The pages' head scripts set lang/dir before the first paint; this keeps them in step with the language switch.
+     Pitches and charts stay left to right (styles.css / home.css: svg, canvas {direction: ltr}). */
+  var titleEn = null, titleSet = null;
+  var TITLE_HE = [[/ v /g, " נגד "], [/Match Centre/g, "מרכז המשחק"], [/Club comparison/g, "השוואת קבוצות"], [/Team page/g, "עמוד קבוצה"],
+    [/Player Lab/g, "מעבדת שחקנים"], [/ Dashboard/g, ""], [/Football stats/g, "סטטיסטיקת כדורגל"]];
+  function heTitle(t) {
+    LEAGUES.forEach(function (l) { if (l.he) t = t.split(l.name).join(l.he); });
+    TITLE_HE.forEach(function (r) { t = t.replace(r[0], r[1]); });
+    return t;
+  }
+  function applyLang() {
+    var h = he(), lg = h ? "he" : "en", d = h ? "rtl" : "ltr";
+    if (root.getAttribute("lang") !== lg) root.setAttribute("lang", lg);
+    if (root.getAttribute("dir") !== d) root.setAttribute("dir", d);
+    if (document.title !== titleSet) titleEn = document.title;     // a page script set a new (English) title
+    titleSet = h ? heTitle(titleEn) : titleEn;
+    if (document.title !== titleSet) document.title = titleSet;
+  }
+  /* In Hebrew, text the scripts draw gets two fixes on the fly (and is put back on the way to English):
+     0. a text that matches one of window.RS_I18N_RX's patterns ([regex, replacement], whole text; site/i18n_he.js) is translated;
+     1. dates ("Sat 19 Dec", "20 Dec 2026") and "Matchday 17" are written the Hebrew way;
+     2. numbers that must read left to right inside right-to-left text (a sign "+53" / "−4", a score or range "7–6",
+        "2026-27", a time "00:50") are wrapped in invisible isolates (U+2066 ... U+2069), so "+53" doesn't show as "53+".
+     brand.js's own swaps (RS_I18N keys, data-he) come first; a node it swapped, or one still waiting for its data-he, is left alone. */
+  var WD = { Sun: "א׳", Mon: "ב׳", Tue: "ג׳", Wed: "ד׳", Thu: "ה׳", Fri: "ו׳", Sat: "ש׳" };
+  var MO = { Jan: "ינו׳", Feb: "פבר׳", Mar: "מרץ", Apr: "אפר׳", May: "מאי", Jun: "יוני", Jul: "יולי", Aug: "אוג׳", Sep: "ספט׳", Sept: "ספט׳",
+    Oct: "אוק׳", Nov: "נוב׳", Dec: "דצמ׳" };
+  var DATE_RX = /\b(?:(Sun|Mon|Tue|Wed|Thu|Fri|Sat),? )?(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b(,? \d{4})?/g;
+  var ISO_RX = /(^|[^\w.\u2066])((?:[+\-−–]\d[\d.,]*|\d[\d.,]*(?=\s?[–\-−:\/]\s?[+\-−]?\d)|\d+(?=[′']))(?:[%′'σ])?(?:\s?[–\-−:\/]\s?[+\-−]?\d[\d.,]*(?:[%′'σ])?)*)/g;
+  function heText(s) {
+    var t = s.replace(DATE_RX, function (m, wd, d, mo, y) {
+      return (wd ? "יום " + WD[wd] + ", " : "") + d + " ב" + MO[mo] + (y ? " " + y.replace(/\D/g, "") : "");
+    }).replace(/\bMatchday (\d+)\b/g, "מחזור $1");
+    return t.replace(ISO_RX, function (m, pre, num) { return pre + "\u2066" + num + "\u2069"; });
+  }
+  var touched = [], dict = function () { return window.RS_I18N || {}; };
+  function fixNode(n) {
+    var p = n.parentElement;
+    if (!p || n.__rsOrig != null || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/.test(p.tagName)) return;
+    if (p.closest("[data-he]:not([data-en]), [data-he-html]:not([dir=rtl]), .rs-bar, [translate=no]")) return;
+    var src = n.__rsSrc != null && n.nodeValue === n.__rsOut ? n.__rsSrc : n.nodeValue;
+    var key = src.trim();
+    if (!key || Object.prototype.hasOwnProperty.call(dict(), key)) return;
+    var out = src, rx = window.RS_I18N_RX || [];
+    for (var i = 0; i < rx.length; i++) if (rx[i][0].test(key)) { out = src.replace(key, key.replace(rx[i][0], rx[i][1])); break; }
+    if (/\d/.test(out)) out = heText(out);
+    if (out === src) { if (n.__rsSrc != null && n.nodeValue !== n.__rsOut) n.__rsSrc = null; return; }
+    if (n.__rsSrc == null) touched.push(n);
+    n.__rsSrc = src; n.__rsOut = out;
+    if (n.nodeValue !== out) n.nodeValue = out;
+  }
+  function fixTree(el) {
+    if (el.nodeType === 3) { fixNode(el); return; }
+    if (el.nodeType !== 1) return;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) fixNode(n);
+  }
+  function unfix() {
+    touched.forEach(function (n) { if (n.__rsSrc != null && n.nodeValue === n.__rsOut) n.nodeValue = n.__rsSrc; n.__rsSrc = n.__rsOut = null; });
+    touched = [];
+  }
+  var fixMo = new MutationObserver(function (ms) {
+    if (!he()) return;
+    ms.forEach(function (m) {
+      if (m.type === "characterData") fixNode(m.target);
+      else m.addedNodes.forEach(fixTree);
+    });
+    if (touched.length > 4000) touched = touched.filter(function (n) { return n.isConnected; });
+  });
+  function fixAll() { if (he()) { if (document.body) fixTree(document.body); } else unfix(); }
+  window.RS_HE_TEXT = heText;     // for scripts that write Hebrew into a canvas or an attribute
+  function startFix() { fixAll(); fixMo.observe(document.body, { childList: true, subtree: true, characterData: true }); }
+
+  applyLang();
+  new MutationObserver(function () { applyLang(); fixAll(); }).observe(root, { attributes: true, attributeFilter: ["data-site-lang"] });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startFix); else startFix();
+  window.addEventListener("load", fixAll);
+  var titleEl = document.querySelector("head > title");
+  if (titleEl) new MutationObserver(applyLang).observe(titleEl, { childList: true, characterData: true, subtree: true });
+
   // brand.js builds its bar on DOMContentLoaded; this listener is added later, so it runs after it
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
   window.addEventListener("sitelangchange", build);

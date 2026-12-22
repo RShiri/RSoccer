@@ -129,11 +129,21 @@
     esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ENT[c]; }); },
     // Hebrew mode on? (brand.js sets data-site-lang)
     he: function () { return document.documentElement.getAttribute("data-site-lang") === "he"; },
+    // English + Hebrew in one piece of markup: brand.js swaps it both ways when the language changes, no redraw needed.
+    // bi: plain text (data-he); biH: markup (data-he-html, both arguments already escaped).
+    bi: function (en, he, tag, cls) {
+      tag = tag || "span";
+      return "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-he="' + window.RS_U.esc(he) + '">' + window.RS_U.esc(en) + "</" + tag + ">";
+    },
+    biH: function (en, he, tag, cls) {
+      tag = tag || "span";
+      return "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' data-he-html="' + window.RS_U.esc(he) + '">' + en + "</" + tag + ">";
+    },
     // one rounding for xG everywhere: 1.7249999 -> "1.72" (toFixed, never Math.round(x*100)/100)
     xg: function (x) { return Number(x).toFixed(2); },
     // A player's position code. tp: that season's team_pages (LL_TEAMPAGE[season]), whose ppos is the position each
-    // player started in most; players.js `pos` is the last match's and is "Sub" for a regular who came off the bench
-    // last time. Without either: "".
+    // player started in most; players.js `pos` is the position the player started in most at that club, and "Sub" only for
+    // a player who never started there. Without either: "".
     posCode: function (p, tp) {
       if (!p) return "";
       var pp = p.ppos || (tp && tp.teams && tp.teams[p.team] && tp.teams[p.team].ppos && tp.teams[p.team].ppos[p.name]);

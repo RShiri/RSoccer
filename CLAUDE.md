@@ -199,6 +199,13 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   opponent passes, `wx` mean height) feeds the team page "Where they win the ball". Player Lab "Against his position" = `plStrips()`.
 * Matches saved from FotMob alone (`sources` without "whoscored") show a "Partial data · FotMob" tag (Matches tab, home cards via hub.js `fo`).
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.
+* **Hebrew = right to left** (2026-12-22): the head script of every page and `rsoccer.js applyLang()` set `<html lang="he" dir="rtl">` (and a Hebrew tab
+  title) while Hebrew is on. Text the scripts draw: `RS_U.bi(en, he)` / `RS_U.biH(enHtml, heHtml)` (util.js, data-he / data-he-html, brand.js swaps them
+  both ways), or a key in `site/i18n_he.js` (RS_I18N exact text, RS_I18N_RX [regex, replacement] for texts with numbers; La Liga's terms, make_pages
+  renames them). In Hebrew, rsoccer.js also writes dates the Hebrew way and wraps signed numbers, scores, ranges and minutes in invisible LTR isolates
+  (U+2066..2069), so never parse numbers back out of the DOM text. svg / canvas / range inputs stay left to right (charts and pitches never mirror), and the
+  head-to-head rows (scoreboard, match cards, stat bars: styles.css) keep home on the left like the pitches. The smoke test fails when a page has more
+  English left in Hebrew than its allowance (`EN_ALLOW` in smoke_test.py).
 * **Live pitch** (2026-12-21, `site/live_pitch.js`, SVG): an optional view of the Match Centre ("Classic view | Live pitch", kept in `ll-match-view`, `?view=live` opens it),
   only for the seasons in league.json `"live_pitch"` (the user's choice: La Liga 2026-27 only; ask before adding more). One question at a time (chances, attacks, passes,
   dribbles, shape, control, defence, players) over a range of minutes, 3D on request, step-by-step replays, video / image saving; `?lv=passes&lt=15-60` opens a question and minutes.

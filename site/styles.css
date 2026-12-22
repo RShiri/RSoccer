@@ -251,9 +251,9 @@ table.rank.gs th.gs-bar-col { cursor: default; }
 .bx-svg .bx-pt { cursor: pointer; outline: none; }
 .bx-svg .bx-pt:hover circle:first-child, .bx-svg .bx-pt:focus circle:first-child { stroke-width: 3.5; }
 .bx-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: var(--fs-small); color: var(--muted); margin-top: 6px; }
-.bx-legend i.bx-ring { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--accent); margin-right: 6px; vertical-align: -1px; }
+.bx-legend i.bx-ring { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--accent); margin-inline-end: 6px; vertical-align: -1px; }
 .bx-legend i.bx-ring.neg { border-color: var(--negative); }
-.bx-legend i.bx-dash { display: inline-block; width: 16px; border-top: 2px dashed var(--muted-2); margin-right: 6px; vertical-align: 3px; }
+.bx-legend i.bx-dash { display: inline-block; width: 16px; border-top: 2px dashed var(--muted-2); margin-inline-end: 6px; vertical-align: 3px; }
 .bx-legend { gap: 6px 18px; }
 @media (max-width: 600px) { .bx-svg .bx-quad { font-size: 11px; } }
 table.players { min-width: 620px; }
@@ -376,7 +376,7 @@ input::placeholder { color: var(--muted-2); }
 .explainer p:last-child { margin-bottom: 0; }
 .explainer .explainer-note { color: var(--muted); font-size: var(--fs-small); }
 .so-spot { font-size: 14.5px; }
-.so-spot-tag { display: inline-block; font-family: var(--font-label); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-ink); background: var(--accent); clip-path: var(--slant-sm); padding: 1px 10px; margin-right: 6px; vertical-align: middle; }
+.so-spot-tag { display: inline-block; font-family: var(--font-label); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-ink); background: var(--accent); clip-path: var(--slant-sm); padding: 1px 10px; margin-inline-end: 6px; vertical-align: middle; }
 
 .r-big { font-size: 48px; font-weight: 800; font-style: italic; color: var(--accent); line-height: 1; }
 .r-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
@@ -986,4 +986,15 @@ html[data-site-lang="he"] .md-roundup { direction: rtl; text-align: right; }
 .rc-row.best .rc-sc { text-decoration: underline; text-decoration-thickness: 2px; }
 .rc-verdict { margin-top: 8px; font-weight: 600; font-size: 14px; }
 @media (max-width: 640px) { .rv-list { columns: 1; } .rc-met { font-size: 12px; } }
-.rc-sw { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+.rc-sw { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; vertical-align: -1px; }
+
+/* ---- Hebrew: the page reads right to left (html[dir=rtl], set by the head script and rsoccer.js) ----
+   Pitches and charts keep x = the attacking direction / the value axis: drawings stay left to right. */
+html[dir="rtl"] svg, html[dir="rtl"] canvas, html[dir="rtl"] input[type="range"] { direction: ltr; }
+.nc { text-transform: none; }   /* sigma and the like inside upper-case labels ("σ" upper-cased is "Σ") */
+/* Head-to-head rows keep the home side on the left, as the pitches do (home attacks left to right on every pitch),
+   so a score "2 : 1", an xG pair "1.06 – 1.22" and the bars under them line up with the clubs in both languages. */
+html[dir="rtl"] :is(.sb-main, .timeline, .stat-cmp, .sp-head, .match-card, .db-match-head, .match-row) { direction: ltr; }
+html[dir="rtl"] .match-card :is(.mc-date, .mc-xg) { direction: rtl; }
+html[dir="rtl"] .match-card.has-link::after { content: "‹"; right: auto; left: 12px; }
+html[dir="rtl"] .sc-label { direction: rtl; }

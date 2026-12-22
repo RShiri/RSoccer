@@ -112,7 +112,7 @@ a.team:hover span, a.pl:hover { text-decoration: underline; text-decoration-colo
 .pos { color: var(--win); } .neg { color: var(--neg); }
 table.lead td.v { font: 800 19px/1 var(--cond); color: var(--lime); }
 table.lead .pl { text-decoration: none; font-weight: 600; }
-table.lead .ph { width: 26px; height: 26px; object-fit: cover; background: var(--plate-2); vertical-align: middle; margin-right: 8px; clip-path: polygon(0 0,100% 0,100% 75%,75% 100%,0 100%); }
+table.lead .ph { width: 26px; height: 26px; object-fit: cover; background: var(--plate-2); vertical-align: middle; margin-inline-end: 8px; clip-path: polygon(0 0,100% 0,100% 75%,75% 100%,0 100%); }
 .tag { --acc: var(--lime); display: inline-block; font: 700 11px/1 var(--cond); text-transform: uppercase; letter-spacing: .08em;
   color: var(--acc); border: 1px solid var(--acc); padding: 3px 6px; }
 
@@ -136,7 +136,7 @@ table.lead .ph { width: 26px; height: 26px; object-fit: cover; background: var(-
 .side { display: grid; gap: 18px; align-content: start; }
 .tbl-scroll { max-height: 640px; overflow: auto; }
 .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--muted); }
-.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--z); margin-right: 6px; vertical-align: -1px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--z); margin-inline-end: 6px; vertical-align: -1px; }
 .mini td { padding: 5px 6px; }
 .bar { position: relative; height: 6px; background: var(--line); min-width: 60px; }
 .bar i { position: absolute; top: 0; bottom: 0; background: var(--acc); }
@@ -147,7 +147,7 @@ table.lead .ph { width: 26px; height: 26px; object-fit: cover; background: var(-
 .final { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 22px; align-items: center; }
 .trophy { font: 800 13px/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .trophy b { display: block; font-size: 40px; line-height: 1; color: var(--acc); letter-spacing: .02em; margin-top: 4px; }
-.trophy img { width: 54px; height: 54px; object-fit: contain; float: left; margin-right: 14px; }
+.trophy img { width: 54px; height: 54px; object-fit: contain; float: inline-start; margin-inline-end: 14px; }
 
 .foot { margin-top: 48px; color: var(--dim); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
 
@@ -585,3 +585,7 @@ html[data-site-style="d"] .xm-x .fo { color: #935500; }
 html[data-site-style="d"] .xdlb { border: 0; border-top: 6px solid #d7ff3a; } html[data-site-style="d"] .xdlb em { color: #11140f; }
 html[data-site-style="d"] .pbar i { background: #456b00; } html[data-site-style="d"] .pbar.z i { background: var(--info); } html[data-site-style="d"] .pbar.r i { background: var(--neg); }
 html[data-site-style="d"] .xradar { border: 0; }
+
+/* Hebrew: the page reads right to left (html[dir=rtl], rsoccer.js); charts stay left to right */
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+html[dir="rtl"][data-site-style="c"] h2::before { content: "< "; }   /* the prompt chevron points the way Hebrew reads */

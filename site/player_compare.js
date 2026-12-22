@@ -1,6 +1,6 @@
 /* Player comparison page (player_compare.html). Reads data/<season>.js (LL_PLAYERS: season totals per player,
    crests) and team_pages/<season>.js (ppos: each starter's most common starting position, so a player is compared
-   with their real position group instead of players.js `pos`, which is the last match's and often "Sub").
+   with their real position group; players.js `pos` is the position they started in most at that club, "Sub" only if they never started there).
    Four views: player map (scatter), profile (percentile pizza + most similar players), player v player, best by
    position. URL: player_compare.html#<season>[/<Team @@ Player>]. */
 (function () {

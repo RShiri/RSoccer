@@ -12,8 +12,8 @@ club comparison, plus the home page; a page fails on a JavaScript error, a file 
 load (404 / 5xx), a page that stays empty, or (phone size) a page wider than the screen. Every tab is also
 opened at phone size. A 5xx is retried once: GitHub's servers sometimes answer 503 for a minute right after a deploy.
 Language: pages opened in Hebrew and switched to English fail when Hebrew stays on screen; pages opened in English
-and switched to Hebrew only REPORT the English labels left (a section at the end, not a failure, until the Hebrew
-pass is done).
+and switched to Hebrew fail when more than EN_ALLOW English labels are left on screen (club and player names don't count);
+any English left under that allowance is listed at the end.
 """
 import glob
 import json
@@ -91,6 +91,8 @@ LANG_LEFT = r"""() => {
     while (w.nextNode() && out.length < 4) out.push(w.currentNode.nodeValue.trim().slice(0, 50));
     return out; }"""
 
+EN_ALLOW = 3      # English labels a page may keep in Hebrew before it fails (a regression net, not a dictionary check)
+
 # English left on screen after switching to Hebrew. Club and player names stay in Latin letters in Hebrew too, so
 # only text with an English function word (the, and, of, per...) or a common label word counts. -> [count, samples]
 EN_LEFT = r"""() => {
@@ -99,8 +101,9 @@ EN_LEFT = r"""() => {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: x => {
         const p = x.parentElement;
         if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/.test(p.tagName) || p.closest('.rs-bar, .rs-about, [hidden], [aria-hidden=true], svg, [translate=no], .src-credit')) return NodeFilter.FILTER_REJECT;
-        const t = x.nodeValue.trim();
-        if (t.length < 4 || !/[A-Za-z]{3}/.test(t) || /[\u0590-\u05FF]/.test(t) || !word.test(t)) return NodeFilter.FILTER_SKIP;
+        // names stay in Latin letters: a run of two or more Capitalised words ("Athletic Club", "Club Brugge") is not English to translate
+        const t = x.nodeValue.trim(), bare = t.replace(/\b[A-Z][\p{L}'’.-]*(?:\s+[A-Z][\p{L}'’.-]*)+/gu, " ");
+        if (t.length < 4 || !/[A-Za-z]{3}/.test(t) || /[\u0590-\u05FF]/.test(t) || !word.test(bare)) return NodeFilter.FILTER_SKIP;
         const r = p.getBoundingClientRect(), cs = getComputedStyle(p);
         return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; } });
     while (w.nextNode()) { n++; if (out.length < 5) out.push(w.currentNode.nodeValue.trim().replace(/\s+/g, ' ').slice(0, 50)); }
@@ -157,7 +160,7 @@ class Checker:
 
     def check_lang_he(self, url, kind):
         """Open the page in English, switch to Hebrew, and return (problems, [count, samples]) of English left.
-        Report only: the caller does not count the English as a failure."""
+        The caller fails the page when the count is over EN_ALLOW."""
         problems, page, ctx, _ = self.open(url, kind)
         left = [0, []]
         try:
@@ -184,7 +187,7 @@ class Checker:
 
 def main():
     report, failed, n = [], 0, 0
-    en_left = []          # report only: English labels left after switching to Hebrew
+    en_left = []          # English labels left after switching to Hebrew, under the allowance (listed, not a failure)
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         c = Checker(browser)
@@ -193,6 +196,8 @@ def main():
             nonlocal failed, n
             n += 1
             p, left = c.check_lang_he(url, kind)
+            if not p and left[0] > EN_ALLOW:
+                p = [f"{left[0]} English labels left after switching to Hebrew (allowed {EN_ALLOW}): " + " | ".join(left[1])]
             if p:
                 failed += 1
                 report.append(f"* **{label}** ({url})\n" + "".join(f"  * `{x}`\n" for x in p[:6]))
@@ -265,20 +270,20 @@ def main():
                 sw.append(("team", f"{BASE}{key}/team.html?lang=he&smoke={BUST}#{s}/{info['team']}", "עמוד קבוצה"))
             for kind, u, he in sw:
                 run(f"{nm} · {he} (מעברית לאנגלית)", u, kind, lang=True)
-                # the other way: opened in English, switched to Hebrew (report only)
+                # the other way: opened in English, switched to Hebrew: English left over the allowance fails
                 run_he(f"{nm} · {he} (מאנגלית לעברית)", u.replace("lang=he&", "lang=en&"), kind)
         browser.close()
 
     stamp = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
     if failed:
         print(f"## בדיקת האתר: {failed} מתוך {n} עמודים נכשלו\n")
-        print("עמוד נכשל כשיש בו שגיאת JavaScript, קובץ של האתר שלא נטען, תוכן שלא הופיע, (בטלפון) רוחב גדול מהמסך, או עברית שנשארה אחרי מעבר לאנגלית.\n")
+        print(f"עמוד נכשל כשיש בו שגיאת JavaScript, קובץ של האתר שלא נטען, תוכן שלא הופיע, (בטלפון) רוחב גדול מהמסך, עברית שנשארה אחרי מעבר לאנגלית, או יותר מ־{EN_ALLOW} תוויות באנגלית שנשארו אחרי מעבר לעברית.\n")
         print("".join(report))
     else:
         print(f"## בדיקת האתר: כל {n} העמודים תקינים\n")
     if en_left:
         print("\n### לידיעה בלבד: אנגלית שנשארה אחרי מעבר לעברית\n")
-        print("לא נחשב לכישלון עד שתסתיים העבודה על העברית.\n")
+        print(f"עד {EN_ALLOW} בעמוד לא נחשב לכישלון; יותר מזה נכשל.\n")
         print("".join(en_left))
     print(f"_נבדק {stamp} UTC מול {BASE}_")
     return 1 if failed else 0

@@ -623,8 +623,9 @@
     var hs = D.shots.filter(function (s) { return s.team === "home"; });
     var as = D.shots.filter(function (s) { return s.team === "away"; });
     function sum(a) { return a.reduce(function (t, s) { return t + s.xg; }, 0); }
-    xgTxt = '<div class="sb-xg">Expected goals (xG): <b>' + sum(hs).toFixed(2) + "</b> — <b>" +
-      sum(as).toFixed(2) + '</b> <span class="est">· ' + (D.xgSource === "fotmob" ? "FotMob xG from " : "model-estimated from ") + D.shots.length + " shots</span></div>";
+    // the pair in its own left-to-right box: home first, as in the score above (Hebrew lays the line out right to left)
+    xgTxt = '<div class="sb-xg">Expected goals (xG): <bdi dir="ltr"><b>' + sum(hs).toFixed(2) + "</b> — <b>" +
+      sum(as).toFixed(2) + '</b></bdi> <span class="est">· ' + (D.xgSource === "fotmob" ? "FotMob xG from " : "model-estimated from ") + D.shots.length + " shots</span></div>";
 
     var goals = D.goals.map(function (g) {
       var as = g.assist ? '<span class="as">(' + esc(g.assist) + ")</span>" : "";
@@ -1058,7 +1059,9 @@
       '<span><i style="background:' + colA + '"></i>' + esc(D.away.name) + " — <b>" + fmtPct(finA) + "%</b> win</span>" +
       '<span><i style="background:' + colD + '"></i>Draw — <b>' + fmtPct(finD) + "%</b></span>" +
       "</div>";
-    host.innerHTML = '<p class="mv-wp-note">Live <b>win probability</b> — seeded at kickoff from calibrated team attack/defence strengths ' +
+    host.innerHTML = '<p class="mv-wp-note" data-he-html="' + esc('<b>הסתברות הניצחון</b> לאורך המשחק: נקבעת בשריקת הפתיחה לפי עוצמות ההתקפה וההגנה המכוילות של הקבוצות ' +
+      '(מודל פואסון, עם יתרון ביתיות), ואז מתעדכנת בכל דקה לפי התוצאה והרבע השעה האחרון של xG. הקו האפור המקווקו הוא הסיכוי לתיקו; ' +
+      'שערים בתוספת הזמן נכנסים לנקודת הדקה ה־90, שהיא התוצאה בפועל. <b>רחפו (או גררו) על הגרף כדי לקרוא את אחוז הניצחון בכל דקה.</b> הערכה, לא שוק הימורים.') + '">Live <b>win probability</b> — seeded at kickoff from calibrated team attack/defence strengths ' +
       '(Poisson model, home advantage applied), then re-priced every minute from the running score and the last 15&#8242; of xG. ' +
       'The grey dashed line is the draw chance; stoppage-time goals fold into the 90&#8242; point, which is the actual result. ' +
       '<b>Hover (or drag) across the chart to read the win % at any minute.</b> An estimate, not a betting market.</p>' +
@@ -1189,7 +1192,8 @@
       '<span><i style="background:' + colH + '"></i>' + esc(D.home.name) + " — <b>" + finH.toFixed(2) + "</b> xG (" + sc(D.home.score) + (D.home.score == 1 ? " goal)" : " goals)") + "</span>" +
       '<span><i style="background:' + colA + '"></i>' + esc(D.away.name) + " — <b>" + finA.toFixed(2) + "</b> xG (" + sc(D.away.score) + (D.away.score == 1 ? " goal)" : " goals)") + "</span>" +
       "</div>";
-    host.innerHTML = '<p class="mv-wp-hint">Cumulative <b>expected goals</b> over the match — each step is a shot, as tall as its xG. ' +
+    host.innerHTML = '<p class="mv-wp-hint" data-he-html="' + esc('<b>שערים צפויים</b> מצטברים לאורך המשחק: כל מדרגה היא בעיטה, בגובה ה־xG שלה. ' +
+      'הקו הגבוה יותר יצר את ההזדמנויות הטובות יותר, והקטעים התלולים מראים מתי; ⚽ מסמן שערים (רחפו או הקישו על אחד כדי לראות מי כבש).') + '">Cumulative <b>expected goals</b> over the match — each step is a shot, as tall as its xG. ' +
       "The higher line built the better chances, the steep stretches show when; ⚽ marks goals (hover or tap one for the scorer).</p>" +
       '<div class="mv-wp-wrap">' + svg.join("") + "</div>" + legend +
       '<div class="chart-tip" id="mvMomTip"></div>';

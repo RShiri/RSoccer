@@ -341,6 +341,9 @@
     var T2 = [["hLatest", "Latest results", "תוצאות אחרונות"], ["hNext", "Upcoming fixtures", "המשחקים הבאים"],
               ["hLeaders", one ? "Leaders · " + one.name : "Leaders across the leagues", one ? "המובילים · " + one.he : "המובילים בכל הליגות"]];
     T2.forEach(function (x) { document.getElementById(x[0]).textContent = T(x[1], x[2]); });
+  }
+  // the hero line and the footer are on screen on every tab of the menu: kept in the page's language even while the Overview is hidden
+  function shell() {
     document.getElementById("lede").textContent = T("Football stats, match by match: tables, results and fixtures, expected goals, shot and pass maps, and a profile for every player.",
       "סטטיסטיקת כדורגל, משחק אחרי משחק: טבלאות, תוצאות ומשחקים קרובים, שערים צפויים (xG), מפות בעיטות ומסירות ופרופיל לכל שחקן.");
     document.getElementById("foot").textContent = T("Event data from WhoScored and FotMob. xG and xA from our own calibrated models. Updated ",
@@ -356,6 +359,7 @@
   }
   function draw() {
     document.documentElement.lang = he() ? "he" : "en";
+    shell();
     if (!onScreen()) { dirty = true; return; }
     dirty = false; render();
   }

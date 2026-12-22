@@ -400,7 +400,7 @@
     shown.forEach(function (p, i) {
       h += "<tr><td class='rk l'>" + (i + 1) + "</td><td class='l stick'>" + photo(p, "ph") + "<a class='pl' style='--acc:" + esc(p.c.acc) + "' href='" + esc(playerUrl(p)) + "'>" + esc(p.n) + "</a></td>" +
         "<td class='l hide-s'>" + teamLink(D, p.c, p.t) + "</td><td class='l'>" + tag(p.c) + "</td>" +
-        "<td class='hide-s'>" + esc(p.pos) + "</td><td class='num'>" + (p.min || 0).toLocaleString("en-US") + "</td>" + cols.map(function (k) {
+        "<td class='hide-s'>" + esc(p.pos === "Sub" ? T("Sub", "מחליף") : p.pos) + "</td><td class='num'>" + (p.min || 0).toLocaleString("en-US") + "</td>" + cols.map(function (k) {
           var v = pval(p, k, S.per90);
           return "<td class='num hc" + (k === sk ? " sv" : "") + "'" + heatTop(good(PBY[k].dir, pctOf(SV[k], v))) + ">" + pfmt(k, v, S.per90) + "</td>";
         }).join("") + "<td><button class='xadd' data-act='cmp' data-v='" + esc(p.id) + "' title='" + esc(T("Compare " + p.n, "השוואת " + p.n)) + "' aria-label='" + esc(T("Compare " + p.n, "השוואת " + p.n)) + "'>⇄</button></td></tr>";
