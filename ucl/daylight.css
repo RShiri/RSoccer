@@ -33,6 +33,7 @@ html[data-site-style="d"][data-league="epl"] { --band: #5b21b6; --band-ink: #fff
 html[data-site-style="d"][data-league="ucl"] { --band: #14307f; --band-ink: #fff; --deep: #1d4ed8; --tint: #e7eefe; }
 html[data-site-style="d"][data-league="seriea"] { --band: #0a5c94; --band-ink: #fff; --deep: #0b67a6; --tint: #e3f1fb; }
 html[data-site-style="d"][data-league="bundesliga"] { --band: #c3150f; --band-ink: #fff; --deep: #2b2e29; --tint: #eceee9; }   /* its red would read as "negative" in a chart: charcoal there */
+html[data-site-style="d"][data-league="ligat"] { --band: #0f766e; --band-ink: #fff; --deep: #0f766e; --tint: #e2f6f4; }
 html[data-site-style="d"][data-league="ligue1"] { --band: #0b2a6b; --band-ink: #fff; --deep: #0a5fc0; --tint: #e4effc; }
 
 /* ---------------- 2. page ---------------- */

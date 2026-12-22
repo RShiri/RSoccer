@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-league="ligat" data-tiebreak="gd">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0c0d10" />
+<title>Match Centre · Ligat HaAl</title>
+<!--rs-meta-->
+<meta name="description" content="Ligat HaAl on RSoccer · Match Centre: xG, shot and pass maps, win probability, or the odds before kick-off." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RSoccer" />
+<meta property="og:title" content="Match Centre · Ligat HaAl" />
+<meta property="og:description" content="Ligat HaAl on RSoccer · Match Centre: xG, shot and pass maps, win probability, or the odds before kick-off." />
+<meta property="og:url" content="https://rshiri.github.io/RSoccer/ligat/match.html" />
+<meta property="og:image" content="https://rshiri.github.io/RSoccer/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+<link rel="manifest" href="../assets/manifest.webmanifest" />
+<script>window.RS_SEARCH_V="919fed5bfb";</script>
+<!--/rs-meta-->
+<link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
+<script src="https://rshiri.github.io/assets/brand/brand.js"></script>
+<script>/* design D (daylight.css): brand.js knows only A and C, so this site keeps the third choice itself; before the first paint */
+(function () { try { var q = /[?&]style=([acd])\b/.exec(location.search), k = "rsoccer-style"; if (q) localStorage.setItem(k, q[1]); if ((q ? q[1] : localStorage.getItem(k)) === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) { if (/[?&]style=d\b/.test(location.search)) document.documentElement.setAttribute("data-site-style", "d"); } })();
+if (document.documentElement.getAttribute("data-site-lang") === "he") { document.documentElement.lang = "he"; document.documentElement.dir = "rtl"; }   // Hebrew reads right to left from the first paint (the top bar's script follows the switch)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="styles.css?v=73c98d8c4f" />
+<link rel="stylesheet" href="match.css?v=73c98d8c4f" />
+<link rel="stylesheet" href="portfolio-theme.css?v=73c98d8c4f" />
+<link rel="stylesheet" href="daylight.css?v=73c98d8c4f" />
+<script src="portfolio-content.js?v=73c98d8c4f"></script>
+<script src="i18n_he.js?v=73c98d8c4f"></script>
+<script src="util.js?v=73c98d8c4f"></script>
+</head>
+<body class="match">
+<header class="site">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="title">Ligat <span>HaAl</span></div>
+      <div class="sub">Match Centre</div>
+    </div>
+    <nav class="tabs" aria-label="Match Centre">
+      <a class="back-link" href="index.html">← All matches</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="matchRoot" aria-live="polite">
+    <p class="footer-note" id="loadingMsg" data-he="טוען משחק…">Loading match…</p>
+  </div>
+</main>
+<p class="footer-note src-credit" data-he="נתונים: WhoScored.com (Opta)‏, FotMob ו־Understat. ניתוח, מודלים וגרפים: RSoccer.">Data: WhoScored.com (Opta), FotMob and Understat. Analysis, models and charts: RSoccer.</p>
+
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<!-- data/index.js lists the seasons; match.js fetches the season bundle (head-to-head
+     team stats) and the match's own matches_detail/<id>.js based on ?season= and ?id= -->
+<script src="data/index.js?v=506027daed"></script>
+<script src="winprob_params.js?v=73c98d8c4f"></script>
+<script src="match_export.js?v=73c98d8c4f"></script>
+<script src="match_preview.js?v=73c98d8c4f"></script>
+<script src="match_story.js?v=73c98d8c4f"></script>
+<script src="match.js?v=73c98d8c4f"></script>
+<script src="rsoccer.js?v=73c98d8c4f"></script>
+</body>
+</html>

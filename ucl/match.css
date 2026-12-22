@@ -130,6 +130,10 @@ body.match nav.tabs { align-items: center; align-self: center; }
 .match-top .png-btn:disabled { opacity: 0.6; cursor: wait; }
 .match-top .png-btn[hidden] { display: none; }
 .match-top .png-btn-alt { background: var(--plate-2); color: var(--muted); }
+/* official highlights (match.js wireVideo): links that open the video on YouTube */
+.match-top a.png-btn { text-decoration: none; }
+.mv-video-goals { margin: 0 0 10px; font-size: 14px; }
+.mv-video-goals a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 
 .fair-line { text-align: center; padding: 10px 12px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
 .fair-line b { color: var(--accent); margin-inline-end: 8px; }

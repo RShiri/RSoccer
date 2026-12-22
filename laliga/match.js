@@ -2105,6 +2105,13 @@
     var state = { side: "home", win: "xi", upper: maxMin, minLink: 3, picked: false, faces: hasPhotos };
     var $ = function (i) { return document.getElementById(i); };
     var linkG = $("nwLinks"), nodeG = $("nwNodes"), range = $("nwRange"), playBtn = $("nwPlay");
+    // a match whose passes have no real time (Ligat HaAl, from Sofascore): one static picture of the whole match
+    if (D.untimed) {
+      state.win = "0";
+      $("nwWin").value = "0";
+      $("nwWin").closest("label").style.display = "none";
+      host.querySelector(".timeline-scrub").style.display = "none";
+    }
 
     // the longest spell between two substitutions
     function longestSpell(side) {
