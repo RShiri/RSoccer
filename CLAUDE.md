@@ -207,7 +207,9 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   `"videos": {"teams": {season: [clubs]}, "channels": ["@LaLiga"]}`, and writes `pv/video/<key>.js` (`LL_VID`, match id -> `{y, ch}`; every competition gets one,
   `{}` when empty). A missing video is asked again until 7 days after the match (`--all` for older ones). match.js `wireVideo()`: a "Match highlights" link next to
   "Download image" and one line in Goal replays, both opening YouTube in a new tab. No player in the page: LaLiga blocks its videos on other sites. No clip per goal exists. Research:
-  most leagues have one (EPL: club channels, some not embeddable); UCL none. Ask before adding clubs or leagues. Never download or re-upload video.
+  most leagues have one (EPL: club channels, some not embeddable); UCL none. Ligat HaAl (every match, @Ipflofficial): FotMob links few, so its uploads are
+  also matched by title (round, clubs, score; TITLED in videos.py) from the channel's RSS feed each run and from its Videos page saved by hand
+  (`py tools/videos.py --import-saved <file.mhtml|.html>`; never read the channel by script). Seen uploads: `%LOCALAPPDATA%\RSoccer\video_uploads.json`. `tests/test_videos.py`. Ask before adding clubs or leagues. Never download or re-upload video.
 * Matches saved from FotMob alone (`sources` without "whoscored") show a "Partial data · FotMob" tag (Matches tab, home cards via hub.js `fo`).
 * New UI text needs English and Hebrew (portfolio-content.js RS_I18N or data-he-html). Demos in English.
 * **Hebrew = right to left** (2026-12-22): the head script of every page and `rsoccer.js applyLang()` set `<html lang="he" dir="rtl">` (and a Hebrew tab
