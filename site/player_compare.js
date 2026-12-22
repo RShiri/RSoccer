@@ -128,7 +128,7 @@
     P = P || [];
     if (!Array.isArray(P)) P = Object.keys(P).map(function (k) { return P[k]; });
     var all = P.filter(function (p) { return p.mins > 0 && p.team; }).map(function (p) {
-      var code = ((tp && tp.teams[p.team] && tp.teams[p.team].ppos) || {})[p.name] || p.pos;
+      var code = window.RS_U.posCode(p, tp);   // util.js: team_pages ppos, else pos unless "Sub" (same rule as app.js / the home page)
       return Object.assign({}, p, { code: code, grp: groupOf(code), season: s });
     });
     var f = floorFor(all), pool = all.filter(function (p) { return p.mins >= f && p.grp !== "?"; });
@@ -939,7 +939,7 @@
     var shown = false;      // the shared #tooltip belongs to app.js too: only hide what this file showed
     document.addEventListener("pointermove", function (e) {
       var t = e.target && e.target.closest && e.target.closest("#view-playerlab [data-tip]");
-      if (t) { shown = true; tooltip.textContent = t.getAttribute("data-tip"); tooltip.style.opacity = "1"; tooltip.style.left = (e.clientX + 14) + "px"; tooltip.style.top = (e.clientY + 14) + "px"; }
+      if (t) { shown = true; tooltip.textContent = t.getAttribute("data-tip"); tooltip.style.opacity = "1"; window.RS_U.placeTip(tooltip, e); }
       else if (shown) { shown = false; tooltip.style.opacity = "0"; }
     });
     new MutationObserver(function () { if (D) renderAll(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
@@ -985,7 +985,7 @@
     });
     document.addEventListener("pointermove", function (e) {
       var t = e.target && e.target.closest && e.target.closest("[data-tip]");
-      if (t) { tooltip.textContent = t.getAttribute("data-tip"); tooltip.style.opacity = "1"; tooltip.style.left = (e.clientX + 14) + "px"; tooltip.style.top = (e.clientY + 14) + "px"; }
+      if (t) { tooltip.textContent = t.getAttribute("data-tip"); tooltip.style.opacity = "1"; window.RS_U.placeTip(tooltip, e); }
       else tooltip.style.opacity = "0";
     });
     new MutationObserver(function () { if (D) renderAll(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });

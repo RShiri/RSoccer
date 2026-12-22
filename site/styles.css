@@ -350,8 +350,9 @@ tr.z-po   td.pos { box-shadow: inset 3px 0 0 #ffb454; } tr.z-po   { background: 
 input::placeholder { color: var(--muted-2); }
 .so-controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; margin: 6px 0 18px; }
 
-.seg { display: inline-flex; background: var(--plate-2); padding: 3px; clip-path: var(--slant); }
-.seg-btn { background: transparent; color: var(--muted); border: none; padding: 6px 16px; font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.15s ease, background-color 0.15s ease; }
+.seg { display: inline-flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; background: var(--plate-2); padding: 3px; clip-path: var(--slant); }
+.seg::-webkit-scrollbar { display: none; }   /* a long switch (Players: G+A, Goals...) scrolls sideways on a phone instead of widening the page */
+.seg-btn { flex: 0 0 auto; white-space: nowrap; background: transparent; color: var(--muted); border: none; padding: 6px 16px; font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.15s ease, background-color 0.15s ease; }
 .seg-btn:hover { color: var(--text); }
 .seg-btn.active { background: var(--accent); color: var(--accent-ink); clip-path: var(--slant); font-style: italic; }
 

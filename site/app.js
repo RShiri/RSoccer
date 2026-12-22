@@ -64,33 +64,80 @@
     if (v === "playerlab" && typeof PL !== "undefined" && PL.main) next += "/" + encodeURIComponent(PL.main);
     if (location.hash !== next) history.replaceState(null, "", next);
   }
-  function loadSeason(key, cb) {
-    if (ALL.seasons[key]) { cb(); return; }
-    if (seasonLoading[key]) { seasonLoading[key].push(cb); return; }
-    seasonLoading[key] = [cb];
+  // Each player's usual position: team_pages/<season>.js ppos (the position he started in most). players.js `pos` is
+  // the last match's, "Sub" for a regular who came off the bench last time. Copied onto the player as p.ppos.
+  window.LL_TEAMPAGE = window.LL_TEAMPAGE || {};
+  var tpGone = {};
+  function markPositions(key) {
+    var P = PLAYERS_ALL[key], tp = window.LL_TEAMPAGE[key];
+    if (!P || !tp || P._ppos) return;
+    (Array.isArray(P) ? P : Object.keys(P).map(function (k) { return P[k]; })).forEach(function (p) {
+      var c = tp.teams && tp.teams[p.team] && tp.teams[p.team].ppos && tp.teams[p.team].ppos[p.name];
+      if (c) p.ppos = c;
+    });
+    try { Object.defineProperty(P, "_ppos", { value: true }); } catch (e) { /* frozen */ }
+  }
+  // Loads a season's data (and its team page file, for the positions), then cb(); fail() when the data can't load.
+  function loadSeason(key, cb, fail) {
+    var haveTp = window.LL_TEAMPAGE[key] || tpGone[key];
+    if (ALL.seasons[key] && haveTp) { markPositions(key); cb(); return; }
+    if (seasonLoading[key]) { seasonLoading[key].push([cb, fail]); return; }
+    seasonLoading[key] = [[cb, fail]];
     document.body.setAttribute("aria-busy", "true");
     document.body.classList.add("is-loading");
     var st = document.getElementById("standings");
     if (st && !st.innerHTML.trim()) st.innerHTML = tableCard(skeletonRows(12));
     // a season loaded in the background (another season's data) leaves the footer alone
-    var foot = key === season ? document.getElementById("footNote") : null, footWas = foot && foot.textContent;
+    var foot = key === season || key === seasonWant ? document.getElementById("footNote") : null, footWas = foot && foot.textContent;
     if (foot) foot.textContent = "Loading season " + key.replace("-", "/") + "…";
-    var sc = document.createElement("script");
-    sc.src = "data/" + encodeURIComponent(key) + ".js?v=" + encodeURIComponent(IDX.v || "");
-    sc.onload = function () {
+    var left = 0, bad = false;
+    function end() {
+      if (--left) return;
       document.body.removeAttribute("aria-busy");
       document.body.classList.remove("is-loading");
-      if (foot && foot.textContent.indexOf("Loading season") === 0) foot.textContent = footWas;
       var cbs = seasonLoading[key]; delete seasonLoading[key];
-      cbs.forEach(function (f) { f(); });
-    };
-    sc.onerror = function () {
-      document.body.removeAttribute("aria-busy");
-      document.body.classList.remove("is-loading");
-      delete seasonLoading[key];
-      if (foot) foot.textContent = "Could not load the " + key.replace("-", "/") + " season. Please reload the page.";
-    };
-    document.head.appendChild(sc);
+      if (bad) {
+        if (foot) foot.textContent = "Could not load the " + key.replace("-", "/") + " season. Please reload the page.";
+        cbs.forEach(function (f) { if (f[1]) f[1](); });
+        return;
+      }
+      if (foot && foot.textContent.indexOf("Loading season") === 0) foot.textContent = footWas;
+      markPositions(key);
+      cbs.forEach(function (f) { f[0](); });
+    }
+    function get(src, onErr) {
+      left++;
+      var sc = document.createElement("script");
+      sc.src = src + "?v=" + encodeURIComponent(IDX.v || "");
+      sc.onload = end;
+      sc.onerror = function () { sc.remove(); onErr(); end(); };
+      document.head.appendChild(sc);
+    }
+    if (!ALL.seasons[key]) get("data/" + encodeURIComponent(key) + ".js", function () { bad = true; });
+    if (!haveTp) get("team_pages/" + encodeURIComponent(key) + ".js", function () { tpGone[key] = true; });   // no file: positions from players.js
+  }
+  // The season the reader asked for last. `season` changes only once its data is in, and only for the latest request:
+  // a slow season that arrives after the reader moved on is not drawn. When it fails, the selector and the address
+  // go back to the season on screen.
+  var seasonWant = null, seasonReq = 0;
+  function switchSeason(key, then) {
+    var req = ++seasonReq;
+    seasonWant = key;
+    var sel = document.getElementById("seasonSel");
+    loadSeason(key, function () {
+      if (req !== seasonReq) return;
+      seasonWant = null;
+      season = key;
+      if (sel) sel.value = season;
+      writeUrlState();
+      renderAll();
+      if (then) then();
+    }, function () {
+      if (req !== seasonReq) return;
+      seasonWant = null;
+      if (sel) sel.value = season;
+      writeUrlState();
+    });
   }
   var tooltip = document.getElementById("tooltip");
 
@@ -867,8 +914,7 @@
         tooltip.innerHTML = '<div class="t-team">' + esc(c.dataset.team) + " <span style='color:var(--muted-2);font-weight:600'>vs " + esc(c.dataset.opp) + "</span></div>" +
           '<div class="t-line">' + esc(c.dataset.team) + " scored " + esc(c.dataset.g) + " from " + esc(c.dataset.xg) + " xG of their own chances</div>";
         tooltip.style.opacity = "1";
-        tooltip.style.left = (e.clientX + 14) + "px";
-        tooltip.style.top = (e.clientY + 14) + "px";
+        window.RS_U.placeTip(tooltip, e);
       });
       c.addEventListener("mouseleave", function () { tooltip.style.opacity = "0"; });
     });
@@ -917,8 +963,7 @@
       c.addEventListener("mousemove", function (e) {
         tooltip.innerHTML = '<div class="t-line">' + esc(c.getAttribute("data-info")) + "</div>";
         tooltip.style.opacity = "1";
-        tooltip.style.left = (e.clientX + 14) + "px";
-        tooltip.style.top = (e.clientY + 14) + "px";
+        window.RS_U.placeTip(tooltip, e);
       });
       c.addEventListener("mouseleave", function () { tooltip.style.opacity = "0"; });
     });
@@ -979,19 +1024,13 @@
     });
   }
 
-  function matchXpts(lh, la) {
-    var pw = 0, pd = 0, pl = 0;
-    for (var i = 0; i <= 8; i++) for (var j = 0; j <= 8; j++) {
-      var p = poisP(i, lh) * poisP(j, la);
-      if (i > j) pw += p; else if (i === j) pd += p; else pl += p;
-    }
-    return [3 * pw + pd, 3 * pl + pd];
-  }
+  // expected points of one match from its xG (util.js: two Poisson counts)
+  function matchXpts(lh, la) { return window.RS_U.xpts(lh, la); }
   function teamPoints() {
     var t = {};
     function g(n) { return t[n] || (t[n] = { team: n, pts: 0, xpts: 0, n: 0 }); }
     D.matches.forEach(function (m) {
-      if (!m.played || m.xg_home == null) return;
+      if (!m.played || !isFirst(m) || m.xg_home == null || m.xg_away == null) return;   // a cup: the first phase, like the table's xPts
       var H = g(m.home), A = g(m.away);
       H.n++; A.n++;
       H.pts += m.hs > m.as ? 3 : m.hs === m.as ? 1 : 0;
@@ -1277,7 +1316,7 @@
     // defending value per 90 (../pv/, loaded on first use: the board waits for it)
     var pvT = pvTable(), defBoard;
     if (pvT) {
-      var defRows = PLAYERS.filter(function (p) { return p.mins >= Math.max(floor, 900) && soPosGroup(p.pos) !== "GK" && pvDefOf(pvT, p) != null; })
+      var defRows = PLAYERS.filter(function (p) { return p.mins >= Math.max(floor, 900) && soPosGroup(p) !== "GK" && pvDefOf(pvT, p) != null; })
         .map(function (p) { return Object.assign({}, p, { _r: pvDefOf(pvT, p) }); }).sort(function (a, b) { return b._r - a._r; });
       defBoard = rows(defRows, function (p) { return plSgn3(p._r); }, function (p) { var r = pvT[p.team + " @@ " + p.name]; return r[5] + (siteHe() ? " פעולות" : " actions"); }, "pos");
     } else {
@@ -1344,14 +1383,10 @@
   }
   var soState = { stat: "ga", pos: "all", mins: 450, player: "", auto: true };
 
-  function soPosGroup(pos) {
-    var s = (pos || "").toUpperCase();
-    if (s === "GK") return "GK";
-    if (s[0] === "F" || s === "ST" || s === "CF" || s[0] === "A") return "FWD";
-    if (s[0] === "M" || s.indexOf("DM") === 0) return "MID";
-    if (s[0] === "D" || s[0] === "W" || s === "B") return "DEF";
-    return "OTH";
-  }
+  // a player's position group: the position he started in most (team_pages ppos, set by loadSeason as p.ppos),
+  // else players.js `pos` unless it is "Sub" (RS_U.posGroup / posCode in util.js)
+  function soPosGroup(p) { return window.RS_U.posGroup(p); }
+  function posCode(p) { return window.RS_U.posCode(p); }
   function soFmt(v, dp) { return dp ? (+v).toFixed(dp) : Math.round(v); }
   function normPdf(z) { return Math.exp(-0.5 * z * z) / 2.5066282746310002; }
   function soStatMeta() {
@@ -1361,7 +1396,7 @@
   function soQualify() {
     return PLAYERS.filter(function (p) {
       if ((p.mins || 0) < soState.mins) return false;
-      if (soState.pos !== "all" && soPosGroup(p.pos) !== soState.pos) return false;
+      if (soState.pos !== "all" && soPosGroup(p) !== soState.pos) return false;
       if (soState.stat === "rating" && !(p.rating > 0)) return false;
       if (soState.stat.indexOf("r_") === 0 && p[soState.stat] == null) return false;   // a role score only exists for players who have one
       return true;
@@ -1500,7 +1535,7 @@
       var better = Math.min(99, Math.round(100 * rows.filter(function (p) { return (+p[statKey] || 0) < sv; }).length / n));
       setHTML("soSpotlight",
         '<div class="so-spot"><span class="so-spot-tag">spotlight</span> <b>' + pLink(spot) + "</b> (" + esc(spot.team) +
-        (spot.pos ? ", " + esc(spot.pos) : "") + ") — <b>" + soFmt(sv, dp) + "</b> " + esc(label.toLowerCase()) +
+        (posCode(spot) ? ", " + esc(posCode(spot)) : "") + ") — <b>" + soFmt(sv, dp) + "</b> " + esc(label.toLowerCase()) +
         ', <b style="color:' + (sz >= 0 ? "var(--good)" : "var(--bad)") + '">' + (sz >= 0 ? "+" : "") + sz.toFixed(1) +
         "σ</b> " + (sz >= 0 ? "over" : "below") + " average — better than <b>" + better + "%</b> of " +
         (soState.pos === "all" ? "players" : "players in this position") + ".</div>");
@@ -1733,7 +1768,7 @@
   function soQualifyFor(pos, mins) {
     return PLAYERS.filter(function (p) {
       if ((p.mins || 0) < mins) return false;
-      if (pos !== "all" && soPosGroup(p.pos) !== pos) return false;
+      if (pos !== "all" && soPosGroup(p) !== pos) return false;
       return true;
     });
   }
@@ -1842,11 +1877,11 @@
   var RADAR_GK = [["saves", "Saves"], ["passes", "Passes"], ["pass_pct", "Pass %"], ["clearances", "Clearances"], ["rating", "Rating"]];
 
   function radarSVG(player) {
-    var grp = soPosGroup(player.pos);
+    var grp = soPosGroup(player);
     var axes = grp === "GK" ? RADAR_GK : RADAR_OUT;
     function inPool(p) {
       if ((p.mins || 0) < 450) return false;
-      var g = soPosGroup(p.pos);
+      var g = soPosGroup(p);
       if (grp === "GK") return g === "GK";
       if (grp === "OTH") return g !== "GK";
       return g === grp;
@@ -1890,10 +1925,10 @@
     var pl = PLAYERS.filter(function (p) { return p.name.toLowerCase() === q; })[0] ||
       PLAYERS.filter(function (p) { return p.name.toLowerCase().indexOf(q) >= 0; })[0];
     if (!pl) { host.innerHTML = '<p class="hint">No player matches "' + esc(soState.player) + '".</p>'; return; }
-    var grp = soPosGroup(pl.pos);
+    var grp = soPosGroup(pl);
     var grpLabel = { FWD: "attackers", MID: "midfielders", DEF: "defenders", GK: "goalkeepers", OTH: "outfield players" }[grp] || "peers";
     host.innerHTML = '<div class="so-radar-head"><b>' + pLink(pl) + "</b> · " + esc(pl.team) +
-      (pl.pos ? " · " + esc(pl.pos) : "") + " — percentiles vs other " + grpLabel + " (450+ min)</div>" + radarSVG(pl) + roleCardHTML(pl);
+      (posCode(pl) ? " · " + esc(posCode(pl)) : "") + " — percentiles vs other " + grpLabel + " (450+ min)</div>" + radarSVG(pl) + roleCardHTML(pl);
   }
 
   /* Tap-to-identify: dots carry data-info; hover shows the floating tooltip, tap shows
@@ -1914,8 +1949,7 @@
       if (isDot(e.target)) {
         tooltip.innerHTML = tipHTML(e.target.getAttribute("data-info"));
         tooltip.style.opacity = "1";
-        tooltip.style.left = (e.clientX + 14) + "px";
-        tooltip.style.top = (e.clientY + 14) + "px";
+        window.RS_U.placeTip(tooltip, e);
       } else { tooltip.style.opacity = "0"; }
     });
     host.addEventListener("pointerleave", function () { tooltip.style.opacity = "0"; });
@@ -2349,10 +2383,8 @@
       var p = el.getAttribute("data-info").split("|"), n = parseFloat(p[3]);
       tooltip.innerHTML = '<div class="t-team">' + esc(p[0]) + '</div><div class="t-line">Made ' + esc(p[1]) + "/g · Allowed " + p[2] +
         "/g</div><div class='t-line'>Net " + (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(1) + " · " + p[4] + " games</div>";
-      var bb = el.getBoundingClientRect();
       tooltip.style.opacity = "1";
-      tooltip.style.left = Math.min(window.innerWidth - 250, (e && e.clientX != null ? e.clientX : bb.right) + 14) + "px";
-      tooltip.style.top = ((e && e.clientY != null ? e.clientY : bb.bottom) + 14) + "px";
+      window.RS_U.placeTip(tooltip, e, el);
     }
     host.querySelectorAll(".bx-pt").forEach(function (el) {
       el.addEventListener("mousemove", function (e) { show(el, e); });
@@ -2759,9 +2791,9 @@
     if (!h || !a) return null;
     return [S.lgHome * h.atkH * a.defA, S.lgAway * a.atkA * h.defH];
   }
-  function samplePoisson(lambda) {
+  function samplePoisson(lambda, R) {
     var Lp = Math.exp(-lambda), k = 0, p = 1;
-    do { k++; p *= Math.random(); } while (p > Lp);
+    do { k++; p *= R(); } while (p > Lp);
     return k - 1;
   }
   function runProjection() {
@@ -2813,12 +2845,15 @@
     var gf0 = {}; (D.standings || []).forEach(function (r) { gf0[r.team] = r.GF; });
     var left = remaining.map(function (m) { return { m: m, L: matchLambdas(S, m.home, m.away) }; }).filter(function (x) { return x.L; });
     var h2h = !CUP && window.RS_U.h2h();
+    // seeded: the same odds on every visit, and the same as the home page's Projection tab (tools/build_cross.js
+    // draws in the same order from the same seed: competition key + "|" + season)
+    var R = window.RS_U.mulberry32(window.RS_U.fnv1a(location.pathname.split("/").slice(-2)[0] + "|" + season));
     var done = h2h ? (D.matches || []).filter(function (m) { return m.played && isFirst(m); }) : [];
     for (var s = 0; s < N; s++) {
       var pts = {}, gd = {}, gf = {}, lot = {};   // lot: one random draw per club and season, when everything else is level
-      teams.forEach(function (t) { pts[t] = base[t]; gd[t] = gd0[t]; gf[t] = gf0[t]; lot[t] = Math.random(); });
+      teams.forEach(function (t) { pts[t] = base[t]; gd[t] = gd0[t]; gf[t] = gf0[t]; lot[t] = R(); });
       var sim = left.map(function (x) {
-        var m = x.m, hg = samplePoisson(x.L[0]), ag = samplePoisson(x.L[1]);
+        var m = x.m, hg = samplePoisson(x.L[0], R), ag = samplePoisson(x.L[1], R);
         gd[m.home] += hg - ag; gd[m.away] += ag - hg; gf[m.home] += hg; gf[m.away] += ag;
         if (hg > ag) pts[m.home] += 3; else if (hg < ag) pts[m.away] += 3; else { pts[m.home]++; pts[m.away]++; }
         return { home: m.home, away: m.away, hs: hg, as: ag };
@@ -2838,12 +2873,12 @@
     // simulated season also moves each attack and defence by about 12%: on the six past seasons the range then held
     // the final points 79% of the time, against 73% without it. The odds above are better without it.
     var runs = {}; teams.forEach(function (t) { runs[t] = []; });
-    function gauss() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); }
+    function gauss() { return Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(2 * Math.PI * R()); }
     for (s = 0; s < N2; s++) {
       var a = {}, d = {}, p2 = {};
       teams.forEach(function (t) { p2[t] = base[t]; a[t] = Math.exp(SPREAD * gauss()); d[t] = Math.exp(SPREAD * gauss()); });
       left.forEach(function (x) {
-        var m = x.m, hg = samplePoisson(x.L[0] * a[m.home] * d[m.away]), ag = samplePoisson(x.L[1] * a[m.away] * d[m.home]);
+        var m = x.m, hg = samplePoisson(x.L[0] * a[m.home] * d[m.away], R), ag = samplePoisson(x.L[1] * a[m.away] * d[m.home], R);
         if (hg > ag) p2[m.home] += 3; else if (hg < ag) p2[m.away] += 3; else { p2[m.home]++; p2[m.away]++; }
       });
       teams.forEach(function (t) { runs[t].push(p2[t]); });
@@ -3152,10 +3187,10 @@
   }
   // the position's average value per zone per 90 (players of the same group with 450+ minutes)
   function pvPosBase(pvT, q, idx) {
-    var grp = soPosGroup(q.pos), sum = new Array(24).fill(0), n = 0;
+    var grp = soPosGroup(q), sum = new Array(24).fill(0), n = 0;
     PLAYERS.forEach(function (x) {
       var r = pvT[x.team + " @@ " + x.name];
-      if (!r || !r[idx] || r[0] < 450 || soPosGroup(x.pos) !== grp) return;
+      if (!r || !r[idx] || r[0] < 450 || soPosGroup(x) !== grp) return;
       r[idx].forEach(function (v, z) { sum[z] += v / 1000 * 90 / r[0]; });
       n++;
     });
@@ -3180,8 +3215,8 @@
     return per90 ? (q.mins ? v / q.mins * 90 : null) : v;
   }
   function plStrips(main, pc, pvT) {
-    var grp = soPosGroup(main.pos), list = grp === "GK" ? PL_STRIPS_GK : PL_STRIPS;
-    var peers = PLAYERS.filter(function (q) { return (q.mins || 0) >= 450 && soPosGroup(q.pos) === grp; });
+    var grp = soPosGroup(main), list = grp === "GK" ? PL_STRIPS_GK : PL_STRIPS;
+    var peers = PLAYERS.filter(function (q) { return (q.mins || 0) >= 450 && soPosGroup(q) === grp; });
     var GRP = { GK: ["keepers", "שוערים"], DEF: ["defenders", "שחקני הגנה"], MID: ["midfielders", "קשרים"], FWD: ["forwards", "חלוצים"], OTH: ["players", "שחקנים"] }[grp] || ["players", "שחקנים"];
     var W = 400, H = 26, rows = "";
     list.forEach(function (m) {
@@ -3263,7 +3298,7 @@
       var t = e.target, inf = t && t.getAttribute && t.getAttribute("data-info");
       if (inf) {
         tooltip.innerHTML = tipHTML(inf); tooltip.style.opacity = "1";
-        tooltip.style.left = (e.clientX + 14) + "px"; tooltip.style.top = (e.clientY + 14) + "px";
+        window.RS_U.placeTip(tooltip, e);
       } else tooltip.style.opacity = "0";
     });
     host.addEventListener("pointerleave", function () { tooltip.style.opacity = "0"; });
@@ -3509,7 +3544,7 @@
           : "Possession value per 90: how much his passes and carries changed the team's chance of scoring minus its chance of conceding over the next 10 actions. Losing the ball counts against him. Tested on a season the model never saw.",
         pvP(pvA), pc && pvP(pvB));
       // keepers against keepers, everyone else against outfield players: a keeper's value is mostly his saves
-      var isGK = function (q) { return soPosGroup(q.pos) === "GK"; };
+      var isGK = function (q) { return soPosGroup(q) === "GK"; };
       var dA = pvDefOf(pvT, main), dB = pc ? pvDefOf(pvT, pc) : null;
       var dP = function (v, q) {
         if (v == null) return null;
@@ -3537,7 +3572,7 @@
       vm.querySelectorAll(".pv-mode .seg-btn").forEach(function (b) { b.addEventListener("click", function () { PL.pvMode = b.getAttribute("data-m"); plRender(); }); });
     }
     var st = document.getElementById("plStrips");
-    if (st) st.innerHTML = plStrips(main, pc && soPosGroup(pc.pos) === soPosGroup(main.pos) ? pc : null, pvT) ||
+    if (st) st.innerHTML = plStrips(main, pc && soPosGroup(pc) === soPosGroup(main) ? pc : null, pvT) ||
       "<div class='empty'>" + (siteHe() ? "אין מספיק שחקנים בעמדה הזו" : "Not enough players in this position") + "</div>";
 
     document.getElementById("plStats").innerHTML = s;
@@ -3601,10 +3636,8 @@
       : function () { if (u.player) openPlayer(u.player); else if (_selectTab) _selectTab("playerlab", true); };
     // back / forward (or a pasted link) to another season: load that season's data, not only the tab
     if (u.season && u.season !== season && IDX.seasons[u.season]) {
-      season = u.season;
-      var sel = document.getElementById("seasonSel"); if (sel) sel.value = season;
-      loadSeason(season, function () { renderAll(); go(); });
-    } else go();
+      if (u.season !== seasonWant) switchSeason(u.season, go);
+    } else { if (seasonWant) { seasonReq++; seasonWant = null; var sl = document.getElementById("seasonSel"); if (sl) sl.value = season; } go(); }
   });
   function plTeamList() {
     var seen = {}, out = [];
@@ -3777,7 +3810,7 @@
         var label = s.replace("-", "/") + (IDX.seasons[s].status === "not_started" ? " (upcoming)" : "");
         return '<option value="' + s + '"' + (s === season ? " selected" : "") + ">" + label + "</option>";
       }).join("");
-      sel.addEventListener("change", function () { season = sel.value; writeUrlState(); loadSeason(season, renderAll); });
+      sel.addEventListener("change", function () { switchSeason(sel.value); });
     }
     wireGoalTimingMode();
     // match filters

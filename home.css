@@ -46,6 +46,8 @@ h2::before { content: "// "; color: var(--lime); }
   border: 1px solid var(--line); border-top: 3px solid var(--acc); padding: 10px 12px 11px;
   clip-path: polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%); }
 a.mcard:hover, a.mcard:focus-visible { background: var(--plate-2); outline: none; }
+/* keyboard focus must show (the hover shade alone is too faint): the card's competition colour; the top bar's accent */
+a.mcard:focus-visible { outline: 2px solid var(--acc, var(--lime)); outline-offset: 2px; }   /* the top bar's links: rsoccer.js */
 .mcard .meta { display: flex; justify-content: space-between; gap: 8px; font: 600 11px/1.2 var(--cond);
   text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin-bottom: 8px; }
 .mcard .meta .lg { color: var(--acc); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -214,7 +216,7 @@ html[dir="rtl"] table.lead .ph { margin: 0 0 0 8px; }
    hairlines, square plates, Chakra Petch over IBM Plex Sans. Only the tokens change; competition accents stay. */
 html[data-site-style="c"] {
   --ground: #050b14; --plate: #07111e; --plate-2: #0b1828; --line: rgba(77,240,255,.18); --line-2: rgba(77,240,255,.32);
-  --ink: #e8f8ff; --muted: #7f9fb0; --dim: #5a7889; --lime: #4df0ff; --info: #9fd0ff; --on-acc: #04101b;
+  --ink: #e8f8ff; --muted: #7f9fb0; --dim: #6d8fa1; --lime: #4df0ff; --info: #9fd0ff; --on-acc: #04101b;
   --hair: rgba(77,240,255,.08); --tint: rgba(77,240,255,.04); --track: rgba(77,240,255,.1); --bar-bg: rgba(5,11,20,.94);
   --cond: "Chakra Petch", ui-sans-serif, system-ui, sans-serif; --body: "IBM Plex Sans", "IBM Plex Sans Hebrew", ui-sans-serif, system-ui, sans-serif;
   --skew: 0deg; --cut: 0px;
@@ -265,6 +267,8 @@ html[data-site-style="d"] .hub [style*="--acc:#d7ff3a"] { --raw: #d7ff3a; --acc:
 html[data-site-style="d"] .hub [style*="--acc:#a855f7"] { --raw: #a855f7; --acc: #6d28d9 !important; --band: #5b21b6; --band-ink: #fff; }
 html[data-site-style="d"] .hub [style*="--acc:#3b82f6"] { --raw: #3b82f6; --acc: #1d4ed8 !important; --band: #14307f; --band-ink: #fff; }
 html[data-site-style="d"] .hub [style*="--acc:#3fa9f5"] { --raw: #3fa9f5; --acc: #0b67a6 !important; --band: #0a5c94; --band-ink: #fff; }
+/* the Bundesliga's red is only 3.8-4.1:1 on the dark grounds: small text in it (11px labels) gets a lighter red there */
+html:not([data-site-style="d"]) .hub [style*="--acc:#e2231a"] { --acc: #ff4d42 !important; }
 html[data-site-style="d"] .hub [style*="--acc:#e2231a"] { --raw: #e2231a; --acc: #c3150f !important; --band: #c3150f; --band-ink: #fff; }
 html[data-site-style="d"] .hub [style*="--acc:#1e9bff"] { --raw: #1e9bff; --acc: #0a5fc0 !important; --band: #0b2a6b; --band-ink: #fff; }
 html[data-site-style="d"] .hub { padding-top: 0; }

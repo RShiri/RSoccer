@@ -346,8 +346,22 @@
     document.getElementById("foot").textContent = T("Event data from WhoScored and FotMob. xG and xA from our own calibrated models. Updated ",
       "נתוני האירועים מ־WhoScored ומ־FotMob. ה־xG וה־xA מהמודלים המכוילים שלנו. עודכן ") + (HUB.generated || "") + ".";
   }
+  // Drawn only while the Overview is on screen: another tab of the menu (cross.js, #standings...) hides it, and
+  // drawing it there would load ~160 crests for nothing. cross.js calls RS_HOME.show() when it shows the Overview.
+  var TAB = /^(standings|matches|players|standouts|teams|teamlab|playerlab|xg|data|projection|clubs|tables)(\/|$)/, dirty = true;
+  function onScreen() {
+    var ov = document.getElementById("ov");
+    if (ov && ov.hidden) return false;
+    return !TAB.test((location.hash || "").replace(/^#/, ""));
+  }
+  function draw() {
+    document.documentElement.lang = he() ? "he" : "en";
+    if (!onScreen()) { dirty = true; return; }
+    dirty = false; render();
+  }
+  window.RS_HOME = { show: function () { if (dirty) draw(); } };
   setFocus(readFocus(), false);
-  render();
-  window.addEventListener("hashchange", function () { setFocus(readFocus(), false); render(); });
-  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
+  draw();
+  window.addEventListener("hashchange", function () { setFocus(readFocus(), false); dirty = true; draw(); });
+  new MutationObserver(function () { dirty = true; draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
 })();

@@ -26,6 +26,12 @@
     "text-decoration:none;font:700 14px/1 var(--rs-display,'Barlow Condensed','Arial Narrow',sans-serif);letter-spacing:.08em;" +
     "text-transform:uppercase;color:var(--rs-muted,#8b929d);border-bottom:3px solid transparent}" +
     ".rs-bar.rsc .rsc-nav a:hover,.rs-bar.rsc .rsc-nav a:focus-visible{color:var(--rs-ink,#eceef1);outline:none;background:var(--rs-accent-soft,rgba(255,255,255,.03))}" +
+    // keyboard focus shows as a ring inside the link (the bar scrolls sideways, so a ring outside it would be cut)
+    ".rs-bar.rsc .rsc-nav a:focus-visible{outline:2px solid var(--rs-accent,#d7ff3a);outline-offset:-3px}" +
+    // "Skip to content": the first stop of the Tab key on every page, shown only while it has the focus
+    ".rsc-skip{position:absolute;top:0;inset-inline-start:0;z-index:100;padding:10px 14px;background:var(--rs-accent,#d7ff3a);color:var(--rs-accent-ink,#0c0d10);" +
+    "font:700 14px/1 var(--rs-display,'Barlow Condensed','Arial Narrow',sans-serif);text-decoration:none;transform:translateY(-120%)}" +
+    ".rsc-skip:focus{transform:none;outline:2px solid var(--rs-ink,#eceef1);outline-offset:2px}" +
     ".rs-bar.rsc .rsc-nav a.on{color:var(--rs-ink,#eceef1);border-bottom-color:var(--acc)}" +
     ".rsc-nav .dot{width:8px;height:8px;background:var(--acc);transform:skewX(-12deg)}html[data-site-style=c] .rsc-nav .dot{transform:none}" +
     ".rs-bar.rsc .rsc-nav a.rsc-home{color:var(--rs-ink,#eceef1);font-weight:800;font-style:italic;letter-spacing:.02em;font-size:17px}html[data-site-style=c] .rs-bar.rsc .rsc-nav a.rsc-home{font-style:normal;font-weight:700;letter-spacing:.08em;font-size:15px}" +
@@ -72,12 +78,21 @@
       .replace(/[\u05f3\u2019`]/g, "'").replace(/[\u05f4\u201d]/g, '"')
       .replace(/[\u05da\u05dd\u05df\u05e3\u05e5]/g, function (c) { return { "\u05da": "\u05db", "\u05dd": "\u05de", "\u05df": "\u05e0", "\u05e3": "\u05e4", "\u05e5": "\u05e6" }[c]; });
   }
+  // search.js's version: its content hash when make_pages writes one (RS_SEARCH_V, leagues.js), else the build
+  // version of this page's data, else the hour, so a cached copy is never older than that
+  function searchV() {
+    var v = window.RS_SEARCH_V || (window.LL_INDEX && window.LL_INDEX.v) || (window.RS_HUB && window.RS_HUB.generated);
+    return v ? String(v) : String(Math.floor(Date.now() / 36e5));
+  }
+  var waiting = [];
   function loadIndex(cb) {
     if (window.RS_SEARCH) { cb(); return; }
+    waiting.push(cb);   // every caller while it loads is called back once it is in
     if (loading) return; loading = true;
-    var sc = document.createElement("script"); sc.src = base + "search.js?v=" + Date.now().toString(36).slice(0, -4);
-    sc.onload = function () { loading = false; failed = false; cb(); };
-    sc.onerror = function () { loading = false; failed = true; sc.remove(); cb(); };   // typing again retries
+    var sc = document.createElement("script"); sc.src = base + "search.js?v=" + encodeURIComponent(searchV());
+    function done() { loading = false; var l = waiting; waiting = []; l.forEach(function (f) { f(); }); }
+    sc.onload = function () { failed = false; done(); };
+    sc.onerror = function () { failed = true; sc.remove(); done(); };   // typing again retries
     document.head.appendChild(sc);
   }
   function entries() {
@@ -193,10 +208,30 @@
     }
     nav.setAttribute("aria-label", he() ? "תחרויות" : "Competitions");
     nav.innerHTML = links();
+    skipLink();
     var lb = bar.querySelector(".rs-bar__lang");
     if (lb) lb.hidden = false;
     wireSearch(bar);
     wireStyle(bar);
+  }
+  // a "Skip to content" link before the bar, to the page's <main>
+  function skipLink() {
+    var main = document.querySelector("main");
+    if (!main) return;
+    if (!main.id) main.id = "main";
+    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");   // so the jump moves the keyboard focus too
+    var a = document.getElementById("rscSkip");
+    if (!a) {
+      a = document.createElement("a"); a.id = "rscSkip"; a.className = "rsc-skip";
+      document.body.insertBefore(a, document.body.firstChild);
+    }
+    a.href = "#" + main.id;
+    a.textContent = he() ? "דלגו לתוכן" : "Skip to content";
+    if (!a._w) {
+      a._w = 1;
+      // the pages keep their own state in the address (#season/tab): move the focus without touching it
+      a.addEventListener("click", function (e) { e.preventDefault(); main.focus({ preventScroll: false }); main.scrollIntoView(); });
+    }
   }
   /* ---- the design switch ---- */
   var STYLES = [["c", "HUD", "HUD"], ["a", "Matchday", "יום משחק"], ["d", "Daylight", "אור יום"]];

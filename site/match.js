@@ -452,6 +452,9 @@
   /* ================= BOOT ================= */
   var pageH, pageA;   // the two clubs' colours for lines and bars on the page (boot)
   function boot(D) {
+    // the season row's date wins: some detail files carry a wrong one (EPL 2025-26 had the scrape day)
+    var rec1 = matchRecord(), rd = rec1 && String(rec1.date || "").slice(0, 10);
+    if (rd && /^\d{4}-\d{2}-\d{2}$/.test(rd) && rd !== String(D.date || "").slice(0, 10)) { D.detail_date = D.date; D.date = rd; }
     document.title = D.home.name + " " + D.home.score + "-" + D.away.score + " " + D.away.name + " · La Liga";   // the display name (make_pages renames it per league)
     var cols = teamColours(D);
     D.home.color = cols.home; D.away.color = cols.away;   // every downstream mark reads these
@@ -726,7 +729,7 @@
       var h = pair[0], a = pair[1];
       if (h == null && a == null) return null;
       var hv = h == null ? 0 : h, av = a == null ? 0 : a, total = hv + av;
-      return { label: def[1], h: h, a: a, hpct: total > 0 ? (hv / total) * 100 : 50,
+      return { key: key, label: def[1], h: h, a: a, hpct: total > 0 ? (hv / total) * 100 : 50,
                hBetter: def[3] ? hv > av : hv < av, aBetter: def[3] ? av > hv : av < hv,
                isXg: key === "xg_model" || key === "xg_fotmob", pct: !!def[2] };
     }).filter(Boolean);
@@ -793,12 +796,17 @@
       function disp(x) { return x == null ? "–" : (r.isXg ? x.toFixed(2) : x) + (r.pct ? "%" : ""); }
       return '<div class="stat-cmp">' +
         '<div class="sc-val ' + (r.hBetter ? "win" : "") + '">' + disp(r.h) + "</div>" +
-        '<div class="sc-mid"><div class="sc-label">' + r.label + '</div>' +
+        '<div class="sc-mid"><div class="sc-label' + (r.key === "saves" ? " sc-noted" : "") + '"' + (r.key === "saves" ? ' aria-describedby="scSavesNote"' : "") + ">" + r.label + '</div>' +
           '<div class="sc-bar"><div class="sc-fill h" style="width:' + r.hpct.toFixed(1) + '%"></div>' +
           '<div class="sc-fill a" style="width:' + (100 - r.hpct).toFixed(1) + '%"></div></div></div>' +
         '<div class="sc-val ' + (r.aBetter ? "win" : "") + '">' + disp(r.a) + "</div>" +
         "</div>";
     }).join("");
+    // saves v shots on target (FotMob's definitions): a save of a shot blocked on the way is not a shot on target
+    var hasSaves = statRows(rec, D).some(function (r) { return r.key === "saves"; });
+    var savesNote = hasSaves ? '<p class="stat-note sc-note" id="scSavesNote"><span aria-hidden="true">* </span><span data-he="' +
+      esc("הצלות: בעיטה שנחסמה בדרך לשער נספרת כהצלה, אבל לא כבעיטה למסגרת (ההגדרה של FotMob). לכן ייתכנו יותר הצלות מבעיטות למסגרת של היריבה.") +
+      '">Saves: a shot blocked on its way to goal counts as a save but not as a shot on target (FotMob\'s definition), so a side can have more saves than the other side had shots on target.</span></p>' : "";
     var LABELS = { fotmob: "FotMob", whoscored: "WhoScored", sofascore: "SofaScore",
                    understat: "Understat" };
     var srcs = (rec.sources || []).map(function (s) { return LABELS[s] || s; });
@@ -809,7 +817,7 @@
       : "";
     host.innerHTML = '<div class="stat-panel" style="border-top:none">' +
       '<div class="sp-head"><span>' + esc(D.home.name) + "</span><span>" + esc(D.away.name) + "</span></div>" +
-      fairHtml(rec, D) + '<div class="stat-cols">' + rows + "</div>" + cap + extraStatsHtml(D) + "</div>";
+      fairHtml(rec, D) + '<div class="stat-cols">' + rows + "</div>" + savesNote + cap + extraStatsHtml(D) + "</div>";
   }
 
   /* ================= WIN PROBABILITY (calibrated Poisson model) ================= */
@@ -1224,7 +1232,7 @@
         '<button type="button" class="chip-toggle on away" id="shAway" aria-pressed="true">' + esc(D.away.name) + "</button>" +
         '<button type="button" class="chip-toggle" id="shGoals" aria-pressed="false">Goals only</button>' +
         '<button type="button" class="chip-toggle" id="shLines" aria-pressed="false"><span data-he="מסלולי כל הבעיטות">All shot paths</span></button>' +
-        '<span class="grp">Min xG <input type="text" id="shMinXg" value="0" size="3" style="width:42px"></span>' +
+        '<label class="grp" for="shMinXg"><span data-he="xG מינימלי">Min xG</span> <input type="text" inputmode="decimal" id="shMinXg" value="0" size="3" style="width:42px"></label>' +
       "</div>" +
       '<div class="pitch-wrap"><svg class="pitch-svg" viewBox="-2 -2 ' + (PW + 4) + " " + (PH + 8) + '">' +
         pitchMarkup() +
@@ -2279,8 +2287,8 @@
     }
     function card(side, data) {
       var name = side === "home" ? D.home.name : D.away.name;
-      return '<div class="lineup-card"><h4>' + esc(name) +
-        '<span class="lh">Min · G/A · Rating</span></h4><ul>' +
+      return '<div class="lineup-card"><h3>' + esc(name) +
+        '<span class="lh">Min · G/A · Rating</span></h3><ul>' +
         data.starters.map(function (p) { return li(p, name); }).join("") +
         (data.subs.length ? '<li class="subhdr">Substitutes used</li>' + data.subs.map(function (p) { return li(p, name); }).join("") : "") +
         "</ul></div>";
@@ -2999,7 +3007,7 @@
   /* ---- tooltip ---- */
   function showTip(e, html) {
     tooltip.innerHTML = html; tooltip.style.opacity = "1";
-    tooltip.style.left = (e.clientX + 14) + "px"; tooltip.style.top = (e.clientY + 14) + "px";
+    window.RS_U.placeTip(tooltip, e);
   }
   function hideTip() { tooltip.style.opacity = "0"; }
 })();

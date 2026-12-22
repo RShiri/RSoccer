@@ -26,12 +26,14 @@
   function fmtTime(k) { var dt = new Date(k); return !k || isNaN(dt) ? "" : dt.toLocaleTimeString(he() ? "he-IL" : "en-GB", { hour: "2-digit", minute: "2-digit" }); }
 
   /* ---------- state (kept between visits) ---------- */
-  var S = { view: "overview", season: XI.def, comps: null, pos: "FWD", per90: true, mins: "auto", grp: "att", sortK: null, sortDir: 0,
+  var S = { view: "overview", season: XI.def, cmp: { t: {}, p: {} }, pos: "FWD", per90: true, mins: "auto", grp: "att", sortK: null, sortDir: 0,
             tSort: null, tDir: 0, pick: [], pA: null, pB: null, mx: "xg", my: "xga", all: false,
             soStat: "npxg", soPos: "FWD", spot: null, sx: "npxg", sy: "xa", one: false, mRes: "res", mQ: "", mN: 120, xSort: "dpts", xDir: 0 };
-  var KEEP = ["season", "comps", "pos", "per90", "mins", "grp", "pick", "pA", "pB", "mx", "my", "soStat", "soPos", "sx", "sy", "one", "mRes"];
+  var KEEP = ["season", "cmp", "pos", "per90", "mins", "grp", "pick", "pA", "pB", "mx", "my", "soStat", "soPos", "sx", "sy", "one", "mRes"];
   try { var saved = JSON.parse(localStorage.getItem("rsCross") || "{}"); KEEP.forEach(function (k) { if (k in saved) S[k] = saved[k]; }); } catch (e) { /* private mode */ }
   if (!XI.seasons[S.season]) S.season = XI.def;
+  if (!S.cmp || typeof S.cmp !== "object") S.cmp = {};
+  ["t", "p"].forEach(function (g) { if (!S.cmp[g] || typeof S.cmp[g] !== "object") S.cmp[g] = {}; });
   function keep() {
     var o = {}; KEEP.forEach(function (k) { o[k] = S[k]; });
     try { localStorage.setItem("rsCross", JSON.stringify(o)); } catch (e) { /* private mode */ }
@@ -63,14 +65,9 @@
       wait();
     });
   }
-  function posGroup(p) {
-    var s = String(p || "").toUpperCase();
-    if (s === "GK") return "GK";
-    if (s[0] === "F" || s === "ST" || s === "CF" || s[0] === "A") return "FWD";
-    if (s[0] === "M" || s.indexOf("DM") === 0) return "MID";
-    if (s[0] === "D" || s[0] === "W") return "DEF";
-    return "OTH";   // "Sub": never started
-  }
+  // GK / DEF / MID / FWD / OTH (site/util.js, the competition pages' rule): the position the player started in most
+  // (`ppos`, when build_cross.js writes it), else `pos` unless it is "Sub" (the last match's, often a regular's)
+  function posGroup(p) { return window.RS_U.posGroup(p); }
   function decode(raw) {
     var D = { comps: raw.comps, byKey: {}, clubs: [], club: {}, players: [], player: {} };
     raw.comps.forEach(function (c, i) { c.i = i; c.cup = c.fmt === "cup"; D.byKey[c.k] = c; c.n0 = 0; });
@@ -87,7 +84,7 @@
     raw.players.forEach(function (r) {
       var o = {};
       F.forEach(function (f, j) { o[f] = r[j]; });
-      o.c = raw.comps[r[0]]; o.grp = posGroup(o.pos);
+      o.c = raw.comps[r[0]]; o.grp = posGroup(o);
       o.id = o.c.k + "~" + o.t + " @@ " + o.n;
       var cl = D.club[o.c.k + "~" + o.t];
       o.P = cl ? cl.P : 0;
@@ -144,19 +141,25 @@
   }
 
   /* ---------- competitions filter and shared controls ---------- */
+  /* Which competitions are ticked. Two groups of views keep their own choice: "t" (standings, matches, teams,
+     projection: a cup is on by default) and "p" (players, clubs compared, xG...: a cup is off by default, it would count
+     the same clubs and players twice). Only the reader's changes from that default are kept (S.cmp[group][key] = 1 on,
+     0 off), so a competition added later shows up by itself. */
+  function compGroup(all) { return all ? "t" : "p"; }
   function activeComps(D, all) {
-    var ks = (S.comps || []).filter(function (k) { return D.byKey[k]; });
-    if (!ks.length) ks = D.comps.filter(function (c) { return !c.cup || all; }).map(function (c) { return c.k; });
+    var o = S.cmp[compGroup(all)] || {};
+    var ks = D.comps.filter(function (c) { return c.k in o ? !!o[c.k] : !c.cup || all; }).map(function (c) { return c.k; });
     if (!ks.length) ks = D.comps.map(function (c) { return c.k; });
     return ks;
   }
+  function viewAll(v) { return v === "standings" || v === "matches" || v === "teams" || v === "projection"; }
   function seasonRow() {
     var ss = Object.keys(XI.seasons).sort().reverse();
     return "<div class='xrow'><span class='xl'>" + T("Season", "עונה") + "</span><div class='seg' data-act='season'>" +
       ss.map(function (s) { return '<button role="tab" aria-selected="' + (s === S.season) + '" data-v="' + esc(s) + '"><span>' + seasonLabel(s) + "</span></button>"; }).join("") + "</div></div>";
   }
   function compRow(D, comps) {
-    var on = activeComps(D);
+    var on = activeComps(D, viewAll(S.view));
     return "<div class='xrow'><span class='xl'>" + T("Competitions", "תחרויות") + "</span><div class='chips' data-act='comp'>" +
       (comps || D.comps).map(function (c) {
         return '<button aria-pressed="' + (on.indexOf(c.k) >= 0) + '" data-v="' + esc(c.k) + '" style="--acc:' + esc(c.acc) + ";--dot:" + chartCol(c) + '"><i></i><span>' + esc(compName(c)) + "</span></button>";
@@ -745,7 +748,7 @@
                    ["xG", (p.xg || 0).toFixed(1)], ["xA", (p.xa || 0).toFixed(1)]];
       if (p.rat) facts.push([T("Rating", "ציון"), (+p.rat).toFixed(2)]);
       return "<div class='xcard " + side + "' style='--acc:" + esc(p.c.acc) + "'>" + photo(p, "face") + "<div class='who'><a class='pl' href='" + esc(playerUrl(p)) + "'>" + esc(p.n) + "</a>" +
-        "<span class='club'>" + clubCrest(D, p.c, p.t, 16) + esc(p.t) + "</span><span class='xmeta'>" + tag(p.c) + " <span>" + esc(p.pos || "") + " · " + esc(T(POS[p.grp] ? POS[p.grp][0] : "Substitute", POS[p.grp] ? POS[p.grp][1] : "מחליף")) + "</span></span></div>" +
+        "<span class='club'>" + clubCrest(D, p.c, p.t, 16) + esc(p.t) + "</span><span class='xmeta'>" + tag(p.c) + " <span>" + (window.RS_U.posCode(p) ? esc(window.RS_U.posCode(p)) + " · " : "") + esc(T(POS[p.grp] ? POS[p.grp][0] : "Substitute", POS[p.grp] ? POS[p.grp][1] : "מחליף")) + "</span></span></div>" +
         "<dl class='xfacts'>" + facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
         "<p class='xpool'>" + esc(T("Compared with " + pool.length + " " + (POS[p.grp] ? POS[p.grp][2] : "outfield players") + ".", "מול " + pool.length + " " + (POS[p.grp] ? POS[p.grp][3] : "שחקני שדה") + ".")) +
         (small ? " <b class='warn'>" + esc(T("Few minutes: a small sample.", "מעט דקות: מדגם קטן.")) + "</b>" : "") + "</p>" +
@@ -778,13 +781,8 @@
   }
 
   /* ================= xG ANALYSIS ================= */
-  function pois(l, k) { var f = 1; for (var i = 2; i <= k; i++) f *= i; return Math.pow(l, k) * Math.exp(-l) / f; }
-  // expected points of one match from its xG: independent Poisson scorelines
-  function xpts(xh, xa) {
-    var w = 0, d = 0, l = 0;
-    for (var i = 0; i <= 9; i++) for (var j = 0; j <= 9; j++) { var p = pois(xh, i) * pois(xa, j); if (i > j) w += p; else if (i === j) d += p; else l += p; }
-    return [3 * w + d, 3 * l + d];
-  }
+  // expected points of one match from its xG: independent Poisson scorelines (site/util.js, as on every competition page)
+  function xpts(xh, xa) { return window.RS_U.xpts(xh, xa); }
   function xgClubs(D, M, on) {
     var by = {};
     D.clubs.forEach(function (c) { if (on.indexOf(c.c.k) >= 0) by[c.id] = { club: c, id: c.id, c: c.c, t: c.t, n: 0, pts: 0, xp: 0, gf: 0, ga: 0, xf: 0, xa: 0 }; });
@@ -962,6 +960,7 @@
     var h = hashFor(), url = location.pathname + location.search + h;
     if ((location.hash || "") === h) return;
     if (push) history.pushState(null, "", url); else history.replaceState(null, "", url);
+    lastAddr = location.href;
   }
   var R = { standings: renderStandings, matches: renderMatches, players: renderPlayersTab, standouts: renderStandouts, teams: renderTeams,
             teamlab: renderClubs, playerlab: renderPlayers, xg: renderXg, data: renderData, projection: renderProjection };
@@ -970,7 +969,7 @@
     var on = S.view !== "overview";
     ov.hidden = on; xv.hidden = !on;
     root.setAttribute("data-home-view", S.view);
-    if (!on) return;
+    if (!on) { if (window.RS_HOME) window.RS_HOME.show(); return; }
     var s = S.season, v = S.view;
     if (!DATA[s] || (NEED_M[v] && !MDATA[s])) xv.innerHTML = "<p class='empty'>" + T("Loading…", "טוען…") + "</p>";
     load(s, !!NEED_M[v], function (D, M) {
@@ -1003,9 +1002,10 @@
     var D = DATA[S.season];
     if (act === "season" && t) { S.season = v; S.all = false; S.mN = 120; }
     else if (act === "comp" && t) {
-      var cur = activeComps(D, S.view === "standings" || S.view === "matches" || S.view === "teams" || S.view === "projection"), i = cur.indexOf(v);
-      if (i >= 0) { if (cur.length > 1) cur.splice(i, 1); } else cur.push(v);
-      S.comps = cur;
+      var all = viewAll(S.view), cur = activeComps(D, all), g = S.cmp[compGroup(all)], c = D.byKey[v], i = cur.indexOf(v);
+      if (i >= 0 && cur.length < 2) return;   // the last one stays on
+      var want = i < 0, def = c ? !c.cup || all : true;
+      if (want === def) delete g[v]; else g[v] = want ? 1 : 0;
     }
     else if (act === "grp" && t) S.grp = v;
     else if (act === "one" && t) S.one = v === "1";
@@ -1065,10 +1065,17 @@
     clearTimeout(rt);
     rt = setTimeout(function () { if (["teamlab", "standouts", "xg"].indexOf(S.view) >= 0) show(); }, 200);
   });
-  function onAddress() { readHash(); show(); }
+  // back / forward fires both popstate and hashchange: one redraw per address
+  var lastAddr = null;
+  function onAddress() {
+    if (location.href === lastAddr) return;
+    lastAddr = location.href;
+    readHash(); show();
+  }
   window.addEventListener("hashchange", onAddress);
   window.addEventListener("popstate", onAddress);
   new MutationObserver(function () { show(); }).observe(root, { attributes: true, attributeFilter: ["data-site-lang", "data-site-style"] });
   readHash();
+  lastAddr = location.href;
   show();
 })();
