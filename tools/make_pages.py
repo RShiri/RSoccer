@@ -161,9 +161,13 @@ def render(lg, base, all_leagues):
             if lg.get("tiebreak"):
                 fmt += f' data-tiebreak="{lg["tiebreak"]}"'
             # data-live-pitch="2026-27": the seasons whose match pages offer the live pitch view (match.js wireLive)
+            # data-untimed="1": the competition's actions have no real time (Ligat HaAl, Sofascore): the views that need
+            # the order of play (counter-press, press to shot, how chances are made, the move before a shot) are hidden
+            if lg.get("events_source") == "sofascore":
+                fmt += ' data-untimed="1"'
             if f == "match.html" and lg.get("live_pitch"):
                 fmt += f' data-live-pitch="{" ".join(lg["live_pitch"])}"'
-            t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-(league|format|tiebreak|live-pitch)="[^"]*"', "", m.group(1)) +
+            t = re.sub(r"<html([^>]*)>", lambda m: "<html" + re.sub(r'\s+data-(league|format|tiebreak|live-pitch|untimed)="[^"]*"', "", m.group(1)) +
                        f' data-league="{key}"{fmt}>', t, count=1)
             for opt in ("domestic", "crests"):   # written only where needed (domestic(), crests())
                 if not os.path.exists(os.path.join(ROOT, key, "data", opt + ".js")):

@@ -97,5 +97,13 @@
     }
   },
   "hidden": true,
-  "scrape": "manual"
+  "scrape": "manual",
+  "videos": {
+    "teams": {
+      "2026-27": "all"
+    },
+    "channels": [
+      "@Ipflofficial"
+    ]
+  }
 }

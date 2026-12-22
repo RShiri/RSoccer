@@ -505,7 +505,8 @@
       (hasWinProb ? block("Win probability", "mv-winprob") : "") +
       block("Shot map", "mv-shots") +
       // the move before each shot, valued action by action (../pv/chains/<key>/<id>.js, possession_value.py)
-      (hasPasses ? block('<span data-he="המהלך שלפני הבעיטה">The move before the shot</span>', "mv-chain") : "") +
+      // not where actions have no real time (D.untimed, Ligat HaAl): the order of play is unknown
+      (hasPasses && !D.untimed ? block('<span data-he="המהלך שלפני הבעיטה">The move before the shot</span>', "mv-chain") : "") +
       // On-target shot map sits directly under the xG shot map.
       block("On-target shots", "mv-shots-ot") +
       (hasPasses ? block("Pass explorer", "mv-passes") : "") +
@@ -515,7 +516,7 @@
       (hasPasses ? "" : '<p class="mv-nopass">' + NOPASS + "</p>") +
       block("Line-ups", "mv-lineups") +
       // Each goal's move: the full map at rest, and the same map played as a replay.
-      (hasGoals ? block("Goal replays", "mv-goals") : "") +
+      (hasGoals && !D.untimed ? block("Goal replays", "mv-goals") : "") +
       // Penalty shootout (goal-mouth placement) is the last block — below all graphs.
       (hasShootout ? block("Penalty shootout", "mv-shootout") : "");
     buildSectionNav(root);
@@ -1765,6 +1766,10 @@
     });
     document.getElementById("paType").addEventListener("change", function () { state.type = this.value; draw(); });
     document.getElementById("paThird").addEventListener("click", function () { state.third = !state.third; this.classList.toggle("on"); draw(); });
+    if (D.untimed) {      // no real time per pass: the whole match, no minute controls
+      document.getElementById("paWindow").style.display = "none";
+      host.querySelector(".timeline-scrub").style.display = "none";
+    }
     document.getElementById("paWindow").addEventListener("click", function () { state.windowMode = !state.windowMode; this.classList.toggle("on"); setUpper(state.upper); });
     var range = document.getElementById("paRange");
     range.addEventListener("input", function () { stopPlay(); setUpper(parseInt(this.value, 10)); });
@@ -1921,6 +1926,10 @@
     document.getElementById("drAway").addEventListener("click", function () { state.away = !state.away; this.classList.toggle("on"); draw(); });
     document.getElementById("drPlayer").addEventListener("change", function () { state.player = this.value; draw(); });
     document.getElementById("drType").addEventListener("change", function () { state.type = this.value; draw(); });
+    if (D.untimed) {      // no real time per take-on: the whole match, no minute controls
+      document.getElementById("drWindow").style.display = "none";
+      host.querySelector(".timeline-scrub").style.display = "none";
+    }
     document.getElementById("drWindow").addEventListener("click", function () { state.windowMode = !state.windowMode; this.classList.toggle("on"); setUpper(state.upper); });
     var range = document.getElementById("drRange");
     range.addEventListener("input", function () { stopPlay(); setUpper(parseInt(this.value, 10)); });
