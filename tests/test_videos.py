@@ -9,12 +9,15 @@ import videos  # noqa: E402
 
 HE = {"Hapoel Beer Sheva": ["הפועל באר שבע", "באר שבע"], "Hapoel Ramat Gan": ["הפועל רמת גן גבעתיים", "הפועל רמת גן"],
       "Maccabi Petach Tikva": "מכבי פתח תקווה", "Hapoel Petah Tikva": "הפועל פתח תקווה", "Bnei Sakhnin": "בני סכנין",
-      "Beitar Jerusalem": ['בית"ר ירושלים'], "Maccabi Netanya": "מכבי נתניה"}
+      "Beitar Jerusalem": ['בית"ר ירושלים'], "Maccabi Netanya": "מכבי נתניה", "Hapoel Tel Aviv": "הפועל תל אביב",
+      "Maccabi Tel Aviv": "מכבי תל אביב", "Hapoel Haifa": "הפועל חיפה"}
 UP = {"72laoaJAI_A": 'מחזור 15 | תקציר מורחב: הפועל ב"ש - הפועל ר"ג 3-1',
       "JTPRO9SBRR8": 'מחזור 15 | תקציר: הפועל ב"ש - הפועל ר"ג 3-1',
       "x_2GwsU0zW0": 'מחזור 15 | המשחק המלא: הפועל ב"ש - הפועל ר"ג 3-1',
       "QnWTZiqvitU": 'מחזור 15 | תקציר מורחב: מכבי פ"ת - בני סכנין 2-2',
-      "wA6b5618Lgc": 'מחזור 15 | תקציר מורחב: מכבי נתניה - בית"ר ירושלים 1-3'}
+      "wA6b5618Lgc": 'מחזור 15 | תקציר מורחב: מכבי נתניה - בית"ר ירושלים 1-3',
+      "weuL448lsRQ": 'מחזור 1 | תקציר: הפועל ת"א - בית"ר ירושלים 0:3',            # score with a colon
+      "uNPqptiuYRw": 'מחזור 8 | תקציר מורחב: מכבי ת"א הפועל חיפה 2-6'}             # no " - " between the clubs
 
 
 def test_by_title_round_clubs_score_extended_first():
@@ -26,6 +29,13 @@ def test_by_title_round_clubs_score_extended_first():
     got = videos.by_title(ms, UP, {}, HE)
     assert got["1"] == "72laoaJAI_A" and got["2"] == "QnWTZiqvitU"
     assert "3" not in got and "4" not in got and got["5"] == "wA6b5618Lgc"
+
+
+def test_by_title_colon_score_and_no_separator():
+    ms = [{"id": 6, "matchday": 1, "home": "Hapoel Tel Aviv", "away": "Beitar Jerusalem", "hs": 3, "as": 0},
+          {"id": 7, "matchday": 8, "home": "Maccabi Tel Aviv", "away": "Hapoel Haifa", "hs": 6, "as": 2}]
+    got = videos.by_title(ms, UP, {}, HE)
+    assert got == {"6": "weuL448lsRQ", "7": "uNPqptiuYRw"}
 
 
 def test_read_saved_mhtml_and_html():

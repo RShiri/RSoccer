@@ -41,7 +41,8 @@ STOP_AFTER = 4           # misses in a row: FotMob is not answering, leave the r
 ID = re.compile(r"youtube\.com/watch\?v=([\w-]{11})")
 TITLED = {"@ipflofficial": "UCxjaVFauWASy0CuJfHKZeiw"}          # handle -> channel id (for its RSS feed)
 UPLOADS = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "RSoccer", "video_uploads.json")
-TITLE = re.compile(r"מחזור\s*(\d+)\s*\|\s*(תקציר מורחב|תקציר|המשחק המלא)\s*:\s*(.+?)\s+-\s+(.+?)\s+(\d+)\s*-\s*(\d+)\s*$")
+# "מחזור 8 | תקציר מורחב: <home> - <away> 2-6"; seen too: a score written "0:3", and the clubs with no " - " between them
+TITLE = re.compile(r"מחזור\s*(\d+)\s*\|\s*(תקציר מורחב|תקציר|המשחק המלא)\s*:\s*(.+?)\s+(\d+)\s*[-:]\s*(\d+)\s*$")
 KINDS = ["תקציר מורחב", "תקציר"]                                   # which video a match gets, in this order
 ABBR = {'ב"ש': "באר שבע", 'ר"ג': "רמת גן", 'פ"ת': "פתח תקווה", 'ק"ש': "קריית שמונה", 'ת"א': "תל אביב",
         "י-ם": "ירושלים", 'ראשל"צ': "ראשון לציון", 'ק"ג': "קריית גת", 'ק"א': "קריית אתא"}
@@ -177,21 +178,29 @@ def sim(name, club, he):
     return max([len(a & hnorm(n)) / len(a | hnorm(n)) for n in names if n] or [0])
 
 
+def splits(clubs):
+    """(home, away) readings of a title's clubs: at " - ", or, when it has none, at every space."""
+    if re.search(r"\s[-–]\s", clubs):
+        return [tuple(re.split(r"\s[-–]\s", clubs, 1))]
+    w = clubs.split()
+    return [(" ".join(w[:i]), " ".join(w[i:])) for i in range(1, len(w))] or [(clubs, "")]
+
+
 def by_title(matches, uploads, new, he):
     """{match id: video id} for the matches not in new, from titled uploads: same round, both clubs, same score."""
     ups = []
     for v, n in uploads.items():
         m = TITLE.search(n)
         if m and m.group(2) in KINDS:
-            ups.append((v, int(m.group(1)), m.group(2), m.group(3), m.group(4), sorted((int(m.group(5)), int(m.group(6))))))
+            ups.append((v, int(m.group(1)), m.group(2), m.group(3), sorted((int(m.group(4)), int(m.group(5))))))
     out = {}
     for r in matches:
         mid = str(r["id"])
         if mid in new or r.get("hs") is None:
             continue
         score, best = sorted((r["hs"], r["as"])), None
-        for v, rnd, kind, h, a, sc in ups:
-            s1, s2 = sim(h, r["home"], he), sim(a, r["away"], he)
+        for v, rnd, kind, clubs, sc in ups:
+            s1, s2 = max(((sim(h, r["home"], he), sim(a, r["away"], he)) for h, a in splits(clubs)), key=min)
             if min(s1, s2) < .6:                     # "מכבי פ"ת" v Hapoel Petah Tikva is 0.5: not the same club
                 continue
             # another score only in the same round with both clubs named exactly: a result awarded later (0-3) keeps
