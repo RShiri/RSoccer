@@ -33,7 +33,7 @@
   "seasons_wanted": [
     "2026-27"
   ],
-  "_doc": "Ligat HaAl: live and hidden since 2026-12-22. Events from Sofascore (per-player action lists, no times; rounds saved by hand with XLIGAT/ligat/sofascore_saver.js), fixtures/positions from FotMob; never WhoScored. Repo XLIGAT. 'split' (top 6 / bottom 8 after round 26) is data for the front-end, not drawn yet; until then format round_robin.",
+  "_doc": "Ligat HaAl: live since 2026-12-22 (hidden while rounds 1-15 were saved, shown once they were in, the user's call). Events from Sofascore (per-player action lists, no times; rounds saved by hand with XLIGAT/ligat/sofascore_saver.js), fixtures/positions from FotMob; never WhoScored. Repo XLIGAT. 'split' (top 6 / bottom 8 after round 26) is data for the front-end, not drawn yet; until then format round_robin.",
   "repo": "https://github.com/RShiri/XLIGAT",
   "teams": 14,
   "ccode": "ISR",
@@ -96,7 +96,6 @@
       "Ironi Tiberias": 6
     }
   },
-  "hidden": true,
   "scrape": "manual",
   "videos": {
     "teams": {
