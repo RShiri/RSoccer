@@ -65,7 +65,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   A failed rebuild/push/publish is retried next run (`%LOCALAPPDATA%\RSoccer\fixtures_state.json`); schedules are compared with the committed copy.
 * **Ligat HaAl: its own updater `\RSoccer\RSoccer_Ligat`** (2026-12-22, the user's choice; daily 10:00, `pythonw XLIGAT\ligat\round_update.py`, registered by
   `tools/register_ligat_task.ps1`). Once per round, two days after its last match: imports the Sofascore round file the user saves by hand
-  (`XLIGAT/ligat/sofascore_saver.js` -> Downloads), builds, `sync_all.publish()`; no file = a Windows notification. league.json `"scrape": "manual"` keeps it
+  (`XLIGAT/ligat/sofascore_saver.js` -> Downloads), builds, `sync_all.publish()` (highlights via videos.py); no file = the round's FotMob results are published once, and `py -3.12 XLIGAT/ligat/rounds_due.py` (read-only) lists the rounds to save: a Claude scheduled task runs it daily and tells the user in Claude. league.json `"scrape": "manual"` keeps it
   out of sync_all's scraping, fixtures_update and the health alert; `"cross": false` out of the cross views; `events_source: sofascore` -> `data-untimed="1"`
   hides the views that need the order of play (`.needs-time`, `D.untimed`). Never WhoScored.
 * **Health alert** (2026-12-17, the user's request): every run that scraped writes `run.json` (rc per competition) and then
