@@ -185,6 +185,82 @@
     },
     // the phone's own share sheet (WhatsApp etc.): navigator.share, with a file when the browser takes one.
     // Resolves "shared" / "cancelled"; rejects (e.name "NotAllowedError") when the browser wants a fresh tap.
+    /* ---- Player role scores (tools/roles.py, leagues/roles.json) ----
+       ../roles/defs.js         window.LL_ROLE_DEFS  = {threshold, groups: [{id, en, he, roles: [{id, en, he, metrics: [...]}]}]}
+       ../roles/<key>_<season>.js  window.LL_ROLES[key][season]["Team @@ Player"] = [group, mins, s1, s2, s3, [pcts], [pcts], [pcts]]
+       A score is the player's percentile among the players of his position group in his own competition and season. */
+    roles: {
+      // cb(defs, table) once both files are in; table is null when this competition-season has no file (defs may be null too)
+      load: function (key, season, v, cb) {
+        var pending = 2, defs = null, table = null, done = false;
+        function fin() { if (--pending || done) return; done = true; cb(defs, table); }
+        function get(src, ok) {
+          var sc = document.createElement("script");
+          sc.src = src + "?v=" + encodeURIComponent(v || "");
+          sc.onload = function () { ok(); fin(); };
+          sc.onerror = function () { sc.remove(); fin(); };
+          document.head.appendChild(sc);
+        }
+        if (window.LL_ROLE_DEFS) { defs = window.LL_ROLE_DEFS; pending--; } else get("../roles/defs.js", function () { defs = window.LL_ROLE_DEFS || null; });
+        var have = window.LL_ROLES && window.LL_ROLES[key] && window.LL_ROLES[key][season];
+        if (have) { table = have; fin(); } else get("../roles/" + encodeURIComponent(key) + "_" + encodeURIComponent(season) + ".js",
+          function () { table = (window.LL_ROLES && window.LL_ROLES[key] && window.LL_ROLES[key][season]) || null; });
+      },
+      // one player's record {g, mins, s: [3 scores], pc: [[pcts], ...]} or null
+      of: function (table, team, name) {
+        var r = table && table[team + " @@ " + name];
+        return r ? { g: r[0], mins: r[1], s: [r[2], r[3], r[4]], pc: [r[5], r[6], r[7]] } : null;
+      },
+      // list: anything with .s = [3 scores]. -> {mask: [items]}; bit i of the mask = score i is at least thr; no bits = left out
+      regions: function (list, thr) {
+        var out = {};
+        list.forEach(function (it) {
+          var m = 0;
+          for (var i = 0; i < 3; i++) if (it.s[i] >= thr) m |= 1 << i;
+          if (m) (out[m] = out[m] || []).push(it);
+        });
+        return out;
+      },
+      // Where to draw each player in a three-circle Venn: [{it, x, y, mask}], each inside exactly his own region, never on a circle's edge.
+      // circles: [{x, y, r}] (3). Fully deterministic: the best (lowest) score in his region sits nearest the region's centre.
+      layout: function (regions, circles, w, h, dot) {
+        dot = dot || 12.5;
+        var margin = dot * 0.65, pts = {}, out = [];
+        function maskAt(x, y) {
+          var k = 0;
+          for (var i = 0; i < 3; i++) {
+            var e = Math.hypot(x - circles[i].x, y - circles[i].y) - circles[i].r;
+            if (Math.abs(e) < margin) return -1;
+            if (e < 0) k |= 1 << i;
+          }
+          return k;
+        }
+        function grid(step) {
+          var res = {};
+          for (var y = step; y < h - step; y += step) for (var x = step; x < w - step; x += step) {
+            var xx = x + (Math.round(y / step) % 2 ? step / 2 : 0), k = maskAt(xx, y);
+            if (k > 0) (res[k] = res[k] || []).push([xx, y]);
+          }
+          return res;
+        }
+        Object.keys(regions).forEach(function (key) {
+          var group = regions[key].slice(), step = dot, cand = (pts[step] = pts[step] || grid(step))[key] || [];
+          while (cand.length < group.length && step > 4) { step *= 0.85; cand = (pts[step] = pts[step] || grid(step))[key] || []; }
+          if (!cand.length) return;
+          var cx = 0, cy = 0;
+          cand.forEach(function (c) { cx += c[0]; cy += c[1]; });
+          cx /= cand.length; cy /= cand.length;
+          cand = cand.slice().sort(function (a, b) { return Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy) || a[0] - b[0] || a[1] - b[1]; });
+          var bits = [0, 1, 2].filter(function (i) { return (key >> i) & 1; });
+          group.sort(function (a, b) {
+            var ma = Math.min.apply(null, bits.map(function (i) { return a.s[i]; })), mb = Math.min.apply(null, bits.map(function (i) { return b.s[i]; }));
+            return mb - ma || (a.name < b.name ? -1 : 1);
+          });
+          group.forEach(function (it, i) { var c = cand[Math.min(i, cand.length - 1)]; out.push({ it: it, x: c[0], y: c[1], mask: +key }); });
+        });
+        return out;
+      }
+    },
     canShare: function () { return typeof navigator.share === "function"; },
     share: function (o) {
       var d = { title: o.title, text: o.text, url: o.url || location.href };

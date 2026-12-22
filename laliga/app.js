@@ -1363,6 +1363,7 @@
       if ((p.mins || 0) < soState.mins) return false;
       if (soState.pos !== "all" && soPosGroup(p.pos) !== soState.pos) return false;
       if (soState.stat === "rating" && !(p.rating > 0)) return false;
+      if (soState.stat.indexOf("r_") === 0 && p[soState.stat] == null) return false;   // a role score only exists for players who have one
       return true;
     });
   }
@@ -1454,7 +1455,7 @@
   function renderStandouts() {
     if (!document.getElementById("view-standouts")) return;
     var setHTML = function (id, h) { var e = document.getElementById(id); if (e) e.innerHTML = h; };
-    var meta = soStatMeta(), statKey = meta[0], label = meta[1], dp = meta[2];
+    var meta = soStatMeta(), statKey = meta[0], label = siteHe() && meta[3] ? meta[3] : meta[1], dp = meta[2];
     var rows = soQualify();
     setHTML("soChartTitle", label + ": distribution across " + rows.length + " players");
     setHTML("soChartHint", "<span>Each dot is one player with " + (soState.mins ? soState.mins + "+ minutes" : "any minutes") +
@@ -1520,6 +1521,189 @@
     }).join("") + "</div>");
   }
 
+  /* ================= PLAYER ROLES (tools/roles.py -> ../roles/, helpers in util.js RS_U.roles) =================
+     Every midfielder, winger, striker and centre-back with enough minutes gets three role scores (0-100): his percentile
+     among his own position group in this competition and season. They are written onto the player rows as r_<group>_<role>,
+     so the Stat list, the scatter and the leaderboards use them like any other number. */
+  var RL = { defs: null, table: null, tag: "", group: "mid", thr: 85, view: "venn" };
+  var RL_COL = ["#d7ff3a", "#9fd0ff", "#ff8f6b"];
+  function rT(en, he) { return siteHe() ? he : en; }
+  function rN(o) { return siteHe() && o.he ? o.he : o.en; }
+  function rKey(g, r) { return "r_" + g.id + "_" + r.id; }
+  function rolesLoad(cb) {
+    var tag = PV_KEY + "|" + season, s0 = season;
+    if (RL.tag === tag && RL.defs) { cb(); return; }
+    RL.tag = tag; RL.table = null; RL.done = false;
+    applyRoles(); renderTypes();
+    RS_U.roles.load(PV_KEY, season, IDX.v, function (defs, table) {
+      if (s0 !== season) return;
+      RL.defs = defs || RL.defs; RL.table = table; RL.done = true;
+      applyRoles(); cb();
+    });
+  }
+  function applyRoles() {
+    if (!RL.defs) return;
+    if (!SO_STATS._roles) {
+      SO_STATS._roles = true;
+      RL.defs.groups.forEach(function (g) {
+        g.roles.forEach(function (r) {
+          SO_STATS.push([rKey(g, r), r.en + " score (" + g.en.toLowerCase() + ")", 0, "ציון " + r.he + " (" + g.he + ")"]);
+        });
+      });
+    }
+    PLAYERS.forEach(function (p) {
+      RL.defs.groups.forEach(function (g) { g.roles.forEach(function (r) { delete p[rKey(g, r)]; }); });
+      delete p._rl;
+      var rec = RS_U.roles.of(RL.table, p.team, p.name);
+      if (!rec) return;
+      var g = RL.defs.groups[rec.g];
+      g.roles.forEach(function (r, i) { p[rKey(g, r)] = rec.s[i]; });
+      p._rl = rec;
+    });
+    fillStatSelects();
+  }
+  function fillStatSelects() {
+    var lab = function (s) { return esc(siteHe() && s[3] ? s[3] : s[1]); };
+    var opts = SO_STATS.map(function (s) { return '<option value="' + s[0] + '">' + lab(s) + "</option>"; }).join("");
+    var none = '<option value="">' + rT("— none —", "— ללא —") + "</option>";
+    [["soStat", soState.stat, ""], ["soScX", soSc.x, ""], ["soScY", soSc.y, ""], ["soScSize", soSc.size, none]].forEach(function (a) {
+      var el = document.getElementById(a[0]);
+      if (el) { el.innerHTML = a[2] + opts; el.value = a[1]; }
+    });
+  }
+  function rBand(s) { return Math.max(1, 100 - s); }       // "top 15%" for a score of 85
+  function rGroupPool(gi) { return PLAYERS.filter(function (p) { return p._rl && p._rl.g === gi; }); }
+  function rLabelFloor() { return RL.table && RL.table._ ? RL.table._.floor : 0; }
+
+  function renderTypes() {
+    var host = document.getElementById("soTyChart");
+    if (!host) return;
+    var sum = document.getElementById("soTySum"), gSel = document.getElementById("soTyGroup"), tSel = document.getElementById("soTyThr");
+    var vSel = document.getElementById("soTyView");
+    if (!RL.defs || !RL.table) {
+      host.innerHTML = RL.done ? emptyHtml("No role scores for this season yet") : emptyHtml("Loading…");
+      if (sum) sum.innerHTML = "";
+      return;
+    }
+    var D0 = RL.defs, n = RL.table._.n || {};
+    // controls (rebuilt so the language and the groups that have a pool are current)
+    var groups = D0.groups.map(function (g, i) { return { g: g, i: i }; }).filter(function (x) { return n[x.g.id]; });
+    if (!groups.length) { host.innerHTML = emptyHtml("No role scores for this season yet"); if (sum) sum.innerHTML = ""; return; }
+    if (!groups.some(function (x) { return x.g.id === RL.group; })) RL.group = groups[0].g.id;
+    gSel.innerHTML = groups.map(function (x) { return '<option value="' + x.g.id + '">' + esc(rN(x.g)) + "</option>"; }).join("");
+    gSel.value = RL.group;
+    tSel.innerHTML = [75, 80, 85, 90, 95].map(function (t) {
+      return '<option value="' + t + '">' + rT("Top " + rBand(t) + "% (" + t + "+)", "טופ " + rBand(t) + "% (" + t + "+)") + "</option>";
+    }).join("");
+    tSel.value = String(RL.thr);
+    vSel.innerHTML = '<option value="venn">' + rT("Diagram", "דיאגרמה") + '</option><option value="table">' + rT("Table", "טבלה") + "</option>";
+    vSel.value = RL.view;
+
+    var gi = D0.groups.map(function (g) { return g.id; }).indexOf(RL.group), g = D0.groups[gi];
+    var pool = rGroupPool(gi), spotQ = (soState.player || "").toLowerCase();
+    var items = pool.map(function (p) {
+      return { p: p, name: p.name, team: p.team, s: p._rl.s, pid: p.pid, spot: !!spotQ && p.name.toLowerCase() === spotQ };
+    });
+    var reg = RS_U.roles.regions(items, RL.thr);
+    var inAny = 0;
+    Object.keys(reg).forEach(function (k) { inAny += reg[k].length; });
+    var names = g.roles.map(rN);
+    var maskName = function (m) {
+      var parts = [];
+      for (var i = 0; i < 3; i++) if ((m >> i) & 1) parts.push(names[i]);
+      return parts.join(" + ");
+    };
+    var order = Object.keys(reg).map(Number).sort(function (a, b) {
+      var pa = (a & 1) + ((a >> 1) & 1) + ((a >> 2) & 1), pb = (b & 1) + ((b >> 1) & 1) + ((b >> 2) & 1);
+      return pb - pa || a - b;
+    });
+
+    if (RL.view === "table") {
+      var rowsT = items.filter(function (it) { return Math.max.apply(null, it.s) >= RL.thr; })
+        .sort(function (a, b) { return Math.max.apply(null, b.s) - Math.max.apply(null, a.s) || (a.name < b.name ? -1 : 1); });
+      var cap = 60;
+      host.innerHTML = '<div class="rt-wrap"><table class="rt"><thead><tr><th>' + rT("Player", "שחקן") + "</th><th>" + rT("Club", "קבוצה") + "</th>" +
+        names.map(function (nm) { return "<th>" + esc(nm) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        rowsT.slice(0, cap).map(function (it) {
+          return "<tr><td>" + pLink(it.p) + "</td><td>" + esc(it.team) + "</td>" + it.s.map(function (v) {
+            return '<td class="' + (v >= RL.thr ? "hi" : "") + '">' + v + "</td>";
+          }).join("") + "</tr>";
+        }).join("") + "</tbody></table></div>" +
+        (rowsT.length > cap ? '<p class="hint">' + rT("Showing the first " + cap + " of " + rowsT.length + " players at " + RL.thr + "+ in at least one role.",
+          "מוצגים " + cap + " הראשונים מתוך " + rowsT.length + " שחקנים עם " + RL.thr + "+ בתפקיד אחד לפחות.") + "</p>" : "");
+    } else {
+      var W = 640, H = 624, C = [{ x: 205, y: 414, r: 168 }, { x: 320, y: 212, r: 168 }, { x: 435, y: 414, r: 168 }];
+      var lay = RS_U.roles.layout(reg, C, W, H, 12.5);
+      var svg = ['<svg viewBox="0 0 ' + W + " " + H + '" class="so-chart rv-svg" role="img" aria-label="' + esc(rN(g)) + '">'];
+      C.forEach(function (c, i) {
+        svg.push('<circle cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '" fill="' + RL_COL[i] + '" fill-opacity="0.09" stroke="' + RL_COL[i] + '" stroke-width="1.6" stroke-opacity="0.85"/>');
+      });
+      var cnt = [0, 1, 2].map(function (i) { return items.filter(function (it) { return it.s[i] >= RL.thr; }).length; });
+      [[205, 608, "middle"], [320, 20, "middle"], [435, 608, "middle"]].forEach(function (t, i) {
+        svg.push('<text x="' + t[0] + '" y="' + t[1] + '" fill="' + RL_COL[i] + '" font-size="' + 14 * K + '" font-weight="700" text-anchor="' + t[2] + '">' + esc(names[i]) + " · " + cnt[i] + "</text>");
+      });
+      var placed = [], K = window.innerWidth < 640 ? 1.7 : 1;      // on a phone the 640-wide drawing is shown at about half size: bigger type
+      lay.forEach(function (d) {
+        var multi = (d.mask & (d.mask - 1)) !== 0, col = multi ? "#ffffff" : RL_COL[Math.log2(d.mask)];
+        var info = d.it.name + " · " + d.it.team + " — " + names.map(function (nm, i) { return nm + " " + d.it.s[i]; }).join(", ");
+        svg.push('<circle cx="' + d.x.toFixed(1) + '" cy="' + d.y.toFixed(1) + '" r="' + (d.it.spot ? 7.5 : 5.6) + '" fill="' + col + '" fill-opacity="0.95" stroke="' +
+          (d.it.spot ? "#ffb020" : "#0c0d10") + '" stroke-width="' + (d.it.spot ? 2.4 : 0.9) + '" data-info="' + esc(info) + '"></circle>');
+      });
+      // names: players in two or three roles, the spotlight player, and the single-role leaders when the diagram is not crowded
+      var lab = lay.filter(function (d) { return d.it.spot || (d.mask & (d.mask - 1)) !== 0; }).slice(0, 14);
+      lab.forEach(function (d) {
+        var tx = d.x + 8, anchor = "start";
+        if (tx > W - 90) { tx = d.x - 8; anchor = "end"; }
+        if (placed.some(function (q) { return Math.abs(q.x - d.x) < 70 * K && Math.abs(q.y - d.y) < 11 * K; })) return;
+        placed.push({ x: d.x, y: d.y });
+        svg.push('<text x="' + tx.toFixed(1) + '" y="' + (d.y + 3.5).toFixed(1) + '" fill="' + (d.it.spot ? "#ffb020" : "#f5f7fa") + '" font-size="' + 10 * K + '" text-anchor="' + anchor +
+          '" paint-order="stroke" stroke="#0c0d10" stroke-width="3">' + esc(d.it.name) + "</text>");
+      });
+      svg.push("</svg>");
+      host.innerHTML = svg.join("");
+    }
+    var all3 = reg[7] ? reg[7].length : 0;
+    if (sum) {
+      sum.innerHTML = "<b>" + rT("Reading it", "איך קוראים") + ":</b> " + rT(
+        "a score is the percentile among the " + pool.length + " " + esc(rN(g).toLowerCase()) + " in this league with " + rLabelFloor() + "+ minutes. A player is inside a circle when he is in the top " + rBand(RL.thr) + "% for that role (" + RL.thr + "+). ",
+        "הציון הוא אחוזון מבין " + pool.length + " " + esc(rN(g)) + " בליגה עם " + rLabelFloor() + "+ דקות. שחקן בתוך עיגול כשהוא בטופ " + rBand(RL.thr) + "% בתפקיד (" + RL.thr + "+). ") +
+        (all3 ? rT("In all three: ", "בשלושתם: ") + reg[7].map(function (it) { return pLink(it.p); }).join(", ") + ". "
+          : '<b>' + rT("Nobody is in all three", "אף אחד לא בשלושתם") + "</b>" + rT(" at this line", " בקו הזה") + ". ") +
+        '<ul class="rv-list">' + order.map(function (m) {
+          var arr = reg[m], multi = (m & (m - 1)) !== 0;
+          return "<li><b>" + (multi ? "" : rT("Only ", "רק ")) + esc(maskName(m)) + "</b> " + arr.length +
+            (arr.length <= 4 ? ": " + arr.map(function (it) { return pLink(it.p); }).join(", ") : "") + "</li>";
+        }).join("") + "</ul>" +
+        '<span class="rv-note">' + rT(inAny + " of " + pool.length + " players reach " + RL.thr + "+ in at least one role. Scores come from the league's own players, so a 90 here is not a 90 in another league.",
+          inAny + " מתוך " + pool.length + " שחקנים מגיעים ל־" + RL.thr + "+ בתפקיד אחד לפחות. הציונים נמדדים מול שחקני אותה ליגה, ולכן 90 כאן אינו 90 בליגה אחרת.") + "</span>";
+    }
+  }
+
+  // the player's three roles as bars, with the metrics behind each (percentile among the same group)
+  function roleCardHTML(pl) {
+    if (!RL.defs) return "";
+    var rec = pl._rl;
+    if (!rec) {
+      return '<p class="hint rc-none">' + rT("No role scores for him: they are for midfielders, wingers, strikers and centre-backs with " + (rLabelFloor() || "enough") + "+ minutes.",
+        "אין לו ציוני תפקיד: הם לשחקני קישור, כנפיים, חלוצים ובלמים עם " + (rLabelFloor() || "מספיק") + "+ דקות.") + "</p>";
+    }
+    var g = RL.defs.groups[rec.g], n = (RL.table._.n || {})[g.id] || 0, best = rec.s.indexOf(Math.max.apply(null, rec.s));
+    var rows = g.roles.map(function (r, i) {
+      var s = rec.s[i], thr = RL.thr;
+      return '<div class="rc-row' + (i === best ? " best" : "") + '"><div class="rc-nm"><i class="rc-sw" style="background:' + RL_COL[i] + '"></i><b>' + esc(rN(r)) + '</b> <span class="rc-sc">' + s + "</span>" +
+        ' <span class="rc-top">' + rT("top " + rBand(s) + "%", "טופ " + rBand(s) + "%") + "</span></div>" +
+        '<div class="rc-bar" title="' + esc(rN(r)) + " " + s + '"><i style="width:' + s + "%;background:" + RL_COL[i] + '"></i><u style="left:' + thr + '%"></u></div>' +
+        '<div class="rc-met">' + r.metrics.map(function (m, k) { return esc(rN(m)) + " <b>" + rec.pc[i][k] + "</b>"; }).join(" · ") + "</div></div>";
+    }).join("");
+    var hi = rec.s.filter(function (s) { return s >= RL.thr; }).length;
+    var verdict = hi >= 3 ? rT("Top " + rBand(RL.thr) + "% in all three roles: a complete " + esc(rN(g).toLowerCase().replace(/s$/, "")) + ".", "בטופ " + rBand(RL.thr) + "% בכל שלושת התפקידים: שחקן שלם.")
+      : hi === 2 ? rT("Top " + rBand(RL.thr) + "% in two roles.", "בטופ " + rBand(RL.thr) + "% בשני תפקידים.")
+      : hi === 1 ? rT("Top " + rBand(RL.thr) + "% in one role only: a specialist.", "בטופ " + rBand(RL.thr) + "% בתפקיד אחד בלבד: מתמחה.")
+      : rT("Not in the top " + rBand(RL.thr) + "% of any role.", "לא בטופ " + rBand(RL.thr) + "% באף תפקיד.");
+    return '<div class="rc"><div class="rc-head"><b>' + rT("Roles", "תפקידים") + " · " + esc(rN(g)) + "</b> " + rT("(percentile among " + n + " in this league, " + rLabelFloor() + "+ min)",
+      "(אחוזון מבין " + n + " בליגה, " + rLabelFloor() + "+ דק׳)") + "</div>" + rows + '<div class="rc-verdict">' + verdict + "</div></div>";
+  }
+
   /* ---- Two-stat scatter ---- */
   var soSc = { x: "xg", y: "g", size: "shots", pos: "all", mins: 900, auto: true };
   var SO_PRESETS = [
@@ -1529,9 +1713,13 @@
     { label: "🛡 Ball winners", x: "tackles", y: "interceptions", size: "clearances", pos: "DEF", mins: 900 },
     { label: "🧱 Defensive rock", x: "clearances", y: "aerials", size: "tackles", pos: "DEF", mins: 900 },
     { label: "🎽 Sharpshooters", x: "shots", y: "sot", size: "xg", pos: "all", mins: 450 },
-    { label: "⭐ Complete player", x: "xgi", y: "rating", size: "ga", pos: "all", mins: 900 }
+    { label: "⭐ Complete player", x: "xgi", y: "rating", size: "ga", pos: "all", mins: 900 },
+    { label: "🧭 Midfield roles", x: "r_mid_creator", y: "r_mid_carrier", size: "r_mid_playmaker", pos: "all", mins: 0 },
+    { label: "🧭 Winger roles", x: "r_wing_creator", y: "r_wing_box", size: "r_wing_dribbler", pos: "all", mins: 0 },
+    { label: "🧭 Striker roles", x: "r_st_poacher", y: "r_st_link", size: "r_st_target", pos: "all", mins: 0 },
+    { label: "🧭 Centre-back roles", x: "r_cb_builder", y: "r_cb_stopper", size: "r_cb_cover", pos: "all", mins: 0 }
   ];
-  function soStatLabel(k) { var m = SO_STATS.filter(function (s) { return s[0] === k; })[0]; return m ? m[1] : k; }
+  function soStatLabel(k) { var m = SO_STATS.filter(function (s) { return s[0] === k; })[0]; return m ? (siteHe() && m[3] ? m[3] : m[1]) : k; }
   function soStatDp(k) { var m = SO_STATS.filter(function (s) { return s[0] === k; })[0]; return m ? m[2] : 0; }
   function soNiceStep(raw) {
     raw = raw || 1; var pow = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / pow;
@@ -1582,6 +1770,12 @@
     });
     svg.push('<line x1="' + sx(mx).toFixed(1) + '" y1="' + padT + '" x2="' + sx(mx).toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#cfd8ee" stroke-width="1" stroke-dasharray="5 4" stroke-opacity="0.5"/>');
     svg.push('<line x1="' + padL + '" y1="' + sy(my).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + sy(my).toFixed(1) + '" stroke="#cfd8ee" stroke-width="1" stroke-dasharray="5 4" stroke-opacity="0.5"/>');
+    [[xKey, 1], [yKey, 0]].forEach(function (a) {      // a role score: the line the Player types card uses
+      if (a[0].indexOf("r_") !== 0) return;
+      var tl = rT("top " + rBand(RL.thr) + "%", "טופ " + rBand(RL.thr) + "%");
+      if (a[1]) { var lx = sx(RL.thr); svg.push('<line x1="' + lx.toFixed(1) + '" y1="' + padT + '" x2="' + lx.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#ffb020" stroke-width="1" stroke-dasharray="2 4"/><text x="' + (lx + 4).toFixed(1) + '" y="' + (padT + 11) + '" fill="#ffb020" font-size="10">' + tl + "</text>"); }
+      else { var ly = sy(RL.thr); svg.push('<line x1="' + padL + '" y1="' + ly.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ly.toFixed(1) + '" stroke="#ffb020" stroke-width="1" stroke-dasharray="2 4"/><text x="' + (W - padR - 4) + '" y="' + (ly - 4).toFixed(1) + '" fill="#ffb020" font-size="10" text-anchor="end">' + tl + "</text>"); }
+    });
     svg.push('<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (H - 6) + '" fill="#f5f7fa" font-size="12.5" text-anchor="middle">' + esc(soStatLabel(xKey)) + " →</text>");
     svg.push('<text x="16" y="' + (padT + plotH / 2).toFixed(1) + '" fill="#f5f7fa" font-size="12.5" text-anchor="middle" transform="rotate(-90 16 ' + (padT + plotH / 2).toFixed(1) + ')">' + esc(soStatLabel(yKey)) + " →</text>");
     var pts = [];
@@ -1614,6 +1808,7 @@
     var host = document.getElementById("soScatter");
     if (!host) return;
     var rows = soQualifyFor(soSc.pos, soSc.mins);
+    [soSc.x, soSc.y, soSc.size].forEach(function (k) { if (k && k.indexOf("r_") === 0) rows = rows.filter(function (p) { return p[k] != null; }); });
     var setHTML = function (id, h) { var e = document.getElementById(id); if (e) e.innerHTML = h; };
     if (rows.length < 3) { host.innerHTML = emptyHtml("Not enough players match these filters", "Lower the minimum minutes or widen the position filter."); setHTML("soScInsight", ""); return; }
     var missing = [soSc.x, soSc.y, soSc.size].filter(function (k) { return k && !(k in rows[0]); });
@@ -1698,7 +1893,7 @@
     var grp = soPosGroup(pl.pos);
     var grpLabel = { FWD: "attackers", MID: "midfielders", DEF: "defenders", GK: "goalkeepers", OTH: "outfield players" }[grp] || "peers";
     host.innerHTML = '<div class="so-radar-head"><b>' + pLink(pl) + "</b> · " + esc(pl.team) +
-      (pl.pos ? " · " + esc(pl.pos) : "") + " — percentiles vs other " + grpLabel + " (450+ min)</div>" + radarSVG(pl);
+      (pl.pos ? " · " + esc(pl.pos) : "") + " — percentiles vs other " + grpLabel + " (450+ min)</div>" + radarSVG(pl) + roleCardHTML(pl);
   }
 
   /* Tap-to-identify: dots carry data-info; hover shows the floating tooltip, tap shows
@@ -1752,10 +1947,15 @@
     var pin = document.getElementById("soPlayer"), deb;
     pin.addEventListener("input", function () {
       clearTimeout(deb);
-      deb = setTimeout(function () { soState.player = pin.value.trim(); renderStandouts(); renderScatter2(); renderRadar(); }, 200);
+      deb = setTimeout(function () { soState.player = pin.value.trim(); renderStandouts(); renderScatter2(); renderRadar(); renderTypes(); }, 200);
     });
     wireChartTaps("soChart", "soChartTip");
     wireChartTaps("soScatter", "soScatterTip");
+    wireChartTaps("soTyChart", "soTyTip");
+    [["soTyGroup", "group"], ["soTyThr", "thr"], ["soTyView", "view"]].forEach(function (a) {
+      var el = document.getElementById(a[0]);
+      if (el) el.addEventListener("change", function () { RL[a[1]] = a[1] === "thr" ? +el.value : el.value; renderTypes(); renderScatter2(); renderRadar(); });
+    });
     var axisOpts = SO_STATS.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + "</option>"; }).join("");
     var xSel = document.getElementById("soScX"), ySel = document.getElementById("soScY"), sizeSel = document.getElementById("soScSize");
     xSel.innerHTML = axisOpts; ySel.innerHTML = axisOpts;
@@ -1802,6 +2002,7 @@
     renderStandouts();
     renderScatter2();
     renderRadar();
+    rolesLoad(function () { renderStandouts(); renderScatter2(); renderRadar(); renderTypes(); });
     renderPlayerLeaders();
     renderPlayerBoards();
   }
@@ -3361,6 +3562,7 @@
     if (D) renderStandings();
     if (PL.main) plRender();
     if (document.getElementById("playerBoards")) renderPlayerBoards();
+    if (RL.defs && document.getElementById("soTyChart")) { fillStatSelects(); renderTypes(); renderRadar(); renderScatter2(); }
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });
 
   /* The player comparison page lives in this tab now: player_compare.js is loaded the first time the tab

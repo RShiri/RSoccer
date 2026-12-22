@@ -334,3 +334,9 @@ html[data-site-style="d"] .site-foot { text-align: center; padding: 0 20px 28px;
   html[data-site-style="d"] main .tp-kpis { width: 100%; }
   html[data-site-style="d"] main .tp-kpi { min-width: 0; padding: 8px 10px; }
 }
+
+/* Player types (Standouts): the role diagram is a dark island like the pitches, so its marks keep the dark-page colours */
+html[data-site-style="d"] main .rv-wrap [fill="#d7ff3a"] { fill: #d7ff3a; }
+html[data-site-style="d"] main .rv-wrap [stroke="#d7ff3a"] { stroke: #d7ff3a; }
+html[data-site-style="d"] main .rv-wrap .rv-svg circle[fill="#ffffff"] { stroke: #0c0d10; stroke-width: .9; }
+html[data-site-style="d"] .rv-wrap { background: #11140f; }

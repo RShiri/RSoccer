@@ -28,13 +28,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=fa512caf78" />
-<link rel="stylesheet" href="team.css?v=fa512caf78" />
-<link rel="stylesheet" href="compare.css?v=fa512caf78" />
-<link rel="stylesheet" href="portfolio-theme.css?v=fa512caf78" />
-<link rel="stylesheet" href="daylight.css?v=fa512caf78" />
-<script src="portfolio-content.js?v=fa512caf78"></script>
-<script src="util.js?v=fa512caf78"></script>
+<link rel="stylesheet" href="styles.css?v=9be8064ea4" />
+<link rel="stylesheet" href="team.css?v=9be8064ea4" />
+<link rel="stylesheet" href="compare.css?v=9be8064ea4" />
+<link rel="stylesheet" href="portfolio-theme.css?v=9be8064ea4" />
+<link rel="stylesheet" href="daylight.css?v=9be8064ea4" />
+<script src="portfolio-content.js?v=9be8064ea4"></script>
+<script src="util.js?v=9be8064ea4"></script>
 </head>
 <body class="ligue1">
 <header class="site">
@@ -200,6 +200,19 @@
       <p class="hint">The players furthest above the field for the chosen stat, ranked by <b>σ over average</b>.
          The longer the bar, the more they break from the pack.</p>
       <div id="soStandouts"></div>
+    </div>
+
+    <div class="card full-card" id="soTypesCard">
+      <h3 data-he="סוגי שחקנים">Player types</h3>
+      <p class="hint" data-he-html="לכל קשר, כנף, חלוץ ובלם יש שלושה ציוני תפקיד (0 עד 100): האחוזון שלו בין שחקני אותה עמדה בליגה. עיגול הוא תפקיד, ושחקן בתוך עיגול הוא בטופ של התפקיד הזה. <b>היכן שהעיגולים נחתכים</b> נמצאים שחקנים שמצטיינים בכמה תפקידים. מי שבחוץ לגמרי לא בטופ באף תפקיד.">Every midfielder, winger, striker and centre-back gets <b>three role scores</b> (0 to 100): his percentile among players of his position in this league. A circle is a role, and a player inside it is in the top of that role. <b>Where circles overlap</b> are the players who excel in several roles; outside all of them, nobody special at any.</p>
+      <div class="so-controls">
+        <label><span data-he="עמדה">Position</span><select id="soTyGroup"></select></label>
+        <label><span data-he="קו הטופ">Line</span><select id="soTyThr"></select></label>
+        <label><span data-he="תצוגה">View</span><select id="soTyView"></select></label>
+      </div>
+      <div class="so-chart-wrap rv-wrap" id="soTyChart"></div>
+      <div class="chart-tip" id="soTyTip" aria-live="polite">Tap any dot to see the player.</div>
+      <div class="insight" id="soTySum"></div>
     </div>
 
     <div class="card full-card">
@@ -669,10 +682,10 @@
      bundle data/<season>.js is fetched on demand by app.js (build_split.py writes both). -->
 <script src="data/index.js?v=6c03a7149f"></script>
 <script src="database/manifest.js?v=de0052fd42"></script>
-<script src="match_preview.js?v=fa512caf78"></script>
-<script src="forecast_check.js?v=fa512caf78"></script>
-<script src="matchday_roundup.js?v=fa512caf78"></script>
-<script src="app.js?v=fa512caf78"></script>
-<script src="rsoccer.js?v=fa512caf78"></script>
+<script src="match_preview.js?v=9be8064ea4"></script>
+<script src="forecast_check.js?v=9be8064ea4"></script>
+<script src="matchday_roundup.js?v=9be8064ea4"></script>
+<script src="app.js?v=9be8064ea4"></script>
+<script src="rsoccer.js?v=9be8064ea4"></script>
 </body>
 </html>

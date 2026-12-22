@@ -422,6 +422,10 @@ def _publish(push, notes):
     rc, _ = run([PY, os.path.join(HERE, "possession_value.py")])
     if rc:
         notes.append(f"possession_value rc={rc}")
+    # player role scores (roles/), from the players files just imported; a failure keeps the old files
+    rc, _ = run([PY, os.path.join(HERE, "roles.py")])
+    if rc:
+        notes.append(f"roles rc={rc}")
     # the live pitch's extra data (defending, momentum, market values), only for the seasons it is on for
     rc, _ = run([PY, os.path.join(HERE, "live_extra.py")])
     if rc:
