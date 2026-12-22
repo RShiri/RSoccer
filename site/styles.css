@@ -961,3 +961,28 @@ html[data-site-lang="he"] .md-roundup { direction: rtl; text-align: right; }
 .pv-maps-wrap { grid-template-rows: auto; }
 .pv-maps-wrap.compare .pv-mode { grid-column: 1 / -1; }
 @media (max-width: 640px) { .st-row { grid-template-columns: 110px minmax(0, 1fr) 70px; gap: 6px; } .st-v small { display: none; } .st-v b + small + b { display: none; } }
+
+/* ---- Player types (Standouts): role Venn, role card ---- */
+.rv-wrap { background: #0c0d10; padding: 6px 0 2px; max-width: 760px; margin-inline: auto; }
+.rv-svg { max-height: 640px; }
+.rv-list { margin: 8px 0 6px; padding-left: 18px; columns: 2; column-gap: 28px; font-size: 13.5px; }
+.rv-list li { break-inside: avoid; margin: 2px 0; }
+.rv-note { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+.rt-wrap { overflow-x: auto; background: var(--plate); }
+.rt { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.rt th, .rt td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.rt th { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: var(--muted); }
+.rt td.hi { color: var(--accent); font-weight: 700; }
+.rc { margin-top: 14px; padding: 12px 14px; background: var(--plate-2); max-width: 760px; }
+.rc-head { font-size: 13.5px; margin-bottom: 8px; }
+.rc-row { margin: 10px 0; }
+.rc-nm { font-size: 14px; }
+.rc-sc { font-family: var(--font-label); font-size: 20px; font-weight: 700; margin-inline: 4px; }
+.rc-top, .rc-met { color: var(--muted); font-size: 12.5px; }
+.rc-bar { position: relative; height: 8px; background: rgba(255,255,255,.08); margin: 3px 0 4px; }
+.rc-bar i { position: absolute; inset: 0 auto 0 0; display: block; }
+.rc-bar u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #ffb020; text-decoration: none; }
+.rc-row.best .rc-sc { text-decoration: underline; text-decoration-thickness: 2px; }
+.rc-verdict { margin-top: 8px; font-weight: 600; font-size: 14px; }
+@media (max-width: 640px) { .rv-list { columns: 1; } .rc-met { font-size: 12px; } }
+.rc-sw { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }

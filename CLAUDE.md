@@ -176,6 +176,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   from the phone and refreshed in the background. To retire it, replace it with one that calls `self.registration.unregister()`.
 * **Missing Hebrew:** make_pages runs `tools/i18n_check.py` (it mirrors brand.js: data-he, data-he-html, RS_I18N keys, whole-paragraph keys)
   and prints the static page texts with no translation. Site size is printed too; past 750 MB see ARCHIVE_PLAN.md.
+* **Player roles** (2026-12-22, `tools/roles.py`, run by sync_all after possession_value): `leagues/roles.json` defines four position groups (mid / wing / st / cb), three roles each and their metrics; a role score = mean percentile of its metrics among the same group in the same competition + season (floor = 45% of the top minutes, 135-600). Output `roles/defs.js` + `roles/<key>_<season>.js` (`LL_ROLES`, `RS_U.roles` in util.js). Standouts: card "Player types" (role Venn + table view, line 75-95), role scores in the Stat list (`r_<group>_<role>`), four "Roles" scatter presets with the line drawn, and a role card under the Player radar. Hebrew is inline (`rT()`), not RS_I18N. `tests/test_roles.py`.
 * **Possession value + how chances are made: `tools/possession_value.py`** (run by sync_all on every import). It reads the match
   files AND the raw WhoScored files (`<repo>/<pkg>/matches/`, cached per match in `%LOCALAPPDATA%\RSoccer\pv_raw`) for the
   defending: tackles, interceptions, recoveries, blocks, clearances, aerials, keeper actions (VAEP values). `pv/<key>_<season>.js`
