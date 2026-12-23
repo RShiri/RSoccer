@@ -9,7 +9,7 @@
    Styles: "the live pitch" at the end of match.css. */
 window.LIVE_PITCH=function(host,M,opt){
 "use strict";
-const U=window.RS_U,esc=U.esc,ROOT=document.documentElement,L=105,W=68,END=Math.max(90,M.maxMin||90),NM={home:M.home.name,away:M.away.name};
+const U=window.RS_U,esc=U.esc,ROOT=document.documentElement,L=105,W=68,END=Math.max(90,M.maxMin||90,...(M.shots||[]).map(s=>Math.ceil(s.min+(s.sec||0)/60))),NM={home:M.home.name,away:M.away.name};
 const mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,touch=matchMedia("(hover:none)").matches;
 const wx=(s,v)=>(s==="home"?v:100-v)*L/100,wy=(s,v)=>(s==="home"?100-v:v)*W/100,OTHER={home:"away",away:"home"};
 const mm=t=>Math.floor(Math.min(t,END-.01))+"'",sur=n=>String(n||"").split(" ").pop(),bd=s=>`<bdi>${esc(s)}</bdi>`,mi2=s=>"\u2066"+s+"\u2069",mi=t=>mi2(mm(t));

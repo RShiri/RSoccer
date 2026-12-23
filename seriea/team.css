@@ -182,3 +182,9 @@ html[data-site-lang="he"] .tp-story { direction: rtl; text-align: right; }
 
 .tp-ch-style { grid-column: 1 / -1; margin: 0; font-size: var(--fs-small); color: var(--muted); }
 .tp-ch-style b { color: var(--text); }
+/* link to a full club report (team.js REPORTS) */
+.tp-full { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 22px; padding: 14px 18px; background: var(--plate); border-inline-start: 4px solid var(--accent); color: var(--text); text-decoration: none; }
+.tp-full:hover { background: var(--plate-2); }
+.tp-full b { font-size: 18px; }
+.tp-full > span:last-child { color: var(--muted); }
+.tp-pilot { background: var(--accent); color: var(--accent-ink); padding: 3px 9px; font-family: var(--font-label); font-weight: 700; font-size: 13px; }

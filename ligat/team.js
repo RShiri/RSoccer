@@ -150,6 +150,15 @@
     host.innerHTML = '<h2 class="tp-h">' + bi("Next matches", "המשחקים הבאים") + '</h2><div class="tp-nx-row">' + cards + "</div>";
   }
 
+  /* ---------- full club reports written by hand (season -> club -> page). A pilot: one club so far ---------- */
+  var REPORTS = { "2026-27": { "Barcelona": "https://rshiri.github.io/reports/barcelona/" } };
+  function renderFull() {
+    var url = (REPORTS[season] || {})[team];
+    document.getElementById("tpFull").innerHTML = !url ? "" : '<a class="tp-full" href="' + esc(url) + '" target="_blank" rel="noopener"><span class="tp-pilot">' + bi("Pilot", "פיילוט") + "</span><b>" +
+      bi("Full report: how to play against " + team, "דוח מלא: איך משחקים נגד ברצלונה") + "</b><span>" +
+      bi("How they play, where they concede, what to fix and who to sign.", "איך היא משחקת, איפה היא סופגת, מה כדאי לתקן ואת מי להחתים. הדוח באנגלית.") + "</span></a>";
+  }
+
   /* ---------- season story: team_story.js (shared with the UCL team page) ---------- */
   function renderStory() {
     var host = document.getElementById("tpStory");
@@ -559,7 +568,7 @@
     var ts = document.getElementById("teamSel");
     ts.innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     writeHash();
-    renderHero(); renderNext(); renderStory(); renderReport(); renderXI();
+    renderHero(); renderNext(); renderFull(); renderStory(); renderReport(); renderXI();
     if (notFound) document.getElementById("tpHero").insertAdjacentHTML("afterbegin", '<p class="tp-notfound" data-he="' + esc("לא נמצא מועדון בשם \"" + asked + "\" בעונה " + season.replace("-", "/") + ". מוצג " + team + ".") + '">' +
       esc('No club called "' + asked + '" in ' + season.replace("-", "/") + ". Showing " + team + ".") + "</p>");
     var T = TP.teams[team];
@@ -579,7 +588,7 @@
     if (teams.indexOf(team) < 0) team = teams[0];
     document.getElementById("teamSel").innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     writeHash();
-    renderHero(); renderNext(); renderStory();
+    renderHero(); renderNext(); renderFull(); renderStory();
     var s = season.replace("-", "/");
     var msg = '<div class="empty"><b data-he="לעונה הזו עדיין אין נתוני אירועים">No event data for this season yet</b>' +
       '<span data-he="' + esc("החלק הזה נבנה מהאירועים של WhoScored (הרכבים, בעיטות, מסירות), ואלה עוד לא נאספו לעונה " + s + ".") + '">' +
