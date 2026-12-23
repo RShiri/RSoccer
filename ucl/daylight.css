@@ -28,7 +28,12 @@ html[data-site-style="d"] {
   --band: #3b82f6; --band-ink: #11140f; --deep: #2b2e29; --deep-ink: #fff; --tint: #eceee9;   /* a competition without a line of its own below */
   background: #fff;
 }
-html[data-site-style="d"][data-league="laliga"] { --deep: #456b00; --tint: #eef7cf; }
+/* Champions League: soft sage, not the lime of the two dark designs (the user, 2026-12-23). Marks on grass stay lime (#d7ff3b, section 3) */
+html[data-site-style="d"][data-league="laliga"] { --band: #d5e3a1; --rs-accent: #d5e3a1; --rs-goal: #d5e3a1; --positive: #d5e3a1; --goal: #d5e3a1; --zone-ucl: #d5e3a1; --deep: #456b00; --tint: #f1f5e0; --heat: 172, 198, 92; }
+/* the competition's square in the bar; "#d7ff3" is written short so make_pages does not swap it */
+html[data-site-style="d"] .rs-bar.rsc { --rs-accent: #d5e3a1; }
+html[data-site-style="d"] main [style*="border-color:#3b82f6"] { border-color: var(--k-lime) !important; }
+html[data-site-style="d"] .rs-bar [style*="--acc:#d7ff3"] { --acc: #d5e3a1 !important; }
 html[data-site-style="d"][data-league="epl"] { --band: #5b21b6; --band-ink: #fff; --deep: #6d28d9; --tint: #f1eafe; }
 html[data-site-style="d"][data-league="ucl"] { --band: #14307f; --band-ink: #fff; --deep: #1d4ed8; --tint: #e7eefe; }
 html[data-site-style="d"][data-league="seriea"] { --band: #0a5c94; --band-ink: #fff; --deep: #0b67a6; --tint: #e3f1fb; }
@@ -58,7 +63,7 @@ html[data-site-style="d"] :is(main, .site-foot) {
 }
 html[data-site-style="d"]:is([data-league="ucl"], [data-league="seriea"], [data-league="ligue1"]) :is(main, .site-foot) { --info: #1b78ad; --k-info: #35a0da; }   /* a second blue, lighter than the accent */
 html[data-site-style="d"][data-league="epl"] main { --k-purple: #cf2f94; --k-solo: #7a5c48; }
-html[data-site-style="d"] ::selection { background: #11140f; color: #3b82f6; }
+html[data-site-style="d"] ::selection { background: #11140f; color: var(--rs-accent); }
 html[data-site-style="d"] main a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 html[data-site-style="d"] main :is(.match-card, .data-card, .fc-up, .png-btn, .tp-nx, .tp-nx *):hover { text-decoration: none; }
 
@@ -125,7 +130,7 @@ html[data-site-style="d"] .card { background: var(--plate); }
 html[data-site-style="d"] .stats-strip { gap: 8px; }
 html[data-site-style="d"] .stat { border-top: 0; background: var(--plate); padding: 12px 16px 11px; clip-path: var(--plate-cut); }
 html[data-site-style="d"] .stat::before { content: none; }
-html[data-site-style="d"] .stat:first-child { background: #11140f; --muted: #d3d8cc; --muted-2: #a9b0a1; --text: #fff; --accent: #3b82f6; --info: #9fd0ff; --positive: #3b82f6; --negative: #ff7288; color: #fff; }
+html[data-site-style="d"] .stat:first-child { background: #11140f; --muted: #d3d8cc; --muted-2: #a9b0a1; --text: #fff; --accent: var(--rs-accent); --info: #9fd0ff; --positive: var(--rs-accent); --negative: #ff7288; color: #fff; }
 html[data-site-style="d"]:not([data-league="laliga"]) .stat:first-child { --accent: #fff; --positive: #fff; }
 /* callouts */
 html[data-site-style="d"] :is(.insight, .explainer, .so-spot) { background: var(--tint); padding-left: 18px; }

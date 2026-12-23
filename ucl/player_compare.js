@@ -750,7 +750,7 @@
   function heat(pc) {
     if (pc == null) return "";
     var a = Math.abs(pc - 50) / 50;
-    return pc >= 50 ? "background:rgba(59,130,246," + (a * 0.85).toFixed(2) + ");" + (a > 0.55 ? "color:#0c0d10;" : "")
+    return pc >= 50 ? "background:rgba(var(--heat, 59,130,246)," + (a * 0.85).toFixed(2) + ");" + (a > 0.55 ? "color:#0c0d10;" : "")
       : "background:rgba(255,42,77," + (a * 0.7).toFixed(2) + ");";
   }
   function renderCareer() {

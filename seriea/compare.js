@@ -92,7 +92,7 @@
     var t = (r - 1) / Math.max(1, n - 1);
     // style metrics: blue, or grey in a cup, whose accent is blue already
     if (BY[k].dir === "n") return (CUP ? "rgba(185,191,201," : "rgba(159,208,255,") + (0.08 + (1 - t) * 0.62).toFixed(2) + ")";
-    if (t < 0.5) return "rgba(63,169,245," + ((0.5 - t) * 2 * 0.8).toFixed(2) + ")";
+    if (t < 0.5) return "rgba(var(--heat, 63,169,245)," + ((0.5 - t) * 2 * 0.8).toFixed(2) + ")";
     return "rgba(255,42,77," + ((t - 0.5) * 2 * 0.75).toFixed(2) + ")";
   }
   function renderGrid() {

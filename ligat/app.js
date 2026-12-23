@@ -2342,7 +2342,7 @@
     }).join("");
     function shade(x) {
       var neg = gtSort.mode === "against" || (gtSort.mode === "net" && x < 0);
-      return "background:" + (neg ? "rgba(255,42,77," : "rgba(34,211,197,") + (0.06 + Math.abs(x) / mx * 0.5).toFixed(2) + ")";
+      return "background:" + (neg ? "rgba(255,42,77," : "rgba(var(--heat, 34,211,197),") + (0.06 + Math.abs(x) / mx * 0.5).toFixed(2) + ")";
     }
     function sgn(x) { return gtSort.mode === "net" && x > 0 ? "+" + x : String(x); }
     var body = rows.map(function (r, i) {
