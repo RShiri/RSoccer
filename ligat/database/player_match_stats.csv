@@ -415,7 +415,7 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 1000015260,2026-08-29,Hapoel Ironi Kiryat Shmona,Ironi Tiberias,609732,Daniel Tenenbaum,GK,1,94,0,0,0,0,0,7.3,0.0,0.0,0,0.0,0.25,0,0,31,23,0,38,0,0,0,0,0,2,0,3
 1000015260,2026-08-29,Hapoel Ironi Kiryat Shmona,Ironi Tiberias,815648,Ido Vaier,DR,1,94,0,0,0,0,0,7.1,0.0,0.0,0,0.0,0.02,0,0,59,53,1,83,2,3,0,0,1,2,0,0
 1000015260,2026-08-29,Hapoel Ironi Kiryat Shmona,Ironi Tiberias,879351,Nemanja Ljubisavljevic,DC,1,94,0,0,0,0,0,7.7,0.0,0.0,0,0.0,0.05,0,0,89,83,0,98,1,1,0,0,3,0,0,0
-1000015260,2026-08-29,Hapoel Ironi Kiryat Shmona,Ironi Tiberias,827421,Shay Ben David,DC,1,94,0,0,0,0,0,7.2,0.04,0.04,0,0.0,0.02,1,1,75,65,0,83,0,0,0,0,0,4,0,0
+1000015260,2026-08-29,Hapoel Ironi Kiryat Shmona,Ironi Tiberias,827421,Shay Ben David,DC,1,94,0,1,0,0,0,7.2,0.04,0.04,0,0.0,0.02,1,1,75,65,0,83,0,0,0,0,0,4,0,0
 1000015260,2026-08-29,Hapoel Ironi Kiryat Shmona,Ironi Tiberias,1517578,Itzik Sholmyster,DL,1,59,0,0,0,0,0,6.7,0.0,0.0,0,0.0,0.09,0,0,31,24,0,44,1,3,0,0,1,1,0,0
 1000015260,2026-08-29,Hapoel Ironi Kiryat Shmona,Ironi Tiberias,2037671,Alex Sola,DMC,1,94,0,0,1,0,0,6.7,0.02,0.02,0,0.0,0.05,1,0,57,53,1,72,3,2,0,1,2,1,2,0
 1000015260,2026-08-29,Hapoel Ironi Kiryat Shmona,Ironi Tiberias,1002360,Talles Costa,DMC,1,59,0,0,1,0,0,7.0,0.0,0.0,0,0.0,0.0,0,0,42,40,0,50,1,0,0,2,1,0,0,0
