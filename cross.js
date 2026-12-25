@@ -629,7 +629,7 @@
         if (M.g !== lastG) { lastG = M.g; h += "<tr class='xg'><th class='l' colspan='" + (picked.length + 1) + "'>" + esc(T(CG[M.g][0], CG[M.g][1])) + "</th></tr>"; }
         var gs = picked.map(function (c) { return good(M.dir, pctOf(SV[k], c.m[k])); });
         var best = M.dir === "n" || picked.length < 2 ? -1 : gs.indexOf(Math.max.apply(null, gs.map(function (g) { return g == null ? -1 : g; })));
-        h += "<tr><td class='l xm'><b>" + esc(cLabel(k)) + "</b><small>" + esc(cUnit(k)) + "</small></td>" + picked.map(function (c, i) {
+        h += "<tr><td class='l xmet'><b>" + esc(cLabel(k)) + "</b><small>" + esc(cUnit(k)) + "</small></td>" + picked.map(function (c, i) {
           var g = gs[i];
           return "<td class='xv1" + (i === best ? " best" : "") + "'><span class='xn'>" + cFmt(k, c.m[k]) + "</span>" +
             (g == null ? "" : "<span class='pb" + (M.dir === "n" ? " n" : "") + "' title='" + esc(T("Better than " + Math.round(g * 100) + "% of the clubs", "טובה מ־" + Math.round(g * 100) + "% מהקבוצות")) + "'><i style='width:" + Math.max(2, Math.round(g * 100)) + "%'></i></span>") + "</td>";
