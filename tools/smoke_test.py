@@ -5,6 +5,7 @@ page fails, 0 when all is well.
 
     py tools/smoke_test.py                       # the live site
     py tools/smoke_test.py http://localhost:8795/  # a local copy (py -m http.server 8795)
+    SMOKE_LEAGUES=laliga,ucl py tools/smoke_test.py ...   # only these competitions (and the home page)
 
 Run by .github/workflows/smoke.yml after every GitHub Pages build and once a day. Per competition it opens
 the Standings, Matches, Player Lab, Team Lab and xG tabs, the latest analysed match, one team page and the
@@ -14,6 +15,10 @@ opened at phone size. A 5xx is retried once: GitHub's servers sometimes answer 5
 Language: pages opened in Hebrew and switched to English fail when Hebrew stays on screen; pages opened in English
 and switched to Hebrew fail when more than EN_ALLOW English labels are left on screen (club and player names don't count);
 any English left under that allowance is listed at the end.
+Readable text (UNREADABLE): a page fails when a text, or a tooltip opened over its charts, has almost the colour of
+its background, or is squeezed to no width. Checked in the default design on every page, and in the light design (D)
+for every competition; design A shares C's dark colours, so only La Liga and the home page are opened in it. Text drawn
+inside a chart (svg, canvas) is not judged.
 """
 import glob
 import json
@@ -31,12 +36,17 @@ NAMES = {"laliga": "הליגה הספרדית", "epl": "הפרמייר ליג", 
 BUST = str(int(time.time()))          # a fresh copy of each page, not one the CDN kept from before the deploy
 
 
+# a competition page's tabs
+TABS = (("standings", "טבלה"), ("matches", "משחקים"), ("playerlab", "Player Lab"), ("teamlab", "Team Lab"), ("xg", "xG"),
+        ("projection", "תחזית"), ("standouts", "בולטים"), ("players", "שחקנים"), ("teams", "קבוצות"), ("data", "נתונים"))
+
+
 def leagues():
     out = []
     for p in sorted(glob.glob(os.path.join(ROOT, "leagues", "*", "league.json"))):
         with open(p, encoding="utf-8") as fh:
             lg = json.load(fh)
-        if lg.get("status") == "live" and not lg.get("hidden"):
+        if lg.get("status") == "live" and not lg.get("hidden") and lg["key"] in os.environ.get("SMOKE_LEAGUES", lg["key"]).split(","):
             out.append(lg["key"])
     return out
 
@@ -110,15 +120,72 @@ EN_LEFT = r"""() => {
     return [n, out]; }"""
 
 
+# Text nobody can read: [description, ...]. Contrast is WCAG's ratio against the nearest solid background; where a
+# picture, a gradient or a ::before / ::after paints the background it is unknown and the text is skipped.
+# The limits are low on purpose (a regression net): club colours differ from match to match.
+UNREADABLE = r"""() => {
+    const MIN_TEXT = 2, MIN_TIP = 3, TIPS = 500;
+    const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), memo = {}, bgs = new Map();
+    const rgba = c => { if (memo[c]) return memo[c]; cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1);
+        const d = cv.getImageData(0, 0, 1, 1).data; return memo[c] = [d[0], d[1], d[2], d[3] / 255]; };
+    const over = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
+    const lum = c => { const f = c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+    const painted = (e, w) => { const s = getComputedStyle(e, w); return s.content !== 'none' && s.content !== 'normal' && (s.backgroundImage !== 'none' || rgba(s.backgroundColor)[3] > 0); };
+    const ground = e => {           // null = unknown
+        if (!e) return [255, 255, 255, 1];
+        if (bgs.has(e)) return bgs.get(e);
+        const s = getComputedStyle(e), c = rgba(s.backgroundColor); let b;
+        if (s.backgroundImage !== 'none' || painted(e, '::before') || painted(e, '::after')) b = null;
+        else if (c[3] >= .99) b = c;
+        else { b = ground(e.parentElement); if (b && c[3] > 0) b = over(c, b); }
+        bgs.set(e, b); return b; };
+    const contrast = e => { const b = ground(e); if (!b) return 99; const x = lum(over(rgba(getComputedStyle(e).color), b)), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    const texts = root => { const o = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) {
+        const t = w.currentNode.nodeValue.trim().replace(/\s+/g, ' '), p = w.currentNode.parentElement;
+        if (/[\p{L}\p{N}]/u.test(t) && p && !p.closest('svg, script, style, noscript, option, textarea, [hidden], [aria-hidden=true]')) o.push([p, t]); } return o; };
+    const clipped = e => {          // inside a box that hides its overflow and has no width left
+        for (let p = e, i = 0; p && i < 4; p = p.parentElement, i++) { const b = p.getBoundingClientRect(); if (b.width < 4 && b.height > 6 && /hidden|clip/.test(getComputedStyle(p).overflowX)) return true; }
+        return false; };
+    const name = e => { const p = e.parentElement, n = x => x.tagName.toLowerCase() + (typeof x.className === 'string' && x.className.trim() ? '.' + x.className.trim().split(/\s+/).join('.') : ''); return (p ? n(p) + ' > ' : '') + n(e); };
+    const out = new Map(), add = (kind, e, t, q) => { const k = kind + ' ' + name(e); if (!out.has(k)) out.set(k, `${kind}: "${t.slice(0, 40)}" (${name(e)}${q ? ', contrast ' + q.toFixed(2) : ''})`); };
+    const tip = document.getElementById('tooltip');
+    for (const [e, t] of texts(document.body)) {
+        if (tip && tip.contains(e)) continue;
+        const r = e.getClientRects()[0], s = getComputedStyle(e);
+        if (!r || s.visibility !== 'visible' || +s.opacity < .1) continue;
+        if (r.height > 6 && t.length > 1 && (r.width < 4 || clipped(e))) { add('text squeezed to no width', e, t); continue; }
+        if (r.width < 4) continue;
+        const q = contrast(e); if (q < MIN_TEXT) add('text that cannot be read', e, t, q);
+    }
+    if (tip) {                      // open the shared tooltip over an even sample of the marks
+        let els = [...document.querySelectorAll('[data-info], [data-tip], svg circle, svg path, svg g')].filter(e => e.getClientRects().length);
+        const step = Math.max(1, els.length / TIPS);
+        for (let i = 0; i < els.length; i += step) {
+            const e = els[Math.floor(i)], r = e.getBoundingClientRect(), o = { bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 };
+            tip.textContent = ''; tip.style.opacity = '0';
+            for (const k of ['pointerover', 'pointerenter', 'pointermove']) e.dispatchEvent(new PointerEvent(k, o));
+            for (const k of ['mouseover', 'mouseenter', 'mousemove']) e.dispatchEvent(new MouseEvent(k, o));
+            if (tip.style.opacity !== '1') continue;
+            for (const [x, t] of texts(tip)) { bgs.delete(x); const q = contrast(x); if (q < MIN_TIP) add('tooltip that cannot be read', x, t, q); }
+        }
+        tip.style.opacity = '0';
+    }
+    return [...out.values()].slice(0, 4); }"""
+
+
 class Checker:
     def __init__(self, browser):
         self.browser = browser
         self.host = urlparse(BASE).netloc
 
-    def open(self, url, kind, phone=False):
+    def open(self, url, kind, phone=False, style=None):
         """Load url; return a list of problems (empty = fine) and the page (left open for the caller)."""
         ctx = self.browser.new_context(viewport={"width": 375, "height": 812} if phone else {"width": 1280, "height": 900},
                                        is_mobile=phone, has_touch=phone)
+        if style:
+            # rsoccer.js keeps the choice in two places: D is this site's own, A and C are also brand.js's
+            keys = ["rsoccer-style"] + (["site-style"] if style != "d" else [])
+            ctx.add_init_script("try {" + "".join(f"localStorage.setItem('{k}', '{style}');" for k in keys) + "} catch (e) {}")
         page = ctx.new_page()
         errs, bad, five = [], [], []
         page.on("pageerror", lambda e: errs.append(str(e).splitlines()[0][:160]))
@@ -175,10 +242,19 @@ class Checker:
             ctx.close()
         return problems, left
 
-    def check(self, url, kind, phone=False):
+    def check(self, url, kind, phone=False, style=None):
         for attempt in (1, 2):
-            problems, page, ctx, only5xx = self.open(url, kind, phone)
-            ctx.close()
+            problems, page, ctx, only5xx = self.open(url, kind, phone, style)
+            try:
+                if not problems:
+                    if style and page.evaluate("document.documentElement.getAttribute('data-site-style')") != style:
+                        problems.append(f"did not open in design {style.upper()}")
+                    page.wait_for_timeout(400)         # the last charts
+                    problems += page.evaluate(UNREADABLE)
+            except Exception as e:      # noqa: BLE001 - any failure is a finding
+                problems.append(f"readable-text check: {str(e).splitlines()[0][:140]}")
+            finally:
+                ctx.close()
             if not (only5xx and attempt == 1):
                 return problems
             time.sleep(20)
@@ -206,10 +282,10 @@ def main():
             print(("FAIL " if p else "ok   ") + label + ("" if p or not left[0] else f"  (English left: {left[0]})"), *p[:3],
                   sep="\n     " if p else "", file=sys.stderr)
 
-        def run(label, url, kind, phone=False, lang=False):
+        def run(label, url, kind, phone=False, lang=False, style=None):
             nonlocal failed, n
             n += 1
-            p = c.check_lang(url, kind) if lang else c.check(url, kind, phone)
+            p = c.check_lang(url, kind) if lang else c.check(url, kind, phone, style)
             if p:
                 failed += 1
                 report.append(f"* **{label}** ({url})\n" + "".join(f"  * `{x}`\n" for x in p[:6]))
@@ -221,6 +297,8 @@ def main():
                       ("teamlab", "מעבדת קבוצות"), ("playerlab", "מעבדת שחקנים"), ("xg", "ניתוח xG"), ("data", "נתונים"), ("projection", "תחזית")):
             run(f"עמוד הבית · {he}", f"{BASE}index.html?smoke={BUST}#{v}", "x" + v)
             run(f"עמוד הבית · {he} (טלפון)", f"{BASE}index.html?smoke={BUST}#{v}", "x" + v, phone=True)
+            for st in ("d", "a"):
+                run(f"עמוד הבית · {he} (עיצוב {st.upper()})", f"{BASE}index.html?smoke={BUST}#{v}", "x" + v, style=st)
         for key in leagues():
             nm = NAMES.get(key, key)
             # the season, a team and the latest analysed match, read from the page itself
@@ -241,8 +319,7 @@ def main():
             if not info:
                 continue
             s = info["s"]
-            for tab, he in (("standings", "טבלה"), ("matches", "משחקים"), ("playerlab", "Player Lab"), ("teamlab", "Team Lab"), ("xg", "xG"),
-                            ("projection", "תחזית"), ("standouts", "בולטים"), ("players", "שחקנים"), ("teams", "קבוצות"), ("data", "נתונים")):
+            for tab, he in TABS:
                 run(f"{nm} · {he}", f"{BASE}{key}/index.html?smoke={BUST}#{s}/{tab}", tab)
                 # every tab at phone size too: nothing may be wider than the screen
                 run(f"{nm} · {he} (טלפון)", f"{BASE}{key}/index.html?smoke={BUST}#{s}/{tab}", tab, phone=True)
@@ -260,6 +337,19 @@ def main():
                 run(f"{nm} · עמוד קבוצה", u, "team")
                 run(f"{nm} · עמוד קבוצה (טלפון)", u, "team", phone=True)
             run(f"{nm} · השוואת קבוצות", f"{BASE}{key}/compare.html?smoke={BUST}", "compare")
+            # the other designs: is everything readable there too?
+            for st in ("d", "a") if key == "laliga" else ("d",):
+                look = [(tab, f"{BASE}{key}/index.html?smoke={BUST}#{s}/{tab}", he) for tab, he in TABS]
+                if info.get("id"):
+                    u = f"{BASE}{key}/match.html?season={s}&id={info['id']}&smoke={BUST}"
+                    look.append(("match", u, "עמוד משחק"))
+                    if s in live_seasons(key):
+                        look.append(("live", u + "&view=live", "מגרש חי"))
+                if info.get("team"):
+                    look.append(("team", f"{BASE}{key}/team.html?smoke={BUST}#{s}/{info['team']}", "עמוד קבוצה"))
+                look.append(("compare", f"{BASE}{key}/compare.html?smoke={BUST}", "השוואת קבוצות"))
+                for kind, u, he in look:
+                    run(f"{nm} · {he} (עיצוב {st.upper()})", u, kind, style=st)
             # language switch: opened in Hebrew, switched to English, nothing Hebrew may stay
             sw = [("standouts", f"{BASE}{key}/index.html?lang=he&smoke={BUST}#{s}/standouts", "בולטים"),
                   ("playerlab", f"{BASE}{key}/index.html?lang=he&smoke={BUST}#{s}/playerlab", "Player Lab"),
@@ -277,7 +367,7 @@ def main():
     stamp = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
     if failed:
         print(f"## בדיקת האתר: {failed} מתוך {n} עמודים נכשלו\n")
-        print(f"עמוד נכשל כשיש בו שגיאת JavaScript, קובץ של האתר שלא נטען, תוכן שלא הופיע, (בטלפון) רוחב גדול מהמסך, עברית שנשארה אחרי מעבר לאנגלית, או יותר מ־{EN_ALLOW} תוויות באנגלית שנשארו אחרי מעבר לעברית.\n")
+        print(f"עמוד נכשל כשיש בו שגיאת JavaScript, קובץ של האתר שלא נטען, תוכן שלא הופיע, (בטלפון) רוחב גדול מהמסך, טקסט או חלונית שאי אפשר לקרוא (צבע קרוב מדי לרקע, או רוחב אפס), עברית שנשארה אחרי מעבר לאנגלית, או יותר מ־{EN_ALLOW} תוויות באנגלית שנשארו אחרי מעבר לעברית.\n")
         print("".join(report))
     else:
         print(f"## בדיקת האתר: כל {n} העמודים תקינים\n")
