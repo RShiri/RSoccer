@@ -259,6 +259,11 @@ html[data-site-style="d"] main .pc-xcard { background: var(--plate); border-colo
 html[data-site-style="d"] main :is(.pc-fkey i.g, .pc-fbars i.g, .hint .sw-acc) { background: var(--k-lime); }
 html[data-site-style="d"] main :is(.pc-fkey i.x, .pc-fbars i.x) { background: #9dbde3; }
 html[data-site-style="d"] main .hint .sw-red { background: var(--k-red); } html[data-site-style="d"] main .hint :is(.sw-pale, .sw-cold) { background: var(--k-info); }
+html[data-site-style="d"] main .pc-cgrp td[style*="#c58cff"] { color: var(--k-purple) !important; }
+html[data-site-style="d"] main .pc-cgrp td[style*="#9fd0ff"] { color: var(--k-info) !important; }
+html[data-site-style="d"] main .pc-cgrp td[style*="#7ad8c8"] { color: #0b6e63 !important; }
+html[data-site-style="d"] main .pc-cgrp td[style*="#ffb020"] { color: var(--warn) !important; }
+html[data-site-style="d"] main .pc-cgrp td[style*="#b9bfc9"] { color: var(--k-mut) !important; }
 html[data-site-style="d"] main .pc-small { color: var(--warn); border-color: var(--warn); }
 html[data-site-style="d"] main .pc-fmx { stroke: #b03f78; } html[data-site-style="d"] main .pc-fmdot { fill: #b03f78; }
 html[data-site-style="d"] main .ha-link { stroke: rgba(17, 20, 15, .3); }

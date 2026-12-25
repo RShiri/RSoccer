@@ -2331,7 +2331,7 @@
 
   /* ================= LINE-UPS ================= */
   function ratingColor(r) {
-    return r >= 7.5 ? "#1a8a1a" : r >= 6.5 ? "#5b9e1e" : r >= 6.0 ? "#9aa6bd" : "#cc4400";
+    return r >= 7.5 ? "#1a8a1a" : r >= 6.5 ? "#5b9e1e" : r >= 6.0 ? "#64708a" : "#cc4400";
   }
   function buildLineups(D) {
     function badges(p) {

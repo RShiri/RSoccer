@@ -505,7 +505,7 @@ code { background: var(--plate-2); border: 1px solid var(--line); padding: 1px 5
 
 .footer-note { color: var(--muted-2); font-size: 12px; margin-top: 30px; text-align: center; }
 
-.tooltip { position: fixed; pointer-events: none; background: var(--plate-2); border-top: 3px solid var(--accent); padding: 8px 10px; font-size: 12.5px; box-shadow: var(--shadow-float); z-index: 50; opacity: 0; transition: opacity 0.1s ease; max-width: 240px; }
+.tooltip { position: fixed; pointer-events: none; color: var(--text); background: var(--plate-2); border-top: 3px solid var(--accent); padding: 8px 10px; font-size: 12.5px; box-shadow: var(--shadow-float); z-index: 50; opacity: 0; transition: opacity 0.1s ease; max-width: 240px; }
 .tooltip .t-team { font-weight: 700; margin-bottom: 2px; }
 .tooltip .t-line { color: var(--muted); }
 
@@ -977,10 +977,10 @@ html[data-site-lang="he"] .md-roundup { direction: rtl; text-align: right; }
 .rv-list li { break-inside: avoid; margin: 2px 0; }
 .rv-note { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
 .rt-wrap { overflow-x: auto; background: var(--plate); }
-.rt { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.rt th, .rt td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.rt th { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: var(--muted); }
-.rt td.hi { color: var(--accent); font-weight: 700; }
+table.rt { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+table.rt th, table.rt td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.rt th { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: var(--muted); }
+table.rt td.hi { color: var(--accent); font-weight: 700; }
 .rc { margin-top: 14px; padding: 12px 14px; background: var(--plate-2); max-width: 760px; }
 .rc-head { font-size: 13.5px; margin-bottom: 8px; }
 .rc-row { margin: 10px 0; }
