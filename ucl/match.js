@@ -561,11 +561,13 @@
       // Ligat HaAl's league channel): a block under the analysis. YouTube loads only when the reader presses play.
       var story = document.getElementById("mv-stats") || document.getElementById("mv-story");
       if (document.documentElement.getAttribute("data-video-embed") === "1" && story && story.parentNode) {
+        // the channel's name without its Hebrew part ("IPFL - מנהלת הליגות לכדורגל" is "IPFL" in English)
+        var chEn = (v.ch || "").replace(/[\u0590-\u05FF][\u0590-\u05FF\s"'׳״-]*/g, "").replace(/^[\s|–-]+|[\s|–-]+$/g, "") || "YouTube";
         var sec = el("section", "mv-block mv-video");
         sec.innerHTML = '<h2 class="mv-title"><span data-he="תקציר המשחק">Match highlights</span></h2>' +
           '<div class="mv-video-box"><button type="button" class="mv-video-play" aria-label="Play the official highlights">▶ ' +
           '<span data-he="לצפייה בתקציר הרשמי">Watch the official highlights</span></button></div>' +
-          '<p class="stat-note"><span data-he="' + esc("מערוץ " + (v.ch || "YouTube")) + '">' + esc("From " + (v.ch || "YouTube")) + "</span></p>";
+          '<p class="stat-note"><span data-he="' + esc("מערוץ " + (v.ch || "YouTube")) + '">' + esc("From " + chEn) + "</span></p>";
         story.parentNode.parentNode.insertBefore(sec, story.parentNode.nextSibling);
         sec.querySelector(".mv-video-play").addEventListener("click", function () {
           var f = document.createElement("iframe");
