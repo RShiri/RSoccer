@@ -160,3 +160,8 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 5795566,2026-12-20,,,Arsenal,Manchester United,3,2,1.28,2.56,1
 5795569,2026-12-21,,Stamford Bridge,Chelsea,Aston Villa,0,2,1.9,1.39,1
 5795575,2026-12-26,,,Aston Villa,Leeds United,2,0,,,0
+5795578,2026-12-26,,,Everton,Sunderland,0,2,,,0
+5795579,2026-12-26,,,Fulham,Brighton & Hove Albion,0,4,,,0
+5795581,2026-12-26,,,Ipswich Town,Brentford,0,0,,,0
+5795584,2026-12-26,,,Tottenham Hotspur,AFC Bournemouth,1,0,,,0
+5795580,2026-12-26,,,Hull City,Liverpool,1,1,,,0
