@@ -15,14 +15,14 @@
   {
    "key": "epl",
    "season": "2026-27",
-   "played": 160,
+   "played": 161,
    "analysed": 160,
-   "waiting": 0,
-   "oldest_waiting": null,
-   "partial": 0,
-   "oldest_partial": null,
+   "waiting": 1,
+   "oldest_waiting": "2026-12-26",
+   "partial": 1,
+   "oldest_partial": "2026-12-26",
    "overdue": 0,
-   "data_updated": "2026-12-26 15:51"
+   "data_updated": "2026-12-26 18:51"
   },
   {
    "key": "ucl",
