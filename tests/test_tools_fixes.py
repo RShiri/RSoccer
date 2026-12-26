@@ -125,10 +125,10 @@ def test_generated_paths_cover_what_the_tools_write():
     for p in ["laliga", "epl", "ucl", "team_logos", "pv", "roles", "cross", "cross_index.js", "hub.js", "health.json",
               "run.json", "search.js", "leagues.js", "rsoccer.js", "sitemap.xml", "index.html", "leagues/epl/site"]:
         assert p in g
-    for p in ["site", "tools", "tests", "home.js", "cross.js", "sw.js", "404.html", ".github", "leagues/seriea/site"]:
+    for p in ["site", "tools", "tests", "home.js", "cross.js", "sw.js", "404.html", "status.html", ".github", "leagues/seriea/site"]:
         assert p not in g
     for p in [".github", "assets", ".gitignore", "DEVELOPMENT.md", "leagues/roles.json", "leagues/player_photos.json",
-              "home.js", "home.css", "cross.js", "sw.js", "404.html"]:
+              "home.js", "home.css", "cross.js", "sw.js", "404.html", "status.html"]:
         assert p in S.HAND_EDITED
 
 

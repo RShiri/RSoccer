@@ -349,7 +349,9 @@
     document.getElementById("lede").textContent = T("Football stats, match by match: tables, results and fixtures, expected goals, shot and pass maps, and a profile for every player.",
       "סטטיסטיקת כדורגל, משחק אחרי משחק: טבלאות, תוצאות ומשחקים קרובים, שערים צפויים (xG), מפות בעיטות ומסירות ופרופיל לכל שחקן.");
     document.getElementById("foot").textContent = T("Event data from WhoScored and FotMob. xG and xA from our own calibrated models. Updated ",
-      "נתוני האירועים מ־WhoScored ומ־FotMob. ה־xG וה־xA מהמודלים המכוילים שלנו. עודכן ") + (HUB.generated || "") + ".";
+      "נתוני האירועים מ־WhoScored ומ־FotMob. ה־xG וה־xA מהמודלים המכוילים שלנו. עודכן ") + (HUB.generated || "") + ". ";
+    var st = document.createElement("a"); st.href = "status.html"; st.textContent = T("Site status", "מצב האתר");
+    document.getElementById("foot").appendChild(st);
   }
   // Drawn only while the Overview is on screen: another tab of the menu (cross.js, #standings...) hides it, and
   // drawing it there would load ~160 crests for nothing. cross.js calls RS_HOME.show() when it shows the Overview.
