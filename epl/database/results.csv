@@ -159,9 +159,10 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 5795574,2026-12-20,,,Sunderland,Crystal Palace,2,2,1.29,1.26,1
 5795566,2026-12-20,,,Arsenal,Manchester United,3,2,1.28,2.56,1
 5795569,2026-12-21,,Stamford Bridge,Chelsea,Aston Villa,0,2,1.9,1.39,1
-5795575,2026-12-26,,,Aston Villa,Leeds United,2,0,,,0
-5795578,2026-12-26,,,Everton,Sunderland,0,2,,,0
-5795579,2026-12-26,,,Fulham,Brighton & Hove Albion,0,4,,,0
-5795581,2026-12-26,,,Ipswich Town,Brentford,0,0,,,0
-5795584,2026-12-26,,,Tottenham Hotspur,AFC Bournemouth,1,0,,,0
-5795580,2026-12-26,,,Hull City,Liverpool,1,1,,,0
+5795575,2026-12-26,,Villa Park,Aston Villa,Leeds United,2,0,1.37,1.0,1
+5795578,2026-12-26,,Hill Dickinson Stadium,Everton,Sunderland,0,2,1.59,0.91,1
+5795579,2026-12-26,,Craven Cottage,Fulham,Brighton & Hove Albion,0,4,0.14,3.34,1
+5795581,2026-12-26,,Portman Road,Ipswich Town,Brentford,0,0,1.04,0.81,1
+5795584,2026-12-26,,Tottenham Hotspur Stadium,Tottenham Hotspur,AFC Bournemouth,1,0,1.62,0.63,1
+5795580,2026-12-26,,MKM Stadium,Hull City,Liverpool,1,1,0.89,2.27,1
+5795583,2026-12-26,,St. James' Park,Newcastle United,Manchester City,1,2,1.54,2.22,1

@@ -1,5 +1,5 @@
 {
- "time": "2026-12-26T22:53:06Z",
+ "time": "2026-12-27T07:00:01Z",
  "leagues": {
   "bundesliga": {
    "rc": 1,
@@ -8,8 +8,8 @@
   },
   "epl": {
    "rc": 0,
-   "note": "weekly_update rc=0, 1 saved, 0 failed, WhoScored today 2/40",
-   "time": "2026-12-22T07:00:02Z"
+   "note": "weekly_update rc=0, 7 saved, 0 failed, WhoScored today 7/40",
+   "time": "2026-12-27T07:00:01Z"
   },
   "laliga": {
    "rc": 0,
