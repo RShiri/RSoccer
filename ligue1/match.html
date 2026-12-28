@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
 <script src="https://rshiri.github.io/assets/brand/brand.js"></script>
 <script>/* design D (daylight.css): brand.js knows only A and C, so this site keeps the third choice itself; before the first paint */
-(function () { try { var q = /[?&]style=([acd])\b/.exec(location.search), k = "rsoccer-style"; if (q) localStorage.setItem(k, q[1]); if ((q ? q[1] : localStorage.getItem(k)) === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) { if (/[?&]style=d\b/.test(location.search)) document.documentElement.setAttribute("data-site-style", "d"); } })();
+(function () { var q = /[?&]style=([acd])\b/.exec(location.search), k = "rsoccer-style", v = q && q[1]; try { if (q) localStorage.setItem(k, v); else v = localStorage.getItem(k) || localStorage.getItem("site-style"); } catch (e) { /* private mode */ } document.documentElement.setAttribute("data-site-style", /^[acd]$/.test(v) ? v : "d"); })();
 if (document.documentElement.getAttribute("data-site-lang") === "he") { document.documentElement.lang = "he"; document.documentElement.dir = "rtl"; }   // Hebrew reads right to left from the first paint (the top bar's script follows the switch)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
