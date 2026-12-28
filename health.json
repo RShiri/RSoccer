@@ -16,13 +16,13 @@
    "key": "epl",
    "season": "2026-27",
    "played": 170,
-   "analysed": 167,
-   "waiting": 3,
-   "oldest_waiting": "2026-12-27",
-   "partial": 3,
-   "oldest_partial": "2026-12-27",
+   "analysed": 170,
+   "waiting": 0,
+   "oldest_waiting": null,
+   "partial": 0,
+   "oldest_partial": null,
    "overdue": 0,
-   "data_updated": "2026-12-28 00:51"
+   "data_updated": "2026-12-28 23:17"
   },
   {
    "key": "ucl",
@@ -58,7 +58,7 @@
    "partial": 0,
    "oldest_partial": null,
    "overdue": 0,
-   "data_updated": "2026-12-24 19:35"
+   "data_updated": "2026-12-28 23:27"
   },
   {
    "key": "ligue1",
@@ -70,7 +70,7 @@
    "partial": 0,
    "oldest_partial": null,
    "overdue": 0,
-   "data_updated": "2026-12-24 19:38"
+   "data_updated": "2026-12-28 23:33"
   },
   {
    "key": "ligat",

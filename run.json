@@ -1,35 +1,35 @@
 {
- "time": "2026-12-27T22:53:13Z",
+ "time": "2026-12-28T21:09:26Z",
  "leagues": {
   "bundesliga": {
-   "rc": 1,
-   "note": "weekly_update rc=1",
-   "time": "2026-12-21T05:00:00Z"
+   "rc": 0,
+   "note": "weekly_update rc=0",
+   "time": "2026-12-28T21:09:26Z"
   },
   "epl": {
    "rc": 0,
-   "note": "weekly_update rc=0, 7 saved, 0 failed, WhoScored today 7/40",
-   "time": "2026-12-27T07:00:01Z"
+   "note": "weekly_update rc=0, 3 saved, 0 failed, WhoScored today 3/40",
+   "time": "2026-12-28T21:09:26Z"
   },
   "laliga": {
    "rc": 0,
-   "note": "weekly_update rc=0, 1 saved, 0 failed, WhoScored today 1/40",
-   "time": "2026-12-22T07:00:02Z"
+   "note": "weekly_update rc=0",
+   "time": "2026-12-28T21:09:26Z"
   },
   "ligue1": {
-   "rc": 1,
-   "note": "weekly_update rc=1",
-   "time": "2026-12-21T05:00:00Z"
+   "rc": 0,
+   "note": "weekly_update rc=0",
+   "time": "2026-12-28T21:09:26Z"
   },
   "seriea": {
    "rc": 0,
    "note": "weekly_update rc=0",
-   "time": "2026-12-21T05:00:00Z"
+   "time": "2026-12-28T21:09:26Z"
   },
   "ucl": {
    "rc": 0,
    "note": "weekly_update rc=0",
-   "time": "2026-12-21T05:00:00Z"
+   "time": "2026-12-28T21:09:26Z"
   }
  },
  "whoscored_paused_until": null
