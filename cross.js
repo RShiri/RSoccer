@@ -674,7 +674,11 @@
     drawMap(pool);
   }
   // clubs on two axes, dots by competition; pts: clubs, kx/ky: metric keys (or functions for the xG tab)
-  function clubScatter(box, pts, ax, ay, named, diag) {
+  // a click (or a tap) on a dot writes the club's name next to it and its numbers under the chart; another click takes it off
+  var PINS = {};
+  function clubScatter(box, pts, ax, ay, auto, diag) {
+    var pins = PINS[box.id] = PINS[box.id] || {}, named = {}, at = [], labs = [];
+    Object.keys(auto).concat(Object.keys(pins)).forEach(function (id) { named[id] = 1; });
     var C = inkCols(), W = Math.max(300, Math.min(1100, box.clientWidth || 800)), H = Math.round(Math.min(560, Math.max(320, W * 0.6))), small = W < 560;
     var pad = { l: small ? 38 : 50, r: 14, t: 14, b: small ? 40 : 46 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
     pts = pts.filter(function (c) { return ax.f(c) != null && ay.f(c) != null; });
@@ -696,14 +700,31 @@
     s.push("<text transform='translate(12," + pad.t + ") rotate(-90)' fill='" + C.txt + "' font-size='12' font-weight='700' text-anchor='end'>" + esc(ay.label + (ay.rev ? T(" (fewer ↑)", " (פחות ↑)") : " ↑")) + "</text>");
     pts.slice().sort(function (a, b) { return (named[a.id] ? 1 : 0) - (named[b.id] ? 1 : 0); }).forEach(function (c) {
       var x = X(ax.f(c)), y = Y(ay.f(c)), on = named[c.id];
-      s.push("<circle cx='" + x.toFixed(1) + "' cy='" + y.toFixed(1) + "' r='" + (on ? 7 : small ? 4 : 5) + "' fill='" + chartCol(c.c) + "' fill-opacity='" + (on ? 1 : 0.75) + "' stroke='" + (on ? C.txt : C.bg) + "' stroke-width='" + (on ? 2 : 1) + "'><title>" +
+      at.push({ c: c, x: x, y: y });
+      s.push("<circle class='xdot' cx='" + x.toFixed(1) + "' cy='" + y.toFixed(1) + "' r='" + (on ? 7 : small ? 4 : 5) + "' fill='" + chartCol(c.c) + "' fill-opacity='" + (on ? 1 : 0.75) + "' stroke='" + (on ? C.txt : C.bg) + "' stroke-width='" + (on ? 2 : 1) + "'><title>" +
         esc(c.t + " (" + compName(c.c) + ") · " + ax.label + " " + ax.fmt(ax.f(c)) + " · " + ay.label + " " + ay.fmt(ay.f(c))) + "</title></circle>");
       if (on) {
-        var left = x > pad.l + pw * 0.75;
-        s.push("<text x='" + (x + (left ? -11 : 11)).toFixed(1) + "' y='" + (y + 4).toFixed(1) + "' fill='" + C.txt + "' font-size='12.5' font-weight='700' text-anchor='" + (left ? "end" : "start") + "' paint-order='stroke' stroke='" + C.bg + "' stroke-width='3'>" + esc(c.t) + "</text>");
+        var left = x > pad.l + pw * 0.75, w = c.t.length * 7 + 6;
+        labs.push({ t: c.t, x: x + (left ? -11 : 11), y: y + 4, left: left, a: left ? x - 11 - w : x + 11, b: left ? x - 11 : x + 11 + w });
       }
     });
-    box.innerHTML = s.join("") + "</svg>";
+    // two names on the same spot: the lower one moves down until it can be read
+    labs.sort(function (a, b) { return a.y - b.y; }).forEach(function (l, i) {
+      for (var j = 0; j < i; j++) { var o = labs[j]; if (l.a < o.b && o.a < l.b && l.y - o.y < 14) l.y = o.y + 14; }
+      s.push("<text x='" + l.x.toFixed(1) + "' y='" + l.y.toFixed(1) + "' fill='" + C.txt + "' font-size='12.5' font-weight='700' text-anchor='" + (l.left ? "end" : "start") + "' paint-order='stroke' stroke='" + C.bg + "' stroke-width='3' pointer-events='none'>" + esc(l.t) + "</text>");
+    });
+    var say = at.filter(function (q) { return pins[q.c.id]; }).map(function (q) {
+      return "<span><b>" + esc(q.c.t) + "</b> " + tag(q.c.c) + " " + esc(ax.label) + " <b dir='ltr'>" + ax.fmt(ax.f(q.c)) + "</b> · " + esc(ay.label) + " <b dir='ltr'>" + ay.fmt(ay.f(q.c)) + "</b></span>";
+    });
+    box.innerHTML = s.join("") + "</svg><p class='note xpins' aria-live='polite'>" + (say.length ? say.join("") : esc(T("Click or tap a dot to see the club's name.", "לחיצה על נקודה מציגה את שם הקבוצה."))) + "</p>";
+    var svg = box.querySelector("svg");
+    svg.onclick = function (e) {
+      var r = svg.getBoundingClientRect(), k = W / r.width, mx = (e.clientX - r.left) * k, my = (e.clientY - r.top) * k, best = null, bd = 18 * k;
+      at.forEach(function (q) { var d = Math.hypot(q.x - mx, q.y - my); if (d < bd) { bd = d; best = q.c; } });   // the nearest dot: a finger is wider than one
+      if (!best) return;
+      if (pins[best.id]) delete pins[best.id]; else pins[best.id] = 1;
+      clubScatter(box, pts, ax, ay, auto, diag);
+    };
   }
   function drawMap(pool) {
     var box = document.getElementById("xMap"); if (!box) return;
@@ -800,6 +821,17 @@
   }
   var XCOLS = [["pts", "Pts", "נק׳", 0], ["xp", "xPts", "xPts", 1], ["dpts", "Pts − xPts", "נק׳ פחות xPts", 1], ["xfg", "xG / game", "xG למשחק", 2], ["xag", "xGA / game", "xG נגד למשחק", 2],
                ["xdg", "xGD / game", "הפרש xG למשחק", 2], ["fin", "Goals − xG", "שערים פחות xG", 1], ["kep", "xGA − goals against", "xG נגד פחות ספיגות", 1]];
+  // what each column means: on hover over its heading, and in words above the table
+  var XWHY = {
+    pts: ["Points won so far.", "הנקודות שהקבוצה צברה עד עכשיו."],
+    xp: ["Expected points: what the chances in each of its games were worth, on average. A game it created far more in is worth close to 3.", "נקודות צפויות: כמה נקודות היו שווים בממוצע המצבים בכל משחק שלה. משחק שבו יצרה הרבה יותר מהיריבה שווה כמעט 3."],
+    dpts: ["Plus: more points than its chances earned (good finishing, good goalkeeping or luck). Minus: fewer.", "פלוס: יותר נקודות משהמצבים הצדיקו (סיומת טובה, שוער טוב או מזל). מינוס: פחות."],
+    xfg: ["Expected goals it creates per game: how good its chances are, whoever finishes them.", "שערים צפויים שהיא מייצרת במשחק: כמה טובים המצבים שלה, בלי קשר למי שמסיים."],
+    xag: ["Expected goals it allows per game. Lower is better.", "שערים צפויים שהיא מאפשרת ליריבות במשחק. נמוך יותר = טוב יותר."],
+    xdg: ["The two together: xG created minus xG allowed per game. The best single sign here of how a club plays.", "שני הקודמים יחד: xG שיצרה פחות xG שאפשרה, למשחק. המדד היחיד הכי טוב כאן לרמת המשחק של הקבוצה."],
+    fin: ["Goals scored minus xG, over the season. Plus: it finishes better than its chances.", "שערים שכבשה פחות ה־xG שלה, לאורך העונה. פלוס: מסיימת טוב יותר מאיכות המצבים."],
+    kep: ["xG allowed minus goals conceded, over the season. Plus: it concedes less than the chances against it (goalkeeper or poor finishing by opponents).", "ה־xG שאפשרה פחות השערים שספגה, לאורך העונה. פלוס: סופגת פחות ממה שהמצבים נגדה היו שווים (שוער, או סיומת חלשה של היריבות)."]
+  };
   function xval(o, k) {
     return k === "pts" ? o.pts : k === "xp" ? o.xp : k === "dpts" ? o.pts - o.xp : k === "xfg" ? o.xf / o.n : k === "xag" ? o.xa / o.n : k === "xdg" ? (o.xf - o.xa) / o.n : k === "fin" ? o.gf - o.xf : o.xa - o.ga;
   }
@@ -834,8 +866,12 @@
     var sorted = cl.slice().sort(function (a, b) { return (xval(a, sk) - xval(b, sk)) * sdir; });
     var SV = {}; XCOLS.forEach(function (c) { SV[c[0]] = sortedVals(cl, function (o) { return xval(o, c[0]); }); });
     h += "<section class='xblock'>" + head("Club xG ledger", "יומן ה־xG של הקבוצות") + "<p class='note'>" + esc(T(cl.length + " clubs. Click a column to sort.", cl.length + " קבוצות. לחיצה על עמודה ממיינת.")) + "</p>" +
+      "<details class='xwhy'" + (window.innerWidth > 640 ? " open" : "") + "><summary>" + T("What do the columns mean?", "מה אומרת כל עמודה?") + "</summary><dl>" +
+      XCOLS.map(function (c) { return "<div><dt>" + esc(T(c[1], c[2])) + "</dt><dd>" + esc(T(XWHY[c[0]][0], XWHY[c[0]][1])) + "</dd></div>"; }).join("") + "</dl><p>" +
+      esc(T("Colour compares the clubs in the table: red is among the worst, the other colour among the best. P = games played. Leagues have played different numbers of games, so compare the per-game columns between leagues, not the totals.",
+        "הצבע משווה בין הקבוצות בטבלה: אדום = מהחלשות, הצבע השני = מהטובות. מש׳ = משחקים ששוחקו. הליגות שיחקו מספר שונה של משחקים, ולכן בין ליגות כדאי להשוות את העמודות שהן למשחק ולא את הסכומים.")) + "</p></details>" +
       "<div class='table-wrap xscroll'><table class='xall'><thead><tr><th class='l'>#</th><th class='l stick'>" + T("Club", "קבוצה") + "</th><th class='l'>" + T("Comp.", "תחרות") + "</th><th>" + T("P", "מש׳") + "</th>" +
-      XCOLS.map(function (c) { return "<th class='srt" + (c[0] === sk ? " on" : "") + "' data-act='xsort' data-v='" + c[0] + "' tabindex='0'>" + esc(T(c[1], c[2])) + (c[0] === sk ? (sdir < 0 ? " ▼" : " ▲") : "") + "</th>"; }).join("") +
+      XCOLS.map(function (c) { return "<th class='srt" + (c[0] === sk ? " on" : "") + "' data-act='xsort' data-v='" + c[0] + "' tabindex='0' title='" + esc(T(XWHY[c[0]][0], XWHY[c[0]][1])).replace(/'/g, "&#39;") + "'>" + esc(T(c[1], c[2])) + (c[0] === sk ? (sdir < 0 ? " ▼" : " ▲") : "") + "</th>"; }).join("") +
       "</tr></thead><tbody>" + sorted.map(function (o, i) {
         return "<tr><td class='rk l'>" + (i + 1) + "</td><td class='l stick'>" + teamLink(D, o.c, o.t) + "</td><td class='l'>" + tag(o.c) + "</td><td class='num'>" + o.n + "</td>" +
           XCOLS.map(function (c) {

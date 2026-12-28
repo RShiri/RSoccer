@@ -16,7 +16,7 @@ Language: pages opened in Hebrew and switched to English fail when Hebrew stays 
 and switched to Hebrew fail when more than EN_ALLOW English labels are left on screen (club and player names don't count);
 any English left under that allowance is listed at the end.
 Readable text (UNREADABLE): a page fails when a text, or a tooltip opened over its charts, has almost the colour of
-its background, or is squeezed to no width. Checked in the default design on every page, and in the light design (D)
+its background, or is squeezed to no width. Checked in the default design (D, the light one) on every page, and in design C
 for every competition; design A shares C's dark colours, so only La Liga and the home page are opened in it. Text drawn
 inside a chart (svg, canvas) is not judged.
 """
@@ -297,7 +297,7 @@ def main():
                       ("teamlab", "מעבדת קבוצות"), ("playerlab", "מעבדת שחקנים"), ("xg", "ניתוח xG"), ("data", "נתונים"), ("projection", "תחזית")):
             run(f"עמוד הבית · {he}", f"{BASE}index.html?smoke={BUST}#{v}", "x" + v)
             run(f"עמוד הבית · {he} (טלפון)", f"{BASE}index.html?smoke={BUST}#{v}", "x" + v, phone=True)
-            for st in ("d", "a"):
+            for st in ("c", "a"):      # D is the default, so the runs above are D
                 run(f"עמוד הבית · {he} (עיצוב {st.upper()})", f"{BASE}index.html?smoke={BUST}#{v}", "x" + v, style=st)
         for key in leagues():
             nm = NAMES.get(key, key)
@@ -338,7 +338,7 @@ def main():
                 run(f"{nm} · עמוד קבוצה (טלפון)", u, "team", phone=True)
             run(f"{nm} · השוואת קבוצות", f"{BASE}{key}/compare.html?smoke={BUST}", "compare")
             # the other designs: is everything readable there too?
-            for st in ("d", "a") if key == "laliga" else ("d",):
+            for st in ("c", "a") if key == "laliga" else ("c",):
                 look = [(tab, f"{BASE}{key}/index.html?smoke={BUST}#{s}/{tab}", he) for tab, he in TABS]
                 if info.get("id"):
                     u = f"{BASE}{key}/match.html?season={s}&id={info['id']}&smoke={BUST}"

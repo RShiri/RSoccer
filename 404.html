@@ -39,7 +39,7 @@
   [data-site-style="d"] .code span, [data-site-style="d"] h1::before, [data-site-style="d"] .he h1::after { color: #4f6b00; }
   [data-site-style="d"] nav a:hover, [data-site-style="d"] nav a:focus-visible { border-color: #4f6b00; color: #4f6b00; }
 </style>
-<script>try { if (localStorage.getItem("rsoccer-style") === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) {}</script>
+<script>var st = "d"; try { st = localStorage.getItem("rsoccer-style") || localStorage.getItem("site-style") || "d"; } catch (e) {} if (st === "d") document.documentElement.setAttribute("data-site-style", "d");</script>
 </head>
 <body>
 <main>
