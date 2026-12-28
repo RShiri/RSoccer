@@ -142,3 +142,15 @@ def test_half_written_match_is_due(world):
     a = world.add("a", 1)
     (a / "matches" / "2026-27" / "a0.json").write_text('{"events": [1, ')
     assert len(S.due_matches(S.leagues()[0], S.now_utc())[1]) == 1
+
+
+def test_two_updates_never_run_at_once(world):
+    a = world.add("a", 1)
+    held = S.take_lock(S.UPDATE_LOCK)
+    assert held
+    assert S.take_lock(S.UPDATE_LOCK) is None
+    world.run()                                                # another update holds the lock: this one leaves it alone
+    assert saved(a) == 0
+    held.close()
+    world.run()
+    assert saved(a) == 1

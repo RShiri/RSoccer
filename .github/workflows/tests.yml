@@ -1,0 +1,34 @@
+# Every push to main and every pull request: the unit tests of the tools and of the site's shared scripts.
+# The repository holds 15,000 data files, so only the folders the tests read are checked out.
+# Some tests run site/util.js in node, which the runner already has. The updater itself runs on Windows; tests/conftest.py
+# stands in for the two Windows-only things it uses.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            tests
+            site
+            leagues
+            pv/live/laliga
+            laliga/data
+            cross
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas pytest
+      - run: python -m pytest -q -rs tests

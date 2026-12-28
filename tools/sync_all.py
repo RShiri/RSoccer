@@ -372,8 +372,8 @@ def on_main():
 # Files people edit by hand. Uncommitted changes there mean someone is mid-edit: publishing then would
 # build pages from half-done code and commit it under "[RSoccer] update", so the run waits.
 HAND_EDITED = ["site", "tools", "tests", ".github", "assets", ".gitignore", ".nojekyll", "home.js", "home.css", "cross.js",
-               "sw.js", "404.html", "CLAUDE.md", "PLAN.md", "README.md", "README_HE.md", "ARCHIVE_PLAN.md", "DEVELOPMENT.md",
-               "PROGRESS.md", "leagues/seriea/site", ":(glob)leagues/*/league.json", "leagues/teams_he.json",
+               "sw.js", "404.html", "status.html", "CLAUDE.md", "PLAN.md", "README.md", "README_HE.md", "ARCHIVE_PLAN.md",
+               "DEVELOPMENT.md", "PROGRESS.md", "leagues/seriea/site", ":(glob)leagues/*/league.json", "leagues/teams_he.json",
                "leagues/roles.json", "leagues/player_photos.json"]
 # index.html is both: written by hand, and make_pages.py re-versions its links (?v=) and its <!--rs-meta--> block.
 # A change beyond those is a hand edit (index_hand_edited()).

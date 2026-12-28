@@ -74,6 +74,11 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   Monday is still unanalysed, 3+ matches have no result, or nothing was committed for 4 days; it closes the issue when clear.
   Manual run with `test` ticked opens a test issue. Splitting the season file was measured and dropped: 0.12 MB gzipped.
 
+* **`status.html`** (2026-12-26, linked from the home page's footer): the same `health.json` and `run.json` for a visitor, per competition, English and Hebrew.
+  Hand-edited at the root, reads both files in the browser, writes nothing. Ligat HaAl is in its `BY_HAND` list: all its matches are "partial" by design.
+* **Unit tests on GitHub** (2026-12-26, `.github/workflows/tests.yml`): `pytest tests` on every push to main and pull request, on Linux with a sparse checkout (add a
+  folder there when a test starts to read it). `tests/conftest.py` stands in for `msvcrt` and `taskkill`, which only Windows has.
+
 ## Skills: which one for which work (reviewed 2026-12-21, all already installed)
 * **Changing how a page looks or works: `impeccable`** (`audit` / `critique` / `polish` / `harden`). Keep the site's own look (the tokens at the top
   of `site/styles.css`: Barlow Condensed, one lime signal colour, cut corners); don't let a skill replace it. Its launcher downloads a program on
@@ -144,7 +149,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   files, stars, m/ stubs, pv/roles/cross files) are neither rewritten nor removed, and data/index.js / players_all.js / player_lab/_index.js keep
   their past entries. Only `--past-seasons` (or `RSOCCER_PAST_SEASONS=1`, inherited by children) changes them, logged loudly. `rs_common.frozen()`.
 * **Publish commits only generated paths** (2026-12-22, `sync_all.generated_paths()`: `<key>/`, team_logos, pv, roles, cross, run/health/hub/search/leagues/rsoccer.js,
-  sitemap, index.html's versions); `HAND_EDITED` (also .github, assets, 404.html, roles/player_photos.json) blocks it, re-checked after make_pages; a stale
+  sitemap, index.html's versions); `HAND_EDITED` (also .github, assets, 404.html, status.html, roles/player_photos.json) blocks it, re-checked after make_pages; a stale
   `.git/index.lock` (30 min+, no git running) is removed. Children run with `PYTHONUTF8=1` (`rs_common.child_env`). `tools/rs_common.py`: one league filter
   (`leagues("site"|"updating"|"live")`) and one name fold (`ascii_name`: ø→o before NFKD). `run.json` keeps each competition's latest `{rc, note, time}`;
   a fixtures rebuild that works clears an earlier failure. health.json has `partial` / `oldest_partial` (alert past 21 days).

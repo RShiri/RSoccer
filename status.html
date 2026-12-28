@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-league="home">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0c0d10" />
+<title>Site status · RSoccer</title>
+<meta name="description" content="Is RSoccer up to date? For every competition: matches played, analysed and waiting, when the data last changed and how the last update ended." />
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="assets/manifest.webmanifest" />
+<link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css" />
+<script src="https://rshiri.github.io/assets/brand/brand.js"></script>
+<script>/* the same head script as index.html: design D and Hebrew before the first paint */
+(function () { try { var q = /[?&]style=([acd])\b/.exec(location.search), k = "rsoccer-style"; if (q) localStorage.setItem(k, q[1]); if ((q ? q[1] : localStorage.getItem(k)) === "d") document.documentElement.setAttribute("data-site-style", "d"); } catch (e) { if (/[?&]style=d\b/.test(location.search)) document.documentElement.setAttribute("data-site-style", "d"); } })();
+if (document.documentElement.getAttribute("data-site-lang") === "he") { document.documentElement.lang = "he"; document.documentElement.dir = "rtl"; }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="home.css" />
+<!-- Hand-written, like 404.html (sync_all.py HAND_EDITED). It only reads health.json and run.json, which the updater writes. -->
+<style>
+  .st-hero { grid-template-columns: minmax(0, 1fr); }
+  .st-hero .wordmark { font-size: clamp(42px, 7vw, 76px); }
+  .st-hero .lede { max-width: 66ch; }
+  .st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+  .st { --acc: var(--lime); border-top: 3px solid var(--acc) !important; padding: 14px 16px !important; display: flex; flex-direction: column; }
+  .st h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; font: 800 24px/1.1 var(--cond); letter-spacing: .02em; color: var(--ink); }
+  .st h3 small { font: 600 14px/1.2 var(--body); color: var(--muted); text-transform: none; letter-spacing: 0; }
+  .st .say { display: flex; gap: 9px; margin: 10px 0 12px; font-size: 15px; font-weight: 600; }
+  .st .say i { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--win); }
+  .st .say.look i { background: #ffb020; border-radius: 0; transform: rotate(45deg); }
+  .st .say.hand i { background: none; border: 2px solid var(--muted); }
+  html[data-site-style="d"] .st .say.look i { background: #a14a00; }
+  .st dl { display: grid; grid-template-columns: auto auto; gap: 0; margin: 0; font-size: 15px; }
+  .st dt, .st dd { margin: 0; padding: 6px 0; border-top: 1px solid var(--hair); }
+  .st dt { color: var(--muted); }
+  .st dd { text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .st .why { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .st-text { max-width: 74ch; font-size: 16px; line-height: 1.6; }
+  .st-text p { margin: 0 0 12px; color: var(--muted); } .st-text b { color: var(--ink); }
+  .st-text ul { margin: 0; padding-inline-start: 20px; color: var(--muted); } .st-text li { margin-bottom: 8px; }
+  .st-text a { color: var(--lime); }
+  .st-msg { margin: 0; font-size: 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="hub">
+  <section class="hero st-hero">
+    <div>
+      <h1 class="wordmark" data-he="מצב האתר">Site status</h1>
+      <p class="lede" id="sum" role="status">Reading the last update…</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="hComp">
+    <div class="block-head"><h2 id="hComp" data-he="לפי תחרות">Each competition</h2></div>
+    <div class="st-grid" id="grid"></div>
+  </section>
+
+  <section class="block" aria-labelledby="hMean">
+    <div class="block-head"><h2 id="hMean" data-he="מה כל מספר אומר">What the numbers mean</h2></div>
+    <div class="st-text">
+      <ul>
+        <li data-he-html="<b>שוחקו</b>: משחקי העונה הזו שיש להם תוצאה."><b>Played</b>: matches of this season with a result.</li>
+        <li data-he-html="<b>נותחו</b>: משחקים שיש להם עמוד מלא, עם כל בעיטה וכל מסירה."><b>Analysed</b>: matches with a full page, every shot and every pass.</li>
+        <li data-he-html="<b>ממתינים</b>: משחקים ששוחקו ועדיין יש להם רק תוצאה. ביום או יומיים שאחרי מחזור זה רגיל."><b>Waiting</b>: played, but only the result is in. Normal for a day or two after a round.</li>
+        <li data-he-html="<b>חלקיים</b>: משחקים שנותחו בלי נתוני האירועים של WhoScored. חסר בהם חלק מהפירוט, והעדכון מנסה להשלים אותם במשך 21 יום."><b>Partial</b>: analysed without WhoScored's events. Some detail is missing, and the updater tries to complete them for 21 days.</li>
+        <li data-he-html="<b>בלי תוצאה</b>: המועד של המשחק עבר ואין תוצאה. בדרך כלל משחק שנדחה."><b>No result yet</b>: the date has passed and there is no score. Usually a postponed match.</li>
+        <li data-he-html="<b>האיסוף האחרון</b>: איך הסתיימה הריצה האחרונה שחיפשה משחקים חדשים. ריצה שנכשלה לא מוחקת כלום: באתר נשארים הנתונים הטובים האחרונים."><b>Last collection</b>: how the last run that looked for new matches ended. A failed run deletes nothing: the site keeps the last good data.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="hHow">
+    <div class="block-head"><h2 id="hHow" data-he="איך זה נבדק">How it is checked</h2></div>
+    <div class="st-text">
+      <p data-he-html="כל בוקר GitHub קורא את אותם שני קבצים שהעמוד הזה מציג, ופותח התראה כשעדכון נכשל, כשמשחק מלפני יום שני האחרון עדיין ממתין, כשלשלושה משחקים או יותר אין תוצאה, או כששום דבר לא פורסם ארבעה ימים.">Every morning GitHub reads the same two files this page shows, and raises an alert when an update failed, when a match from before last Monday is still waiting, when three or more matches have no result, or when nothing was published for four days.</p>
+      <p data-he-html="בדיקה נפרדת פותחת את העמודים הראשיים בדפדפן אמיתי, בגודל מחשב ובגודל טלפון, אחרי כל פרסום.">A separate check opens the main pages in a real browser, at computer and phone size, after every publish.</p>
+      <p><a href="https://github.com/RShiri/RSoccer/actions" data-he="הבדיקות ב־GitHub">The checks on GitHub</a></p>
+    </div>
+  </section>
+
+  <footer class="foot"><a href="index.html" data-he="חזרה לעמוד הראשי">Back to the home page</a></footer>
+</main>
+<script src="leagues.js"></script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement, data = null;
+  // events saved by hand from another source, so "partial" is how it is and not a fault (league.json "scrape": "manual")
+  var BY_HAND = { ligat: 1 };
+  var he = function () { return root.getAttribute("data-site-lang") === "he"; };
+  var T = function (en, h) { return he() ? h : en; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var N = function (v) { return (v || 0).toLocaleString("en-US"); };
+  // "2026-12-25 06:50" (the updater's clock, Israel) and "2026-12-21T05:00:00Z" both become "21 December 2026"
+  var when = function (s) {
+    var d = new Date(String(s || "").slice(0, 10) + "T12:00:00Z");
+    return isNaN(d) ? T("unknown", "לא ידוע") : d.toLocaleDateString(he() ? "he-IL" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  };
+
+  function state(l) {
+    var lg = (window.RS_LEAGUES || []).filter(function (x) { return x.key === l.key; })[0] || { name: l.key, he: l.key };
+    var r = (data.run.leagues || {})[l.key], hand = !!BY_HAND[l.key], bad = !!(r && r.rc), look = [], why = [];
+    if (bad) look.push(T("The last collection failed", "האיסוף האחרון נכשל"));
+    if (l.waiting && !hand) look.push(T(N(l.waiting) + (l.waiting === 1 ? " match is" : " matches are") + " waiting", l.waiting === 1 ? "משחק אחד ממתין" : N(l.waiting) + " משחקים ממתינים"));
+    if (l.overdue >= 3) look.push(T(N(l.overdue) + " matches have no result", "ל־" + N(l.overdue) + " משחקים אין תוצאה"));
+    if (l.partial && !hand) look.push(T(N(l.partial) + (l.partial === 1 ? " match is" : " matches are") + " partial", l.partial === 1 ? "משחק אחד חלקי" : N(l.partial) + " משחקים חלקיים"));
+    if (bad && !l.waiting) why.push(String(l.data_updated).slice(0, 10) > String(r.time).slice(0, 10)
+      ? T("No match is missing: the data was updated after the failed run.", "אף משחק לא חסר: הנתונים עודכנו אחרי הריצה שנכשלה.")
+      : T("No match is missing.", "אף משחק לא חסר."));
+    if (hand) why.push(T("Every match counts as partial here, by design: WhoScored does not cover it for this site. The events come from Sofascore, saved by hand once a round, without the order of play.",
+      "כאן כל המשחקים נספרים כחלקיים, בכוונה: האתר לא לוקח את הליגה הזו מ־WhoScored. האירועים מגיעים מ־Sofascore, נשמרים ידנית פעם במחזור, ובלי סדר המהלכים."));
+    return { l: l, lg: lg, run: r, bad: bad, hand: hand, look: look, why: why };
+  }
+
+  function card(s) {
+    var l = s.l, cls = s.look.length ? "look" : s.hand ? "hand" : "ok";
+    var say = s.look.length ? s.look.join(". ") : s.hand ? T("Up to date, collected by hand", "מעודכן, נאסף ידנית") : T("Up to date", "מעודכן");
+    var last = s.hand ? T("by hand", "ידני") : !s.run ? T("unknown", "לא ידוע") : (s.bad ? T("failed, ", "נכשל, ") : T("worked, ", "הצליח, ")) + when(s.run.time);
+    var rows = [[T("Played", "שוחקו"), N(l.played)], [T("Analysed", "נותחו"), N(l.analysed)], [T("Waiting", "ממתינים"), N(l.waiting)], [T("Partial", "חלקיים"), N(l.partial)],
+      [T("No result yet", "בלי תוצאה"), N(l.overdue)], [T("Data updated", "הנתונים עודכנו"), when(l.data_updated)], [T("Last collection", "האיסוף האחרון"), last]];
+    return '<article class="panel st" style="--acc:' + esc(s.lg.accent || "#d7ff3a") + '"><h3><span>' + esc(T(s.lg.name, s.lg.he)) + '</span><small dir="ltr">' + esc(l.season) + "</small></h3>" +
+      '<p class="say ' + cls + '"><i aria-hidden="true"></i><span>' + esc(say) + ".</span></p><dl>" +
+      rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" +
+      s.why.map(function (w) { return '<p class="why">' + esc(w) + "</p>"; }).join("") + "</article>";
+  }
+
+  function draw() {
+    document.title = T("Site status · RSoccer", "מצב האתר · RSoccer");
+    if (!data) return;
+    if (data.error) {
+      document.getElementById("sum").textContent = T("The status files did not load. Try again in a minute.", "קובצי המצב לא נטענו. נסו שוב בעוד דקה.");
+      return;
+    }
+    var all = data.health.leagues.map(state), sum = function (k) { return all.reduce(function (a, s) { return a + (s.l[k] || 0); }, 0); };
+    var failed = all.filter(function (s) { return s.bad; }), names = failed.map(function (s) { return T(s.lg.name, s.lg.he); }).join(T(" and ", ", "));
+    var newest = all.map(function (s) { return s.l.data_updated; }).sort().pop(), days = Math.floor((Date.now() - new Date(String(newest).replace(" ", "T") + "+02:00")) / 864e5);
+    document.getElementById("sum").textContent =
+      T(N(sum("analysed")) + " of " + N(sum("played")) + " matches played this season are analysed. ", N(sum("analysed")) + " מתוך " + N(sum("played")) + " המשחקים ששוחקו העונה נותחו. ") +
+      (failed.length ? T("The last collection failed for " + names + ". ", "האיסוף האחרון נכשל בתחרויות: " + names + ". ") : "") +
+      T("Data last updated on ", "הנתונים עודכנו לאחרונה ב־") + when(newest) + (days >= 4 ? T(", " + days + " days ago: updates may have stopped.", ", לפני " + days + " ימים: ייתכן שהעדכונים נעצרו.") : ".");
+    document.getElementById("grid").innerHTML = all.map(card).join("");
+  }
+
+  // the hour in the address: the service worker (sw.js) answers from the phone's copy, which can be a visit old
+  var get = function (f) { return fetch(f + "?h=" + Math.floor(Date.now() / 36e5)).then(function (r) { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); }); };
+  Promise.all([get("health.json"), get("run.json")]).then(function (d) { data = { health: d[0], run: d[1] }; }, function (e) { data = { error: e }; }).then(draw);
+  new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ["data-site-lang"] });
+  if (he()) draw();
+})();
+</script>
+<script src="rsoccer.js"></script>
+</body>
+</html>
