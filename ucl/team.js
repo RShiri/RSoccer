@@ -494,6 +494,55 @@
     host.innerHTML = line + card("f", "Created, xG per game", "יצרה, xG למשחק") + card("a", "Allowed, xG per game", "אפשרה, xG למשחק");
   }
 
+  // what the goalkeeper does with the ball (../pv/keeper_<key>.js, tools/keeper_play.py): shares of all his passes, and what the
+  // long kicks lead to. The file has only the seasons with data, so the section stays hidden for the others.
+  var KP_LOAD = 0;
+  function renderKeeper() {
+    var box = document.getElementById("tpKeeper"), wrap = document.getElementById("tpKeeperBox"), he = window.RS_U.he();
+    if (!box) return;
+    if (!window.LL_KP) {
+      if (!KP_LOAD) { KP_LOAD = 1; load("../pv/keeper_" + location.pathname.split("/").slice(-2)[0] + ".js", function () { if (window.LL_KP) renderKeeper(); }); }
+      wrap.hidden = true; return;
+    }
+    var S = window.LL_KP[season] || {}, o = S[team];
+    wrap.hidden = !o;
+    if (!o) return;
+    var sum = function (t) { return t.d + t.m + t.x + t.h + t.l; }, names = Object.keys(S), L = {};
+    names.forEach(function (t) { ["d", "m", "x", "h", "l", "hw", "k", "kn", "g"].forEach(function (k) { L[k] = (L[k] || 0) + S[t][k]; }); L.len = (L.len || 0) + S[t].len * (S[t].h + S[t].l); });
+    var pct = function (a, b) { return b ? a / b * 100 : 0; };
+    var rank = function (f) { var v = f(o); return 1 + names.filter(function (t) { return f(S[t]) > v + 1e-9; }).length; };
+    var ROWS = [["d", "To a defender", "לשחקן הגנה", "#5cc46b", "Completed to a defender, at any distance", "מסירה מוצלחת לשחקן הגנה, מכל מרחק"],
+      ["m", "Short to midfield or attack", "קצר לקישור או להתקפה", "#4aa3ff", "Completed, under 32 metres", "מסירה מוצלחת, עד 32 מטר"],
+      ["h", "Long, into a header duel", "ארוך, למאבק אווירי", "#ff9d3d", "The next touch is two players jumping for it", "הנגיעה הבאה היא שני שחקנים שקופצים לכדור"],
+      ["l", "Long, no duel", "ארוך, בלי מאבק", "#a7adb8", "Controlled, headed away freely or out of play", "נשלט, הורחק בלי מאבק או יצא החוצה"],
+      ["x", "Short and lost", "קצר ואבד", "#ff5470", "A failed pass under 32 metres", "מסירה שלא הצליחה, עד 32 מטר"]];
+    var n = sum(o), N = sum(L), mx = Math.max.apply(null, ROWS.map(function (r) { return Math.max(pct(o[r[0]], n), pct(L[r[0]], N)); })) || 1;
+    var one = "<div class='card tp-ch'><h3>" + bi("Share of his passes", "חלק מהמסירות שלו") + "</h3>" + ROWS.map(function (r) {
+      var v = pct(o[r[0]], n), l = pct(L[r[0]], N);
+      return "<div class='tp-ch-row' data-tip='" + esc((he ? r[5] : r[4]) + " · " + o[r[0]] + (he ? " מסירות · ממוצע הליגה " : " passes · league average ") + l.toFixed(0) + "%") + "'><span class='tp-ch-k'><i style='background:" + r[3] + "'></i>" + bi(r[1], r[2]) + "</span>" +
+        "<span class='tp-ch-bar'><b style='width:" + (v / mx * 100).toFixed(1) + "%;background:" + r[3] + "'></b><em style='inset-inline-start:" + (l / mx * 100).toFixed(1) + "%'></em></span><span class='tp-ch-v'>" + v.toFixed(0) + "%</span></div>";
+    }).join("") + "<p class='tp-note'>" + bi(n + " passes in " + o.g + " matches.", n + " מסירות ב־" + o.g + " משחקים.") + "</p></div>";
+    var row = function (en, h, v, l, unit, d) {      // coloured only where more is clearly better, and there is enough of it
+      var cls = d ? (v > l * 1.1 ? " up" : v < l * 0.9 ? " dn" : "") : "";
+      return "<div class='tp-win-row'><span>" + bi(en, h) + "</span><b class='" + cls + "'>" + v.toFixed(0) + unit + "</b><small>" + (he ? "ליגה " : "league ") + l.toFixed(0) + unit + "</small></div>";
+    };
+    var few = o.h < 20, tg = o.t.filter(function (t) { return t[1] > 1; }).slice(0, 3);
+    var two = "<div class='card tp-wins-side'><h3>" + bi("After the long kicks", "אחרי הבעיטות הארוכות") + "</h3>" +
+      row("Header duels won", "מאבקים אוויריים שהקבוצה ניצחה", pct(o.hw, o.h), pct(L.hw, L.h), "%", !few) +
+      row("Has the ball next", "הכדור נשאר אצלה", pct(o.k, o.kn), pct(L.k, L.kn), "%", o.kn >= 40) +
+      row("Average length", "אורך ממוצע", o.len, L.len / (L.h + L.l || 1), he ? " מ'" : " m", false) +
+      (tg.length ? "<p class='tp-kp-t'>" + bi("Who goes up for them:", "מי עולה לכדורים האלה:") + " " + tg.map(function (t) {
+        return "<span class='tp-kp-p'><a href='" + esc(profUrl(t[0])) + "'><bdi>" + esc(t[0]) + "</bdi></a> " + bi("(won " + t[2] + " of " + t[1] + ")", "(ניצח " + t[2] + " מתוך " + t[1] + ")") + "</span>";
+      }).join("") + "</p>" : "") +
+      "<p class='tp-note'>" + (few ? bi("Only " + o.h + " duels so far, so read the percentage with care.", "רק " + o.h + " מאבקים עד עכשיו, אז כדאי להתייחס לאחוז בזהירות.") + " " : "") +
+      bi("Has the ball next: the next completed pass, shot or foul won was the club's.", "הכדור נשאר אצלה: המסירה המוצלחת, הבעיטה או העבירה הבאה הייתה שלה.") + "</p></div>";
+    var fd = function (t) { return pct(t.d, sum(t)); }, fh = function (t) { return pct(t.h, sum(t)); }, T = names.length;
+    var line = "<p class='tp-ch-style'>" + biHtml(
+      "Finds a defender with <b>" + fd(o).toFixed(0) + "%</b> of his passes (" + ordinal(rank(fd)) + " of " + T + ") and sends <b>" + fh(o).toFixed(0) + "%</b> into a header duel (" + ordinal(rank(fh)) + " of " + T + "; 1st = the most).",
+      "מוצא שחקן הגנה ב־<b>" + fd(o).toFixed(0) + "%</b> מהמסירות (מקום " + rank(fd) + " מ־" + T + ") ושולח <b>" + fh(o).toFixed(0) + "%</b> למאבק אווירי (מקום " + rank(fh) + " מ־" + T + "; מקום 1 = הכי הרבה).") + "</p>";
+    box.innerHTML = line + one + two;
+  }
+
   // where the club wins the ball (12 x 8 zones, ../pv/chances_<key>_<season>.js "w"), against the league's share
   function renderWins() {
     var he = window.RS_U.he, host = document.getElementById("tpWins");
@@ -576,7 +625,7 @@
     sumBlock("tpConcededSum", T.concededSum, T.conceded.length, leagueShares("concededSum"), true);
     goalMap("tpScoredMap", T.scored, null, false);
     sumBlock("tpScoredSum", T.scoredSum, T.scored.length, leagueShares("scoredSum"), false);
-    renderFlanks(); renderTiming(); renderChances(); renderWins();
+    renderFlanks(); renderTiming(); renderChances(); renderKeeper(); renderWins();
     document.getElementById("tpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
     document.getElementById("tpCompare").href = "compare.html#" + encodeURIComponent(season);
     document.getElementById("footNote").textContent = "Team page · season " + season + " · " + T.mp + " matches with event data · generated " + (IDX.generated || "");
@@ -584,6 +633,7 @@
   // a season without the deep-scraped layer (no matches_detail, so no team_pages entries, e.g. UCL 2022-23):
   // the hero and next matches come from the results, every other block says why it is empty
   function renderNoRich() {
+    document.getElementById("tpKeeperBox").hidden = true;
     var teams = (D.standings || []).map(function (r) { return r.team; }).sort();
     if (teams.indexOf(team) < 0) team = teams[0];
     document.getElementById("teamSel").innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
