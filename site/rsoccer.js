@@ -21,7 +21,8 @@
     "overflow-x:auto;background:var(--rs-bg,#0c0d10);backdrop-filter:blur(6px);border-bottom:1px solid var(--rs-line,#242830);scrollbar-width:none}" +
     ".rs-bar.rsc::-webkit-scrollbar{display:none}" +
     ".rs-bar.rsc .rs-bar__brand,.rs-bar.rsc .rs-bar__back,.rs-bar.rsc .rs-bar__about{display:none!important}" +
-    ".rsc-nav{display:flex;align-items:stretch;flex:0 0 auto}" +
+    // the competitions give way first and scroll sideways; search, language and design always stay in view
+    ".rs-bar.rsc .rsc-nav{display:flex;align-items:stretch;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}.rs-bar.rsc .rsc-nav::-webkit-scrollbar{display:none}.rsc-nav a{flex:0 0 auto}" +
     ".rs-bar.rsc .rsc-nav a{--acc:var(--rs-accent,#d7ff3a);display:flex;align-items:center;gap:8px;padding:11px 16px;white-space:nowrap;" +
     "text-decoration:none;font:700 14px/1 var(--rs-display,'Barlow Condensed','Arial Narrow',sans-serif);letter-spacing:.08em;" +
     "text-transform:uppercase;color:var(--rs-muted,#8b929d);border-bottom:3px solid transparent}" +
@@ -61,14 +62,17 @@
     ".rs-bar.rsc .rs-bar__lang{display:inline-block!important;font:600 11px/1 var(--rs-body,system-ui,sans-serif)!important;padding:3px 6px!important;min-width:0!important;height:auto!important;" +
     "opacity:.6;background:transparent!important;border:1px solid var(--rs-line,#242830)!important;color:var(--rs-muted,#8b929d)!important;cursor:pointer}" +
     ".rs-bar.rsc .rs-bar__lang:hover{opacity:1}" +
-    // phones: search + language on the first row, always in view; the competitions scroll sideways below
-    "@media (max-width:720px){.rs-bar.rsc{flex-wrap:wrap;overflow-x:visible;padding:0}" +
+    // laptops: the same row, a little tighter (design C's letters are the widest)
+    "@media (max-width:1500px){.rs-bar.rsc .rsc-nav a{padding-inline:9px}.rsc-search input{width:160px}}" +
+    "@media (min-width:1241px) and (max-width:1360px){html[data-site-style=c] .rs-bar.rsc .rsc-nav a{padding-inline:6px;gap:6px;letter-spacing:.03em}}" +
+    // narrower: search, language and design on the first row, always in view; the competitions below
+    "@media (max-width:1240px){.rs-bar.rsc{flex-wrap:wrap;overflow-x:visible;padding:0}" +
     ".rs-bar.rsc .rsc-search{order:1;flex:1 1 0;min-width:0;margin:0;padding:6px 4px 6px 8px}" +
-    ".rsc-search input{width:100%;max-width:none;font-size:16px;padding:7px 10px}" +   // 16px: iOS doesn't zoom the page on focus
+    ".rsc-search input{width:100%;max-width:420px;padding:7px 10px}" +
     ".rs-bar.rsc .rs-bar__end{order:2}" +
-    ".rs-bar.rsc .rsc-nav{order:3;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--rs-line,#242830)}" +
-    ".rs-bar.rsc .rsc-nav::-webkit-scrollbar{display:none}" +
-    ".rs-bar.rsc .rsc-nav a{padding:10px 12px;font-size:13px}.rs-bar.rsc .rsc-nav a.rsc-home{font-size:15px}}";
+    ".rs-bar.rsc .rsc-nav{order:3;flex:1 0 100%;border-top:1px solid var(--rs-line,#242830)}" +
+    ".rs-bar.rsc .rsc-nav a{padding:10px 12px;font-size:13px}.rs-bar.rsc .rsc-nav a.rsc-home{font-size:15px}}" +
+    "@media (max-width:720px){.rsc-search input{max-width:none;font-size:16px}}";   // 16px: iOS doesn't zoom the page on focus
 
   /* ---- search: clubs and players of every competition's current season (search.js, loaded on first use) ---- */
   var IDXS = null, loading = false, failed = false, res = null, hits = [], sel = 0;
@@ -208,6 +212,9 @@
     }
     nav.setAttribute("aria-label", he() ? "תחרויות" : "Competitions");
     nav.innerHTML = links();
+    // where the row scrolls (phones), start with this page's competition in view; the page itself doesn't move
+    var on = nav.querySelector("a.on");
+    if (on && nav.scrollWidth > nav.clientWidth) { var nr = nav.getBoundingClientRect(), or = on.getBoundingClientRect(); nav.scrollLeft += (or.left + or.right - nr.left - nr.right) / 2; }
     skipLink();
     var lb = bar.querySelector(".rs-bar__lang");
     if (lb) lb.hidden = false;

@@ -139,6 +139,9 @@ table.lead .ph { width: 26px; height: 26px; object-fit: cover; background: var(-
 .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--z); margin-inline-end: 6px; vertical-align: -1px; }
 .mini td { padding: 5px 6px; }
 .bar { position: relative; height: 6px; background: var(--line); min-width: 60px; }
+/* two columns on a small laptop: the xG table keeps the difference and its bar, so it fits its card */
+@media (min-width: 981px) and (max-width: 1160px) { .mini .hide-s { display: none; } }
+@media (max-width: 560px) { .mini .bar { min-width: 40px; } }
 .bar i { position: absolute; top: 0; bottom: 0; background: var(--acc); }
 .bar i.n { background: var(--neg); }
 .empty { color: var(--dim); font-size: 13px; padding: 8px 0; }
