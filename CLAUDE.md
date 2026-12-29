@@ -207,6 +207,9 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   Also `pv/chains/<key>/<id>.js` (`LL_CHAIN`, `chain_of()`): the move before each goal / 0.1+ xG chance, valued action by action, for
   the Match Centre block "The move before the shot" (match.js `buildChain`); the chances file's `w` (12x8 ball wins per club, `op`
   opponent passes, `wx` mean height) feeds the team page "Where they win the ball". Player Lab "Against his position" = `plStrips()`.
+* **The goalkeeper's passing** (2026-12-29, the user's request): `tools/keeper_play.py` (run by sync_all after possession_value) reads the raw WhoScored files and writes `pv/keeper_<key>.js`
+  (`LL_KP`, season -> club; newest season only, `{}` for Ligat HaAl): each keeper pass is one of to a defender / short / short lost / long into an aerial duel / long without one, plus
+  duels won, who had the ball next and who goes up. Team page section "What the goalkeeper does with the ball" (`renderKeeper`, hidden for a season without data). `tests/test_keeper_play.py`.
 * **Official highlights** (2026-12-22, the user's choice: La Liga 2026-27, Real Madrid and Barcelona only): `tools/videos.py` (sync_all runs it after live_extra) reads
   FotMob's match page field `content.matchFacts.highlights` (a YouTube link), keeps it only if YouTube's oEmbed answers and the channel is in league.json
   `"videos": {"teams": {season: [clubs]}, "channels": ["@LaLiga"]}`, and writes `pv/video/<key>.js` (`LL_VID`, match id -> `{y, ch}`; every competition gets one,
