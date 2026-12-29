@@ -151,12 +151,15 @@
   }
 
   /* ---------- full club reports written by hand (season -> club -> page). A pilot: one club so far ---------- */
-  var REPORTS = { "2026-27": { "Barcelona": "https://rshiri.github.io/reports/barcelona/" } };
+  var REPORTS = { "2026-27": {      // club -> [address, Hebrew name, does it name players to sign]
+    "Barcelona": ["https://rshiri.github.io/reports/barcelona/", "ברצלונה", true],
+    "Arsenal": ["https://rshiri.github.io/reports/arsenal/", "ארסנל", false] } };
   function renderFull() {
-    var url = (REPORTS[season] || {})[team];
+    var r = (REPORTS[season] || {})[team], url = r && r[0];
     document.getElementById("tpFull").innerHTML = !url ? "" : '<a class="tp-full" href="' + esc(url) + '" target="_blank" rel="noopener"><span class="tp-pilot">' + bi("Pilot", "פיילוט") + "</span><b>" +
-      bi("Full report: how to play against " + team, "דוח מלא: איך משחקים נגד ברצלונה") + "</b><span>" +
-      bi("How they play, where they concede, what to fix and who to sign.", "איך היא משחקת, איפה היא סופגת, מה כדאי לתקן ואת מי להחתים. הדוח באנגלית.") + "</span></a>";
+      bi("Full report: how to play against " + team, "דוח מלא: איך משחקים נגד " + r[1]) + "</b><span>" +
+      (r[2] ? bi("How they play, where they concede, what to fix and who to sign.", "איך היא משחקת, איפה היא סופגת, מה כדאי לתקן ואת מי להחתים. הדוח באנגלית.")
+        : bi("How they play, where they concede, how to play them and what to fix.", "איך היא משחקת, איפה היא סופגת, איך לשחק נגדה ומה כדאי לתקן. הדוח באנגלית.")) + "</span></a>";
   }
 
   /* ---------- season story: team_story.js (shared with the UCL team page) ---------- */
