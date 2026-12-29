@@ -1,0 +1,276 @@
+{
+ "mp": 17,
+ "ranks": {
+  "h1": {},
+  "what": {
+   "xgA_pg": 1,
+   "bigA_pg": 1,
+   "poss": 3,
+   "box_entry_pg": 1,
+   "shots_pg": 12
+  },
+  "weak": {
+   "trans_xg_pg": 3,
+   "cha_corner": 14,
+   "cp5_pct": 20
+  },
+  "plan": {
+   "cp5_pct": 20
+  },
+  "buildup": {
+   "gk_short_pct": 5,
+   "long_share": 3
+  },
+  "keeperplay": {
+   "kp_def": 17,
+   "kp_mid": 1,
+   "kp_duel": 11
+  },
+  "press": {
+   "ppda": 7,
+   "def_height": 6,
+   "regain_high_pg": 19,
+   "high_regain_shot_pg": 19,
+   "cp5_pct": 20,
+   "trans_xg_pg": 3
+  },
+  "chances": {
+   "chf_through": 1,
+   "chf_high": 18,
+   "chf_corner": 9
+  },
+  "goals": {},
+  "long": {
+   "lb_BL_ok": 18,
+   "lb_BL_xg": 18,
+   "lb_BR_ok": 1
+  },
+  "loss": {},
+  "phases": {},
+  "cards": {},
+  "keeper": {},
+  "beat": {
+   "cha_corner": 14,
+   "cha_cross": 1,
+   "lb_BL_ok": 18
+  },
+  "fix": {
+   "cp5_pct": 20,
+   "cha_corner": 14
+  }
+ },
+ "text": {
+  "h1": [
+   [
+    "Arsenal give opponents very little. Most of what they do concede comes from balls they lose themselves and from set pieces.",
+    "ארסנל כמעט לא נותנת ליריבות. רוב מה שהיא כן סופגת מגיע מכדורים שהיא עצמה מאבדת וממצבים נייחים."
+   ]
+  ],
+  "what": [
+   [
+    "**Hard to create against.** They allow {xgA_pg} xG and {bigA_pg} big chances a game, {xgA_pg.rank} and {bigA_pg.rank} of {league_n}.",
+    "**קשה לייצר נגדה.** היא מאפשרת {xgA_pg} xG ו־{bigA_pg} הזדמנויות גדולות למשחק, מקום {xgA_pg.rank} ומקום {bigA_pg.rank} מ־{league_n}."
+   ],
+   [
+    "**A possession side that reaches the box.** {poss} of the ball and {box_entry_pg} passes into the box a game ({box_entry_pg.rank}), but only {shots_pg} shots ({shots_pg.rank}).",
+    "**מחזיקה בכדור ומגיעה לרחבה.** {poss} החזקה ו־{box_entry_pg} מסירות לרחבה במשחק (מקום {box_entry_pg.rank}), אבל רק {shots_pg} בעיטות (מקום {shots_pg.rank})."
+   ],
+   [
+    "**They lean right.** {f3_R} of their passes into the final third go down that side; the league average is {f3_R.avg}.",
+    "**נוטה לימין.** {f3_R} מהמסירות שלה לשליש האחרון הולכות לצד הזה. ממוצע הליגה הוא {f3_R.avg}."
+   ]
+  ],
+  "weak": [
+   [
+    "**On the ball they lose near their own goal.** {ga_quick} of the {ga} goals against came within seconds of a loss. It happens rarely ({trans_xg_pg} xG a game, {trans_xg_pg.rank} of {league_n}), but it is punished.",
+    "**באיבודים ליד השער שלה.** {ga_quick} מ־{ga} השערים נגדה הגיעו שניות אחרי איבוד. זה קורה מעט ({trans_xg_pg} xG למשחק, מקום {trans_xg_pg.rank} מ־{league_n}), אבל זה נענש."
+   ],
+   [
+    "**On set pieces.** {ga_set} goals against, and the xG they allow from corners is {cha_corner} a game, {cha_corner.rank} of {league_n}.",
+    "**במצבים נייחים.** {ga_set} שערים נגדה, וה־xG שהיא מאפשרת מקרנות הוא {cha_corner} למשחק, מקום {cha_corner.rank} מ־{league_n}."
+   ],
+   [
+    "**In the first seconds after a loss.** They win the ball back within 5 seconds only {cp5_pct} of the time, {cp5_pct.rank} of {league_n}. A side that survives the first challenge can play.",
+    "**בשניות הראשונות אחרי איבוד.** היא מחזירה את הכדור תוך 5 שניות רק ב־{cp5_pct} מהמקרים, מקום {cp5_pct.rank} מ־{league_n}. מי ששורד את המאבק הראשון יכול לשחק."
+   ]
+  ],
+  "plan": [
+   [
+    "Press Ødegaard when he drops into his own half to receive.",
+    "ללחוץ את Ødegaard כשהוא יורד לחצי שלו לקבל כדור."
+   ],
+   [
+    "Win corners and free kicks, and put your best headers on them.",
+    "להשיג קרנות ובעיטות חופשיות, ולשלוח אליהן את הנוגחים הטובים ביותר."
+   ],
+   [
+    "When you win the ball, keep it for the first few seconds. They win it back in that time less often than most ({cp5_pct.rank} of {league_n}).",
+    "אחרי חטיפה, לשמור על הכדור בשניות הראשונות. היא מחזירה אותו אז פחות מרוב הקבוצות (מקום {cp5_pct.rank} מ־{league_n})."
+   ]
+  ],
+  "buildup": [
+   [
+    "**Short from the back, with White high on the right and Gabriel wide on the left.** {gk_short_pct} of goal kicks are short ({gk_short_pct.rank} of {league_n}), and only {long_share} of their open-play passes are long. Gabriel Magalhães covers the left side of the back line, Konsa stays right of centre, and both full-backs, White and Calafiori, pass from higher up than the holding midfielders.",
+    "**קצר מאחור, עם White גבוה בימין ו־Gabriel רחב בשמאל.** {gk_short_pct} מבעיטות השער קצרות (מקום {gk_short_pct.rank} מ־{league_n}), ורק {long_share} מהמסירות במשחק פתוח ארוכות. Gabriel Magalhães מכסה את צד שמאל של קו ההגנה, Konsa נשאר מעט ימינה מהמרכז, ושני המגנים, White ו־Calafiori, מוסרים ממקום גבוה יותר מהקשרים האחוריים."
+   ],
+   [
+    "**They progress down the right.** {f3_R} of the passes into the final third go there (league average {f3_R.avg}), {f3_L} down the left and only {f3_C} through the middle (league average {f3_C.avg}). Ødegaard, White and the right winger work that side together.",
+    "**מתקדמת בצד ימין.** {f3_R} מהמסירות לשליש האחרון הולכות לשם (ממוצע הליגה {f3_R.avg}), {f3_L} משמאל ורק {f3_C} דרך המרכז (ממוצע הליגה {f3_C.avg}). Ødegaard, White והכנף הימנית עובדים שם יחד."
+   ],
+   [
+    "**The safe outlet is Konsa,** who loses {p.konsa.recv_lost} of the balls he receives in his own half. The full-backs lose far more: Calafiori {p.calafiori.recv_lost}, White {p.white.recv_lost}. Raya's {p.raya.recv_lost} includes his long kicks.",
+    "**היציאה הבטוחה היא Konsa,** שמאבד {p.konsa.recv_lost} מהכדורים שהוא מקבל בחצי שלו. המגנים מאבדים הרבה יותר: Calafiori {p.calafiori.recv_lost}, White {p.white.recv_lost}. הנתון של Raya, {p.raya.recv_lost}, כולל את הבעיטות הארוכות שלו."
+   ]
+  ],
+  "keeperplay": [
+   [
+    "**Raya uses his defenders less than most keepers.** Only {kp_def} of his passes find a defender ({kp_def.rank} of {league_n}, league average {kp_def.avg}), and {kp_mid} go short to midfield or attack ({kp_mid.rank}). He sends {kp_duel} long into an aerial duel, most often to Havertz, who won {kp_t_w} of {kp_t_n}.",
+    "**Raya משתמש במגינים פחות מרוב השוערים.** רק {kp_def} מהמסירות שלו מוצאות שחקן הגנה (מקום {kp_def.rank} מ־{league_n}, ממוצע הליגה {kp_def.avg}), ו־{kp_mid} הולכות קצר לקישור או להתקפה (מקום {kp_mid.rank}). הוא שולח {kp_duel} למאבק אווירי, לרוב אל Havertz, שניצח {kp_t_w} מתוך {kp_t_n}."
+   ]
+  ],
+  "press": [
+   [
+    "**They slow opponents down, but do not win the ball high or fast.** Opponents get {ppda} passes for every defensive action ({ppda.rank} of {league_n}), and Arsenal defend a little further up than usual ({def_height}, league average {def_height.avg}).",
+    "**מאטה את היריבה, אבל לא חוטפת גבוה או מהר.** היריבה מוסרת {ppda} מסירות על כל פעולת הגנה (מקום {ppda.rank} מ־{league_n}), וארסנל מגינה מעט גבוה מהרגיל ({def_height}, ממוצע הליגה {def_height.avg})."
+   ],
+   [
+    "**It does not turn into balls won near goal.** {regain_high_pg} a game within 40 m of the opponent's goal is {regain_high_pg.rank} of {league_n}, and the shots that follow ({high_regain_shot_pg} a game) are {high_regain_shot_pg.rank}.",
+    "**זה לא הופך לחטיפות ליד השער.** {regain_high_pg} במשחק עד 40 מטר מהשער של היריבה הן מקום {regain_high_pg.rank} מ־{league_n}, והבעיטות שמגיעות אחריהן ({high_regain_shot_pg} במשחק) הן מקום {high_regain_shot_pg.rank}."
+   ],
+   [
+    "**The counter-press is the weak part.** {cp5_pct} of lost balls come back within 5 seconds, {cp5_pct.rank} of {league_n} (league average {cp5_pct.avg}); in the final third it is {cp_fin}. The low xG against after losses ({trans_xg_pg} a game, {trans_xg_pg.rank}) suggests that they drop into shape instead of chasing. That is a reading of the numbers; video would confirm it.",
+    "**הלחץ אחרי איבוד הוא החלק החלש.** {cp5_pct} מהכדורים חוזרים תוך 5 שניות, מקום {cp5_pct.rank} מ־{league_n} (ממוצע הליגה {cp5_pct.avg}). בשליש האחרון זה {cp_fin}. ה־xG הנמוך נגדה אחרי איבודים ({trans_xg_pg} למשחק, מקום {trans_xg_pg.rank}) רומז שהיא נסוגה למבנה ולא רודפת. זו קריאה של המספרים, ווידאו יאשר אותה."
+   ]
+  ],
+  "chances": [
+   [
+    "**From the right, on the ground, and rarely from a ball won high.** Open-play shots set up from the right are worth {af_R} xG, from the middle {af_C} and from the left {af_L}. Short passes bring the most: {fa_short_g} goals from {fa_short_xg} xG.",
+    "**מימין, על הדשא, וכמעט לא מחטיפה גבוהה.** בעיטות ממשחק פתוח שהוכנו מימין שוות {af_R} xG, מהמרכז {af_C} ומשמאל {af_L}. מסירות קצרות נותנות הכי הרבה: {fa_short_g} שערים מ־{fa_short_xg} xG."
+   ],
+   [
+    "**Through balls are the sharpest weapon.** {chf_through} xG a game is {chf_through.rank} of {league_n}, from a small number of shots ({fa_through_n}).",
+    "**מסירות העומק הן הנשק החד ביותר.** {chf_through} xG למשחק הם מקום {chf_through.rank} מ־{league_n}, ממספר קטן של בעיטות ({fa_through_n})."
+   ],
+   [
+    "**What is missing** is the quick chance: balls won high give them {chf_high} xG a game, {chf_high.rank} of {league_n}.",
+    "**מה שחסר** הוא המצב המהיר: חטיפות גבוהות נותנות לה {chf_high} xG למשחק, מקום {chf_high.rank} מ־{league_n}."
+   ],
+   [
+    "**Corners.** {co_all_n} corners brought {co_all_shots} shots, {co_all_xg} xG and {co_all_goals} goals: {chf_corner} xG a game, {chf_corner.rank} of {league_n}. Almost all are swung straight into the box; {co_worked_n} were worked short.",
+    "**קרנות.** {co_all_n} קרנות הביאו {co_all_shots} בעיטות, {co_all_xg} xG ו־{co_all_goals} שערים: {chf_corner} xG למשחק, מקום {chf_corner.rank} מ־{league_n}. כמעט כולן מורמות ישר לרחבה, {co_worked_n} שוחקו קצר."
+   ]
+  ],
+  "goals": [
+   [
+    "**Few, and many of them begin with an Arsenal mistake or loss.** {ga_error} goals came from errors in their own third and {ga_fast} from fast attacks after a loss. {ga_set} came from set pieces ({ga_corner} of them corners) and {ga_sustained} from longer attacks.",
+    "**מעט, ורבים מהם מתחילים בטעות או באיבוד שלה.** {ga_error} שערים הגיעו מטעויות בשליש שלה ו־{ga_fast} מהתקפות מהירות אחרי איבוד. {ga_set} הגיעו ממצבים נייחים ({ga_corner} מהם קרנות) ו־{ga_sustained} מהתקפות ארוכות."
+   ],
+   [
+    "**One name returns.** {p.odegaard.to_goal} of the goals began with a ball lost by Ødegaard, among them at Newcastle, at home to Manchester City and at Brentford. He is also one of the players who receive the most in midfield, so part of this is workload.",
+    "**שם אחד חוזר.** {p.odegaard.to_goal} מהשערים התחילו באיבוד של Ødegaard, בהם בניוקאסל, בבית מול מנצ׳סטר סיטי ובברנטפורד. הוא גם מהשחקנים שמקבלים הכי הרבה כדורים בקישור, אז חלק מזה הוא עומס."
+   ]
+  ],
+  "long": [
+   [
+    "Long balls work better on their left. Opponents complete {lb_BL_ok} of them there ({lb_BL_ok.rank} of {league_n}; league average {lb_BL_ok.avg}), and the xG that follows, {lb_BL_xg} a game, is {lb_BL_xg.rank}. On their right it is {lb_BR_ok} ({lb_BR_ok.rank}). {lb_BL_g} goals came from it, so this is a lead to check on video: the space behind Calafiori when he has gone forward.",
+    "כדורים ארוכים עובדים טוב יותר בצד שמאל שלה. היריבות משלימות שם {lb_BL_ok} מהם (מקום {lb_BL_ok.rank} מ־{league_n}, ממוצע הליגה {lb_BL_ok.avg}), וה־xG שבא אחריהם, {lb_BL_xg} למשחק, הוא מקום {lb_BL_xg.rank}. בצד ימין זה {lb_BR_ok} (מקום {lb_BR_ok.rank}). משם הגיעו {lb_BL_g} שערים, אז זה כיוון לבדיקה בווידאו: השטח מאחורי Calafiori כשהוא עולה."
+   ]
+  ],
+  "loss": [
+   [
+    "Where the ball is lost decides what it costs. In the final third {loss_fin_pct} of the losses led to a shot against within 15 seconds; in their own third {loss_own_pct}.",
+    "המקום של האיבוד קובע כמה הוא עולה. בשליש האחרון {loss_fin_pct} מהאיבודים הובילו לבעיטה נגדה תוך 15 שניות, ובשליש שלה {loss_own_pct}."
+   ],
+   [
+    "Gabriel Magalhães lost {p.magalhaes.loss_shots} balls that led to a shot. Ødegaard's {p.odegaard.loss_shots} were worth {p.odegaard.loss_xg} xG and brought {p.odegaard.loss_g} goals.",
+    "{p.magalhaes.loss_shots} איבודים של Gabriel Magalhães הובילו לבעיטה. ה־{p.odegaard.loss_shots} של Ødegaard היו שווים {p.odegaard.loss_xg} xG והביאו {p.odegaard.loss_g} שערים."
+   ]
+  ],
+  "phases": [
+   [
+    "**Trend.** In the first {h_first_n} matches they allowed {h_first_xga} xG a game; in the last {h_last_n}, {h_last_xga}. The attack went from {h_first_xg} to {h_last_xg}.",
+    "**מגמה.** ב־{h_first_n} המשחקים הראשונים היא אפשרה {h_first_xga} xG למשחק, וב־{h_last_n} האחרונים {h_last_xga}. ההתקפה עברה מ־{h_first_xg} ל־{h_last_xg}."
+   ],
+   [
+    "**Score.** Level, they are at their tightest ({gs_level_xga} xG against per 90) and at their least dangerous ({gs_level_xg} for). Behind, they attack hardest ({gs_trail_xg}), but that is only {gs_trail_m} minutes.",
+    "**תוצאה.** בתיקו היא הכי סגורה ({gs_level_xga} xG נגדה ל־90) והכי פחות מסוכנת ({gs_level_xg} בעד). בפיגור היא תוקפת הכי חזק ({gs_trail_xg}), אבל אלה רק {gs_trail_m} דקות."
+   ],
+   [
+    "**Home and away.** At home {v_H_xg} xG for and {v_H_xga} against a game; away {v_A_xg} and {v_A_xga}.",
+    "**בית וחוץ.** בבית {v_H_xg} xG בעד ו־{v_H_xga} נגד למשחק, בחוץ {v_A_xg} ו־{v_A_xga}."
+   ],
+   [
+    "**Against the top third of the table:** {t_top_pts} of {t_top_max} points, still creating {t_top_xg} xG a game.",
+    "**מול השליש העליון של הטבלה:** {t_top_pts} מ־{t_top_max} נקודות, ועדיין {t_top_xg} xG למשחק."
+   ],
+   [
+    "**Champions League.** {ucl_w} wins and {ucl_l} defeats from {ucl_n} matches, with more given up than in the league: {ucl_xga} xG against a game. Real Madrid hurt them in the way this page describes: {u.real_madrid_h.score}, with {u.real_madrid_h.trans} xG in the 15 seconds after Arsenal losses.",
+    "**ליגת האלופות.** {ucl_w} ניצחונות ו־{ucl_l} הפסדים ב־{ucl_n} משחקים, והיא מאפשרת שם יותר מאשר בליגה: {ucl_xga} xG למשחק. ריאל מדריד פגעה בה בדיוק כמו שהדף הזה מתאר: {u.real_madrid_h.score}, עם {u.real_madrid_h.trans} xG ב־15 שניות אחרי איבודים של ארסנל."
+   ]
+  ],
+  "cards": [
+   [
+    "Martin Ødegaard, the hub | He set up {p.odegaard.made} shots and scored {p.odegaard.np_g} goals without penalties, with {p.odegaard.pv} possession value per 90. He is also where the ball is lost most painfully: {p.odegaard.to_goal} goals against.",
+    "Martin Ødegaard, המרכז של הכול | הכין {p.odegaard.made} בעיטות וכבש {p.odegaard.np_g} שערים בלי פנדלים, עם ערך החזקה של {p.odegaard.pv} ל־90. אצלו גם האיבודים הכי כואבים: {p.odegaard.to_goal} שערים נגדה."
+   ],
+   [
+    "Declan Rice, the supplier | {p.rice.a} assists, and {p.rice.made_xg} xG from the shots he set up. Part of it comes from his corners from the left. He loses {p.rice.recv_lost} of the balls he receives in his own half, few for a midfielder.",
+    "Declan Rice, הספק | {p.rice.a} בישולים, ו־{p.rice.made_xg} xG מהבעיטות שהכין. חלק מזה מגיע מהקרנות שלו משמאל. הוא מאבד {p.rice.recv_lost} מהכדורים שהוא מקבל בחצי שלו, מעט יחסית לקשר."
+   ],
+   [
+    "Kai Havertz, the finisher | {p.havertz.np_g} goals without penalties from {p.havertz.np_xg} xG. That is above expectation, so a slower spell would be normal. Gyökeres has {p.gyokeres.np_g} goals from {p.gyokeres.np_xg} xG in {p.gyokeres.mins} minutes.",
+    "Kai Havertz, הסיומת | {p.havertz.np_g} שערים בלי פנדלים מ־{p.havertz.np_xg} xG. זה יותר מהצפוי, אז האטה תהיה טבעית. ל־Gyökeres יש {p.gyokeres.np_g} שערים מ־{p.gyokeres.np_xg} xG ב־{p.gyokeres.mins} דקות."
+   ]
+  ],
+  "keeper": [
+   [
+    "**Goalkeeper.** Raya faced {p.raya.sot} shots on target without penalties, worth {p.raya.xgot} xGOT, and conceded {p.raya.conc}. That is about what an average keeper would concede ({p.raya.prev} goals prevented). The low goals against come from the defence in front of him.",
+    "**השוער.** Raya ספג {p.raya.sot} בעיטות למסגרת בלי פנדלים, ששוות {p.raya.xgot} xGOT, וספג מהן {p.raya.conc} שערים. זה בערך מה ששוער ממוצע היה סופג ({p.raya.prev} שערים שנמנעו). מספר הספיגות הנמוך מגיע מההגנה שלפניו."
+   ]
+  ],
+  "beat": [
+   [
+    "**Set the trap for Ødegaard.** Let Konsa have the ball: he loses {p.konsa.recv_lost} of what he receives in his own half. Jump when the pass goes into Ødegaard ({p.odegaard.recv_lost}) or out to Calafiori ({p.calafiori.recv_lost}) with his back to goal.",
+    "**לשים מלכודת ל־Ødegaard.** לתת ל־Konsa את הכדור: הוא מאבד {p.konsa.recv_lost} ממה שהוא מקבל בחצי שלו. לקפוץ כשהמסירה הולכת ל־Ødegaard ({p.odegaard.recv_lost}) או החוצה ל־Calafiori ({p.calafiori.recv_lost}) עם הגב לשער."
+   ],
+   [
+    "**Attack at once after winning it in their half.** {ga_error} of the {ga} goals against came from errors in their own third. Have a runner near the box before you press.",
+    "**לתקוף מיד אחרי חטיפה בחצי שלה.** {ga_error} מ־{ga} השערים נגדה הגיעו מטעויות בשליש שלה. שיהיה שחקן ליד הרחבה עוד לפני הלחץ."
+   ],
+   [
+    "**Play for corners and free kicks.** They have brought {ga_set} goals, and Arsenal's xG against from corners is {cha_corner.rank} of {league_n}.",
+    "**לשחק על קרנות ובעיטות חופשיות.** משם הגיעו {ga_set} שערים, וה־xG נגדה מקרנות הוא מקום {cha_corner.rank} מ־{league_n}."
+   ],
+   [
+    "**Do not cross from open play.** They allow {cha_cross} xG a game that way, {cha_cross.rank} of {league_n}.",
+    "**לא להרים ממשחק פתוח.** היא מאפשרת כך {cha_cross} xG למשחק, מקום {cha_cross.rank} מ־{league_n}."
+   ],
+   [
+    "**Try the long diagonal to their left,** behind Calafiori. Opponents complete {lb_BL_ok} there. {lb_BL_g} goals have come from it, so treat it as a second option.",
+    "**לנסות אלכסון ארוך לצד שמאל שלה,** מאחורי Calafiori. היריבות משלימות שם {lb_BL_ok}. משם הגיעו {lb_BL_g} שערים, אז זו אפשרות שנייה."
+   ],
+   [
+    "**Close the right side when they attack.** Put an extra player on White and Ødegaard and leave the pass across to the left, where they create less ({af_L} xG against {af_R} from the right).",
+    "**לסגור את צד ימין כשהיא תוקפת.** לשים שחקן נוסף על White ועל Ødegaard, ולהשאיר את המסירה לצד שמאל, שם היא מייצרת פחות ({af_L} xG לעומת {af_R} מימין)."
+   ]
+  ],
+  "fix": [
+   [
+    "**Fewer risks around Ødegaard in his own half.** Give him the ball facing forward, or let Rice and Guimarães take the first pass. {p.odegaard.to_goal} goals is a small number and a clear one.",
+    "**פחות סיכונים סביב Ødegaard בחצי שלו.** לתת לו את הכדור עם הפנים קדימה, או ש־Rice ו־Guimarães ייקחו את המסירה הראשונה. {p.odegaard.to_goal} שערים זה מספר קטן, אבל ברור."
+   ],
+   [
+    "**Decide what happens after a loss.** They win it back within 5 seconds less often than the others ({cp5_pct.rank} of {league_n}). Either the nearest players press together, or everyone drops at once.",
+    "**להחליט מה קורה אחרי איבוד.** היא מחזירה כדור תוך 5 שניות פחות מהאחרות (מקום {cp5_pct.rank} מ־{league_n}). או שהקרובים לוחצים יחד, או שכולם נסוגים מיד."
+   ],
+   [
+    "**Work on defending corners.** {cha_corner} xG against a game is above the league average of {cha_corner.avg}, in a defence that is ahead of the average in almost everything else.",
+    "**לעבוד על הגנה בקרנות.** {cha_corner} xG נגדה למשחק הם יותר מממוצע הליגה, {cha_corner.avg}, בהגנה שטובה מהממוצע כמעט בכל השאר."
+   ],
+   [
+    "**More from the left.** {af_L_n} open-play shots were set up from there and {af_R_n} from the right. Against a side that closes White and Ødegaard they need the second route.",
+    "**יותר מצד שמאל.** {af_L_n} בעיטות ממשחק פתוח הוכנו משם ו־{af_R_n} מימין. מול קבוצה שסוגרת את White ואת Ødegaard היא צריכה דרך שנייה."
+   ]
+  ]
+ }
+}

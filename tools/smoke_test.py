@@ -72,6 +72,8 @@ READY = {
     "match": "document.querySelectorAll('main svg').length > 2 && (!document.getElementById('mv-chain') || document.querySelectorAll('#mv-chain .ch-chip, #mv-chain .stat-note').length > 0)",
     "live": "document.querySelectorAll('.lp .list button').length > 0 && document.querySelectorAll('.lp .stg svg circle').length > 3 && document.querySelectorAll('.lp .tw svg path').length > 1",
     "team": "document.querySelector('main').innerText.length > 500 && !/Loading/.test((document.getElementById('tpWins') || {innerText: ''}).innerText)",
+    # a competition with the tactical data must have drawn it; the others show the older sections only
+    "tactics": "!document.getElementById('tpTac').hidden && document.querySelectorAll('#ttNav button').length > 3 && !!window.LL_TAC && (!Object.keys(window.LL_TAC).length || document.querySelectorAll('#ttRanks .tt-rk').length > 15)",
     "compare": "document.querySelectorAll('#cmpGrid tbody tr').length > 0 && document.querySelectorAll('#cmpChances .ch-row').length > 1",
     "home": "document.querySelectorAll('a[href*=\"match.html\"]').length > 0",
     # the home page menu's tabs across the competitions (cross.js)
@@ -336,6 +338,8 @@ def main():
                 u = f"{BASE}{key}/team.html?smoke={BUST}#{s}/{info['team']}"
                 run(f"{nm} · עמוד קבוצה", u, "team")
                 run(f"{nm} · עמוד קבוצה (טלפון)", u, "team", phone=True)
+                run(f"{nm} · ניתוח טקטי", u + "/tactics", "tactics")
+                run(f"{nm} · ניתוח טקטי (טלפון)", u + "/tactics", "tactics", phone=True)
             run(f"{nm} · השוואת קבוצות", f"{BASE}{key}/compare.html?smoke={BUST}", "compare")
             # the other designs: is everything readable there too?
             for st in ("c", "a") if key == "laliga" else ("c",):
@@ -347,6 +351,7 @@ def main():
                         look.append(("live", u + "&view=live", "מגרש חי"))
                 if info.get("team"):
                     look.append(("team", f"{BASE}{key}/team.html?smoke={BUST}#{s}/{info['team']}", "עמוד קבוצה"))
+                    look.append(("tactics", f"{BASE}{key}/team.html?smoke={BUST}#{s}/{info['team']}/tactics", "ניתוח טקטי"))
                 look.append(("compare", f"{BASE}{key}/compare.html?smoke={BUST}", "השוואת קבוצות"))
                 for kind, u, he in look:
                     run(f"{nm} · {he} (עיצוב {st.upper()})", u, kind, style=st)
@@ -358,6 +363,7 @@ def main():
                 sw.append(("match", f"{BASE}{key}/match.html?season={s}&id={info['id']}&lang=he&smoke={BUST}", "עמוד משחק"))
             if info.get("team"):
                 sw.append(("team", f"{BASE}{key}/team.html?lang=he&smoke={BUST}#{s}/{info['team']}", "עמוד קבוצה"))
+                sw.append(("tactics", f"{BASE}{key}/team.html?lang=he&smoke={BUST}#{s}/{info['team']}/tactics", "ניתוח טקטי"))
             for kind, u, he in sw:
                 run(f"{nm} · {he} (מעברית לאנגלית)", u, kind, lang=True)
                 # the other way: opened in English, switched to Hebrew: English left over the allowance fails

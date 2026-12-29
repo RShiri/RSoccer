@@ -383,7 +383,7 @@ def generated_paths():
     """What the publish commits: the files the tools write, nothing else (a stray file or a half-done hand edit
     elsewhere is never swept into an "[RSoccer] update" commit, as `git add -A` did).
       import_league.py   <key>/, team_logos/<key>/, leagues/<key>/site/ (own_files)
-      possession_value / keeper_play / live_extra / roles / videos   pv/, roles/
+      possession_value / keeper_play / tactics / live_extra / roles / videos   pv/, roles/
       make_pages.py      <key>/, sitemap.xml, leagues.js, search.js, rsoccer.js, index.html (versions only),
                          hub.js + health.json (build_hub.js), cross/ + cross_index.js (build_cross.js)
       write_run()        run.json"""
@@ -541,6 +541,10 @@ def _publish(push, notes):
     rc, _ = run([PY, os.path.join(HERE, "keeper_play.py")])
     if rc:
         notes.append(f"keeper_play rc={rc}")
+    # the tactical analysis on the team page (pv/tactics/): new numbers after every round; a failure keeps the old files
+    rc, _ = run([PY, os.path.join(HERE, "tactics.py")])
+    if rc:
+        notes.append(f"tactics rc={rc}")
     # player role scores (roles/), from the players files just imported; a failure keeps the old files
     rc, _ = run([PY, os.path.join(HERE, "roles.py")])
     if rc:
