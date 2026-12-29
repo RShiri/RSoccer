@@ -92,6 +92,7 @@ def test_check_refuses(say, pair, why):
 def test_one_is_singular(say):
     m = say()
     assert m.fill("{mp} goals", False) == "1 goal" and m.fill("{mp} שערים", True) == "שער אחד"
+    assert m.fill("ו־{mp} הפסדים", True) == "והפסד אחד"
 
 
 def test_hebrew_goal_line():

@@ -1,0 +1,259 @@
+{
+ "mp": 18,
+ "ranks": {
+  "h1": {},
+  "what": {
+   "ppda": 1,
+   "high_regain_shot_pg": 1,
+   "poss": 1,
+   "gk_short_pct": 1,
+   "long_share": 1,
+   "shotsA_pg": 1,
+   "opp_box_entry_pg": 1
+  },
+  "weak": {
+   "cha_counter": 18,
+   "xg_per_shotA": 20
+  },
+  "plan": {},
+  "buildup": {},
+  "keeperplay": {
+   "kp_def": 2,
+   "kp_mid": 1,
+   "kp_duel": 20
+  },
+  "press": {
+   "passes_per_regain": 1,
+   "def_height": 1,
+   "offside_prov_pg": 2,
+   "cp5_pct": 10
+  },
+  "chances": {
+   "chf_counter": 1
+  },
+  "goals": {},
+  "long": {
+   "lb_BR_ok": 10,
+   "lb_BL_ok": 3,
+   "lb_BR_xg": 16
+  },
+  "loss": {},
+  "phases": {},
+  "cards": {},
+  "keeper": {},
+  "beat": {
+   "trans_xg_pg": 15,
+   "cha_cross": 1,
+   "cha_cutback": 1
+  },
+  "fix": {
+   "cp5_pct": 10
+  }
+ },
+ "text": {
+  "h1": [
+   [
+    "Barcelona control everything with the ball. They are hurt in the seconds after they lose it, most often down their right.",
+    "ברצלונה שולטת בכול עם הכדור. היא נפגעת בשניות שאחרי איבוד, ולרוב בצד ימין שלה."
+   ]
+  ],
+  "what": [
+   [
+    "**They press and turn it into shots.** Opponents get only {ppda} passes for each defensive action ({ppda.rank} of {league_n}), and {high_regain_shot_pg} shots a game come within 10 seconds of a high win ({high_regain_shot_pg.rank}).",
+    "**לוחצת, והלחץ הופך לבעיטות.** היריבה מוסרת רק {ppda} מסירות על כל פעולת הגנה (מקום {ppda.rank} מ־{league_n}), ו־{high_regain_shot_pg} בעיטות במשחק מגיעות תוך 10 שניות מחטיפה גבוהה (מקום {high_regain_shot_pg.rank})."
+   ],
+   [
+    "**They keep the ball and play short.** {poss} possession, {gk_short_pct} of goal kicks short and only {long_share} long passes in open play.",
+    "**מחזיקה בכדור ומשחקת קצר.** {poss} החזקה, {gk_short_pct} מבעיטות השער קצרות ורק {long_share} מסירות ארוכות במשחק פתוח."
+   ],
+   [
+    "**Few opponents get to shoot.** {shotsA_pg} shots against a game ({shotsA_pg.rank} of {league_n}) and {opp_box_entry_pg} passes into their box ({opp_box_entry_pg.rank}).",
+    "**מעט יריבות מגיעות לבעיטה.** {shotsA_pg} בעיטות נגדה למשחק (מקום {shotsA_pg.rank} מ־{league_n}) ו־{opp_box_entry_pg} מסירות לרחבה שלה (מקום {opp_box_entry_pg.rank})."
+   ]
+  ],
+  "weak": [
+   [
+    "**Right after they lose the ball.** {ga_quick} of the {ga} goals against came within seconds of a loss: {ga_error} errors on the ball and {ga_fast} fast attacks. Counter-attacks are worth {cha_counter} xG a game against them, {cha_counter.rank} of {league_n}.",
+    "**מיד אחרי איבוד כדור.** {ga_quick} מ־{ga} השערים נגדה הגיעו שניות אחרי איבוד: {ga_error} טעויות עם הכדור ו־{ga_fast} התקפות מהירות. מתפרצות שוות נגדה {cha_counter} xG למשחק, מקום {cha_counter.rank} מ־{league_n}."
+   ],
+   [
+    "**Down their right.** In {ga_side_R} of the {ga_sided} goals from fast or longer attacks, the last ball came from there. A small sample, but the clearest pattern in the goals.",
+    "**בצד ימין שלה.** ב־{ga_side_R} מתוך {ga_sided} השערים מהתקפות מהירות או ארוכות, הכדור האחרון הגיע משם. מדגם קטן, אבל הדפוס הכי ברור בשערים."
+   ],
+   [
+    "**The few shots they allow are good ones.** {xg_per_shotA} xG each, {xg_per_shotA.rank} of {league_n} (league average {xg_per_shotA.avg}).",
+    "**הבעיטות המעטות שהיא מאפשרת טובות.** {xg_per_shotA} xG לבעיטה, מקום {xg_per_shotA.rank} מ־{league_n} (ממוצע הליגה {xg_per_shotA.avg})."
+   ]
+  ],
+  "plan": [
+   [
+    "Leave Cubarsí on the ball and press the player who receives after him.",
+    "להשאיר ל־Cubarsí את הכדור, וללחוץ את מי שמקבל ממנו."
+   ],
+   [
+    "When you win it, go at once and diagonally into the space on their right.",
+    "אחרי חטיפה, לצאת מיד ובאלכסון לשטח בצד ימין שלה."
+   ],
+   [
+    "Go through them or behind them. Once they are set, crosses give little.",
+    "לעבור דרכה או מאחוריה. כשהיא מסודרת, הרמות כמעט לא עובדות."
+   ]
+  ],
+  "buildup": [
+   [
+    "**Three at the back, with Rodri in front of them.** Gerard Martín is wide on the left, Cubarsí near the centre, and the right-back (Eric García or Koundé) stays level with them. On the other side Cancelo moves up behind Gordon. Raphinha drops off the front line, and Yamal holds the width on the right.",
+    "**שלושה מאחור, ו־Rodri לפניהם.** Gerard Martín רחב בשמאל, Cubarsí קרוב למרכז, והמגן הימני (Eric García או Koundé) נשאר איתם בקו. בצד השני Cancelo עולה מאחורי Gordon. Raphinha יורד מהקו הקדמי, ו־Yamal שומר על הרוחב בימין."
+   ],
+   [
+    "**They play through the middle more than most.** {f3_C} of the passes into the final third go there (league average {f3_C.avg}), to Pedri, Fermín and Raphinha between the lines. {f3_L} go down the left and {f3_R} down the right.",
+    "**עוברת במרכז יותר מהרוב.** {f3_C} מהמסירות לשליש האחרון הולכות לשם (ממוצע הליגה {f3_C.avg}), אל Pedri, Fermín ו־Raphinha בין הקווים. {f3_L} הולכות לשמאל ו־{f3_R} לימין."
+   ],
+   [
+    "**The safe man and the ones to press.** Cubarsí loses only {p.cubarsi.recv_lost} of the balls he receives in his own half, and Rodri {p.rodri.recv_lost}. Behind that first pass it gets harder: Pedri {p.pedri.recv_lost}, Cancelo {p.cancelo.recv_lost}, Fermín {p.lopez.recv_lost}.",
+    "**מי בטוח, ועל מי ללחוץ.** Cubarsí מאבד רק {p.cubarsi.recv_lost} מהכדורים שהוא מקבל בחצי שלו, ו־Rodri {p.rodri.recv_lost}. אחרי המסירה הראשונה זה נהיה קשה יותר: Pedri {p.pedri.recv_lost}, Cancelo {p.cancelo.recv_lost}, Fermín {p.lopez.recv_lost}."
+   ]
+  ],
+  "keeperplay": [
+   [
+    "**The keeper is one more passer.** {kp_def} of his passes find a defender ({kp_def.rank} of {league_n}) and {kp_mid} go short to midfield or attack ({kp_mid.rank}). Only {kp_duel} are sent long into an aerial duel, so when the short pass is closed he has to find an answer he rarely uses.",
+    "**השוער הוא עוד מוסר.** {kp_def} מהמסירות שלו מוצאות שחקן הגנה (מקום {kp_def.rank} מ־{league_n}) ו־{kp_mid} הולכות קצר לקישור או להתקפה (מקום {kp_mid.rank}). רק {kp_duel} נשלחות למאבק אווירי, אז כשהמסירה הקצרה סגורה הוא צריך פתרון שהוא כמעט לא משתמש בו."
+   ]
+  ],
+  "press": [
+   [
+    "**High and constant.** Opponents complete {passes_per_regain} passes for every ball Barcelona win ({passes_per_regain.rank} of {league_n}). Their defensive actions are higher up than the average side's ({def_height}, league average {def_height.avg}), and they win {offside_prov_pg} offsides a game ({offside_prov_pg.rank}).",
+    "**לחץ גבוה וקבוע.** היריבה משלימה {passes_per_regain} מסירות על כל כדור שברצלונה חוטפת (מקום {passes_per_regain.rank} מ־{league_n}). היא מגינה גבוה מקבוצה ממוצעת ({def_height}, ממוצע הליגה {def_height.avg}), ומשיגה {offside_prov_pg} נבדלים במשחק (מקום {offside_prov_pg.rank})."
+   ],
+   [
+    "**The front players win it.** Yamal has won {p.yamal.high} balls within 40 m of goal, Pedri {p.pedri.high} and Fermín {p.lopez.high}. {hrg} of the {gf} league goals came from a move that began that way.",
+    "**השחקנים הקדמיים חוטפים.** Yamal חטף {p.yamal.high} כדורים עד 40 מטר מהשער, Pedri {p.pedri.high} ו־Fermín {p.lopez.high}. {hrg} מ־{gf} השערים בליגה הגיעו ממהלך שהתחיל כך."
+   ],
+   [
+    "**The gap is their own losses.** After losing the ball they win it back within 5 seconds {cp5_pct} of the time ({cp5_pct.rank} of {league_n}), and {cp_fin} in the final third. With a line this high, a counter-press that fails leaves the opponent running into space.",
+    "**הפער הוא באיבודים שלה.** אחרי איבוד היא מחזירה את הכדור תוך 5 שניות ב־{cp5_pct} מהמקרים (מקום {cp5_pct.rank} מ־{league_n}), וב־{cp_fin} בשליש האחרון. עם קו גבוה כל כך, לחץ שנכשל משאיר ליריבה שטח לרוץ אליו."
+   ]
+  ],
+  "chances": [
+   [
+    "**Short passes around the box.** They bring {fa_short_g} goals from {fa_short_n} shots worth {fa_short_xg} xG. Shots set up from the middle are worth {af_C} xG, from the right {af_R} and from the left {af_L}, so closing one side is not enough.",
+    "**מסירות קצרות סביב הרחבה.** מהן הגיעו {fa_short_g} שערים, ב־{fa_short_n} בעיטות ששוות {fa_short_xg} xG. בעיטות שהוכנו במרכז שוות {af_C} xG, מימין {af_R} ומשמאל {af_L}, אז לא מספיק לסגור צד אחד."
+   ],
+   [
+    "**Through balls are few and sharp.** {fa_through_g} goals from {fa_through_n} shots. Counter-attacks add {chf_counter} xG a game ({chf_counter.rank} of {league_n}), so they are dangerous without long possession too.",
+    "**מסירות עומק, מעט וחד.** {fa_through_g} שערים מ־{fa_through_n} בעיטות. מתפרצות מוסיפות {chf_counter} xG למשחק (מקום {chf_counter.rank} מ־{league_n}), אז היא מסוכנת גם בלי החזקה ארוכה."
+   ],
+   [
+    "**The short corner.** {co_worked_n} of their {co_all_n} corners were played short first, and those brought {co_worked_goals} goals. The {co_direct_n} hit straight into the box brought {co_direct_goals} goals, although they were worth more xG ({co_direct_xg} against {co_worked_xg}). Watch it, but the sample is small.",
+    "**הקרן הקצרה.** {co_worked_n} מ־{co_all_n} הקרנות שלה שוחקו קודם קצר, ומהן הגיעו {co_worked_goals} שערים. {co_direct_n} הקרנות שהורמו ישר לרחבה הביאו {co_direct_goals} שערים, למרות שהן שוות יותר xG ({co_direct_xg} לעומת {co_worked_xg}). כדאי להיערך לזה, אבל המדגם קטן."
+   ]
+  ],
+  "goals": [
+   [
+    "**Losses first, set pieces last.** {ga_error} goals came from errors on the ball, {ga_fast} from fast attacks after a loss and {ga_sustained} from longer attacks. Only {ga_set} came from set pieces.",
+    "**קודם איבודים, ובסוף מצבים נייחים.** {ga_error} שערים הגיעו מטעויות עם הכדור, {ga_fast} מהתקפות מהירות אחרי איבוד ו־{ga_sustained} מהתקפות ארוכות. רק {ga_set} הגיעו ממצבים נייחים."
+   ],
+   [
+    "**No single culprit.** Rodri and Fermín each lost the ball before goals ({p.rodri.to_goal} and {p.lopez.to_goal}), and other goals began with other players. It is the risk in the way they play more than one man's mistake.",
+    "**אין אשם אחד.** Rodri ו־Fermín איבדו כדורים לפני שערים ({p.rodri.to_goal} ו־{p.lopez.to_goal}), ושערים אחרים התחילו אצל שחקנים אחרים. זה הסיכון שבדרך המשחק, יותר מטעות של שחקן אחד."
+   ],
+   [
+    "**Late in the match.** {ga_late} of the {ga} goals against came in the last quarter-hour.",
+    "**בסוף המשחק.** {ga_late} מ־{ga} השערים נגדה הגיעו ברבע השעה האחרון."
+   ]
+  ],
+  "long": [
+   [
+    "**The right is ordinary, and it costs more.** Opponents complete {lb_BR_ok} of the long balls to that side ({lb_BR_ok.rank} of {league_n}) and {lb_BL_ok} on the left ({lb_BL_ok.rank}). What follows on the right is worth {lb_BR_xg} xG a game ({lb_BR_xg.rank}) and brought {lb_BR_g} goals. Yamal stays high, so the ball lands between the right-back and Cubarsí. That last part is a reading to check on video.",
+    "**צד ימין ממוצע, והוא עולה ביוקר.** היריבות משלימות {lb_BR_ok} מהכדורים הארוכים לשם (מקום {lb_BR_ok.rank} מ־{league_n}), ובצד שמאל {lb_BL_ok} (מקום {lb_BL_ok.rank}). מה שבא אחריהם בימין שווה {lb_BR_xg} xG למשחק (מקום {lb_BR_xg.rank}) והביא {lb_BR_g} שערים. Yamal נשאר גבוה, אז הכדור נוחת בין המגן הימני ל־Cubarsí. החלק האחרון הוא פרשנות שכדאי לבדוק בווידאו."
+   ]
+  ],
+  "loss": [
+   [
+    "**Near the opponent's goal a loss costs almost nothing.** {loss_fin_pct} of those led to a shot within 15 seconds. In their own third it is {loss_own_pct}.",
+    "**ליד השער של היריבה איבוד כמעט לא עולה.** {loss_fin_pct} מהם הובילו לבעיטה תוך 15 שניות. בשליש שלה זה {loss_own_pct}."
+   ],
+   [
+    "Rodri's losses cost a lot: {p.rodri.loss_shots} led to a shot, worth {p.rodri.loss_xg} xG. The build-up runs through him, so it also breaks there.",
+    "האיבודים של Rodri עולים ביוקר: {p.rodri.loss_shots} מהם הובילו לבעיטה, בשווי {p.rodri.loss_xg} xG. בניית המשחק עוברת דרכו, אז היא גם נשברת אצלו."
+   ]
+  ],
+  "phases": [
+   [
+    "**Trend.** First {h_first_n} matches: {h_first_xg} xG for and {h_first_xga} against a game, with a PPDA of {h_first_ppda}. Last {h_last_n}: {h_last_xg} and {h_last_xga}, with {h_last_ppda}. A higher PPDA means less pressing.",
+    "**מגמה.** ב־{h_first_n} המשחקים הראשונים: {h_first_xg} xG בעד ו־{h_first_xga} נגד למשחק, עם PPDA של {h_first_ppda}. ב־{h_last_n} האחרונים: {h_last_xg} ו־{h_last_xga}, עם {h_last_ppda}. PPDA גבוה יותר הוא פחות לחץ."
+   ],
+   [
+    "**Score.** They lead for {gs_lead_pct} of the time. Level, they create {gs_level_xg} xG per 90 and allow {gs_level_xga}; in front it is {gs_lead_xg} and {gs_lead_xga}.",
+    "**תוצאה.** היא מובילה {gs_lead_pct} מהזמן. בתיקו היא מייצרת {gs_level_xg} xG ל־90 ומאפשרת {gs_level_xga}. ביתרון זה {gs_lead_xg} ו־{gs_lead_xga}."
+   ],
+   [
+    "**Against the top third of the table:** {t_top_pts} of {t_top_max} points, with {t_top_xg} xG for and {t_top_xga} against a game. Real Madrid's visit ended {m.real_madrid_h.score}.",
+    "**מול השליש העליון של הטבלה:** {t_top_pts} מ־{t_top_max} נקודות, עם {t_top_xg} xG בעד ו־{t_top_xga} נגד למשחק. המשחק הביתי מול ריאל מדריד נגמר {m.real_madrid_h.score}."
+   ],
+   [
+    "**Champions League.** {ucl_w} wins and {ucl_l} defeats from {ucl_n} matches. In Paris it ended {u.paris_saint-germain_a.score}, and {u.paris_saint-germain_a.trans} of the {u.paris_saint-germain_a.xga} xG against came within 15 seconds of a Barcelona loss: the same weakness, against a side that can use it.",
+    "**ליגת האלופות.** {ucl_w} ניצחונות ו־{ucl_l} הפסדים ב־{ucl_n} משחקים. בפריז זה נגמר {u.paris_saint-germain_a.score}, ו־{u.paris_saint-germain_a.trans} מתוך {u.paris_saint-germain_a.xga} ה־xG נגדה הגיעו תוך 15 שניות מאיבוד שלה: אותה חולשה, מול קבוצה שיודעת לנצל אותה."
+   ]
+  ],
+  "cards": [
+   [
+    "Lamine Yamal, the creator | {p.yamal.made} shots set up, worth {p.yamal.made_xg} xG, with {p.yamal.a} assists and {p.yamal.g} goals. He also wins the ball high ({p.yamal.high} times). When he stays up, the space behind him is the one opponents look for.",
+    "Lamine Yamal, היוצר | הכין {p.yamal.made} בעיטות ששוות {p.yamal.made_xg} xG, עם {p.yamal.a} בישולים ו־{p.yamal.g} שערים. הוא גם חוטף גבוה ({p.yamal.high} פעמים). כשהוא נשאר למעלה, השטח שמאחוריו הוא זה שהיריבות מחפשות."
+   ],
+   [
+    "Rodri, the hinge | {p.rodri.pv} possession value per 90, and he loses only {p.rodri.recv_lost} of the balls he receives in his own half. When he does lose it, it hurts: {p.rodri.loss_xg} xG against from those moments.",
+    "Rodri, הציר | ערך החזקה של {p.rodri.pv} ל־90, והוא מאבד רק {p.rodri.recv_lost} מהכדורים שהוא מקבל בחצי שלו. כשהוא כן מאבד, זה כואב: {p.rodri.loss_xg} xG נגדה מהרגעים האלה."
+   ],
+   [
+    "Raphinha, the finisher | {p.raphinha.np_g} goals without penalties from {p.raphinha.np_xg} xG. That is well above expectation, so a slower spell would be normal. The chances themselves should stay.",
+    "Raphinha, הסיומת | {p.raphinha.np_g} שערים בלי פנדלים מ־{p.raphinha.np_xg} xG. זה הרבה מעל הצפוי, אז האטה תהיה טבעית. המצבים עצמם אמורים להישאר."
+   ]
+  ],
+  "keeper": [
+   [
+    "**Goalkeeper.** Joan García faced {p.garcia.sot} shots on target without penalties, worth {p.garcia.xgot} xGOT, and conceded {p.garcia.conc} ({p.garcia.prev} goals prevented). That is about what an average keeper would do, so he is neither the problem nor the rescue.",
+    "**השוער.** Joan García עמד מול {p.garcia.sot} בעיטות למסגרת בלי פנדלים, ששוות {p.garcia.xgot} xGOT, וספג מהן {p.garcia.conc} שערים ({p.garcia.prev} שערים שנמנעו). זה בערך מה ששוער ממוצע היה עושה, אז הוא לא הבעיה וגם לא ההצלה."
+   ]
+  ],
+  "beat": [
+   [
+    "**Do not press Cubarsí. Press the pass after him.** He loses {p.cubarsi.recv_lost} of what he receives in his own half. Close the way to Rodri, show the ball to Fermín ({p.lopez.recv_lost}), Cancelo ({p.cancelo.recv_lost}) or Pedri ({p.pedri.recv_lost}), and jump when the receiver faces his own goal.",
+    "**לא ללחוץ את Cubarsí, אלא את המסירה שאחריו.** הוא מאבד {p.cubarsi.recv_lost} ממה שהוא מקבל בחצי שלו. לסגור את הדרך ל־Rodri, לכוון את הכדור אל Fermín ({p.lopez.recv_lost}), Cancelo ({p.cancelo.recv_lost}) או Pedri ({p.pedri.recv_lost}), ולקפוץ כשהמקבל עם הפנים לשער שלו."
+   ],
+   [
+    "**Win it and go at once, towards their right.** Keep a runner high between the right-back and Cubarsí. {trans_xg_pg} xG a game comes within 15 seconds of their losses ({trans_xg_pg.rank} of {league_n}), and {lb_BR_g} goals followed a long ball to that side.",
+    "**לחטוף ולצאת מיד, לכיוון צד ימין שלה.** להשאיר שחקן גבוה בין המגן הימני ל־Cubarsí. {trans_xg_pg} xG במשחק מגיעים תוך 15 שניות מאיבוד שלה (מקום {trans_xg_pg.rank} מ־{league_n}), ו־{lb_BR_g} שערים באו אחרי כדור ארוך לצד הזה."
+   ],
+   [
+    "**Do not live off crosses once they are set.** They then allow {cha_cross} xG a game from crosses ({cha_cross.rank} of {league_n}) and {cha_cutback} from cut-backs ({cha_cutback.rank}). Play the ball back from the byline while they are still running home.",
+    "**לא להסתמך על הרמות כשהיא מסודרת.** היא מאפשרת אז {cha_cross} xG למשחק מהרמות (מקום {cha_cross.rank} מ־{league_n}) ו־{cha_cutback} ממסירות לאחור מקו השער (מקום {cha_cutback.rank}). את המסירה לאחור כדאי לתת כשהיא עוד רצה חזרה."
+   ],
+   [
+    "**Send a second player to the short corner.** They play {co_worked_n} of {co_all_n} that way. Keep someone at the back post for the second ball.",
+    "**לשלוח שחקן שני לקרן הקצרה.** היא משחקת כך {co_worked_n} מתוך {co_all_n}. להשאיר מישהו בקורה הרחוקה לכדור השני."
+   ],
+   [
+    "**Stay in the match.** {ga_late} of the {ga} goals against came late, so keep fast legs on the bench for the last quarter-hour.",
+    "**להישאר במשחק.** {ga_late} מ־{ga} השערים נגדה הגיעו מאוחר, אז כדאי לשמור רגליים מהירות על הספסל לרבע השעה האחרון."
+   ]
+  ],
+  "fix": [
+   [
+    "**Cover the right when the ball is lost.** Hold the right-back a little deeper when the attack is on the left, or have Rodri slide across. {ga_side_R} of {ga_sided} goals is a small sample, so check it on video first.",
+    "**לכסות את צד ימין ברגע האיבוד.** להשאיר את המגן הימני קצת עמוק יותר כשההתקפה בשמאל, או ש־Rodri יזוז לשם. {ga_side_R} מתוך {ga_sided} שערים זה מדגם קטן, אז קודם לבדוק בווידאו."
+   ],
+   [
+    "**Less risk near their own goal.** {loss_own_pct} of the losses there end in a shot against. Agree on a long option for when the first passes are closed.",
+    "**פחות סיכון ליד השער שלה.** {loss_own_pct} מהאיבודים שם נגמרים בבעיטה נגדה. כדאי לסכם על כדור ארוך כשהמסירות הראשונות סגורות."
+   ],
+   [
+    "**A counter-press as good as the press.** {cp5_pct} of losses won back within 5 seconds is {cp5_pct.rank} of {league_n}, for a side that presses this well. The front players have to stop the first pass.",
+    "**לחץ אחרי איבוד ברמה של הלחץ הרגיל.** {cp5_pct} מהאיבודים חוזרים תוך 5 שניות, מקום {cp5_pct.rank} מ־{league_n}, בקבוצה שלוחצת כל כך טוב. השחקנים הקדמיים צריכים לעצור את המסירה הראשונה."
+   ],
+   [
+    "**Share Rodri's load.** De Jong loses only {p.jong.recv_lost} of what he receives in his own half but has played {p.jong.mins} minutes, and Bernal has {p.bernal.mins} league minutes. One man should not carry both the build-up and the risk.",
+    "**לחלק את העומס של Rodri.** De Jong מאבד רק {p.jong.recv_lost} ממה שהוא מקבל בחצי שלו אבל שיחק {p.jong.mins} דקות, ול־Bernal יש {p.bernal.mins} דקות בליגה. שחקן אחד לא צריך לשאת גם את הבנייה וגם את הסיכון."
+   ]
+  ]
+ }
+}

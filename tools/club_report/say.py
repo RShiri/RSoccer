@@ -244,7 +244,7 @@ def fill(t, he):
     t = re.sub(r"&(?!\w+;)", "&amp;", TOK.sub(sub, t))
     if he:                                                                   # "1 שערים" -> "שער אחד"
         for many, one in (("שערים", "שער אחד"), ("ניצחונות", "ניצחון אחד"), ("הפסדים", "הפסד אחד"), ("נקודות", "נקודה אחת"), ("בעיטות", "בעיטה אחת"), ("בישולים", "בישול אחד"), ("קרנות", "קרן אחת"), ("כדורים", "כדור אחד")):
-            t = re.sub(rf"(?<![\d.,])1 {many}", one, t)
+            t = re.sub(rf"(?<![\d.,])1 {many}", one, t).replace("־" + one, one)              # "ו־1 הפסדים" -> "והפסד אחד"
     else:
         t = re.sub(r"(?<![\d.,])1 (goal|point|shot|assist|corner|error|ball|match|attack|win|defeat)(?:e?s)\b", r"1 \1", t)
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)

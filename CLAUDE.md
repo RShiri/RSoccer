@@ -215,7 +215,7 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   changed; `--force`, `--facts <club>`) runs `tools/club_report/` (load, analyze once per league; club, deep, extra, goals, facts, say per club) and writes `pv/tactics/<key>/<season>/<club>.js`
   + the list `pv/tactics/<key>.js` (every competition; `{}` for UCL and Ligat HaAl, which show the older sections only). Newest season only. **The numbers change every round, the tactical points
   stay** (the user's rule): a point already made is dropped only when its rank has clearly left the band (`HOLD`, kept in the file's `sel`). Sentences are rules in `say.py` (English + Hebrew
-  pairs, never a typed number: facts by name, `check()` refuses the rest); `text/<key>-<club>.json` holds text written for one club (Arsenal), stamped with `--stamp`, and a slot whose rank moved 5+
+  pairs, never a typed number: facts by name, `check()` refuses the rest); `text/<key>-<club>.json` holds text written for one club (Arsenal, Barcelona), stamped with `--stamp`, and a slot whose rank moved 5+
   places goes back to the rule. `"goals"` in the same file corrects one goal's type / side / note. `tests/test_tactics.py`.
 * **Official highlights** (2026-12-22, the user's choice: La Liga 2026-27, Real Madrid and Barcelona only): `tools/videos.py` (sync_all runs it after live_extra) reads
   FotMob's match page field `content.matchFacts.highlights` (a YouTube link), keeps it only if YouTube's oEmbed answers and the channel is in league.json
