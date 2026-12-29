@@ -1,6 +1,7 @@
 /* Team page. Reads data/<season>.js (standings, matches with goal timelines, crests)
    and team_pages/<season>.js (build_team_pages.py: formations, probable XI, goal locations,
-   flanks, ranked metrics). URL: team.html#<season>/<Team>. Hebrew via data-he / data-he-html. */
+   flanks, ranked metrics). URL: team.html#<season>/<Team>, and
+   .../tactics for the detailed view (team_tactics.js draws its new sections). Hebrew via data-he / data-he-html. */
 (function () {
   "use strict";
   var IDX = window.LL_INDEX;
@@ -8,7 +9,7 @@
   window.LL_DATA = window.LL_DATA || { seasons: {} };
   window.LL_TEAMPAGE = window.LL_TEAMPAGE || {};
   var ACC = "#e2231a", RED = "#ff2a4d", BLUE = "#9fd0ff", MUTED = "#b9bfc9";
-  var season, team, D, TP;
+  var season, team, D, TP, view = "";      // view: "" the overview, "tactics" the detailed page
   var tooltip = document.getElementById("tooltip");
 
   // a cup (html[data-format="cup"], UCL): first-phase KPIs (group / league phase), "the competition" not "the league"
@@ -41,11 +42,11 @@
     var t = ""; try { t = decodeURIComponent(p[1] || ""); } catch (e) {}
     if (!p[0]) {   // a shared link in query form: team.html?season=2026-27&team=Sevilla
       var q = new URLSearchParams(location.search);
-      return { season: q.get("season") || "", team: q.get("team") || "" };
+      return { season: q.get("season") || "", team: q.get("team") || "", view: q.get("view") === "tactics" ? "tactics" : "" };
     }
-    return { season: p[0] || "", team: t };
+    return { season: p[0] || "", team: t, view: p[2] === "tactics" ? "tactics" : "" };
   }
-  function writeHash() { history.replaceState(null, "", "#" + season + "/" + encodeURIComponent(team)); }
+  function writeHash() { history.replaceState(null, "", "#" + season + "/" + encodeURIComponent(team) + (view ? "/" + view : "")); }
 
   /* ---------- metric catalogue: label + sentence in both languages ---------- */
   var M = {
@@ -155,11 +156,43 @@
     "Barcelona": ["https://rshiri.github.io/reports/barcelona/", "ברצלונה", true],
     "Arsenal": ["https://rshiri.github.io/reports/arsenal/", "ארסנל", false] } };
   function renderFull() {
-    var r = (REPORTS[season] || {})[team], url = r && r[0];
-    document.getElementById("tpFull").innerHTML = !url ? "" : '<a class="tp-full" href="' + esc(url) + '" target="_blank" rel="noopener"><span class="tp-pilot">' + bi("Pilot", "פיילוט") + "</span><b>" +
-      bi("Full report: how to play against " + team, "דוח מלא: איך משחקים נגד " + r[1]) + "</b><span>" +
-      (r[2] ? bi("How they play, where they concede, what to fix and who to sign.", "איך היא משחקת, איפה היא סופגת, מה כדאי לתקן ואת מי להחתים. הדוח באנגלית.")
-        : bi("How they play, where they concede, how to play them and what to fix.", "איך היא משחקת, איפה היא סופגת, איך לשחק נגדה ומה כדאי לתקן. הדוח באנגלית.")) + "</span></a>";
+    var r = (REPORTS[season] || {})[team];
+    document.getElementById("tpFull").innerHTML = !r ? "" : '<a href="' + esc(r[0]) + '" target="_blank" rel="noopener">' + (r[2] ? bi("The longer report on " + team + ", with what to buy (opens a page of its own)", "הדוח הארוך על " + r[1] + ", כולל את מי להחתים (באנגלית, בדף נפרד)")
+      : bi("The same report on " + team + " as a page of its own", "אותו דוח על " + r[1] + " בדף נפרד (באנגלית)")) + "</a>";
+  }
+
+  /* ---------- the two views, and the tactical file of the club (../pv/tactics/, tools/tactics.py) ---------- */
+  var TAC = {}, TAC_LOAD = 0;
+  function comp() { return location.pathname.split("/").slice(-2)[0]; }
+  function setView(v, jump) {
+    view = v;
+    document.getElementById("tpOver").hidden = !!v; document.getElementById("tpTac").hidden = !v;
+    Array.prototype.forEach.call(document.querySelectorAll("#tpViews button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === v ? "true" : "false"); });
+    writeHash();
+    if (jump) { var e = document.getElementById("tpViews"); if (e.getBoundingClientRect().top < 0) e.scrollIntoView(); }
+  }
+  function renderNav() {
+    var nav = document.getElementById("ttNav");
+    nav.innerHTML = Array.prototype.filter.call(document.querySelectorAll("#tpTac > section[data-nav]"), function (x) { return !x.hidden && getComputedStyle(x).display !== "none"; }).map(function (x) {
+      return '<button type="button" data-to="' + x.id + '">' + bi(x.getAttribute("data-nav"), x.getAttribute("data-nav-he")) + "</button>";
+    }).join("");
+  }
+  function renderTactics() {
+    if (!window.LL_TAC) {
+      if (!TAC_LOAD) { TAC_LOAD = 1; load("../pv/tactics/" + comp() + ".js", function () { window.LL_TAC = window.LL_TAC || {}; renderTactics(); }); }
+      return;
+    }
+    var slug = (window.LL_TAC[season] || {})[team], k = season + "/" + slug, d = slug && TAC[k];
+    if (slug && !(k in TAC)) {
+      TAC[k] = null;
+      load("../pv/tactics/" + comp() + "/" + k + ".js", function () { TAC[k] = window.LL_TAC_ONE || null; window.LL_TAC_ONE = null; if (TAC[k]) TAC[k].season = season; renderTactics(); });
+      return;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".tt-new"), function (x) { x.hidden = !d; });
+    var b = document.getElementById("ttBrief");
+    b.hidden = !d; b.innerHTML = d ? window.LL_TACTICS.brief(d) : "";
+    if (d) window.LL_TACTICS.draw(d, { link: profUrl }); else window.LL_TACTICS.clear();
+    renderNav();
   }
 
   /* ---------- season story: team_story.js (shared with the UCL team page) ---------- */
@@ -504,7 +537,7 @@
     var box = document.getElementById("tpKeeper"), wrap = document.getElementById("tpKeeperBox"), he = window.RS_U.he();
     if (!box) return;
     if (!window.LL_KP) {
-      if (!KP_LOAD) { KP_LOAD = 1; load("../pv/keeper_" + location.pathname.split("/").slice(-2)[0] + ".js", function () { if (window.LL_KP) renderKeeper(); }); }
+      if (!KP_LOAD) { KP_LOAD = 1; load("../pv/keeper_" + location.pathname.split("/").slice(-2)[0] + ".js", function () { if (window.LL_KP) { renderKeeper(); renderNav(); } }); }
       wrap.hidden = true; return;
     }
     var S = window.LL_KP[season] || {}, o = S[team];
@@ -629,6 +662,8 @@
     goalMap("tpScoredMap", T.scored, null, false);
     sumBlock("tpScoredSum", T.scoredSum, T.scored.length, leagueShares("scoredSum"), false);
     renderFlanks(); renderTiming(); renderChances(); renderKeeper(); renderWins();
+    document.getElementById("tpViews").hidden = false;
+    setView(view); renderTactics();
     document.getElementById("tpBack").href = "index.html#" + encodeURIComponent(season) + "/teams";
     document.getElementById("tpCompare").href = "compare.html#" + encodeURIComponent(season);
     document.getElementById("footNote").textContent = "Team page · season " + season + " · " + T.mp + " matches with event data · generated " + (IDX.generated || "");
@@ -636,7 +671,8 @@
   // a season without the deep-scraped layer (no matches_detail, so no team_pages entries, e.g. UCL 2022-23):
   // the hero and next matches come from the results, every other block says why it is empty
   function renderNoRich() {
-    document.getElementById("tpKeeperBox").hidden = true;
+    document.getElementById("tpKeeperBox").hidden = true; document.getElementById("tpViews").hidden = true; document.getElementById("ttBrief").hidden = true;
+    setView("");                       // no events, no tactics
     var teams = (D.standings || []).map(function (r) { return r.team; }).sort();
     if (teams.indexOf(team) < 0) team = teams[0];
     document.getElementById("teamSel").innerHTML = teams.map(function (t) { return "<option" + (t === team ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
@@ -655,7 +691,7 @@
   function start() {
     var h = readHash();
     season = IDX.seasons[h.season] ? h.season : IDX.defaultSeason;
-    team = h.team;
+    team = h.team; view = h.view;
     var ss = document.getElementById("seasonSel");
     ss.innerHTML = Object.keys(IDX.seasons).sort().map(function (s) { return '<option value="' + s + '"' + (s === season ? " selected" : "") + ">" + s.replace("-", "/") + "</option>"; }).join("");
     ss.addEventListener("change", function () { season = ss.value; loadSeason(season, renderAll); });
@@ -668,11 +704,22 @@
     // a pasted link / edited hash on the open page switches club and season too
     window.addEventListener("hashchange", function () {
       var h = readHash();
-      if (h.season === season && h.team === team) return;
+      if (h.season === season && h.team === team) { if (h.view !== view) { setView(h.view, true); renderNav(); } return; }
       if (IDX.seasons[h.season]) { season = h.season; ss.value = season; }
-      team = h.team;
+      team = h.team; view = h.view;
       loadSeason(season, function () { renderAll(); window.scrollTo({ top: 0 }); });
     });
+    document.getElementById("tpViews").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { setView(b.getAttribute("data-view"), true); renderNav(); } });
+    document.getElementById("ttBrief").addEventListener("click", function (e) { if (e.target.closest(".tt-go")) { setView("tactics"); renderNav(); document.getElementById("tpViews").scrollIntoView(); } });
+    document.getElementById("ttNav").addEventListener("click", function (e) {
+      var b = e.target.closest("button"), x = b && document.getElementById(b.getAttribute("data-to")), f = x && x.querySelector(".fold-h:not(.open) button");
+      if (f) f.click();                // folded on a phone
+      if (x) x.scrollIntoView();
+    });
+    window.RS_U.folds("team", Array.prototype.map.call(document.querySelectorAll("#tpTac > section"), function (x) {
+      var h2 = x.querySelector("h2");
+      return { head: h2, key: x.id, open: x.id === "ttSecRanks" || x.id === "ttSecPlan", body: Array.prototype.filter.call(x.children, function (c) { return c !== h2; }) };
+    }));
     // labels drawn in JS (ball wins, chance types, style line) follow the language toggle
     new MutationObserver(function () { if (D && TP) renderAll(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang"] });

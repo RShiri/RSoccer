@@ -30,13 +30,13 @@ if (document.documentElement.getAttribute("data-site-lang") === "he") { document
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=e91e1d6d3c" />
-<link rel="stylesheet" href="portfolio-theme.css?v=e91e1d6d3c" />
-<link rel="stylesheet" href="team.css?v=e91e1d6d3c" />
-<link rel="stylesheet" href="daylight.css?v=e91e1d6d3c" />
-<script src="portfolio-content.js?v=e91e1d6d3c"></script>
-<script src="i18n_he.js?v=e91e1d6d3c"></script>
-<script src="util.js?v=e91e1d6d3c"></script>
+<link rel="stylesheet" href="styles.css?v=76140c90b5" />
+<link rel="stylesheet" href="portfolio-theme.css?v=76140c90b5" />
+<link rel="stylesheet" href="team.css?v=76140c90b5" />
+<link rel="stylesheet" href="daylight.css?v=76140c90b5" />
+<script src="portfolio-content.js?v=76140c90b5"></script>
+<script src="i18n_he.js?v=76140c90b5"></script>
+<script src="util.js?v=76140c90b5"></script>
 </head>
 <body class="ligue1">
 <header class="site">
@@ -57,8 +57,15 @@ if (document.documentElement.getAttribute("data-site-lang") === "he") { document
 
 <main class="tp">
   <section class="tp-hero" id="tpHero"></section>
+  <div class="tp-views" id="tpViews" role="group" aria-label="View" hidden>
+    <button type="button" data-view="" aria-pressed="true" data-he="סקירה">Overview</button>
+    <button type="button" data-view="tactics" aria-pressed="false" data-he="ניתוח טקטי">Tactical analysis</button>
+  </div>
+
+  <!-- the short page -->
+  <div id="tpOver">
+  <div id="ttBrief" hidden></div>
   <div id="tpNext" class="tp-next"></div>
-  <div id="tpFull"></div>
 
   <h2 class="tp-h" data-he="סיפור העונה">Season story</h2>
   <div class="tp-story" id="tpStory"></div>
@@ -80,50 +87,109 @@ if (document.documentElement.getAttribute("data-site-lang") === "he") { document
       <div class="card" style="padding:0;overflow:hidden"><div class="table-scroll"><div id="tpStarters"></div></div></div>
     </div>
   </div>
+  </div>
 
+  <!-- the detailed page: #<season>/<club>/tactics. The tt* blocks need tools/tactics.py's data; the others are there for every season with events -->
+  <div id="tpTac" hidden>
+  <nav class="tt-nav" id="ttNav" aria-label="Sections"></nav>
+  <div id="ttTop" hidden></div>
+  <section class="tt-sec tt-new" id="ttSecRanks" data-nav="In numbers" data-nav-he="במספרים">
+  <h2 class="tp-h" data-he="העונה במספרים">The season in numbers</h2>
+  <div id="ttRanks" hidden></div>
+  </section>
+
+  <section class="tt-sec tt-new" id="ttSecBuild" data-nav="Build-up" data-nav-he="בנייה">
+  <h2 class="tp-h" data-he="בניית המשחק">Build-up</h2>
+  <div id="ttBuild" hidden></div>
+  </section>
+
+  <section class="tt-sec" id="tpKeeperBox" data-nav="Goalkeeper" data-nav-he="שוער">
+  <h2 class="tp-h" data-he="מה השוער עושה עם הכדור">What the goalkeeper does with the ball</h2>
+  <p class="hint" data-he-html="כל המסירות של השוער: בעיטות שער, זריקות, בעיטות חופשיות ומשחק פתוח. כל מסירה נספרת פעם אחת, והקו הדק הוא ממוצע הליגה. <b>ארוך</b> הוא 32 מטר ומעלה. הכרטיס השני מראה מה קורה אחרי הבעיטות הארוכות.">
+    Every pass he makes: goal kicks, throws, free kicks and open play. Each one is counted once, and the thin line is the league
+    average. <b>Long</b> means 32 metres or more. The second card shows what happens after the long kicks.</p>
+  <div id="ttKeeper" hidden></div>
+  <div class="tp-grid2" id="tpKeeper"></div>
+  </section>
+
+  <section class="tt-sec" id="ttSecWins" data-nav="Pressing" data-nav-he="לחץ">
+  <h2 class="tp-h" data-he="איפה הם חוטפים את הכדור">Where they win the ball</h2>
+  <div id="ttPress" hidden></div>
+  <p class="hint" data-he-html="תיקולים מוצלחים, חטיפות והחזרות כדור, וההתקפה ימינה. הצבע מראה איפה הקבוצה זוכה בכדור <b>יותר מהליגה</b> (ירוק) או פחות (אדום), כחלק מכל הכדורים שהיא זוכה בהם, כך שקבוצה שרק מתגוננת לא נראית אגרסיבית. מימין: כמה כדורים היא זוכה ל־100 מסירות של היריבה, ובאיזה גובה.">
+    Tackles won, interceptions and ball recoveries, attacking to the right. The colour shows where the club wins the ball
+    <b>more than the league</b> (lime) or less (red), as a share of all its ball wins, so a side that only defends does not look
+    aggressive. On the right: how many it wins per 100 opponent passes, and how high up the pitch.</p>
+  <div class="tp-grid2" id="tpWins"></div>
+  </section>
+
+  <section class="tt-sec" id="ttSecScore" data-nav="Scoring" data-nav-he="כיבוש">
+  <h2 class="tp-h" data-he="מאיפה כובשים">Where they score</h2>
+  <div class="tp-grid2">
+    <div class="card tp-pitch-card"><div id="tpScoredMap"></div></div>
+    <div id="tpScoredSum"></div>
+  </div>
+  <div id="ttChances" hidden></div>
+  </section>
+
+  <section class="tt-sec needs-time" id="ttSecCha" data-nav="Chance types" data-nav-he="סוגי מצבים">
+  <h2 class="tp-h needs-time" data-he="איך נוצרות ההזדמנויות">How the chances are made</h2>
+  <p class="hint needs-time" data-he-html="ה־xG למשחק לפי הדרך שבה נוצרה ההזדמנות, מול ממוצע הליגה (הקו הדק). מימין מה שהקבוצה יוצרת, משמאל מה שהיא מאפשרת. ההגדרות בהשוואת המועדונים.">
+    xG per game by how the chance was made, against the league average (the thin line): what the club creates, and what it
+    allows. The definitions are on the club comparison page.</p>
+  <div class="tp-grid2 needs-time" id="tpChances"></div>
+  </section>
+
+  <section class="tt-sec" id="ttSecFla" data-nav="Flanks" data-nav-he="אגפים">
+  <h2 class="tp-h" data-he="אגפים">Flanks</h2>
+  <p class="hint" data-he-html="מסירות מוצלחות שנכנסות לשליש האחרון, לפי האגף שבו הן מסתיימות. ההתקפה מוצגת מנקודת המבט של הקבוצה, וכך גם ההגנה: <b>ימין</b> הוא תמיד הימין של הקבוצה עצמה. הקו הדק מסמן את ממוצע הליגה.">Completed passes into the final third, by the flank they end on. Both are shown in the club's own frame: <b>right</b> is always the club's own right. The thin mark is the league average.</p>
+  <div class="tp-grid2" id="tpFlanks"></div>
+  </section>
+
+  <section class="tt-sec" id="ttSecConc" data-nav="Conceding" data-nav-he="ספיגה">
   <h2 class="tp-h" data-he="מאיפה סופגים שערים">Where they concede</h2>
   <p class="hint" data-he-html="כל נקודה היא בעיטה של היריבה. הנקודות הבהירות הן שערים. השער של הקבוצה נמצא למעלה, והתמונה היא מנקודת המבט של הבועט.">Every dot is an opponent's shot; the bright ones are goals. The club's own goal is at the top, seen from the shooter's side.</p>
   <div class="tp-grid2">
     <div class="card tp-pitch-card"><div id="tpConcededMap"></div></div>
     <div id="tpConcededSum"></div>
   </div>
+  <div id="ttGoals" hidden></div>
+  </section>
 
-  <h2 class="tp-h" data-he="מאיפה כובשים">Where they score</h2>
-  <div class="tp-grid2">
-    <div class="card tp-pitch-card"><div id="tpScoredMap"></div></div>
-    <div id="tpScoredSum"></div>
-  </div>
+  <section class="tt-sec tt-new" id="ttSecLong" data-nav="Behind them" data-nav-he="מאחור">
+  <h2 class="tp-h" data-he="מאחורי ההגנה">Behind the defence</h2>
+  <div id="ttLong" hidden></div>
+  </section>
 
-  <h2 class="tp-h needs-time" data-he="איך נוצרות ההזדמנויות">How the chances are made</h2>
-  <p class="hint needs-time" data-he-html="ה־xG למשחק לפי הדרך שבה נוצרה ההזדמנות, מול ממוצע הליגה (הקו הדק). מימין מה שהקבוצה יוצרת, משמאל מה שהיא מאפשרת. ההגדרות בהשוואת המועדונים.">
-    xG per game by how the chance was made, against the league average (the thin line): what the club creates, and what it
-    allows. The definitions are on the club comparison page.</p>
-  <div class="tp-grid2 needs-time" id="tpChances"></div>
-
-  <div id="tpKeeperBox" hidden>
-  <h2 class="tp-h" data-he="מה השוער עושה עם הכדור">What the goalkeeper does with the ball</h2>
-  <p class="hint" data-he-html="כל המסירות של השוער: בעיטות שער, זריקות, בעיטות חופשיות ומשחק פתוח. כל מסירה נספרת פעם אחת, והקו הדק הוא ממוצע הליגה. <b>ארוך</b> הוא 32 מטר ומעלה. הכרטיס השני מראה מה קורה אחרי הבעיטות הארוכות.">
-    Every pass he makes: goal kicks, throws, free kicks and open play. Each one is counted once, and the thin line is the league
-    average. <b>Long</b> means 32 metres or more. The second card shows what happens after the long kicks.</p>
-  <div class="tp-grid2" id="tpKeeper"></div>
-  </div>
-
-  <h2 class="tp-h" data-he="איפה הם חוטפים את הכדור">Where they win the ball</h2>
-  <p class="hint" data-he-html="תיקולים מוצלחים, חטיפות והחזרות כדור, וההתקפה ימינה. הצבע מראה איפה הקבוצה זוכה בכדור <b>יותר מהליגה</b> (ירוק) או פחות (אדום), כחלק מכל הכדורים שהיא זוכה בהם, כך שקבוצה שרק מתגוננת לא נראית אגרסיבית. מימין: כמה כדורים היא זוכה ל־100 מסירות של היריבה, ובאיזה גובה.">
-    Tackles won, interceptions and ball recoveries, attacking to the right. The colour shows where the club wins the ball
-    <b>more than the league</b> (lime) or less (red), as a share of all its ball wins, so a side that only defends does not look
-    aggressive. On the right: how many it wins per 100 opponent passes, and how high up the pitch.</p>
-  <div class="tp-grid2" id="tpWins"></div>
-
-  <h2 class="tp-h" data-he="אגפים">Flanks</h2>
-  <p class="hint" data-he-html="מסירות מוצלחות שנכנסות לשליש האחרון, לפי האגף שבו הן מסתיימות. ההתקפה מוצגת מנקודת המבט של הקבוצה, וכך גם ההגנה: <b>ימין</b> הוא תמיד הימין של הקבוצה עצמה. הקו הדק מסמן את ממוצע הליגה.">Completed passes into the final third, by the flank they end on. Both are shown in the club's own frame: <b>right</b> is always the club's own right. The thin mark is the league average.</p>
-  <div class="tp-grid2" id="tpFlanks"></div>
-
+  <section class="tt-sec" id="ttSecTime" data-nav="Minutes" data-nav-he="דקות">
   <h2 class="tp-h" data-he="דקות חזקות וחלשות">Strong and weak minutes</h2>
   <p class="league-only hint" data-he-html="שערים שכבשה וספגה בכל רבע שעה, בסך הכול לעונה, לצד ממוצע הליגה לקבוצה. הדקות של WhoScored ממשיכות לרוץ בתוספת הזמן (45+2 נרשם כ־47), כך שגבולות המחציות מקורבים.">Goals scored and conceded in each quarter-hour, season totals, against the league average per club. WhoScored minutes run on through stoppage time (45+2 is logged as 47), so the half-time boundary is approximate.</p>
   <p class="cup-only hint" data-he-html="שערים שכבשה וספגה בכל רבע שעה, בסך הכול לעונה, לצד הממוצע של כל המועדונים, לאותו מספר משחקים. שערים בהארכה נספרים בעמודה האחרונה. הדקות של WhoScored ממשיכות לרוץ בתוספת הזמן (45+2 נרשם כ־47), כך שגבולות המחציות מקורבים.">Goals scored and conceded in each quarter-hour, season totals, against the all-club average over the same number of games. Extra-time goals land in the last column. WhoScored minutes run on through stoppage time (45+2 is logged as 47), so the half-time boundary is approximate.</p>
   <div class="card" id="tpTiming"></div>
   <div id="tpState" class="tp-state"></div>
+  </section>
+
+  <section class="tt-sec tt-new" id="ttSecPha" data-nav="Trend" data-nav-he="מגמה">
+  <h2 class="tp-h" data-he="מגמה ויריבות">Trend and opponents</h2>
+  <div id="ttPhases" hidden></div>
+  </section>
+
+  <section class="tt-sec tt-new" id="ttSecPl" data-nav="Players" data-nav-he="שחקנים">
+  <h2 class="tp-h" data-he="שחקנים">Players</h2>
+  <div id="ttPlayers" hidden></div>
+  </section>
+
+  <section class="tt-sec tt-new" id="ttSecPlan" data-nav="Plan" data-nav-he="תוכנית">
+  <h2 class="tp-h" data-he="מה עושים עם זה">What to do with it</h2>
+  <div id="ttPlan" hidden></div>
+  </section>
+
+  <section class="tt-sec tt-new" id="ttSecMeth">
+  <h2 class="tp-h" data-he="שיטה ומגבלות">Method and limits</h2>
+  <div id="ttMethod" hidden></div>
+  <p id="tpFull"></p>
+  </section>
+
+  </div>
 
 </main>
 <p class="footer-note src-credit" data-he="נתונים: WhoScored.com (Opta)‏, FotMob ו־Understat. ניתוח, מודלים וגרפים: RSoccer.">Data: WhoScored.com (Opta), FotMob and Understat. Analysis, models and charts: RSoccer.</p>
@@ -131,9 +197,10 @@ if (document.documentElement.getAttribute("data-site-lang") === "he") { document
 <footer class="site-foot"><span id="footNote"></span></footer>
 
 <script src="data/index.js?v=2a5771df32"></script>
-<script src="team_story.js?v=e91e1d6d3c"></script>
-<script src="match_preview.js?v=e91e1d6d3c"></script>
-<script src="team.js?v=e91e1d6d3c"></script>
-<script src="rsoccer.js?v=e91e1d6d3c"></script>
+<script src="team_story.js?v=76140c90b5"></script>
+<script src="match_preview.js?v=76140c90b5"></script>
+<script src="team_tactics.js?v=76140c90b5"></script>
+<script src="team.js?v=76140c90b5"></script>
+<script src="rsoccer.js?v=76140c90b5"></script>
 </body>
 </html>
