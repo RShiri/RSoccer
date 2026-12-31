@@ -345,3 +345,17 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795594,2026-12-29,Brighton & Hove Albion,Tottenham Hotspur,away,1,1,46,15,5,467,75,4,3,2,17,51,1.48
 5795588,2026-12-29,Everton,Manchester City,home,0,0,42,11,3,430,77,1,1,2,11,57,0.75
 5795588,2026-12-29,Manchester City,Everton,away,0,0,58,9,1,575,88,0,0,3,9,43,0.41
+5795586,2026-12-30,Coventry City,Brentford,home,1,3,29,14,5,253,63,1,1,5,11,41,0.95
+5795586,2026-12-30,Brentford,Coventry City,away,3,1,71,17,8,603,79,4,2,4,9,59,2.8
+5795587,2026-12-30,Crystal Palace,AFC Bournemouth,home,0,2,44,8,1,402,69,2,2,4,14,49,0.77
+5795587,2026-12-30,AFC Bournemouth,Crystal Palace,away,2,0,56,20,6,510,74,5,3,1,11,51,2.81
+5795589,2026-12-30,Fulham,Arsenal,home,1,2,44,8,1,478,76,2,1,5,10,55,0.88
+5795589,2026-12-30,Arsenal,Fulham,away,2,1,56,15,8,601,85,5,3,0,11,45,2.39
+5795592,2026-12-30,Manchester United,Sunderland,home,2,0,59,9,4,568,85,3,1,0,16,52,1.59
+5795592,2026-12-30,Sunderland,Manchester United,away,0,2,41,6,0,403,75,0,0,2,14,48,0.29
+5795593,2026-12-30,Newcastle United,Nottingham Forest,home,2,2,50,12,7,438,74,6,4,8,9,51,2.2
+5795593,2026-12-30,Nottingham Forest,Newcastle United,away,2,2,50,22,10,430,72,4,2,5,8,49,2.31
+5795585,2026-12-30,Aston Villa,Liverpool,home,2,5,40,18,7,401,77,2,0,5,9,46,2.11
+5795585,2026-12-30,Liverpool,Aston Villa,away,5,2,60,22,10,594,86,7,2,6,12,54,3.35
+5795591,2026-12-30,Ipswich Town,Chelsea,home,0,4,34,4,1,353,79,0,0,9,10,49,0.2
+5795591,2026-12-30,Chelsea,Ipswich Town,away,4,0,66,22,13,661,89,4,2,1,8,51,2.19

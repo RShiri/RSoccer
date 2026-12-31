@@ -172,8 +172,10 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 5795590,2026-12-29,,MKM Stadium,Hull City,Leeds United,0,5,0.1,2.55,1
 5795594,2026-12-29,,Tottenham Hotspur Stadium,Tottenham Hotspur,Brighton & Hove Albion,1,1,1.86,1.48,1
 5795588,2026-12-29,,Hill Dickinson Stadium,Everton,Manchester City,0,0,0.75,0.41,1
-5795586,2026-12-30,,,Coventry City,Brentford,1,3,,,0
-5795587,2026-12-30,,,Crystal Palace,AFC Bournemouth,0,2,,,0
-5795589,2026-12-30,,,Fulham,Arsenal,1,2,,,0
-5795592,2026-12-30,,,Manchester United,Sunderland,2,0,,,0
-5795593,2026-12-30,,,Newcastle United,Nottingham Forest,2,2,,,0
+5795586,2026-12-30,,Coventry Building Society Arena,Coventry City,Brentford,1,3,0.95,2.8,1
+5795587,2026-12-30,,Selhurst Park,Crystal Palace,AFC Bournemouth,0,2,0.77,2.81,1
+5795589,2026-12-30,,Craven Cottage,Fulham,Arsenal,1,2,0.88,2.39,1
+5795592,2026-12-30,,Old Trafford,Manchester United,Sunderland,2,0,1.59,0.29,1
+5795593,2026-12-30,,St. James' Park,Newcastle United,Nottingham Forest,2,2,2.2,2.31,1
+5795585,2026-12-30,,Villa Park,Aston Villa,Liverpool,2,5,2.11,3.35,1
+5795591,2026-12-30,,Portman Road,Ipswich Town,Chelsea,0,4,0.2,2.19,1
