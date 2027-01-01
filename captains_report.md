@@ -1,0 +1,181 @@
+# Captains, 2026-27
+
+Who wore the armband in each club's matches, from FotMob's line-ups (`content.lineup.<side>Team.starters[].isCaptain`).
+Written by `py tools/captains.py`. Data for the pages: `pv/captains/<key>.js`.
+
+| Competition | Played | Read | Clubs | Team-matches with no captain |
+|---|---:|---:|---:|---:|
+| La Liga | 172 | 172 | 20 | 0 |
+| Premier League | 180 | 180 | 20 | 0 |
+| Champions League | 108 | 108 | 36 | 0 |
+| Serie A | 160 | 160 | 20 | 0 |
+| Bundesliga | 126 | 126 | 18 | 0 |
+| Ligue 1 | 126 | 126 | 18 | 0 |
+| Ligat HaAl | 112 | 112 | 14 | 0 |
+
+## La Liga
+
+* **Athletic Club**: Iñaki Williams (16), Yeray Álvarez (1)
+* **Atlético Madrid**: Jan Oblak (9), Koke (9)
+* **Barcelona**: Raphinha (15), Eric García (2), Pedri (1)
+* **Celta Vigo**: Marcos Alonso (9), Hugo Álvarez (3), Iago Aspas (3), Carl Starfelt (2)
+* **Deportivo A Coruña**: Ximo Navarro (7), José Giménez (5), Diego Villares (4), Yeremay Hernández (1)
+* **Deportivo Alavés**: Antonio Blanco (13), Ander Guevara (2), Carlos Protesoni (2)
+* **Elche**: Matías Dituro (13), Pedro Bigas (4)
+* **Espanyol**: Leandro Cabrera (10), Edu Expósito (5), Javi Puado (1), Pol Lozano (1)
+* **Getafe**: Djené (13), David Soria (4)
+* **Levante**: Roger Brugué (15), Adrián De La Fuente (2)
+* **Málaga**: Alfonso Herrero (14), Ramón Enríquez (3)
+* **Osasuna**: Rubén Garcia (9), Enrique Barja (4), Jon Moncayola (2), Aitor Fernández (1), Sergio Herrera (1)
+* **Racing Santander**: Álvaro Mantilla (10), Iñigo Vicente (6), Íñigo Sainz-Maza (1)
+* **Rayo Vallecano**: Óscar Valentín (7), Isi Palazón (5), Álvaro Garcia (4), Unai López (1)
+* **Real Betis**: Isco (13), Marc Bartra (2), Diego Llorente (1), Héctor Bellerín (1)
+* **Real Madrid**: Federico Valverde (16), Thibaut Courtois (2)
+* **Real Sociedad**: Mikel Oyarzabal (14), Igor Zubeldia (2), Alex Remiro (1), Ander Barrenetxea (1)
+* **Sevilla**: Gabriel Suazo (17)
+* **Valencia**: José Gayà (13), Guido Rodríguez (2), Mouctar Diakhaby (2)
+* **Villarreal**: Gerard Moreno (5), Santi Comesaña (5), Juan Foyth (4), Logan Costa (2), Sergi Cardona (1)
+
+## Premier League
+
+* **AFC Bournemouth**: Adam Smith (17), Lewis Cook (1)
+* **Arsenal**: Martin Ødegaard (18)
+* **Aston Villa**: John McGinn (16), Boubacar Kamara (1), Tyrone Mings (1)
+* **Brentford**: Vitaly Janelt (13), Nathan Collins (3), Mathias Jensen (2)
+* **Brighton & Hove Albion**: Lewis Dunk (9), Pascal Groß (9)
+* **Chelsea**: Moisés Caicedo (12), Levi Colwill (3), Reece James (3)
+* **Coventry City**: Matt Grimes (12), Bobby Thomas (4), Ethan Pinnock (2)
+* **Crystal Palace**: Dean Henderson (13), Adam Wharton (5)
+* **Everton**: James Tarkowski (15), Jordan Pickford (3)
+* **Fulham**: Calvin Bassey (14), Tom Cairney (2), Antonee Robinson (1), David Affengruber (1)
+* **Hull City**: Lewie Coyle (14), Regan Slater (4)
+* **Ipswich Town**: Dara O'Shea (18)
+* **Leeds United**: Ethan Ampadu (17), Dominic Calvert-Lewin (1)
+* **Liverpool**: Virgil van Dijk (14), Dominik Szoboszlai (2), Joseph Gomez (2)
+* **Manchester City**: Rúben Dias (16), Erling Haaland (2)
+* **Manchester United**: Bruno Fernandes (17), Harry Maguire (1)
+* **Newcastle United**: Daniel Burn (11), Malick Thiaw (6), Joelinton (1)
+* **Nottingham Forest**: Morgan Gibbs-White (12), Ryan Yates (5), Neco Williams (1)
+* **Sunderland**: Granit Xhaka (10), Luke O'Nien (8)
+* **Tottenham Hotspur**: Micky van de Ven (15), Archie Gray (1), Dominic Solanke (1), Pedro Porro (1)
+
+## Champions League
+
+* **AEK Athens**: Harold Moukoudi (6)
+* **Arsenal**: Martin Ødegaard (4), Declan Rice (2)
+* **Aston Villa**: John McGinn (6)
+* **Atlético Madrid**: Jan Oblak (3), Koke (3)
+* **Barcelona**: Raphinha (4), Pedri (2)
+* **Bayern München**: Joshua Kimmich (3), Manuel Neuer (3)
+* **Bodø/Glimt**: Patrick Berg (4), Fredrik Sjøvold (1), Haitam Aleesami (1)
+* **Borussia Dortmund**: Nico Schlotterbeck (4), Waldemar Anton (2)
+* **Club Brugge**: Hans Vanaken (6)
+* **Como**: Lucas Da Cunha (5), Nico Paz (1)
+* **FC Porto**: Diogo Costa (6)
+* **Fenerbahçe**: Milan Škriniar (6)
+* **Feyenoord**: Luciano Valente (6)
+* **Galatasaray**: Abdülkerim Bardakci (4), Yunus Akgün (2)
+* **Inter**: Lautaro Martínez (3), Nicolò Barella (3)
+* **LASK**: Sascha Horvath (4), Alemão (1), Andrés Andrade (1)
+* **Lens**: Florian Thauvin (5), Matthieu Udol (1)
+* **Lille**: Benjamin André (6)
+* **Liverpool**: Virgil van Dijk (3), Dominik Szoboszlai (1), Joseph Gomez (1), Konstantinos Tsimikas (1)
+* **Manchester City**: Erling Haaland (3), Rúben Dias (3)
+* **Manchester United**: Bruno Fernandes (6)
+* **Napoli**: Giovanni Di Lorenzo (4), Matteo Politano (2)
+* **Paris Saint-Germain**: Achraf Hakimi (4), Marquinhos (2)
+* **PSV Eindhoven**: Ivan Perišić (3), Mauro Júnior (3)
+* **RB Leipzig**: David Raum (6)
+* **Real Betis**: Isco (5), Diego Llorente (1)
+* **Real Madrid**: Federico Valverde (5), Vinícius Júnior (1)
+* **Roma**: Bryan Cristante (3), Gianluca Mancini (2), Lorenzo Pellegrini (1)
+* **Sabah FK**: Stas Pokatilov (6)
+* **Shakhtar Donetsk**: Mykola Matviyenko (6)
+* **Slavia Prague**: Tomás Holeš (3), David Zima (1), Lukás Provod (1), Michal Sadílek (1)
+* **Slovan Bratislava**: Andraž Šporar (4), Kenan Bajrič (1), Tigran Barseghyan (1)
+* **Sporting CP**: Gonçalo Inácio (5), Luis Suárez (1)
+* **VfB Stuttgart**: Deniz Undav (5), Ermedin Demirović (1)
+* **Viking**: Zlatko Tripić (6)
+* **Villarreal**: Santi Comesaña (3), Gerard Moreno (2), Logan Costa (1)
+
+## Serie A
+
+* **Atalanta**: Éderson (12), Mario Pašalić (4)
+* **Bologna**: Lewis Ferguson (10), Riccardo Orsolini (5), Łukasz Skorupski (1)
+* **Cagliari**: Alessandro Deiola (12), Elia Caprile (2), Yerry Mina (2)
+* **Como**: Lucas Da Cunha (15), Jean Butez (1)
+* **Fiorentina**: David de Gea (16)
+* **Frosinone**: Ilario Monterisi (11), Gabriele Bracaglia (5)
+* **Genoa**: Johan Vásquez (15), Morten Frendrup (1)
+* **Inter**: Lautaro Martínez (8), Nicolò Barella (6), Alessandro Bastoni (1), Federico Dimarco (1)
+* **Juventus**: Gleison Bremer (13), Manuel Locatelli (3)
+* **Lazio**: Mattia Zaccagni (14), Gustav Isaksen (2)
+* **Lecce**: Wladimiro Falcone (16)
+* **Milan**: Mike Maignan (16)
+* **Monza**: Samuele Birindelli (10), Matteo Pessina (5), Leonardo Colombo (1)
+* **Napoli**: Giovanni Di Lorenzo (13), Matteo Politano (2), Amir Rrahmani (1)
+* **Parma**: Enrico Del Prato (16)
+* **Roma**: Bryan Cristante (14), Evan N'Dicka (1), Lorenzo Pellegrini (1)
+* **Sassuolo**: Domenico Berardi (12), Nemanja Matić (4)
+* **Torino**: Nikola Vlašić (12), Giovanni Simeone (3), Duván Zapata (1)
+* **Udinese**: Jesper Karlström (16)
+* **Venezia**: Juan Jesus (12), Gianluca Busio (4)
+
+## Bundesliga
+
+* **1. FC Köln**: Marvin Schwäbe (12), Ron-Robert Zieler (2)
+* **Augsburg**: Fabian Rieder (12), Jeffrey Gouweleeuw (2)
+* **Bayer Leverkusen**: Edmond Tapsoba (14)
+* **Bayern München**: Manuel Neuer (5), Joshua Kimmich (4), Harry Kane (2), Jonathan Tah (2), Dayot Upamecano (1)
+* **Borussia Dortmund**: Nico Schlotterbeck (12), Waldemar Anton (2)
+* **Borussia Mönchengladbach**: Kevin Diks (7), Tim Kleindienst (4), Philipp Sander (3)
+* **Eintracht Frankfurt**: Robin Koch (12), Jonathan Burkardt (2)
+* **Elversberg**: Lukas Pinckert (14)
+* **Freiburg**: Maximilian Eggestein (14)
+* **Hamburger SV**: Nicolai Remberg (5), Nicolás Capaldo (4), Albert Sambi Lokonga (2), Daniel Heuer Fernandes (2), Yussuf Poulsen (1)
+* **Hoffenheim**: Oliver Baumann (14)
+* **Mainz 05**: Nadiem Amiri (9), Silvan Widmer (5)
+* **Paderborn**: Laurin Curda (11), Felix Götze (3)
+* **RB Leipzig**: David Raum (12), Willi Orbán (2)
+* **Schalke 04**: Kenan Karaman (11), Timo Becker (3)
+* **Union Berlin**: Rani Khedira (9), Christopher Trimmel (2), Frederik Rønnow (2), Janik Haberer (1)
+* **VfB Stuttgart**: Deniz Undav (9), Ermedin Demirović (2), Grischa Prömel (2), Fabian Bredlow (1)
+* **Werder Bremen**: Marco Friedl (13), Senne Lynen (1)
+
+## Ligue 1
+
+* **Angers**: Haris Belkebla (7), Jordan Lefort (6), Branco van den Boomen (1)
+* **Auxerre**: Kévin Danois (10), Axel Tuanzebe (2), Sinaly Diomandé (2)
+* **Brest**: Hugo Magnetti (12), Kenny Lala (2)
+* **Le Havre**: Rassoul Ndiaye (8), Amir Richardson (5), Simon Ebonog (1)
+* **Le Mans**: Samuel Yohou (11), Alexandre Lauray (3)
+* **Lens**: Florian Thauvin (14)
+* **Lille**: Benjamin André (11), Olivier Giroud (2), Nabil Bentaleb (1)
+* **Lorient**: Montassar Talbi (14)
+* **Lyon**: Corentin Tolisso (12), Clinton Mata (1), Moussa Niakhaté (1)
+* **Marseille**: Timothy Weah (13), Emerson (1)
+* **Monaco**: Denis Zakaria (14)
+* **Nice**: Axel Witsel (8), Jonathan Clauss (4), Youssouf Ndayishimiye (2)
+* **Paris FC**: Pierre Lees-Melou (14)
+* **Paris Saint-Germain**: Marquinhos (8), Achraf Hakimi (4), Vítinha (1), Warren Zaïre-Emery (1)
+* **Rennes**: Valentin Rongier (13), Brice Samba (1)
+* **Strasbourg**: Ismaël Doukouré (7), Filip Jörgensen (3), Samir El Mourabet (2), Andrew Omobamidele (1), Guéla Doué (1)
+* **Toulouse**: Rasmus Nicolaisen (9), Cristian Cásseres (5)
+* **Troyes**: Adrien Monfray (14)
+
+## Ligat HaAl
+
+* **Beitar Jerusalem**: Omer Atzili (7), Yarden Shua (7), Timothy Muzie (2)
+* **Bnei Sakhnin**: Maron Ghantous (11), Iyad Abu Abaid (5)
+* **Hapoel Beer Sheva**: Miguel Vítor (11), Ofir Marciano (2), Pedro Amador (2), Eliel Peretz (1)
+* **Hapoel Haifa**: Alon Turgeman (10), Dor Malul (3), Naor Sabag (3)
+* **Hapoel Ironi Kiryat Shmona**: Ariel Sharetzky (12), Shay Ben David (4)
+* **Hapoel Jerusalem FC**: Omer Agvadish (8), Noam Gil Melamud (7), Ilay Madmon (1)
+* **Hapoel Petah Tikva**: Omer Katz (14), Alex Moucketou-Moussounda (1), Stav Israeli (1)
+* **Hapoel Ramat Gan**: Jota Gonçalves (13), Dudi Twito (2), Amit Raif (1)
+* **Hapoel Tel Aviv**: Fernand Mayembo (13), Omri Altman (2), Assaf Tzur (1)
+* **Ironi Tiberias**: Ondřej Bačo (16)
+* **Maccabi Haifa**: Kenji Gorré (7), Ali Mohamed (6), Omri Glazer (3)
+* **Maccabi Netanya**: Oz Bilu (10), Karm Jaber (5), Benny Feldman (1)
+* **Maccabi Petach Tikva**: Aviv Salem (14), Liran Hazan (2)
+* **Maccabi Tel Aviv**: Dor Peretz (16)
