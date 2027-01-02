@@ -1,15 +1,15 @@
-15403 Q d s  # Edin Dzeko
+15403 Q d t  # Edin Dzeko
 25587 U k M  # Lorenzo De Silvestri
 27299 T n 0 e  # Manuel Neuer
-31097 V n 0 f  # Luka Modric
+31097 V n s f  # Luka Modric
 39591 A d 0  # Axel Witsel
 41087 S d M  # Ron-Robert Zieler
-41618 V d 0  # Yann Sommer
+41618 V d t  # Yann Sommer
 46469 X k L  # Olivier Giroud
-46820 V d 0 ! f  # Matteo Darmian
+46820 V d s ! f  # Matteo Darmian
 66757 Q n M e  # Lukas Hradecky
 73167 C k M  # Henrikh Mkhitaryan
-73409 z n s  # Orjan Nyland
+73409 z n t  # Orjan Nyland
 80295 C k g  # Yuri Berchiche
 94841 Q d M  # Sven Ulreich
 96937 P d M  # Miguel Vitor
@@ -25,15 +25,15 @@
 149219 k k M  # Christian Kabasele
 150565 a k M  # Pierre-Emerick Aubameyang
 150649 Y d t  # Sergio Canales
-151001 C n M  # Peter Gulacsi
+151001 C n s  # Peter Gulacsi
 156008 P d M  # Jordan Henderson
 158234 U k t  # Timothy Chandler
 160447 Q k t e  # Adam Smith
-161328 T d M  # Stephan El Shaarawy
+161328 T d t  # Stephan El Shaarawy
 163670 C d s  # Ivan Perisic
-166733 w d M  # Christopher Trimmel
-167008 T d 0 e  # Pascal Gross
-167035 U k M  # Anthony Lopes
+166733 w d s  # Christopher Trimmel
+167008 T d t e  # Pascal Gross
+167035 U k s  # Anthony Lopes
 169200 Q y s e  # Kevin De Bruyne
 169586 w k M  # Leandro Cabrera
 169718 C d 0  # Wojciech Szczesny
@@ -44,7 +44,7 @@
 174225 C k M  # Eitan Tibi
 174363 T k M  # Dor Malul
 174472 C k t  # Iago Aspas
-175311 X d M  # Kiko Femenia
+175311 X d s  # Kiko Femenia
 177126 C d M  # Jan Oblak
 177714 P d 0  # Mario Gotze
 178732 C b 0 e  # Lukasz Skorupski
@@ -59,33 +59,33 @@
 184321 C k M  # Callum Wilson
 184521 S n s e  # Florian Lejeune
 184533 S d M  # Koke
-184639 C k s  # Petros Mantalos
-185644 C g 0  # Mathew Ryan
-186557 T r 0  # Frederik Ronnow
+184639 C k g  # Petros Mantalos
+185644 C g M  # Mathew Ryan
+186557 T r t  # Frederik Ronnow
 188058 T b s e  # Dan Burn
-189982 C k s  # Fabian Schar
+189982 C k t  # Fabian Schar
 191315 Q k B  # Isco
-194165 S b M  # Harry Kane
-195305 Q k M  # Marc Bartra
-195750 w b M  # Nicolas Tagliafico
+194165 S b s  # Harry Kane
+195305 Q k t  # Marc Bartra
+195750 w b s  # Nicolas Tagliafico
 195782 Q n t  # Marco Bizot
 196169 w b t  # Marcos Alonso
 197352 C k M  # Juan Jesus
 198316 I b 0  # Michael Gregoritsch
 198559 S d 0  # Marten de Roon
-201690 C k M  # Lewis Dunk
+201690 C k g  # Lewis Dunk
 203666 C d 0  # Hans Vanaken
 206517 U k M  # Dario Zuparic
-207236 C k M  # Granit Xhaka
-209405 S k 0  # Virgil van Dijk
-210111 C n 0  # Lucas Digne
+207236 C k s  # Granit Xhaka
+209405 S k t  # Virgil van Dijk
+210111 C n t  # Lucas Digne
 210443 C d M  # Vincent Sasso
-210683 C k 0  # Aissa Mandi
+210683 C k g  # Aissa Mandi
 212630 T d M  # Marco Sportiello
-212689 k d 0  # James Tavernier
-212873 Q n s  # Daniel Batz
+212689 k d g  # James Tavernier
+212873 Q n g  # Daniel Batz
 213471 Q d M  # Aitor Fernandez
-214972 U k M  # Geoffrey Kondogbia
+214972 U k g  # Geoffrey Kondogbia
 215151 S k t  # Marcel Sabitzer
 215158 U k M  # Haitam Aleesami
 215159 C g t  # Kevin Muller
@@ -93,36 +93,36 @@
 215242 C d M  # Leonardo Spinazzola
 215384 Q r M  # Ross Barkley
 239219 K d M  # Mateo Kovacic
-240537 W k 0  # Danny da Costa
-242156 U k B  # Djibril Sidibe
+240537 W k g  # Danny da Costa
+242156 U k g  # Djibril Sidibe
 243138 Q d t  # James Tarkowski
 244811 C k B  # Davide Zappacosta
 245315 Q n t  # Jeffrey Gouweleeuw
-245555 T k M  # Geronimo Rulli
-246438 T k s  # Gerard Moreno
+245555 T k s  # Geronimo Rulli
+246438 T k t  # Gerard Moreno
 248437 T d 0  # Alexander Schwolow
-251269 T d 0  # Ante Budimir
+251269 T d t  # Ante Budimir
 254241 w k M  # Stole Dimitrievski
 254308 w b 0 ~  # Florian Thauvin
 255610 B d 0  # Harry Maguire
 258269 w d t  # Victor Lindelof
-260659 I p M  # Ximo Navarro
+260659 I p g  # Ximo Navarro
 261609 Z k M  # Dimitri Foulquier
 262592 C k M  # Moi Gomez
 263653 T d s  # John Stones
-264190 U n s  # Thorgan Hazard
+264190 U n g  # Thorgan Hazard
 264221 T d M  # Kevin Wimmer
-264885 Q b t  # Ivan Balliu
+264885 Q b s  # Ivan Balliu
 266105 U k M  # Clinton Mata
 266520 J d 0 ! f  # Christian Norgaard
 266523 w d M  # Pierre-Emile Hojbjerg
 266527 V k g  # Yussuf Poulsen
-267365 E k t  # Marquinhos
+267365 E k g  # Marquinhos
 267371 I k M  # Emerson
-268375 T d M  # Emiliano Martinez
+268375 T d s  # Emiliano Martinez
 274787 U k B  # Yvon Mvogo
 275034 Q b M  # Silvan Widmer
-276121 T d M  # Ben Davies
+276121 T d s  # Ben Davies
 276738 k k B  # Antonio Rudiger
 276739 Q d s  # Kevin Stoger
 276791 T d M  # Niclas Fullkrug
@@ -132,9 +132,9 @@
 279461 k k g  # Kenny Lala
 279714 k k 0  # Brice Samba
 280507 I d M  # Matt Crooks
-280798 Q d M  # Srdan Mijailovic
+280798 Q d s  # Srdan Mijailovic
 280818 Z d s  # Marko Dmitrovic
-281012 C k M  # Filip Kostic
+281012 C k s  # Filip Kostic
 282281 Q d 0  # Denis Suarez
 282462 C d 0  # Inigo Ruiz de Galarreta
 282674 C k B  # Dani Carvajal
@@ -142,14 +142,14 @@
 288406 Q y g  # Alejandro Grimaldo
 289545 k k M  # Alon Turgeman
 290410 Q k 0  # Michael Keane
-291399 S k 0  # Abdulkerim Bardakci
+291399 S k t  # Abdulkerim Bardakci
 291635 X k M  # Pedro Bigas
 291643 T n t  # Paul Nardi
 295062 k d t  # John Egan
 295067 C y M  # Will Hughes
 298823 T d t  # Mitchell Weiser
 299799 C d M  # Bryan Cristante
-299879 S k s  # Alberto Brignoli
+299879 S k M  # Alberto Brignoli
 300916 Z k 0  # Joao Mario
 303879 I d t  # Lucas Torro
 303905 P d t  # Dominik Kohr
@@ -167,22 +167,22 @@
 308841 C k M  # Ivan Schranz
 309328 C d M  # Milan Skriniar
 310763 J b 0  # Ulrik Saltnes
-312765 S d M  # Jack Grealish
-313128 P d s  # Kristoffer Haugen
+312765 S d s  # Jack Grealish
+313128 P d t  # Kristoffer Haugen
 315814 T d M  # Kenan Bajric
 316544 S k t  # Irfan Can Kahveci
 317062 Q d M  # Adrien Thomasson
-317564 S k s  # Kepa Arrizabalaga
+317564 S k 0  # Kepa Arrizabalaga
 319300 U k 0  # N'Golo Kante
 319784 H d B ! h  # Alisson Becker
 322003 C d M  # Jesper Karlstrom
 325916 d k 0  # Paulo Dybala
 330643 C n M e  # Mark Flekken
-331542 T b s  # Jonas Hofmann
+331542 T b M  # Jonas Hofmann
 338136 P d t  # Andraz Sporar
 343748 Q d t  # Leon Goretzka
 348409 S d s  # Gauthier Gallon
-348420 U n M  # Renaud Ripart
+348420 U n s  # Renaud Ripart
 352879 U d M  # Adrien Rabiot
 355356 B d g  # Marc Oliver Kempf
 355358 S d M  # Christian Gunter
@@ -191,22 +191,22 @@
 357880 T d M  # Andy Robertson
 359193 T d t  # Lucas Vazquez
 360918 C d M  # Jonny Otto
-361315 U r M  # Eric Dier
+361315 U r s  # Eric Dier
 361717 T k M  # Rui Silva
-361757 C k M  # Joao Cancelo
-362120 I k M  # Danilo Cataldi
+361757 C k t  # Joao Cancelo
+362120 I k s  # Danilo Cataldi
 362200 V k B  # Wladimiro Falcone
 362212 w d 0  # Piotr Zielinski
-362694 B d M  # Luke Shaw
+362694 B d s  # Luke Shaw
 363364 w d g  # Ederson
 364104 C k s  # Stefano Sabelli
 364520 B d M  # Domenico Berardi
-364822 T b M  # Ivan Provedel
+364822 T b s  # Ivan Provedel
 383971 C k t  # Dominik Livakovic
-384413 Q k g  # Ruben Garcia
+384413 Q k M  # Ruben Garcia
 385437 L k M  # Serge Gnabry
 388523 C k s  # Andre Silva
-391058 C k M  # Jose Gaya
+391058 C k g  # Jose Gaya
 391064 I k M  # Neal Maupay
 400625 C d M  # Vincenzo Grifo
 402419 C n t  # Przemyslaw Frankowski
@@ -214,11 +214,11 @@
 406501 T d M  # Daniel Heuer Fernandes
 408943 V k 0 ! f  # Takumi Minamino
 410836 U k M  # Semi Ajayi
-411617 U d M  # Aymeric Laporte
+411617 U d s  # Aymeric Laporte
 411851 Q w M  # Robert Andrich
-413158 k k M  # Chuba Akpom
-414232 C k 0  # Ridgeciano Haps
-414245 T y 0  # Federico Bernardeschi
+413158 k k g  # Chuba Akpom
+414232 C k g  # Ridgeciano Haps
+414245 T y t  # Federico Bernardeschi
 414906 I b m  # Giovanni Di Lorenzo
 415539 C k M  # Matteo Politano
 417068 L k g  # Nathan Ake
@@ -233,9 +233,9 @@
 423812 k k M  # Phillipp Mwene
 426726 V d M  # Sascha Horvath
 426892 k k g  # Hamari Traore
-427438 V k M f  # Hector Bellerin
-437329 U k 0  # Mbwana Samatta
-439369 T d M  # Ryan Christie
+427438 V k m f  # Hector Bellerin
+437329 U k c  # Mbwana Samatta
+439369 T d s  # Ryan Christie
 440313 C y 0  # Henrik Bjordal
 440330 P d t  # Alexander Sorloth
 442728 T k M  # Tim Kleindienst
@@ -248,43 +248,43 @@
 448859 C d M  # Mijat Gacinovic
 448897 U k t  # Walter Benitez
 449232 Y d 0  # Andreas Christensen
-449283 C d M  # Alessandro Deiola
+449283 C d s  # Alessandro Deiola
 451209 k k M  # Eli Dasa
-451212 T d M  # Omri Altman
+451212 T d s  # Omri Altman
 458602 U k t  # Jan Gyamerah
-458807 U d s  # Veljko Simic
+458807 U d t  # Veljko Simic
 459010 S b g  # Luca Schnellbacher
 460632 T b 0 e  # Joshua Kimmich
 461357 T k g  # Alessandro Schopf
 463291 S d M  # Luka Jovic
 463746 Z r s  # Modestas Vorobjovas
 464486 V b 0  # Enes Unal
-465719 w k s  # Adrien Monfray
+465719 w k M  # Adrien Monfray
 465750 B d t  # Timothy Castagne
 465960 C k m  # Youri Tielemans
 466439 U k M  # Mike Maignan
 466672 k k M  # Jefferson Lerma
 467486 C k M  # Moses Simon
 468931 k k M ^  # Thomas Lemar
-469615 M k M  # Giovanni Simeone
+469615 M k s  # Giovanni Simeone
 469700 C k M  # Jonathan Tah
 469763 Q k M  # Kenan Karaman
-469804 u k t  # Kenny Tete
-470834 k k t  # Nelson Semedo
+469804 u k c  # Kenny Tete
+470834 k k g  # Nelson Semedo
 471153 Z r L e  # Ludovic Ajorque
 473852 U k M  # Corentin Tolisso
 474589 P d g  # Jose Maria Gimenez
-474658 Q k M  # Alvaro Garcia
+474658 Q k s  # Alvaro Garcia
 474673 W k g  # Johan Mojica
 478345 U k L  # Dimitri Cavare
 478357 C d B  # Matt Grimes
-478447 C d s  # Adam Marusic
+478447 C d t  # Adam Marusic
 479020 Q k M  # Ayoze Perez
 480253 T k 0  # Luke O'Nien
 485634 Q d M  # Roberto Gagliardini
 487334 P k M  # Ofir Marciano
-488139 T k s  # Bernardo Silva
-488415 N k M  # Hassane Kamara
+488139 T k M  # Bernardo Silva
+488415 N k t  # Hassane Kamara
 488718 C k B  # Diego Rico
 489507 C d t  # Stas Pokatilov
 490868 S d 0  # Jan Bednarek
@@ -292,10 +292,10 @@
 493165 S d M  # James Maddison
 493216 C k 0  # Ezequiel Ponce
 493647 E k M  # Adama Traore
-494417 w d 0  # Harry Wilson
-495222 k k s  # Sheraldo Becker
+494417 w d t  # Harry Wilson
+495222 k k c  # Sheraldo Becker
 496042 U k 0  # Yerry Mina
-497662 C r s  # Carl Starfelt
+497662 C r g  # Carl Starfelt
 497753 y k M  # Eugene Ansah
 500520 C k B  # Nabil Bentaleb
 501543 C k B  # Franck Honorat
@@ -313,13 +313,13 @@
 518525 W b t  # Mariano Diaz
 520979 r k M  # Ulisses Garcia
 521148 k k t  # Jacob Murphy
-521318 U k 0  # Manuel Akanji
+521318 U k c  # Manuel Akanji
 522236 T k M  # Fabian Bredlow
 523217 C d M  # Tomas Chory
 523749 Y k 0  # Lee Jae-Sung
 526657 C r 0  # Lukas Klostermann
 526827 C b B  # Konrad Laimer
-528453 Q b s  # Harry Winks
+528453 Q b t  # Harry Winks
 530468 C k M  # Antonio Sivera
 530635 V b t  # Patrick Berg
 530858 C b M  # Marvin Friedrich
@@ -331,28 +331,28 @@
 538112 Q b 0  # Matt Targett
 538501 T d M  # Guglielmo Vicario
 540073 T d s  # Luca Waldschmidt
-540097 C d s  # Patrik Schick
+540097 C d t  # Patrik Schick
 540307 C k M  # Lorenzo Pellegrini
 540929 C k 0  # Jostein Gundersen
 540963 Q n t  # Sander Berge
 540975 P d 0  # Sondre Fet
-541555 C k B  # Mattia Zaccagni
+541555 C k s  # Mattia Zaccagni
 541820 V d 0 f  # Nicolo Barella
 541933 y k B  # Mama Balde
-542470 I d s  # Grigori Morozov
+542470 I d t  # Grigori Morozov
 542777 C k s  # Akim Zedadka
 543021 Z d L  # Vanja Milinkovic-Savic
 544693 c k t  # Amir Rrahmani
 546185 C k M  # Artur Miranyan
 547454 T d M  # Kaan Kairinen
-547722 C k M  # Adrian Ugarriza
+547722 C k t  # Adrian Ugarriza
 552700 C k M  # Tigran Barseghyan
 552718 T b B  # Kristoffer Ajer
-553849 Q d 0  # Pierluigi Gollini
+553849 Q d t  # Pierluigi Gollini
 556029 U b g  # Marius Wolf
 556505 S b s  # Robin Zentner
 556524 P n M  # Lucas Holer
-556972 C d M  # Sasa Lukic
+556972 C d t  # Sasa Lukic
 557325 C d s  # Stefan Posch
 557346 C d M  # Sandi Lovric
 557349 X d t  # Tobias Schutzenauer
@@ -366,18 +366,18 @@
 560939 Q y 0 e  # Jean Butez
 560945 I b 0  # Mergim Vojvoda
 560976 C k g  # Janik Bachmann
-561046 C d M  # Ruben Aguilar
+561046 C d s  # Ruben Aguilar
 561164 T n 0  # Lucas Boye
-561198 U k 0  # Mouctar Diakhaby
+561198 U k c  # Mouctar Diakhaby
 561219 R k g  # Emmanuel Boateng
 561246 Q d M  # Eden Shamir
 561869 C d M  # Haris Belkebla
 562719 C r g  # Valentin Rongier
 562724 C d M  # Lewis Cook
-562727 V k s  # David Raya
-562851 U k 0  # Leeroy Owusu
+562727 V k M  # David Raya
+562851 U k M  # Leeroy Owusu
 562892 C k M  # Rico Henry
-566158 Q b 0  # Kevin Diks
+566158 Q b s  # Kevin Diks
 566187 C k B  # Ali Abdi
 566654 Y d 0  # Matteo Pessina
 568571 a k B  # Joe Gomez
@@ -388,36 +388,36 @@
 574624 T k s  # Kike Barja
 574629 C d t  # Alex Berenguer
 574642 C k s  # Ellyes Skhiri
-574645 T k M  # Mikel Merino
+574645 T k s  # Mikel Merino
 574844 T k g  # Razvan Marin
-575735 U k M  # Nicolas Pepe
-575780 T d M  # Paddy McNair
+575735 U k g  # Nicolas Pepe
+575780 T d s  # Paddy McNair
 576165 C k c  # Gabriel Jesus
 577045 Q k B  # Kenny Saief
 577911 u k t  # Rolando Mandragora
-577912 S k M  # Alex Meret
+577912 S k s  # Alex Meret
 578427 R k t  # Kyle Spence
 579747 C k B  # Franck Kessie
-580664 C k M  # Daniel Tenenbaum
-580694 Q k M  # Dor Peretz
+580664 C k s  # Daniel Tenenbaum
+580694 Q k g  # Dor Peretz
 581919 C d t  # David Soria
 583601 Q d 0  # Roland Sallai
 586388 T y t  # Aleksandr Golovin
-586474 k k M  # Kingsley Ehizibue
-586768 C k M  # Guido Rodriguez
+586474 k k g  # Kingsley Ehizibue
+586768 C k s  # Guido Rodriguez
 588687 U k 0  # Gianluca Mancini
 590494 U k 0  # Umar Sadiq
 591734 u k M  # Dominic Solanke
 592102 k k t  # Moussa Niakhate
-592412 C k M  # Matias Dituro
-592909 U w 0  # Lucas Torreira
-593118 k k s  # Denzel Dumfries
+592412 C k s  # Matias Dituro
+592909 U w t  # Lucas Torreira
+593118 k k g  # Denzel Dumfries
 593129 S k t  # Pere Milla
 594886 T r s  # Florian Le Joncour
-598355 u k 0  # Denis Zakaria
+598355 u k c  # Denis Zakaria
 599353 k k M  # Che Adams
 600524 U k 0  # Reinildo Mandava
-601145 k k 0  # Habib Diallo
+601145 k k c  # Habib Diallo
 602211 Z k M  # Seko Fofana
 602304 U k 0  # Nordi Mukiele
 602523 U k m  # Maximilian Eggestein
@@ -432,7 +432,7 @@
 604785 U k M  # Alex Iwobi
 604982 k k B  # Ruben Loftus-Cheek
 605224 Z n M e  # Federico Dimarco
-605654 Q d s  # Fabian Ruiz
+605654 Q d t  # Fabian Ruiz
 606491 C k L  # Marcus Coco
 609504 T d M  # Oliver Burke
 609505 U k L  # Borja Iglesias
@@ -442,17 +442,17 @@
 611223 c d 0  # Benjamin Pavard
 611831 C k L  # Jeremiah St. Juste
 612150 a k B  # Dominic Calvert-Lewin
-612209 U k s  # Dor Hugi
+612209 U k t  # Dor Hugi
 612277 C k B  # Lucas Tousart
 612699 S k g  # Florian Sotoca
 612863 L k B  # Frank Anguissa
-613334 U k M  # M'Bala Nzola
+613334 U k s  # M'Bala Nzola
 613715 Q d g  # Olivier Boscagli
 614006 T d M  # Ruben Dias
 614161 c k g  # Dolev Haziza
 614207 I d g  # Maxime Lopez
 614384 Q n 0  # Maximilian Mittelstadt
-614449 S k 0  # Nadiem Amiri
+614449 S k t  # Nadiem Amiri
 614834 C d 0  # Dani Olmo
 615292 V k g  # Andreas Helmersen
 616538 C k t  # Alfonso Herrero
@@ -460,7 +460,7 @@
 617044 C k M  # Florian Grillitsch
 617310 B k 0  # Nayef Aguerd
 617396 U k t  # Dereck Kutesa
-617465 C k t  # Joy-Lance Mickels
+617465 C k g  # Joy-Lance Mickels
 618878 q k B  # Gianluigi Donnarumma
 619687 T d t  # Florian Flecker
 620026 T k 0  # Hwang Hee-Chan
@@ -477,20 +477,20 @@
 623698 F k 0  # Hwang In-Beom
 623728 B d 0  # Andrija Novakovich
 623860 Q k M  # Guy Melamed
-623982 T d s  # Josan
-624072 C b M  # Iyad Abu Abaid
+623982 T d g  # Josan
+624072 C b s  # Iyad Abu Abaid
 624166 E d t ! f  # Manuel Locatelli
 625175 k d t  # Grischa Promel
 625360 Q d M  # Nikita Haikin
 625422 C r s  # Nicolas Lemaitre
-626890 B b s e  # Marius Bulter
+626890 B b t e  # Marius Bulter
 628201 T d g  # Robin Koch
-629594 T k M  # Alfonso Pedraza
+629594 T k s  # Alfonso Pedraza
 629805 B b 0  # Ritsu Doan
 630228 Q k M  # Fredrik Bjorkan
 630494 S k g  # Mats Deijl
-631757 C n M e  # Egil Selvik
-633094 V n s  # Jesper Daland
+631757 C n s e  # Egil Selvik
+633094 V n t  # Jesper Daland
 633721 I d t  # Nicholas Mickelson
 634110 W k B  # Carlens Arcus
 634310 C k 0  # Vincent Sierro
@@ -526,9 +526,9 @@
 651435 T d t  # Toma Basic
 651910 C k t  # Dominik Greif
 652942 Q d M  # Omer Atzili
-652983 Q n M  # David Keltjens
-654091 k k t  # Grady Diangana
-654096 B d M  # Declan Rice
+652983 Q n g  # David Keltjens
+654091 k k s  # Grady Diangana
+654096 B d s  # Declan Rice
 654908 C w 0  # Richarlison
 655095 S y 0  # Isac Lidberg
 655636 C d 0  # Oleksandr Zubkov
@@ -539,13 +539,13 @@
 658440 U w 0  # Tim Skarke
 658444 V k M  # Tom Baack
 658554 U k B  # Dayot Upamecano
-658794 Q b t  # Lion Schweers
+658794 Q b s  # Lion Schweers
 659272 U y s e  # Julian Ryerson
 659490 Q k s  # Gabriel Suazo
 660301 Z k g  # Donyell Malen
 660326 U k M  # Matthieu Udol
-660462 k d g  # Pierre Lees-Melou
-660565 U k M  # Samuel Yohou
+660462 k d M  # Pierre Lees-Melou
+660565 U k t  # Samuel Yohou
 660625 C d M  # Unai Simon
 661519 C k B  # Deniz Undav
 661761 C k M  # Riccardo Orsolini
@@ -557,8 +557,8 @@
 664587 k k M  # Lassana Coulibaly
 664970 U d s  # Waldemar Anton
 665164 J b 0 ! f  # Sam Lammers
-665188 w n s  # Albert Gudmundsson
-665326 k k 0  # Eloge Yao
+665188 w n 0  # Albert Gudmundsson
+665326 k k c  # Eloge Yao
 666857 Z k g  # Yoane Wissa
 670031 T k L  # Asier Villalibre
 671203 J k B  # Mario Hermoso
@@ -566,12 +566,12 @@
 671686 T d t  # Aleix Febas
 671865 C k t  # Santi Comesana
 672469 S b t  # Ben Chilwell
-673356 I d M  # Pablo Maffeo
+673356 I d s  # Pablo Maffeo
 673689 I d 0  # Pepelu
 674014 C d s  # David Brooks
 675088 Q k s first=rodri  # Rodri
 675327 C y t  # Pasquale Mazzocchi
-676533 Q w M  # Aitor Ruibal
+676533 Q w s  # Aitor Ruibal
 678192 Z n 0  # Jon Guridi
 678234 C d g  # Mikel Oyarzabal
 681213 T w g  # Ionut Radu
@@ -579,39 +579,39 @@
 682548 A k M  # Ola Aina
 683402 C k M  # Tosin Adarabioyo
 683450 I k M  # Pablo Fornals
-683748 W k 0  # Samuel Owusu
+683748 W k M  # Samuel Owusu
 683762 Q d s  # Sergio Herrera
 684981 T k M  # Aaron Martin
 684983 T g s  # Atakan Karazor
 686315 C n m  # Phillip Tietz
-687681 U w 0  # Victor Osimhen
-687868 C d g  # Jeffrey de Lange
+687681 U w g  # Victor Osimhen
+687868 C d s  # Jeffrey de Lange
 688273 Q d g  # Vitaly Janelt
 688278 U k 0  # Pervis Estupinan
-688285 Q k 0  # Alec Georgen
+688285 Q k t  # Alec Georgen
 688295 T d s  # Christian Pulisic
-688300 y k 0  # Samuel Chukwueze
+688300 y k c  # Samuel Chukwueze
 688449 u k M  # Andres Andrade
 688830 C k 0  # Amadou Haidara
-688887 U d g  # Aleksey Isayev
-689065 C k g  # Alexis Claude-Maurice
-689680 C y 0 e  # Jens Odgaard
+688887 U d s  # Aleksey Isayev
+689065 C k M  # Alexis Claude-Maurice
+689680 C y t e  # Jens Odgaard
 689987 C k 0  # Jakub Piotrowski
-690107 u k 0 <  # Alexander Isak
+690107 u k g <  # Alexander Isak
 690149 R k g  # Axel Tuanzebe
-690230 X k 0  # Lautaro Martinez
+690230 X k t  # Lautaro Martinez
 690516 L k t  # Ademola Lookman
 692984 C k 0  # Ousmane Dembele
-693171 k k M  # Ludovic Blas
+693171 k k g  # Ludovic Blas
 693599 c k t  # Exequiel Palacios
 695062 C d M  # Javi Galan
 695231 U k g  # Hamidou Keyta
 696263 C d M  # Romain Del Castillo
 696365 R k t  # Marcus Rashford
-696443 U k M  # Issa Diop
+696443 U k g  # Issa Diop
 696646 R k g  # Axel Disasi
 696679 R k g first=raphinha exact  # Raphinha
-698653 Q k 0  # Igor Zubeldia
+698653 Q k g  # Igor Zubeldia
 699461 C k 0  # Jean-Victor Makengo
 700074 L k B  # Jordan Torunarigha
 701149 P d t  # Max Wober
@@ -624,8 +624,8 @@
 706500 U r 0  # Steffen Tigges
 707970 W k t  # Djibril Sow
 708435 T d M  # Gaetan Perrin
-708890 Q k M  # Carlos Soler
-709148 V d M  # Lewie Coyle
+708890 Q k s  # Carlos Soler
+709148 V d s  # Lewie Coyle
 710158 k k t  # James Justin
 710159 U k g  # Ezri Konsa
 711231 C d 0  # Gorka Guruzeta
@@ -638,7 +638,7 @@
 717176 d k 0  # Daniel James
 717270 Q k m  # Antoine Rabillard
 719330 P d t e  # Dean Henderson
-721089 T k M  # Gianluca Scamacca
+721089 T k s  # Gianluca Scamacca
 721533 Q k M  # Justin Bijlow
 722531 U d M  # Nicolas Kocik
 722830 w d 0  # Eneko Jauregi
@@ -648,7 +648,7 @@
 724368 C k B  # Keinan Davis
 725256 U k g  # Dame Gueye
 725261 L k B  # Arial Mendy
-725655 C k M  # Nikola Katic
+725655 C k t  # Nikola Katic
 725695 k k M  # Aboubakary Koita
 726345 F k 0  # Nahuel Molina
 726956 M d t  # Cedric Itten
@@ -657,10 +657,10 @@
 727897 C k M  # David Hancko
 728765 X g t  # Daizen Maeda
 728941 C n 0  # Yehor Nazaryna
-729093 T k 0  # Mathias Olivera
+729093 T k g  # Mathias Olivera
 729731 T d M  # Matty Cash
 729769 k k g  # Tyler Adams
-730901 U k g  # Yangel Herrera
+730901 U k M  # Yangel Herrera
 731600 C k t  # Idrissa Toure
 732901 S k g  # Matan Hozez
 737066 S y 0 e  # Erling Haaland
@@ -670,30 +670,30 @@
 741022 S d g  # Maxim Plakushchenko
 741049 S k g  # Eljif Elmas
 741397 T b 0  # Jens Petter Hauge
-741561 S b s  # Erik Botheim
+741561 S b 0  # Erik Botheim
 743192 k k t  # Junior Firpo
-743381 Q b M  # Alexander Meyer
+743381 Q b s  # Alexander Meyer
 743533 P b g  # Federico Valverde
 744494 Q d M e  # Gabriel Gudmundsson
 746829 T d M  # Giacomo Calo
-747718 Q b s  # Christoph Baumgartner
-747767 A k t  # Lois Openda
+747718 Q b t  # Christoph Baumgartner
+747767 A k s  # Lois Openda
 747926 l k t  # Moise Kean
-748382 C k t  # Reiss Nelson
+748382 C k g  # Reiss Nelson
 748620 w d t  # Alessio Castro-Montes
-749488 Q d g  # Romano Schmid
+749488 Q d s  # Romano Schmid
 749661 y k t  # Tammy Abraham
 749662 C k M  # Fikayo Tomori
 749736 B d M  # Kai Havertz
 750027 T k t  # Brahim Diaz
-750028 w d 0  # Fran Garcia
+750028 w d t  # Fran Garcia
 750030 S d t  # Andrea Pinamonti
 750031 Q n t e  # Pol Lozano
 750032 T d M  # Mason Mount
 750734 k g t  # Dodo
-750880 U d s  # Ardian Ismajli
+750880 U d g  # Ardian Ismajli
 751202 j k M  # Alphonso Davies
-751550 Q k M  # Diogo Dalot
+751550 Q k s  # Diogo Dalot
 751998 C k M  # Omar Alderete
 754126 j k B  # Kevin Danso
 759814 K k B  # Jay Dasilva
@@ -701,13 +701,13 @@
 760320 U k M  # Aaron Wan-Bissaka
 760359 C r 0  # Harvey Barnes
 760398 k k M  # Cedric Kipre
-760712 k k t  # Trent Alexander-Arnold
+760712 k k g  # Trent Alexander-Arnold
 760752 C k M  # Arijanet Muric
 762721 V d t  # Lovro Majer
 763300 Y k 0  # Tellur Mutallimov
-763312 C k M  # Eliel Peretz
+763312 C k g  # Eliel Peretz
 763970 R k B  # Valentin Rosier
-763974 C w s  # Gauthier Hein
+763974 C w t  # Gauthier Hein
 763990 Z k c  # Amara Conde
 763998 N k M  # Bakery Jatta
 764018 Q d M  # Gregor Kobel
@@ -719,32 +719,32 @@
 765998 Q y 0  # Amos Pieper
 766574 k k M  # Yehvann Diouf
 766611 U n 0  # Nikola Milenkovic
-766812 Q d M  # Omri Glazer
+766812 Q d s  # Omri Glazer
 767014 V k 0 ! f  # Remy Descamps
-767253 C d M  # Shay Ben David
+767253 C d g  # Shay Ben David
 767789 C k g  # Marco Friedl
 767790 G n 0 H  # Felix Gotze
 767800 k d t  # Felix Uduokhai
 768474 M k g  # Mile Svilar
 769167 U k M  # Enzo Ebosse
-769855 Q d 0  # Gabriel Simion
-769895 G b 0  # Matthijs de Ligt
+769855 Q d t  # Gabriel Simion
+769895 G b s  # Matthijs de Ligt
 770136 C k M  # Martin Terrier
 770321 a k B  # Mahdi Camara
 770340 C k M  # Arnaud Nordin
-770881 K k M  # Achraf Hakimi
-771294 k k 0  # Ismaila Sarr
+770881 K k t  # Achraf Hakimi
+771294 k k t  # Ismaila Sarr
 771401 T k g  # Anthony Caci
 771630 l k g  # Gideon Mensah
 772168 Q n M e  # Josep Martinez
-772193 C k 0  # Ragnar Ache
-773991 k k t  # Ryan Sessegnon
+772193 C k c  # Ragnar Ache
+773991 k k g  # Ryan Sessegnon
 774448 I k M  # Ferdi Kadioglu
 774947 c d 0  # Guus Til
 775355 F k t  # Gustavo Hamer
 775539 U k B  # Noussair Mazraoui
 775614 K r 0  # Ryan Yates
-776151 K d M  # Ben White
+776151 K d g  # Ben White
 776184 r k t  # Brandon Thomas-Asante
 776689 S n M  # Caoimhin Kelleher
 777028 Q k m  # Andre Almeida
@@ -752,16 +752,16 @@
 780815 u k s  # Amine Harit
 783585 U k M  # Emmanuel Latte Lath
 784146 S y t  # Moritz Nicolas
-784175 Q k M  # Luka Lochoshvili
-784225 S k g  # Raphael Obermair
+784175 Q k s  # Luka Lochoshvili
+784225 S k s  # Raphael Obermair
 784246 T d 0  # Dani Raba
 784448 Q k t  # Thibault De Smet
-784510 w b 0  # Federico Chiesa
+784510 w b t  # Federico Chiesa
 785411 T w M  # Marcos Senesi
-785739 S n s  # Timo Becker
+785739 S n t  # Timo Becker
 787242 k k g  # Evan Ndicka
 787350 K k L  # Douglas Luiz
-789066 Q k 0  # Cristian Romero
+789066 Q k t  # Cristian Romero
 789243 w k t  # Youssef Maleh
 789502 k k g  # Morgan Gibbs-White
 789571 C k B  # Robert Sanchez
@@ -774,12 +774,12 @@
 791805 j k g  # Josh Maja
 792303 I k M  # Luis Suarez
 792429 C n t  # Joey Veerman
-792645 B k 0  # Pau Torres
+792645 B k t  # Pau Torres
 792653 J d M  # Ahmed Touba
 792756 C n 0 e  # Michel Aebischer
-793066 a k 0  # David Neres
+793066 a k g  # David Neres
 793255 U k 0  # Florentino
-793907 U k 0  # Trevoh Chalobah
+793907 U k c  # Trevoh Chalobah
 794244 r k g  # Armando Obispo
 794253 c k g  # Justin Kluivert
 794619 C k M  # Hasan Kurucay
@@ -787,7 +787,7 @@
 795371 W k M  # Ibrahim Sangare
 795630 S k M  # Diogo Costa
 796398 C n 0  # Kjell Scherpen
-796504 C d s  # Barnabas Varga
+796504 C d M  # Barnabas Varga
 796974 S k g  # Pascal Struijk
 797594 k k 0  # Azor Matusiwa
 797901 B n 0  # Jorge de Frutos
@@ -798,14 +798,14 @@
 800609 H d t  # Matteo Guendouzi
 800615 T d g  # Filip Ugrinic
 800880 S n g  # Matvey Safonov
-800882 C b 0 e  # Andrii Lunin
+800882 C b t e  # Andrii Lunin
 800891 T k t  # Miguel Loureiro
-801120 R k t  # Jens Cajuste
+801120 R k g  # Jens Cajuste
 801213 C b B  # Tete Morente
-805352 Q k M  # Unai Nunez
-805451 I k 0  # Alessandro Bastoni
+805352 Q k s  # Unai Nunez
+805451 I k t  # Alessandro Bastoni
 805767 Q d g  # Dennis Man
-805779 U k 0  # Igor Zlatanovic
+805779 U k t  # Igor Zlatanovic
 806551 C b g  # Michal Sadilek
 806552 U k M  # Cody Gakpo
 806579 U k M  # Ellery Balcombe
@@ -815,28 +815,28 @@
 807729 C k M  # Reece James
 807930 J d t  # Regan Slater
 807955 k k B  # Louis Mafouta
-809171 C k g  # Matan Baltaxa
+809171 C k s  # Matan Baltaxa
 812415 B n M  # Hugo Magnetti
-812652 C w M  # Facundo Medina
+812652 C w m  # Facundo Medina
 812982 D k B  # Sorba Thomas
 813055 C k M  # Mousa Al Tamari
 813621 T k g  # Ester Sokler
 814284 F k 0  # Filippo Delli Carri
-814398 Q k M  # Nicolo Casale
+814398 Q k s  # Nicolo Casale
 814663 Q k g  # Alejandro Catena
 815006 I k 0  # Phil Foden
-815431 P n 0 e  # Davide Frattesi
+815431 P n t e  # Davide Frattesi
 815465 d k 0  # Romain Perraud
 815566 C k g  # Bryan Lasme
 815912 T d t  # Berke Ozer
 815980 W k t  # Marius Noubissi
-816325 A k g  # Boubacar Kamara
+816325 A k M  # Boubacar Kamara
 817724 k d g  # Danny Namaso
-817844 C k s  # Pietro Pellegri
-818893 w d M  # Nicolo Zaniolo
+817844 C k t  # Pietro Pellegri
+818893 w d s  # Nicolo Zaniolo
 818975 L k t  # Eberechi Eze
-819066 T d M  # Gabi Kanichowsky
-819215 a k t  # Lloyd Kelly
+819066 T d g  # Gabi Kanichowsky
+819215 a k s  # Lloyd Kelly
 820024 T d 0  # Sean Longstaff
 820140 U k t  # Ibrahima Konate
 820974 C k g  # Ron Schallenberg
@@ -847,7 +847,7 @@
 822589 P y g  # Pontus Almqvist
 822789 T k M  # Alberto Dossena
 823113 I d M  # Sandro Kulenovic
-823121 Q y M  # Tymoteusz Puchacz
+823121 Q y s  # Tymoteusz Puchacz
 823293 T d M  # Aron Donnum
 823825 U k 0  # Randal Kolo Muani
 824635 Y k t +  # Diogo Leite
@@ -858,28 +858,28 @@
 831474 C b s  # Marin Pongracic
 831489 c d M e  # Alexis Mac Allister
 833219 U d 0  # Juan Foyth
-833591 K k 0  # Ali Mohamed
-833638 c k 0  # Nikola Krstovic
+833591 K k t  # Ali Mohamed
+833638 c k g  # Nikola Krstovic
 836726 I y 0  # Andras Schafer
 837064 S k s  # Hugo Vetlesen
 837066 T b 0  # Ola Brynhildsen
-837089 C k g  # Edu Exposito
+837089 C k M  # Edu Exposito
 837270 N k M  # Chidera Ejuke
-837341 Q b t e  # Noa Lang
+837341 Q b s e  # Noa Lang
 837847 U k M  # Giorgi Chakvetadze
 839204 k k M  # Omar Marmoush
 839232 T d M  # Fernando Calero
 839750 k g 0  # Kervin Arriaga
-840241 T w M  # Ermedin Demirovic
+840241 T w s  # Ermedin Demirovic
 841395 U k M  # Aiyegun Tosin
 841672 S k M  # Nico Gonzalez
 841705 z r M  # Arnaud Bodart
-843040 B d M  # Pedro Neto
+843040 B d g  # Pedro Neto
 843099 V b 0  # Scott McTominay
 844186 C w 0  # Pedrinho
 844415 k k t  # Eder Militao
 844425 k k 0 <  # Marc Guehi
-844431 I n 0  # Yannik Keitel
+844431 I n t  # Yannik Keitel
 844437 U k B  # Amine Gouiri
 844477 C n 0  # Sergio Gomez
 844544 j k 0  # Pape Gueye
@@ -887,8 +887,8 @@
 845368 k k g  # John Yeboah
 845943 C k M  # Cristian Casseres
 845985 I b t  # Victor Torp
-845990 E k M ! f  # Ozan Kabak
-845991 P d M  # Yunus Akgun
+845990 E k s ! f  # Ozan Kabak
+845991 P d s  # Yunus Akgun
 845994 F n 0  # Hans Nicolussi Caviglia
 845998 Q d t  # Antonio Blanco
 846000 S k m  # Maxence Caqueret
@@ -897,17 +897,17 @@
 846383 C k t  # Callum Hudson-Odoi
 846392 c d M  # Montassar Talbi
 846750 W k M  # Lucas Ventura
-846761 J k t  # Zakaria Aboukhlal
-846966 T d M  # Javi Puado
+846761 J k g  # Zakaria Aboukhlal
+846966 T d s  # Javi Puado
 847629 U k s  # Derek Cornelius
 847983 Y k 0  # Lisandro Martinez
-848174 k k 0  # Mohamed Camara
+848174 k k g  # Mohamed Camara
 848266 A k t  # Weston McKennie
 848289 Y d 0  # Takefusa Kubo
 848296 Z k t  # Edward Chilufya
 848345 J d 0 ! f  # Joe Bell
-848623 U k s  # Pavlos Correa
-848667 a k M  # Angel Gomes
+848623 U k t  # Pavlos Correa
+848667 a k g  # Angel Gomes
 848844 r k 0  # Rafael Leao
 850295 P n 0  # Alessio Zerbin
 850354 C k M  # Bruno Guimaraes
@@ -916,11 +916,11 @@
 850962 C k 0  # Hakon Valdimarsson
 851626 Y k t  # Hiroki Ito
 852049 T k M  # Kastriot Imeri
-852071 S k M  # Cucho Hernandez
-852347 W k t  # Dan-Axel Zagadou
+852071 S k c  # Cucho Hernandez
+852347 W k g  # Dan-Axel Zagadou
 853108 y k M  # Jean-Philippe Krasso
-853112 U k 0  # Christ Junior Tiehi
-854293 U k M  # Olivier Verdon
+853112 U k c  # Christ Junior Tiehi
+854293 U k g  # Olivier Verdon
 856685 C k B  # Frank Onyeka
 857120 V b t  # Ayumu Seko
 857269 U k M  # Bremer
@@ -934,7 +934,7 @@
 860792 Q k M  # Yarden Shua
 860913 u k t  # Jhon Lucumi
 860914 I w t  # Luis Diaz
-860920 k k 0  # Eddie Nketiah
+860920 k k c  # Eddie Nketiah
 860975 k k g  # Joe Willock
 861197 C k M  # Lukas Nmecha
 861445 U d g  # Michael Cuisance
@@ -942,29 +942,29 @@
 861805 T d 0  # Jaka Bijol
 862024 T k s  # Dominik Takac
 862616 U k M  # Edon Zhegrova
-862634 T k M  # Jelle Bataille
+862634 T k g  # Jelle Bataille
 863098 k k M  # Matheus Cunha
 863169 C d M  # Manu Hernando
 863822 K k g  # Joel Latibeaudiere
 864157 T r L  # Niklas Beste
-866165 T n s  # Lion Lauberbach
-866516 C b s  # Teun Koopmeiners
+866165 T n 0  # Lion Lauberbach
+866516 C b t  # Teun Koopmeiners
 866686 T d g  # Matt O'Riley
-866708 l k M  # Oumar Solet
+866708 l k t  # Oumar Solet
 867080 U g B  # Jeff Chabot
 867225 C k s  # Zeki Celik
 867414 Y k t  # Sandro Tonali
 867789 T d t  # Emanuele Valeri
-869054 V d s  # Stefano Turati
-869298 C k t  # Nikolas Nartey
-869326 B k M  # Ludovit Reis
+869054 V d t  # Stefano Turati
+869298 C k g  # Nikolas Nartey
+869326 B k s  # Ludovit Reis
 872362 P d t  # Marash Kumbulla
-872396 y k 0  # Pathe Ciss
+872396 y k c  # Pathe Ciss
 873270 Q k 0  # Tasos Douvikas
-873289 H k s  # Marc Cucurella
+873289 H k M  # Marc Cucurella
 873556 S k 0  # Mauro Junior
 873559 M y 0  # Zian Flemming
-873573 C d 0  # Sam Beukema
+873573 C d M  # Sam Beukema
 873827 Q d 0  # Ander Guevara
 873838 T k M  # Juan Berrocal
 873956 T b t  # Juan Miranda
@@ -973,11 +973,11 @@
 875133 T k s  # Pote
 875672 k k M  # Hamed Traore
 876149 k k M  # Kaheem Parris
-877401 L k B  # Calvin Bassey
-877700 A k 0  # Nathan Tella
+877401 L k t  # Calvin Bassey
+877700 A k g  # Nathan Tella
 878296 M n 0  # Daiki Hashioka
 879065 G n M e  # Antonino Gallo
-879645 U k M  # Kayes Ganem
+879645 U k g  # Kayes Ganem
 881640 C k B  # Lutsharel Geertruida
 881735 T d M  # Anton Stach
 881771 V k s  # Ferran Torres
@@ -986,11 +986,11 @@
 883080 k k m  # Morgan Rogers
 883087 R k M  # Ridle Baku
 883824 C k B  # Willem Geubbels
-884919 K w 0  # Robin Hack
+884919 K w t  # Robin Hack
 885005 y k B  # Terem Moffi
-885085 T d s  # Thijs Dallinga
+885085 T d g  # Thijs Dallinga
 886016 d n g  # Kiernan Dewsbury-Hall
-887703 U k M  # Wilson Isidor
+887703 U k g  # Wilson Isidor
 887704 Y k 0  # Keito Nakamura
 888167 Y k M  # Kike Perez
 888745 T d M  # Nicolas Kuhn
@@ -999,19 +999,19 @@
 888966 k k 0 ^  # Cesar Blackman
 889229 c d t  # Inigo Vicente
 889534 P n 0  # Emile Smith Rowe
-889535 l k 0  # Yann Bisseck
-889536 C k t  # Timothy Weah
+889535 l k g  # Yann Bisseck
+889536 C k g  # Timothy Weah
 889957 T k B  # Tomer Altman
-890232 K w M  # Baris Alper Yilmaz
+890232 K w s  # Baris Alper Yilmaz
 890263 U k t  # Jordan Teze
-891743 y k 0  # Mohammed Kudus
+891743 y k M  # Mohammed Kudus
 892679 Q n 0  # Chris Fuhrich
-892816 C k 0  # Sergino Dest
+892816 C k c  # Sergino Dest
 894803 R k g  # Djed Spence
 895954 C k 0  # Alvaro Fidalgo
 896402 P k M  # Copete
 897600 C k M  # Maron Ghantous
-899188 C d t  # Idan Nachmias
+899188 C d s  # Idan Nachmias
 899195 Q k M  # Andres Martin
 899649 U d 0  # Valentin Antov
 899701 T d s  # Fotis Ioannidis
@@ -1026,36 +1026,36 @@
 906920 S d 0  # Ivan Lepinjica
 906937 V r 0 e first=gordon  # Anthony Gordon
 906945 k k t  # Ismail Jakobs
-907296 C k M  # Marco Wolff
-913574 C k M  # Yoav Gerafi
+907296 C k s  # Marco Wolff
+913574 C k g  # Yoav Gerafi
 914103 C k t  # Johan Vasquez
-914401 Z k M  # Oriol Rey
+914401 Z k g  # Oriol Rey
 914402 V b t ! h  # Jack Clarke
 914458 a k 0  # Aurelien Tchouameni
-915102 F b 0  # Hidemasa Morita
+915102 F b g  # Hidemasa Morita
 915111 T g t  # Shuto Machino
 915156 Y k 0 +  # Christos Mandas
 915264 y k t  # Randy Nteka
 915797 u k g  # Noah Okafor
 915988 C k M  # Idan Cohen
-916092 V b g  # Imad Rondic
+916092 V b M  # Imad Rondic
 916710 Y d 0  # Alessandro Zanoli
 917464 T d 0  # Semuel Pizzignacco
 917774 S d t  # Odin Bjortuft
 917802 k w g  # Wesley Fofana
 917808 C d M  # Jeremy Le Douaron
 919374 T k g  # Francisco Moura
-919435 d n 0 e  # Sepp van den Berg
+919435 d n g e  # Sepp van den Berg
 919525 Z k M  # Javon East
-919742 U n M  # Senne Lynen
+919742 U n t  # Senne Lynen
 921037 Z k 0 <  # Bruninho
-921197 T n s  # Lennard Maloney
+921197 T n t  # Lennard Maloney
 921253 C k g  # Ronald Araujo
 921341 d n 0  # Alexis Saelemaekers
 921543 T b 0  # Morten Frendrup
 921825 C d B  # Jon Moncayola
 921921 T n t  # Kristian Thorstvedt
-922722 U k s  # Svetozar Markovic
+922722 U k t  # Svetozar Markovic
 922869 Q k M  # Itzik Sholmyster
 922877 k k g  # Logan Costa
 922892 V b 0  # Sebastiaan Bornauw
@@ -1068,7 +1068,7 @@
 924431 E k M  # Gianluca Busio
 924446 a k m  # Bryan Reynolds
 924485 C k B  # Mark McKenzie
-924610 T k M  # Yukinari Sugawara
+924610 T k s  # Yukinari Sugawara
 926445 Q n 0 e  # Finn Dahmen
 926643 C d t  # Alfon Gonzalez
 927646 k d g  # Adria Pedrosa
@@ -1083,7 +1083,7 @@
 933845 C k M  # Rayan Ait-Nouri
 934156 q d t  # Jurgen Ekkelenkamp
 935379 C r M  # Dejan Kulusevski
-935380 T n M  # Enrico Delprato
+935380 T n g  # Enrico Delprato
 935406 Q b 0  # Luca Ranieri
 935550 M r 0  # Torbjorn Heggem
 935622 P b 0  # Marcus Pedersen
@@ -1091,24 +1091,24 @@
 935769 k k 0  # Armand Lauriente
 936140 Q n 0 e  # Sebastian Sebulonsen
 936164 k k g  # Michel Adopo
-936603 U k M  # Milutin Osmajic
-937325 T k g  # Anas Mahamid
+936603 U k t  # Milutin Osmajic
+937325 T k s  # Anas Mahamid
 937368 k k g  # Felix Agu
 937412 C k 0  # Jay Idzes
 937462 Y b t  # Andrea Colpani
 938247 y k t  # Mohammed Salisu
 939043 Q k M  # Shay Elias
 939061 T k B  # Giorgi Tsitaishvili
-939427 U k M  # Mujaid Sadick
+939427 U k t  # Mujaid Sadick
 939430 V k t  # Robert Ljubicic
 939542 C k M  # Dwight McNeil
 939569 a k g  # Jonathan David
 939593 V n 0  # Thorir Helgason
-940015 Q n s  # Tom Zimmerschied
+940015 Q n t  # Tom Zimmerschied
 940087 k k B  # Goncalo Ramos
 940134 k k g  # Pedrao
-940446 U k 0  # Brian Brobbey
-940461 c k t  # Raz Shlomo
+940446 U k g  # Brian Brobbey
+940461 c k s  # Raz Shlomo
 940573 T k M ^ first=eric-garcia  # Eric Garcia
 940608 r k m  # Juan Cruz
 940743 C d 0  # Dani Vivian
@@ -1128,14 +1128,14 @@
 942549 Y d M  # Billy Gilmour
 942893 l k g  # Theo Bair
 944385 F n 0  # Isak Jansson
-947884 B b 0 e  # Wouter Burger
+947884 B b t e  # Wouter Burger
 947898 S n 0  # Sem Steijn
 947901 T y 0  # Jonathan Burkardt
 949092 Q d M  # Alen Mustafic
 949208 Q k t  # Alexandru Pop
 949673 F k 0  # Jeong Woo-Yeong
-949731 V k M  # Gabriele Zappa
-949866 Y k s  # Lazaros Rota
+949731 V k t  # Gabriele Zappa
+949866 Y k t  # Lazaros Rota
 949877 C d g  # Samuel Kozlovsky
 950199 J n M  # Morten Hjulmand
 950473 U k m  # Mason Greenwood
@@ -1147,7 +1147,7 @@
 950824 Q n t  # Josip Stanisic
 950829 A k t  # Chris Richards
 950830 A k t  # Joshua Zirkzee
-951498 I d 0  # Felix Bacher
+951498 I d t  # Felix Bacher
 951712 P b 0 v  # Nicolo Fagioli
 951714 F b 0  # Adrian Bernabe
 951739 Q k g  # Joaquin Munoz
@@ -1173,27 +1173,27 @@
 955406 u k g  # William Saliba
 955411 y b g  # Yann Gboho
 955529 k k M  # Matheus Nunes
-955759 k d 0  # Peter Christiansen
-955947 U k M  # Demba Thiam
-956161 d b 0  # Joe Gelhardt
+955759 k d t  # Peter Christiansen
+955947 U k g  # Demba Thiam
+956161 d b s  # Joe Gelhardt
 956622 T k t  # Oscar Valentin
 956659 U k B  # Himad Abdelli
 956682 C d t  # Sven Botman
-956683 C k M  # Ryan Gravenberch
-956913 Q d M  # Marvin Pieringer
+956683 C k c  # Ryan Gravenberch
+956913 Q d s  # Marvin Pieringer
 956921 C d t  # Abdel Abqar
-956925 a k M  # Georginio Rutter
-957107 k k M  # Ze Pedro
+956925 a k s  # Georginio Rutter
+957107 k k s  # Ze Pedro
 957118 U k g H first=tavares  # Nuno Tavares
 957203 a k M  # Ederson
 958010 Q k g  # Amar Dedic
 958421 k k M  # Joao Mario
 958422 U k g  # Elia Caprile
-958464 V k 0  # Leonardo Balerdi
+958464 V k t  # Leonardo Balerdi
 958640 W k 0  # Akor Adams
-959407 K k 0  # James Hill
-959594 A k 0  # Karim Adeyemi
-959597 B d M  # Luka Sucic
+959407 K k g  # James Hill
+959594 A k g  # Karim Adeyemi
+959597 B d 0  # Luka Sucic
 959696 Q k B  # Joe Scally
 961306 T b s  # Nathan Collins
 961770 U r L  # Billal Brahimi
@@ -1203,16 +1203,16 @@
 963964 I d M  # Harvey Elliott
 963965 C k 0  # Fabio Carvalho
 964391 C k M  # William Agada
-964535 Q d s  # Kristoffer Askildsen
+964535 Q d t  # Kristoffer Askildsen
 965764 U k g  # Iliman Ndiaye
 966018 y k t  # Jeremie Frimpong
-966019 k k M  # Felix Nmecha
+966019 k k g  # Felix Nmecha
 966021 Q d s  # Taylor Harwood-Bellis
-966026 k k B  # Ian Maatsen
-966027 S d s  # Conor Gallagher
+966026 k k g  # Ian Maatsen
+966027 S d t  # Conor Gallagher
 967622 Q k t  # Antony
-967871 T d M  # Ivan Martin
-968029 X k 0  # Lautaro Valenti
+967871 T d g  # Ivan Martin
+968029 X k t  # Lautaro Valenti
 969711 U k M  # Justin de Haas
 969856 I d t  # Olivier Deman
 969870 T k 0  # Adam Hlozek
@@ -1220,8 +1220,8 @@
 970563 R k M  # Quinten Timber
 970565 S b g  # Kenneth Taylor
 970566 d b 0  # Riki Rodriguez
-970578 B k M  # Andrei Ratiu
-971790 k k 0  # Lucien Agoume
+970578 B k g  # Andrei Ratiu
+971790 k k c  # Lucien Agoume
 972120 U k L  # Boulaye Dia
 972200 S d M  # Maarten Vandevoordt
 972386 T k M  # Harel Shalom
@@ -1229,61 +1229,61 @@
 973767 C k M  # Eylon Almog
 974268 d r t  # Dan Ballard
 974618 Q r 0  # Jan Paul van Hecke
-974753 I d t  # Julian Alvarez
+974753 I d m  # Julian Alvarez
 975242 u k g  # Simon Sohm
 976428 C n 0  # Dmytro Riznyk
-976506 V d M  # Mykhailo Mudryk
-977618 T d s  # Victor Garcia
-978680 H b t ! f  # Han-Noah Massengo
+976506 V d s  # Mykhailo Mudryk
+977618 T d t  # Victor Garcia
+978680 H b g ! f  # Han-Noah Massengo
 978686 U d M  # Omer Katz
 979540 C d 0  # Tomas Vlcek
 979752 C k 0  # Bafode Diakite
 979963 C k t  # Xavier Mbuyamba
-980381 d d s  # Leif Davis
+980381 d d g  # Leif Davis
 980422 T k m  # Sergio Camello
 982284 k k L  # Ellis Simms
-982394 J b 0 ! f  # Hayden Hackney
+982394 J b t ! f  # Hayden Hackney
 982617 w k 0  # Kieron Bowie
-982677 k k 0  # Folarin Balogun
+982677 k k c  # Folarin Balogun
 982692 C r t e  # Karl Hein
 982734 d b g  # Pablo Ramon
-988160 T k s  # Osame Sahraoui
+988160 T k t  # Osame Sahraoui
 988178 T g t  # Diego Villares
-988769 I d 0  # Mojmir Chytil
+988769 I d t  # Mojmir Chytil
 988805 Y n g  # Pep Chavarria
 992025 C k s  # Aleksa Terzic
 992052 A k g  # Thierry Correia
 992060 Q k M  # Tom Krauss
-992082 F n 0  # Alexandre Phliponeau
-994403 U k g  # Cyril Ngonge
+992082 F n t  # Alexandre Phliponeau
+994403 U k s  # Cyril Ngonge
 999159 T d t  # Aihen Munoz
 999171 C k g  # Alvaro Valles
 999690 k b t  # Ilan Kebbal
 1000428 Q d 0  # Isak Johannesson
-1002039 d d 0  # Aaron Hickey
+1002039 d d t  # Aaron Hickey
 1002058 C b 0  # Nico Schlotterbeck
 1002617 k k g  # Saud Abdulhamid
-1002618 F k 0  # Ander Barrenetxea
-1003254 S b 0  # Joel Schmied
-1003368 k b M  # Junior Messias
+1002618 F k t  # Ander Barrenetxea
+1003254 S b t  # Joel Schmied
+1003368 k b s  # Junior Messias
 1009728 C k 0  # Fard Ibrahim
 1010426 d n t  # Keane Lewis-Potter
 1011026 S k M  # Jim Allevinah
-1011117 Q b 0  # Robert Navarro
+1011117 Q b t  # Robert Navarro
 1012842 C k g  # Gianluca Gaetano
-1013021 V d 0  # Marco Carnesecchi
-1014496 R k s  # Odilon Kossounou
-1014630 F d 0  # Emil Holm
-1014980 Q b s  # Daniel Braganca
-1015185 a k 0  # Eduardo Camavinga
+1013021 V d g  # Marco Carnesecchi
+1014496 R k g  # Odilon Kossounou
+1014630 F d t  # Emil Holm
+1014980 Q b t  # Daniel Braganca
+1015185 a k c  # Eduardo Camavinga
 1015750 Q k 0  # Stavros Pilios
-1016093 T y 0 e  # Gustav Isaksen
-1016132 l k M  # Manu Kone
+1016093 T y t e  # Gustav Isaksen
+1016132 l k g  # Manu Kone
 1016398 C k t  # Dadya Or
 1017401 Q d 0  # Roberto Piccoli
 1018564 T k 0  # Nicolas Capaldo
-1019527 w b 0  # Herman Haugen
-1019947 T k s  # Leonidas Stergiou
+1019527 w b t  # Herman Haugen
+1019947 T k t  # Leonidas Stergiou
 1020026 C k s  # Sebastian Caceres
 1020963 w n t  # Nicolo Rovella
 1021302 M n 0  # Mattia Felici
@@ -1295,22 +1295,22 @@
 1023982 G k 0  # Daiki Matsuoka
 1024292 C y 0  # Marco Grull
 1024427 C d 0  # Valerii Bondar
-1024432 T d M  # Andrea Adorante
+1024432 T d s  # Andrea Adorante
 1024672 I r 0  # Nicolas Seiwald
 1024946 C n 0  # Tomas Bobcek
 1025462 Q k M  # Fabio Vieira
 1025603 F k 0  # Tatsuhiro Sakamoto
 1025773 U d 0  # Daniel Paraschiv
-1026135 A k 0  # Tajon Buchanan
+1026135 A k c  # Tajon Buchanan
 1027194 I b 0  # Alexander Prass
-1027472 y k 0  # Wilfried Singo
+1027472 y k c  # Wilfried Singo
 1027594 W k M  # Konan NDri
 1029026 T d M  # Gianni Stensness
 1029029 K d M  # Zakaria Eddahchouri
 1029063 L k g  # Michael Olise
 1029360 B d t  # Kasper Jorgensen
-1030212 I n s  # Sebastiano Esposito
-1030646 Y b M  # Gennaro Borrelli
+1030212 I n t  # Sebastiano Esposito
+1030646 Y b s  # Gennaro Borrelli
 1030829 d n t  # Jarrad Branthwaite
 1030830 Y k s  # Jack Rudoni
 1030836 M k 0  # Rihito Yamamoto
@@ -1318,8 +1318,8 @@
 1031316 j k t ^  # Wenderson Tsunami
 1031317 y g t  # Jose Cortes
 1031322 k k 0  # Alexis Serna
-1031325 T k 0  # Martin Zubimendi
-1031656 K b M  # Maxi Araujo
+1031325 T k t  # Martin Zubimendi
+1031656 K b g  # Maxi Araujo
 1032824 U n M  # Florian Kastenmeier
 1033099 y k t  # Hicham Boudaoui
 1033111 Y d 0  # Kaishu Sano
@@ -1327,11 +1327,11 @@
 1035208 k k M  # Victor Boniface
 1035643 I n 0  # Sven Mijnans
 1036182 C d t  # Ivan Ilic
-1036401 I k 0  # Ricardo Pepi
+1036401 I k t  # Ricardo Pepi
 1037037 P d 0  # Isak Maatta
 1037537 Q d s  # Jesus Areso
-1037539 T n M  # Pavel Sulc
-1038058 Z k g  # Timothe Nkada
+1037539 T n g  # Pavel Sulc
+1038058 Z k M  # Timothe Nkada
 1039219 C k m  # Samir Chergui
 1039403 J k M  # Santiago Pierotti
 1039458 C k t  # Paolo Gozzi
@@ -1342,7 +1342,7 @@
 1041522 k k B  # Fali Cande
 1041660 C k M  # Eren Elmali
 1042074 N k g  # Pedro Brazao
-1042137 C k s  # Amit Cohen
+1042137 C k M  # Amit Cohen
 1043787 k k L  # Falcao
 1044029 d k s  # Nicolo Cambiaghi
 1044327 C d M  # Luka Gadrani
@@ -1350,10 +1350,10 @@
 1045565 C k B  # Sandro Cruz
 1047664 C d M  # Adil Aouchiche
 1047667 C n 0 e  # Maximilian Beier
-1047670 C d s  # Andrej Ilic
-1047676 K k M  # Yeremy Pino
+1047670 C d t  # Andrej Ilic
+1047676 K k g  # Yeremy Pino
 1048023 U d M  # Strahinja Pavlovic
-1049665 R k 0  # Joel Mvuka
+1049665 R k g  # Joel Mvuka
 1049679 B d t  # David Moller Wolfe
 1049999 Q k t  # Enzo Le Fee
 1050158 E d g ! f  # Fabio Silva
@@ -1361,15 +1361,15 @@
 1050166 y k t  # Anthony Elanga
 1050178 P d M  # Lazar Samardzic
 1050822 U k M  # Andrew Omobamidele
-1050828 K n t  # Mario Soriano
-1050896 C n s  # Ivan Kricak
+1050828 K n g  # Mario Soriano
+1050896 C n t  # Ivan Kricak
 1051097 T d s  # Matteo Ruggeri
 1052330 T d 0  # Manu Sanchez
 1052898 r k t  # Destiny Udogie
 1052937 U w 0  # Boris Enow
 1053676 k k 0  # Abdoulaye Ndiaye
 1053677 N k g  # Amadou Sagna
-1053678 U k 0  # Moustapha Mbow
+1053678 U k c  # Moustapha Mbow
 1053679 k d 0  # Zion Suzuki
 1053713 P d 0  # Maik Nawrocki
 1053714 S d 0  # Nicola Zalewski
@@ -1379,28 +1379,28 @@
 1055183 T b M  # Andrea Ghion
 1056461 V n t e  # Ville Koski
 1057433 T d M  # Tanner Tessmann
-1057703 k k t  # Youssouf Ndayishimiye
+1057703 k k c  # Youssouf Ndayishimiye
 1059657 k k 0  # Sergi Cardona
 1060604 k k g  # Abner Vinicius
 1061249 J k B  # Vitinha
-1061473 C k M  # Tomer Yosefi
+1061473 C k g  # Tomer Yosefi
 1064715 k k 0  # Sharani Zuberu
 1065640 Q k M  # Giorgi Guliashvili
 1066260 C k M  # Mario Vuskovic
-1067253 u k 0  # Marko Rakonjac
-1067256 C k M  # Djordje Petrovic
+1067253 u k t  # Marko Rakonjac
+1067256 C k s  # Djordje Petrovic
 1067263 T k M  # Irakli Azarovi
 1067763 c d g  # Trai Hume
 1068902 U k M  # Yasser Larouci
-1070052 k k t  # Amad Diallo
+1070052 k k c  # Amad Diallo
 1070404 E b 0 ! f  # Maurits Kjaergaard
-1070617 Z k t  # Tanguy Nianzou
+1070617 Z k M  # Tanguy Nianzou
 1070712 K k B  # Josko Gvardiol
-1070776 T d s  # Rodrigo Zalazar
-1071179 I d s  # Giovanni Reyna
+1070776 T d g  # Rodrigo Zalazar
+1071179 I d t  # Giovanni Reyna
 1071186 c d 0  # Angelo Stiller
 1072054 F d t  # Daniel Maldini
-1072068 Y k 0  # Konstantinos Tzolakis
+1072068 Y k s  # Konstantinos Tzolakis
 1072117 Y b 0  # Kaito Mizuta
 1072191 P b t  # Aleksandar Popovic
 1072198 C k B  # Noam Cohen
@@ -1408,7 +1408,7 @@
 1072710 Q d s  # Bartol Franjic
 1073498 G n 0  # Patrick Wimmer
 1073742 Q g B  # Julio Enciso
-1073905 U k 0  # Rassoul Ndiaye
+1073905 U k c  # Rassoul Ndiaye
 1073941 C k M  # Lilian Brassier
 1073977 U k 0  # Benjamin Sesko
 1073980 d b 0  # David Affengruber
@@ -1417,7 +1417,7 @@
 1074968 k k t  # Jamie Leweling
 1075815 I b t  # Patrick Osterhage
 1076647 I k g  # Lucas da Cunha
-1076756 E k 0 f  # Brennan Johnson
+1076756 E k t f  # Brennan Johnson
 1077653 k k g  # Valentin Gendrey
 1077894 k k t  # Jude Bellingham
 1077903 S d 0  # Matej Kovar
@@ -1425,21 +1425,21 @@
 1077977 V d g  # Giacomo Quagliata
 1078516 T k 0  # Antonio Sefer
 1078788 T r B  # Neco Williams
-1078846 Q d s  # Andrea Cambiaso
-1079056 U k s  # Zaidu Sanusi
-1079103 w d 0  # Jacob Greaves
+1078846 Q d 0  # Andrea Cambiaso
+1079056 U k g  # Zaidu Sanusi
+1079103 w d t  # Jacob Greaves
 1079456 Q b 0  # Costinha
 1079457 c k t  # Jota Goncalves
 1079485 C k M  # Beto
 1079501 S k 0  # Cas Odenthal
-1079539 y k 0  # Dilane Bakwa
+1079539 y k c  # Dilane Bakwa
 1079548 Y d t  # Joris Chotard
 1079554 S b t  # Anthony Rouault
 1079557 N k g  # Amine Adli
 1079892 S k g  # Rayan Philippe
 1080172 U k g  # Levent Mercan
 1080520 k b g  # Goncalo Borges
-1080669 T d 0  # Nadir Zortea
+1080669 T d t  # Nadir Zortea
 1080983 T k M  # Ilia Gruev
 1081025 J n 0 ! f  # Mads Bidstrup
 1082102 K k t ^  # Igor Jesus
@@ -1453,9 +1453,9 @@
 1083562 k k t  # Juan Cabal
 1083796 k k g  # Kevin Schade
 1084981 D k t  # Noni Madueke
-1085401 C b s  # David Zima
+1085401 C b t  # David Zima
 1085744 T r M  # Jakub Markovic
-1086012 k k 0  # Ansu Fati
+1086012 k k g  # Ansu Fati
 1086551 K b M  # Ole Didrik Blomberg
 1086647 u k g  # Cameron Archer
 1087966 l k M  # Evann Guessand
@@ -1466,13 +1466,13 @@
 1089691 C r 0 e  # Elliot Anderson
 1091193 a k g  # Maduka Okoye
 1091907 k k t  # Fisayo Dele-Bashiru
-1092015 u k s  # Oguz Aydin
+1092015 u k t  # Oguz Aydin
 1092403 P d g  # Melvin Bard
 1093782 T b t  # Lukas Petkov
 1094778 S k M  # Raul Garcia
 1095432 B b t  # Charles De Ketelaere
 1095445 k k t  # Arnaud Kalimuendo
-1096353 d r 0 e  # Cole Palmer
+1096353 d r t e  # Cole Palmer
 1096400 U k g  # Levi Colwill
 1097229 X n 0 e  # Orri Oskarsson
 1097361 C b t  # Luca Sirch
@@ -1481,12 +1481,12 @@
 1098096 B k t  # Evanilson
 1098243 T k M  # Yanis Zouaoui
 1098365 I b 0  # Jorge Herrando
-1098594 T d 0  # Julen Lobete
-1098607 Q r M  # Jake O'Brien
-1100022 T n M  # Nemanja Ljubisavljevic
+1098594 T d t  # Julen Lobete
+1098607 Q r g  # Jake O'Brien
+1100022 T n s  # Nemanja Ljubisavljevic
 1100584 C k M  # Gil Cohen
-1101777 U k s  # Tamir Glazer
-1102240 Q n t  # Casper Tengstedt
+1101777 U k t  # Tamir Glazer
+1102240 Q n s  # Casper Tengstedt
 1102289 Q d M  # Juan Iglesias
 1102708 C b t e  # German Valera
 1102732 C n 0  # Ferran Jutgla
@@ -1498,16 +1498,16 @@
 1106563 V n m ! f  # Nick Woltemade
 1106742 C d g  # Sergio Carreira
 1106866 A d g  # Jacen Russell-Rowe
-1106916 T d 0  # Oier Zarraga
-1106943 C k 0  # Zine
-1107257 y k 0  # Souleymane Faye
+1106916 T d t  # Oier Zarraga
+1106943 C k c  # Zine
+1107257 y k c  # Souleymane Faye
 1107280 U k 0  # Pape Matar Sarr
 1107286 k k t  # Wilfried Gnonto
 1107620 a k g  # Jarell Quansah
-1107648 d d M  # James McAtee
+1107648 d d t  # James McAtee
 1107910 T k g  # Tino Livramento
 1108031 W k t  # Kandet Diawara
-1108603 y k t  # Timothee Pembele
+1108603 y k s  # Timothee Pembele
 1108604 C k M  # Melayro Bogarde
 1108863 d d g  # David Larrubia
 1109046 r k 0  # Ilaix Moriba
@@ -1517,25 +1517,25 @@
 1110045 T b t  # Gaetano Oristanio
 1110550 T b 0  # Henrik Falchener
 1111980 d d t  # Youri Regeer
-1112072 C d 0  # Jon Pacheco
-1112684 M d g  # Nathan Patterson
+1112072 C d s  # Jon Pacheco
+1112684 M d s  # Nathan Patterson
 1113692 l k g  # Jamie Gittens
 1113694 W k g  # Jonathan Rowe
 1113704 D k c  # Archie Brown
-1113724 I r 0  # Tyler Morton
+1113724 I r t  # Tyler Morton
 1113784 k k t  # Pierre Ekwah
 1113790 E k g ! f  # Oscar Bobb
 1113809 d y 0  # Mika Biereth
 1113903 P b 0  # Liam Delap
-1113915 K b 0  # Kasey McAteer
+1113915 K b t  # Kasey McAteer
 1114371 Q d M  # Ewan Hatfout
 1114635 C d t  # Luis Henrique
-1116734 k k 0  # Gabri Veiga
+1116734 k k t  # Gabri Veiga
 1116740 C r M  # Ido Shahar
-1117058 V k 0  # Ilario Monterisi
+1117058 V k t  # Ilario Monterisi
 1117069 U k B  # Georges Mikautadze
 1117310 T d t  # Edoardo Corvi
-1117570 P d 0  # Kerem Akturkoglu
+1117570 P d t  # Kerem Akturkoglu
 1118147 d b 0  # Krystof Danek
 1118189 k k g  # Talles Costa
 1118199 C k 0  # Zaid Romero
@@ -1549,10 +1549,10 @@
 1122424 Y d M  # Noel Tornqvist
 1123505 U k 0  # Amine El Ouazzani
 1123947 y k 0  # Romaine Mundle
-1123969 S k g  # Andrea Carboni
+1123969 S k s  # Andrea Carboni
 1124825 C k g  # Tim Lemperle
 1125076 K k g  # Ruben Kluivert
-1125187 Q n M e  # Ramon Hendriks
+1125187 Q n 0 e  # Ramon Hendriks
 1125720 T d t e  # Robin Roefs
 1126058 k k t  # Malik Tillman
 1126768 k k t  # Raphael Onyedika
@@ -1563,11 +1563,11 @@
 1129081 C k 0  # Marcelino Nunez
 1130330 Y y 0  # Josh Doig
 1130600 C k t  # Filip Stankovic
-1130691 R k s  # Kamaldeen Sulemana
+1130691 R k g  # Kamaldeen Sulemana
 1130794 T k 0  # Goni Naor
-1130991 c k M  # Isaac Romero
-1131217 U k 0  # Pierre Kalulu
-1131940 Y d M  # Ofek Nadir
+1130991 c k s  # Isaac Romero
+1131217 U k g  # Pierre Kalulu
+1131940 Y d s  # Ofek Nadir
 1131957 d d 0  # Jon Ander Olasagasti
 1131987 C d M e  # Bart Verbruggen
 1132355 C d t  # Alvaro Nunez
@@ -1577,34 +1577,34 @@
 1133381 F y 0  # Albert Gronbaek
 1134206 S k M  # Mohammed Amoura
 1134467 B d 0  # Yuito Suzuki
-1134871 I d 0  # Maxim De Cuyper
-1135673 C k M  # Karm Jaber
+1134871 I d t  # Maxim De Cuyper
+1135673 C k s  # Karm Jaber
 1135820 C d M  # Daniel Birligea
-1136937 T d s  # Adrian Rodriguez
+1136937 T d t  # Adrian Rodriguez
 1137106 k k 0  # Lucas Gourna-Douath
 1137272 U k M  # Yunus Musah
-1137364 k g t  # Justin Njinmah
+1137364 k g g  # Justin Njinmah
 1137407 U k c  # Malick Thiaw
-1137667 T k t  # Piero Hincapie
+1137667 T k g  # Piero Hincapie
 1137668 U k 0  # Moises Caicedo
-1137670 U k 0  # Willian Pacho
+1137670 U k c  # Willian Pacho
 1137705 Q k t  # Enzo Fernandez
 1138725 r k t  # Noel Futkeu
-1140003 w b M  # Illia Zabarnyi
+1140003 w b s  # Illia Zabarnyi
 1145714 S n 0  # Sander Tangvik
 1146376 I k g  # Eren Dinkci
 1146500 w k g  # Matteo Cancellieri
-1152455 T b 0  # Florian Wirtz
+1152455 T b t  # Florian Wirtz
 1155066 Y k 0  # Satoshi Tanaka
 1155130 T n t  # Luca Netz
-1155249 U k M  # Osher Davida
+1155249 U k t  # Osher Davida
 1156141 T k 0  # Jamal Musiala
 1156148 P d 0  # Matheo Raab
 1156380 I d 0  # Eduardo Quaresma
 1156569 V n t  # Sebastian Nanasi
 1156883 T d 0  # Lukas Jungwirth
 1157214 k k 0  # Ayi Silva Kangani
-1157236 B n 0  # Yehor Yarmoliuk
+1157236 B n t  # Yehor Yarmoliuk
 1157237 T d 0  # Christos Tzolis
 1158512 d k 0  # Juanlu Sanchez
 1158945 k k 0  # Nuno Mendes
@@ -1624,20 +1624,20 @@
 1165710 C k M  # Goncalo Inacio
 1166344 k k 0  # Kevin Carlos
 1167220 C k s first=joan-garcia  # Joan Garcia
-1167529 d d t  # Rafa Obrador
+1167529 d d s  # Rafa Obrador
 1168311 K k g  # Yasin Ayari
 1168852 C d t  # Inigo Sainz-Maza
 1169596 Q k s  # Raul Moro
 1169692 y k 0  # Usman Simbakoli
-1171140 k k 0  # Jaidon Anthony
-1173250 J d t  # Arthur Theate
+1171140 k k c  # Jaidon Anthony
+1173250 J d g  # Arthur Theate
 1173678 K k t  # Johnny Cardoso
-1173774 I k 0  # Alaa Ghram
-1174302 I k t  # Chico
-1174337 C k s  # Savio
-1174672 C k M  # Joao Gomes
+1173774 I k t  # Alaa Ghram
+1174302 I k g  # Chico
+1174337 C k c  # Savio
+1174672 C k s  # Joao Gomes
 1174724 d b 0  # Adam Griger
-1174726 V d 0 f  # Rocco Reitz
+1174726 V d t f  # Rocco Reitz
 1175610 T d M  # Arsen Zakharyan
 1175708 u k g  # Ansgar Knauff
 1175939 C k g  # Paul Nebel
@@ -1646,26 +1646,26 @@
 1176854 C b M  # Amit Glazer
 1177312 S k t  # Sekou Mara
 1177358 d n t e  # Adrien Truffert
-1177359 C k t  # Ismael Boura
+1177359 C k g  # Ismael Boura
 1177779 r k M  # Alidu Seidu
-1178314 C k 0  # Nikola Stulic
+1178314 C k t  # Nikola Stulic
 1178324 T k M  # Jaouen Hadjam
 1178325 U k B  # Ousmane Camara
-1178332 L k 0  # Ismael Doukoure
+1178332 L k c  # Ismael Doukoure
 1178453 U n 0  # Romeo Vermant
 1178512 k k M  # Chrislain Matsima
-1178593 C k s  # Rufat Abdullazada
+1178593 C k g  # Rufat Abdullazada
 1178602 B k t  # Senne Lammens
-1179024 U k 0  # Chris Kouakou
-1179179 C k M  # Ilay Madmon
+1179024 U k c  # Chris Kouakou
+1179179 C k g  # Ilay Madmon
 1179182 T k M  # Adrian Gantenbein
-1179212 k k g  # Li On Mizrahi
+1179212 k k M  # Li On Mizrahi
 1179331 u k M  # Mohamed Abdelmonem
 1179368 C k M  # Saba Sazonov
 1180288 C k B  # Ismael Saibari
 1180321 K k g  # Devyne Rensch
 1180547 y k t  # Isaak Toure
-1180696 C k t  # Fode Doucoure
+1180696 C k g  # Fode Doucoure
 1180718 a k g  # Mohamed-Ali Cho
 1181101 r k g  # Tyrhys Dolan
 1183148 r k 0  # Emmanuel Emegha
@@ -1675,14 +1675,14 @@
 1184663 J k 0 f  # Miguel Rodriguez
 1184693 C k g  # Couhaib Driouech
 1184694 c k 0  # Alberto Moleiro
-1184772 C b s  # Angel Fortuno
+1184772 C b 0  # Angel Fortuno
 1184777 c d M  # Jofre Carreras
 1185211 j k 0  # Mamadou Sangare
 1185260 C k B  # Jamil Siebert
-1185336 Q d M  # Francisco Conceicao
-1185568 I y s  # Benedict Hollerbach
+1185336 Q d g  # Francisco Conceicao
+1185568 I y M  # Benedict Hollerbach
 1185609 T n 0  # Robin Fellhauer
-1185902 c k 0  # Jens Castrop
+1185902 c k c  # Jens Castrop
 1186015 c k m  # Albian Hajdari
 1186228 C k B  # Josip Sutalo
 1186444 I b 0  # Charlie Cresswell
@@ -1699,71 +1699,71 @@
 1187506 T k m  # Chadi Riad
 1187691 r k t  # Joel Monteiro
 1187702 B k s  # Leo Roman
-1187734 S k M  # Enzo Boyomo
-1187767 d d 0  # Urko Gonzalez de Zarate
+1187734 S k g  # Enzo Boyomo
+1187767 d d t  # Urko Gonzalez de Zarate
 1187774 C k B  # Assaf Tzur
-1187963 C k 0  # Andrian Kraev
-1188375 U k 0  # Natan
+1187963 C k t  # Andrian Kraev
+1188375 U k c  # Natan
 1188855 Z k M  # Samuel Adeniran
-1188890 I n 0  # Nicolai Remberg
+1188890 I n t  # Nicolai Remberg
 1189223 T k 0  # Patrizio Masini
 1189288 S k M  # Federico Gatti
 1189402 T d t  # Nicolas Galazzi
 1189622 R k g  # Nigel Lonwijk
 1189791 C d 0  # Dmytro Kryskiv
 1189856 U k g  # Abdallah Sima
-1190023 C k t  # Omari Forson
-1190025 Y b 0  # Alvaro Carreras
+1190023 C k g  # Omari Forson
+1190025 Y b t  # Alvaro Carreras
 1190029 B n t  # Thomas Kristensen
 1190033 C k M  # Lamare Bogarde
-1190113 U k M  # Otavio
+1190113 U k g  # Otavio
 1190371 U n t  # Matija Frigan
-1190867 y k 0  # Romeo Lavia
+1190867 y k c  # Romeo Lavia
 1191093 w d t  # Lorenzo Bernasconi
-1191194 a k 0  # Jhoanner Chavez
+1191194 a k c  # Jhoanner Chavez
 1191407 C d M  # Aitor Paredes
 1192393 C d M  # Victor Chust
-1192406 r k g  # Lorenz Assignon
+1192406 r k M  # Lorenz Assignon
 1192419 C n 0  # Oleh Ocheretko
 1192854 a k t  # Naouirou Ahamada
 1194892 u k 0  # Arnau Martinez
-1195281 B d M  # Milos Kerkez
+1195281 B d t  # Milos Kerkez
 1197039 d k 0  # Martin Satriano
 1197093 y k 0  # Orphe Mbina
-1197250 N k M  # Malo Gusto
+1197250 N k g  # Malo Gusto
 1197347 U k t  # Nicolas Jackson
 1197655 T n 0 e  # Lewis Hall
 1197823 C d t  # Milan Vitalis
 1198712 Q d 0  # Martin Vitik
-1199272 B n 0  # Rasmus Hojlund
+1199272 B n t  # Rasmus Hojlund
 1199283 I d 0  # Eric Martel
-1199360 C b 0  # Franco Carboni
+1199360 C b t  # Franco Carboni
 1199382 k k M  # Josue Casimir
-1199383 C k M  # Ange-Yoan Bonny
+1199383 C k g  # Ange-Yoan Bonny
 1199649 C d 0  # Alvaro Mantilla
 1199947 I n 0  # Leopold Querfeld
-1199959 C k 0  # Equi Fernandez
+1199959 C k t  # Equi Fernandez
 1200591 I d t  # Tommaso Baldanzi
 1200630 a k g  # Koni De Winter
 1200631 y k 0  # Lesley Ugochukwu
 1200941 C k M  # Abde Rebbach
-1200984 U d M  # Filip Jorgensen
+1200984 U d g  # Filip Jorgensen
 1201760 k k t  # Marvin Senaya
 1201843 Q d 0  # Artur Gajdos
 1202070 T y 0  # Isak Jensen
 1202110 y b 0  # Nico Williams
-1202114 V k M H  # Omri Gandelman
-1202240 T k M  # Zahi Ahmed
+1202114 V k s H  # Omri Gandelman
+1202240 T k g  # Zahi Ahmed
 1202358 J d 0  # Giorgio Scalvini
 1202525 C b m  # Bryan Zaragoza
 1202587 T d 0  # Ramon Terrats
 1202595 k k 0  # Warmed Omari
 1202888 U w 0  # Hugo Siquet
-1202891 Q d 0  # Raul Torrente
+1202891 Q d t  # Raul Torrente
 1203189 u k 0  # Fredrik Oppegard
 1203194 R k t <  # Johan Bakayoko
 1203195 V d t  # Fedde Leysen
-1203512 C k 0  # Tim Iroegbunam
+1203512 C k M  # Tim Iroegbunam
 1203614 T k g  # Nico Serrano
 1203661 N k M e  # Radu Dragusin
 1203665 M b t h  # Alejandro Garnacho
@@ -1776,19 +1776,19 @@
 1207992 U k 0  # Vanderson
 1208708 k k g  # Omar El Hilali
 1209228 V y 0 f  # Daniel Svensson
-1209399 I k t ! h  # Abde Ezzalzouli
+1209399 I k g ! h  # Abde Ezzalzouli
 1209421 B k 0  # Carlos Dotor
-1209441 Q d M  # Ivan Romero
+1209441 Q d g  # Ivan Romero
 1209980 w d 0  # Carlos Alvarez
-1210384 E d t ! f  # Merlin Rohl
+1210384 E d s ! f  # Merlin Rohl
 1210647 Q d 0  # Benat Turrientes
 1210653 d b t  # Riccardo Ciervo
 1210893 M k g  # Igor Matanovic
 1212176 C k M  # Samir Farhud
 1212179 T k M  # Facu Gonzalez
 1212630 d b s  # Lorenzo Lucca
-1213430 l k M  # Elye Wahi
-1214364 k d s  # Roy Levy
+1213430 l k g  # Elye Wahi
+1214364 k d M  # Roy Levy
 1214915 k k 0  # Brooke Norton-Cuffy
 1215014 Q b 0  # Giannis Konstantelias
 1215057 S d g  # Vitinha
@@ -1798,13 +1798,13 @@
 1216728 C k 0  # Bartug Elmaz
 1216798 A k t  # Nathan Saliba
 1217043 T d 0  # Unai Marrero
-1218556 l k 0  # Kian Fitz-Jim
-1219390 I k g  # Aviv Salem
+1218556 l k g  # Kian Fitz-Jim
+1219390 I k M  # Aviv Salem
 1219540 I d 0 e  # Fisnik Asllani
-1220187 S d s  # Jesus Vazquez
-1220748 T k 0  # Haitam Abaida
+1220187 S d t  # Jesus Vazquez
+1220748 T k c  # Haitam Abaida
 1224237 d n 0  # Mateo Pellegrino
-1225417 C w s  # Juan Carlos Arana
+1225417 C w g  # Juan Carlos Arana
 1225450 Q k 0  # Mika Marmol
 1225704 k k 0  # Noah Mbamba
 1225995 T d 0  # Robin Hranac
@@ -1812,20 +1812,20 @@
 1226189 k d t  # Martim Neto
 1226783 K k t  # Hugo Gonzalez
 1227590 I k t  # Kyriani Sabbe
-1227886 C d M  # Oz Bilu
+1227886 C d s  # Oz Bilu
 1228273 a k g  # Oussama Targhalline
 1228626 k d M  # Mathew Anim Cudjoe
-1229176 T d 0  # Benat Prados
-1229526 W k 0  # Forson Amankwah
+1229176 T d t  # Benat Prados
+1229526 W k g  # Forson Amankwah
 1230287 c k t  # Dorgeles Nene
-1230673 C d M  # Marcio Silva
-1231029 k k 0  # Rafik Belghali
+1230673 C d t  # Marcio Silva
+1231029 k k t  # Rafik Belghali
 1231075 I d 0  # James McConnell
-1231090 I d M  # Mohamed Belloumi
+1231090 I d g  # Mohamed Belloumi
 1231677 C r t  # Zeno Van den Bosch
-1231810 k k 0  # Stav Turiel
+1231810 k k g  # Stav Turiel
 1231904 U d 0  # Elias Havel
-1231909 y k t  # Mamady Diambou
+1231909 y k g  # Mamady Diambou
 1232172 C d M  # Zeno Debast
 1232205 K d g  # Christoph Lang
 1232253 d k 0  # Lee Han-Beom
@@ -1835,14 +1835,14 @@
 1233655 w d 0  # Alex Scott
 1233748 T d 0  # David Romero
 1233931 F k t  # Quentin Merlin
-1235037 T k t  # Nadav Nidam
-1235421 I k 0  # Anthony Oyono
+1235037 T k s  # Nadav Nidam
+1235421 I k c  # Anthony Oyono
 1235613 U k t  # Ofek Ovadia
 1238154 c n 0  # Pablo Ibanez
-1238236 R k M  # Guy Mizrahi
+1238236 R k s  # Guy Mizrahi
 1238252 C k g <  # Timothy Muzie
-1239580 k k 0  # Rahim Ibrahim
-1239590 y k 0  # Flavio Nazinho
+1239580 k k g  # Rahim Ibrahim
+1239590 y k c  # Flavio Nazinho
 1239595 C k 0  # Dario Essugo
 1239749 k k t  # Mandela Keita
 1239800 k k t  # Xander Severina
@@ -1857,18 +1857,18 @@
 1244624 C k m  # Eyal Einbrom
 1244864 C r t  # Jean Vercruysse
 1245692 I n 0  # Lasse Gunther
-1246009 u k t  # Cher Ndour
+1246009 u k g  # Cher Ndour
 1247323 C d s  # David Jurasek
 1248482 K y 0  # Antonio Nusa
-1249185 T k M  # Soufiane El-Faouzi
-1249284 B d 0  # Jon Aramburu
+1249185 T k c  # Soufiane El-Faouzi
+1249284 B d t  # Jon Aramburu
 1249634 d d 0  # Luke Chambers
-1249665 Q n 0  # Nicolas Valentini
+1249665 Q n t  # Nicolas Valentini
 1250253 k k t  # Dango Ouattara
-1250443 U d 0  # Maxime Esteve
+1250443 U d t  # Maxime Esteve
 1250485 C k g  # Tarik Muharemovic
-1250492 T k M  # Matthis Abline
-1250568 y k t  # Wisdom Amey
+1250492 T k g  # Matthis Abline
+1250568 y k g  # Wisdom Amey
 1251334 Q d t  # Jack Hinshelwood
 1252070 r k t  # Nathan Ngoy
 1252132 r k t  # Promise David
@@ -1877,7 +1877,7 @@
 1253852 y k 0  # Castello Lukeba
 1253890 Y d 0  # Arda Guler
 1254147 U k 0  # Antoine Mendy
-1254166 a k 0  # Alejandro Balde
+1254166 a k c  # Alejandro Balde
 1254218 F k 0  # Hugo Sotelo
 1254234 C k g  # Ethan Nwaneri
 1254266 C k 0  # Yvan Dibango
@@ -1888,8 +1888,8 @@
 1255860 u k g  # Amir Richardson
 1256180 M b t  # Luciano Valente
 1256463 Q g M  # Alex Pastor
-1256478 T b t  # Adria Alti
-1256534 Q d 0  # Antonio Raimondo
+1256478 T b s  # Adria Alti
+1256534 Q d t  # Antonio Raimondo
 1257648 C k g  # Aurele Amenda
 1257826 B d t  # Nahuel Noll
 1258092 k k t  # William Osula
@@ -1909,36 +1909,36 @@
 1271367 r k g  # Du Queiroz
 1272349 T d 0  # Elliot Stroud
 1272440 I d 0  # Valentin Barco
-1272740 d d 0  # Williot Swedberg
+1272740 d d t  # Williot Swedberg
 1274060 I n t  # Neil El Aynaoui
 1276315 l k 0  # Dermane Karim
-1276331 Q k s  # Fabio Chiarodia
+1276331 Q k t  # Fabio Chiarodia
 1276453 d d 0  # Gabriel Vidovic
 1276505 Y d 0  # Giovanni Fabbian
 1276626 k k g  # Samson Baidoo
 1276685 U k 0  # Lasso Coulibaly
 1276988 M k 0  # Dariusz Stalmach
-1277343 Y k 0  # Federico Redondo
+1277343 Y k t  # Federico Redondo
 1279040 X p 0  # Gavi
 1279557 c y 0 e first=riedel  # Clemens Riedel
 1279764 I k 0  # Ameen Al-Dakhil
 1280020 Q b 0  # Julen Agirrezabala
-1280082 B k 0  # Matias Soule
+1280082 B k t  # Matias Soule
 1280132 T d M  # Nico Gonzalez
 1280225 Y k g  # Esteban Lepaul
 1280560 C n 0  # Lukas Pinckert
 1280756 C k t  # Lucas Cepeda
 1281021 P d 0  # Fredrik Sjovold
-1281090 d d 0  # Philipp Treu
-1281100 C k M  # Noah Atubolu
+1281090 d d g  # Philipp Treu
+1281100 C k g  # Noah Atubolu
 1281107 I d t  # Max Rosenfelder
-1281108 l k 0  # Jordy Makengo
+1281108 l k c  # Jordy Makengo
 1281256 T b 0  # Frederik Schmahl
 1281452 u k 0  # Shea Charles
 1281461 C d g  # Jose Angel Carmona
 1282008 I k 0  # Santiago Castro
-1282015 F k t  # Carlos Martin
-1282233 U k 0  # Yannick Leliendal
+1282015 F k s  # Carlos Martin
+1282233 U k c  # Yannick Leliendal
 1282285 y k 0  # Tijjani Noslin
 1282582 Y n 0  # Tom Rothe
 1282665 U k t  # Ibrahima Balde
@@ -1946,14 +1946,14 @@
 1283034 y k 0  # Loum Tchaouna
 1283403 I y 0  # Oskar Wojcik
 1283407 S k g  # Bilal Nadir
-1283469 I d M  # Oussama El Azzouzi
+1283469 I d s  # Oussama El Azzouzi
 1284071 K b g  # Felix Lemarechal
 1284333 U k M  # Roi Mishpati
 1284429 Y d 0  # Javi Guerra
 1284430 B d t  # Fran Perez
 1284497 U k 0  # Zohar Zasano
 1285119 S d M  # Anouar El Azzouzi
-1285713 E d t  # Tyrese Asante
+1285713 E d g  # Tyrese Asante
 1285732 U k B  # Sadik Fofana
 1285784 y k B  # Bradley Locko
 1285815 Q d g  # Filipe Relvas
@@ -1961,7 +1961,7 @@
 1285872 d b 0  # Jonas Urbig
 1285926 C y M e  # Nicolas Kristof
 1286183 B d g  # Tom Bischof
-1286471 T k 0  # Roger Brugue
+1286471 T k t  # Roger Brugue
 1286899 C k g  # Raul Balbarau
 1287010 k y 0  # Nilson Angulo
 1287373 T k 0  # Jobe Bellingham
@@ -1976,11 +1976,11 @@
 1289961 d d t  # Adam Obert
 1290968 C r M  # Antoine Hainaut
 1292092 B k 0  # Antonio Silva
-1292354 C k 0  # Theo Le Bris
-1292697 Q d s  # Doron Leidner
+1292354 C k c  # Theo Le Bris
+1292697 Q d g  # Doron Leidner
 1292810 a b 0  # Kobbie Mainoo
 1292833 T b 0  # Tyler Dibling
-1293471 K d t  # Roy Korine
+1293471 K d g  # Roy Korine
 1293912 F k 0  # Pablo Marin
 1294706 Q k g  # Ilay Hajaj
 1295703 C k M  # Alex Moussounda
@@ -1988,7 +1988,7 @@
 1296763 T k 0  # Lewis Miley
 1297165 y k g  # Bradley Barcola
 1297989 Q d 0  # Arnau Ortiz
-1298186 r k t  # Redouane Halhal
+1298186 r k g  # Redouane Halhal
 1298534 F n 0  # Adar Ratner
 1298551 C d 0  # Itamar Noy
 1298907 C k t  # Cristhian Mosquera
@@ -1999,9 +1999,9 @@
 1301633 Q k 0  # Emirhan Ilkhan
 1302005 Z k L <  # Igor Thiago
 1302666 W k t  # Derry Scherhant
-1302715 y k 0  # Martial Godo
+1302715 y k c  # Martial Godo
 1302821 C k 0  # Petar Ratkov
-1304486 U k 0  # Cle
+1304486 U k g  # Cle
 1304986 U k s  # Yonatan Ferber
 1305543 r k t  # Kevin Danois
 1305618 A d 0  # Maghnes Akliouche
@@ -2009,7 +2009,7 @@
 1306664 I k g  # Danilo Veiga
 1307957 I d 0  # Romano Floriani Mussolini
 1307961 I n 0  # Sindre Egeli
-1308396 I d s  # Yoni Stoyanov
+1308396 I d m  # Yoni Stoyanov
 1308414 d k 0  # Hugo Alvarez
 1308909 U k 0  # Cristian Volpato
 1310001 N k g  # Ezechiel Banzuzi
@@ -2019,44 +2019,44 @@
 1310480 c d 0  # Sergi Altimira
 1311670 R k g  # Harold Voyer
 1311915 C k g  # Ilias Akhomach
-1311977 W k t  # Amar Fatah
+1311977 W k g  # Amar Fatah
 1311985 C d 0  # Cesar Tarrega
 1313884 C k g  # Rafa Marin
 1314412 T k M  # Romulo
-1314657 k k 0  # Vinicius Tobias
+1314657 k k g  # Vinicius Tobias
 1315344 c b 0  # Chuki
-1315477 K k 0  # Omari Kellyman
+1315477 K k g  # Omari Kellyman
 1315711 C k 0  # Nelson Deossa
-1315821 Q b t  # Matteo Dams
+1315821 Q b s  # Matteo Dams
 1316088 F k 0  # Benja Dominguez
 1316534 U k g  # Djibril Diop
 1317318 k k g  # Lucas Calodat
 1317624 Q d s  # Dani Lorenzo
 1318400 y k 0  # Kevin
-1319182 Q k 0  # Ethane Azoulay
-1319204 C d M  # Yeremay Hernandez
+1319182 Q k t  # Ethane Azoulay
+1319204 C d 0  # Yeremay Hernandez
 1319784 T k M  # Ziv Morgan
 1319972 T d t  # Mike Penders
 1320169 C k g  # Kaique
-1320176 k k B  # Wesley
+1320176 k k g  # Wesley
 1320863 w k s  # Antonio Vergara
 1320949 k k g  # Emersonn
 1321149 j k s  # Mouhamed Diop
 1321553 T d 0  # Stefano Marino
-1321562 T k M  # Diego Coppola
+1321562 T k s  # Diego Coppola
 1321605 T d 0  # Mario Martin
 1322858 B d 0  # Pablo Duran
 1323305 I k 0  # Archie Gray
-1323398 c k M  # Abel Bretones
+1323398 c k 0  # Abel Bretones
 1323827 B d 0  # Jon Gorrotxategi
 1323863 c d M  # Iker Munoz
-1323897 d k g  # Marc Pubill
-1324082 I k t  # Martin Adeline
+1323897 d k s  # Marc Pubill
+1324082 I k g  # Martin Adeline
 1324171 C k M  # Ahmad Salman
-1324871 F d 0  # Ben Gannon-Doak
+1324871 F d c  # Ben Gannon-Doak
 1325270 Q d t  # Ofir Benbenishti
 1325998 d b 0  # Ivan Fresneda
-1327006 U k s  # Johaneko Louis-Jean
+1327006 U k t  # Johaneko Louis-Jean
 1327149 I d 0  # Paul Wanner
 1327150 C k M  # Arijon Ibrahimovic
 1327156 k k t  # Jacques Ekomie
@@ -2069,18 +2069,18 @@
 1328485 S k t  # Liel Deri
 1329007 T d 0  # Dario Osorio
 1329255 T d M  # Louis Mouton
-1329406 R k t  # Jeanuel Belocian
+1329406 R k g  # Jeanuel Belocian
 1329487 Y n 0  # Jacopo Fazzini
 1330035 T k t  # Ruben Sanchez
 1330942 T d 0  # Lucas Maronnier
 1331097 F d 0  # Pablo Pagis
 1331249 k k 0  # Adama Boiro
-1331597 C k t  # Gustavo Puerta
+1331597 C k c  # Gustavo Puerta
 1331703 F d g  # Charlie Hughes
-1332025 u k M  # Lucas Noubi
-1332538 A k t  # Oumar Ngom
-1332540 T b 0  # Enzo Bardeli
-1332850 l b t  # Enzo Tchato
+1332025 u k g  # Lucas Noubi
+1332538 A k c  # Oumar Ngom
+1332540 T b m  # Enzo Bardeli
+1332850 l b g  # Enzo Tchato
 1333066 k k 0  # Rahim Alhassane
 1333331 I y 0 e  # Oliver Provstgaard
 1333454 C k M  # Stav Israeli
@@ -2088,7 +2088,7 @@
 1334552 C k 0  # Nicolo Tresoldi
 1334767 B k 0  # Andres Castrin
 1334805 U k t  # Lamine Sy
-1335765 I k M  # Patrick Beach
+1335765 I k s  # Patrick Beach
 1336529 T y 0  # Oscar Hojlund
 1336566 T k 0  # Facundo Buonanotte
 1336582 B d 0  # Maximo Perrone
@@ -2102,12 +2102,12 @@
 1337914 I k g  # Roy Revivo
 1338016 C d 0  # Valentin Gomez
 1338192 B d t  # Pablo Barrios
-1338390 k k M  # Ernest Nuamah
-1338696 u k 0  # Alex Freeman
+1338390 k k g  # Ernest Nuamah
+1338696 u k g  # Alex Freeman
 1338740 C k g  # Tani Oluwaseyi
 1338948 Q k 0  # Roman Cerepkai
-1338957 k b t  # Bambase Conte
-1339208 K d 0  # Desire Doue
+1338957 k b g  # Bambase Conte
+1339208 K d t  # Desire Doue
 1339269 F r 0  # Hugo Larsson
 1339345 k k 0  # Issa Doumbia
 1339372 Q d 0  # Cesare Casadei
@@ -2115,31 +2115,31 @@
 1340071 C k 0  # Jeyland Mitchell
 1340168 y k 0  # Nana Antwi
 1340895 u k 0  # Bilal El Khannouss
-1341475 M n B  # Antonin Kinsky
+1341475 M n g  # Antonin Kinsky
 1342748 U k 0  # Giorgi Kvernadze
 1342754 L k t  # Diego Moreira
 1342757 J d 0 ! f  # Joao Neves
 1342983 P k M  # Antoine Mille
-1343053 y k t  # Abdoul Ouattara
+1343053 y k c  # Abdoul Ouattara
 1343195 C k 0  # Abiel Osorio
 1343749 I d 0  # Rodrigo Ribeiro
 1343750 A b m  # Renato Veiga
 1344246 y k t  # Jay Enem
 1344550 y k M  # Willy Kambwala
-1345875 I k t  # Fares Chaibi
+1345875 I k c  # Fares Chaibi
 1346860 T d 0  # Esmir Bajraktarevic
 1347229 F k g  # Basar Onal
-1347241 k k 0  # Jayden Addai
+1347241 k k s  # Jayden Addai
 1347574 Y d t  # Nico Paz
 1347791 K k g  # Yassin Belkhdim
 1347994 C y 0  # Otto Ruoppi
 1350981 C k M  # Johnbosco Samuel Kalu
-1351065 K k 0  # Nathaniel Adjei
+1351065 K k c  # Nathaniel Adjei
 1351085 u k B  # Abdulla Xaybulayev
 1351133 k k 0  # Givairo Read
 1351569 I n 0  # Hugo Bolin
 1352713 a k 0  # Carlos Baleba
-1352744 k k 0  # Joel Schingtienne
+1352744 k k c  # Joel Schingtienne
 1352996 q d t  # Mio Backhaus
 1353000 F k 0  # Adam Daghim
 1353104 U w 0  # Tochukwu Nnadi
@@ -2152,13 +2152,13 @@
 1355574 d k 0  # Giovane
 1355668 k k g  # Alvaro Djalo
 1356300 Q d g  # Shavit Mazal
-1356312 T k 0  # Mateus Fernandes
+1356312 T k t  # Mateus Fernandes
 1356589 V n 0  # David Herold
 1358125 N k 0  # Itai Ben Hamo
 1358581 H b g  # Leny Yoro
 1358655 F k 0  # Julio Soler
 1359270 C d t  # Milan Robin
-1359649 U k 0  # Noah Sadiki
+1359649 U k g  # Noah Sadiki
 1359911 M k t  # Miguel Roman
 1359965 l k 0  # Nene Gbamble
 1359970 I k 0  # Ruben van Bommel
@@ -2176,7 +2176,7 @@
 1366348 W k t  # Moses Usor
 1366602 Y d g  # Dzenan Pejcinovic
 1366618 y k 0  # Zoumana Diallo
-1366936 C k t  # Stanis Idumbo
+1366936 C k g  # Stanis Idumbo
 1367047 I d 0  # Afonso Moreira
 1367587 I k g  # Laurin Ulrich
 1367615 k k g  # Warren Zaire-Emery
@@ -2184,10 +2184,10 @@
 1367619 d n t  # Dean Huijsen
 1367924 V k 0 ! h  # Can Uzun
 1368304 y k t H  # Julien Duranville
-1368318 L k t  # Luca Koleosho
+1368318 L k g  # Luca Koleosho
 1368654 I k t  # Chemsdine Talbi
 1368655 T y M  # David Mella
-1368710 a k 0  # Noah Nartey
+1368710 a k g  # Noah Nartey
 1369279 F k t  # Luca Lipani
 1372921 a k M  # Andrey Santos
 1376699 M n 0  # Jakob Hansen
@@ -2195,14 +2195,14 @@
 1377949 T b 0  # Jens Hjerto-Dahl
 1379196 C k 0  # Jones El Abdellaoui
 1379468 k k M  # Albion Rrahmani
-1379609 K b M  # El Yam Kancepolsky
+1379609 K b g  # El Yam Kancepolsky
 1381853 Q d 0  # Tim Oermann
 1382000 q d B  # Petar Sucic
-1382019 I k t  # Nacho Ferri
+1382019 I k g  # Nacho Ferri
 1382364 d d 0  # Srdjan Kuzmic
 1382375 T d 0  # Vasilije Adzic
 1382392 E b M  # Yanis Massolin
-1383070 I k t  # Daniel Elfadli
+1383070 I k s  # Daniel Elfadli
 1384330 U k t  # Tamir Arbel
 1384763 C k M  # Omer Itzhaki
 1384881 T g t  # Alex Valle
@@ -2213,16 +2213,16 @@
 1386551 K k 0  # Ryan Flamingo
 1386775 M w 0  # Lucas Bergvall
 1387237 U k 0  # Mamadou Diop
-1387389 S y M  # Arthur Vermeeren
-1387439 k k 0  # Alberto Costa
+1387389 S y s  # Arthur Vermeeren
+1387439 k k c  # Alberto Costa
 1388039 L k 0  # Richie Sagrado
 1388071 u k g  # Reda Belahyane
 1388072 U k 0  # Daouda Traore
 1388474 I k M  # Gaby Jean
 1388678 y k t  # Clement Akpa
-1390198 C k g  # Brayan Carabali
+1390198 C k M  # Brayan Carabali
 1390336 C k g  # Robin Risser
-1391052 r k 0  # Eliezer Mayenda
+1391052 r k c  # Eliezer Mayenda
 1391209 C k 0  # Jair Cunha
 1392232 T b t  # Marc Aguado
 1392779 k k t  # Karl Etta Eyong
@@ -2232,26 +2232,26 @@
 1395322 c d 0  # Wiktor Nowak
 1395447 I k g  # Nathaniel Brown
 1395704 y k g  # Guela Doue
-1395728 T g s  # Medon Berisha
+1395728 T g g  # Medon Berisha
 1395964 J b g  # Carlos Romero
 1396084 c k t  # Raphael Kofler
-1396089 Q d 0  # Matteo Prati
+1396089 Q d t  # Matteo Prati
 1396091 d d s  # Gabriele Bracaglia
-1396372 V n 0  # Mika Godts
-1396375 X k t  # Ibrahim Sulemana
+1396372 V n g  # Mika Godts
+1396375 X k c  # Ibrahim Sulemana
 1396465 S k g  # Marlon Gomes
 1397857 a k g  # Tiago Santos
 1398377 Q d t  # Lucas Stassin
 1398392 U k 0  # Thierno Barry
-1398483 T b 0  # Lukas Ullrich
+1398483 T b c  # Lukas Ullrich
 1399218 X g 0  # Robbie Ure
-1399969 C d 0  # Lennon Miller
+1399969 C d t  # Lennon Miller
 1399999 W k 0  # Dembo Sylla
 1400185 k k 0  # Justin Oboavwoduo
 1400216 j k t  # Josh Acheampong
-1400227 U k 0  # Yankuba Minteh
+1400227 U k c  # Yankuba Minteh
 1401002 U k 0  # Cedric Franck Emmanuel Don
-1401205 l k 0  # Junior Diaz
+1401205 l k c  # Junior Diaz
 1401248 C k M  # Remy Labeau Lascary
 1401601 Q k t  # Nevo Shedo
 1402900 y k t  # Samuel Mbangula
@@ -2260,24 +2260,24 @@
 1403332 d n 0  # Aljoscha Kemlein
 1403691 d n 0  # Cesar Palacios
 1403692 I k t  # Youssef Enriquez
-1403695 P b M  # Adrian Nino
+1403695 P b s  # Adrian Nino
 1404077 A k g  # Sebastian Otoa
 1404415 I b 0 first=fermin  # Fermin Lopez
-1404949 T d g  # Martim Fernandes
+1404949 T d M  # Martim Fernandes
 1405567 d n 0  # Mikulas Konecny
 1405996 F n 0  # David Puczka
 1406300 K d t  # Deniz Gul
 1406419 C k g  # Franjo Ivanovic
 1406428 R k 0  # Christian Mawissa
 1406435 U k 0  # Noam Muche
-1406436 k k 0  # Myles Lewis-Skelly
+1406436 k k g  # Myles Lewis-Skelly
 1406645 C k 0  # Ismaelo Ganiou
 1406729 C k t  # Endrick
 1407250 d b 0  # Mikey Moore
 1407289 j k m ^  # Daniel Worko
-1407468 u k 0  # Santiago Mourino
+1407468 u k t  # Santiago Mourino
 1407741 c b 0  # Marcos Fernandez
-1408529 T k 0  # Diego Murillo
+1408529 T k g  # Diego Murillo
 1410437 Q d 0  # Aleksandar Stankovic
 1411553 Y k 0  # Hugo Picard
 1411818 T n 0  # Pelayo Fernandez
@@ -2294,10 +2294,10 @@
 1414124 M n 0  # Olaf Gorter
 1414777 T b s  # Sebastian Boselli
 1414859 k k t  # Samu Aghehowa
-1415326 I d M  # Gabriele Calvani
-1415373 Q n t e  # Tjark Scheller
+1415326 I d s  # Gabriele Calvani
+1415373 Q n s e  # Tjark Scheller
 1415623 K d 0  # Leonardo Colombo
-1417101 I k 0  # Paco Esteban
+1417101 I k c  # Paco Esteban
 1417802 k k g  # Pape Diop
 1418073 y k t  # Sam Amo-Ameyaw
 1418816 k k t  # Kaua Santos
@@ -2305,39 +2305,39 @@
 1420822 k k M  # Miguel Freckleton
 1420942 J b g ^  # Theo Eyoum
 1421003 Q d 0  # Tymur Tutierov
-1421040 a k 0  # Ange N'Guessan
+1421040 a k c  # Ange N'Guessan
 1421505 c d 0  # Gvidas Gineitis
-1421821 k r M  # Elias Baum
+1421821 k r 0  # Elias Baum
 1422593 u k 0  # Josh King
 1424875 k k 0  # Tyrique George
 1425101 d d 0  # Silas Andersen
 1425173 C k t  # Benat Gerenabarrena
-1425182 C k 0  # Ousmane Diomande
+1425182 C k g  # Ousmane Diomande
 1425206 C k t  # Maroan Sannadi
 1425693 I k 0  # Adam Bakoune
 1425769 d k 0  # Alejandro Rego
 1425772 K k 0  # Omer Abuhav
 1425989 M n t  # Lorenzo Amatucci
 1425998 F k 0  # Leo Sauer
-1426060 k r 0  # Laurin Curda
+1426060 k r t  # Laurin Curda
 1426170 U k 0  # Mamadou Sarr
-1426185 k k 0  # Alex Lebarbier
+1426185 k k g  # Alex Lebarbier
 1426189 Y d 0  # Mikel Rodriguez
-1426809 r k 0  # Ethan Mbappe
+1426809 r k t  # Ethan Mbappe
 1427808 C k 0  # Panos Katseris
 1427813 k k g  # Or Israelov
 1427819 d d t  # Hugo Rincon
-1427828 T d 0  # Javi Hernandez
+1427828 T d t  # Javi Hernandez
 1428146 C k s  # Mor Siman Tov
 1428153 y k g  # Ngal'ayel Mukau
 1428420 k k t  # Emmanuel Biumla
 1428426 a k m first=atta  # Arthur Atta
-1428427 C k 0  # Nobel Mendy
+1428427 C k c  # Nobel Mendy
 1428849 K d 0  # Manu Bueno
 1429286 C d 0  # Umarali Rakhmonaliev
-1429607 k k 0  # Kojo Peprah Oppong
+1429607 k k c  # Kojo Peprah Oppong
 1429871 C k M  # Ali Dembele
-1429912 U k 0  # Michael Kayode
+1429912 U k c  # Michael Kayode
 1430151 T b t  # Brajan Gruda
 1430406 I k M first=andres-garcia  # Andres Garcia
 1430832 T d t  # Harry Amass
@@ -2354,9 +2354,9 @@
 1436436 K k 0  # Alessandro Marcandalli
 1436730 F b 0  # Keisuke Goto
 1436856 w n 0  # Victor Froholdt
-1436937 d b t  # Villads Nielsen
+1436937 d b s  # Villads Nielsen
 1436942 I y 0  # Lucas Hogsberg
-1437941 E d 0 f  # Alemao
+1437941 E d t f  # Alemao
 1438609 K b M  # Erwan Colas
 1439776 l k 0  # Rachid Kouda
 1441450 C k t  # Rahman Dasdamirov
@@ -2364,14 +2364,14 @@
 1441955 c d t  # Giovani Versini
 1444231 u k g  # Matias Fernandez-Pardo
 1445163 U k g  # Seydou Fini
-1445416 P n 0  # Mats Rots
-1445650 k k 0  # Alphadjo Cisse
-1447050 S k 0  # Younes Ebnoutalib
+1445416 P n t  # Mats Rots
+1445650 k k c  # Alphadjo Cisse
+1447050 S k c  # Younes Ebnoutalib
 1447089 F k 0  # Julio Diaz
 1449690 I d 0  # Alex Toth
 1449716 U d 0 e  # Nino Marcelli
 1450999 U k 0  # Juan Arizala
-1451135 U k M  # Noam Gil Melamud
+1451135 U k s  # Noam Gil Melamud
 1451196 d d 0  # Niccolo Pisilli
 1451265 U k 0  # El Hadji Malick Diouf
 1453218 Q d 0  # Mert Komur
@@ -2380,35 +2380,35 @@
 1457626 q k t  # Ibrahim Maza
 1457957 P y 0  # Valentin Lassig
 1458220 Q n 0  # Adi Menachem Yona
-1458711 U k 0  # Murillo
-1458757 k k 0  # Luis Guilherme
+1458711 U k c  # Murillo
+1458757 k k t  # Luis Guilherme
 1458814 U k 0  # Luan
-1459257 d d 0  # Pedro Lima
+1459257 d d m  # Pedro Lima
 1459564 T k m  # Kaiki Bruno
 1459758 k w t  # David Mokwa
 1460063 T w 0  # Thiago Fernandez
 1460253 N k m  # Nesta Elphege
-1460534 C k t  # Junior Kroupi
+1460534 C k g  # Junior Kroupi
 1460572 C w g  # Gleiker Mendoza
-1460862 k k 0  # Lamine Fanne
+1460862 k k c  # Lamine Fanne
 1463271 a k t  # Jahmai Simpson-Pusey
 1463337 C k m  # Isaac
 1466558 Q y 0  # Teun Gijselhart
 1467236 I k 0 H first=yamal  # Lamine Yamal
-1469120 K k 0  # Alex Amorim
+1469120 K k t  # Alex Amorim
 1469758 u k g  # Simon Ebonog
 1473534 y r t  # Jeremy Jacquet
 1473580 I k g  # Aleksandar Pavlovic
 1473806 V d 0 ! f  # Marco Palestra
 1474555 C k t  # Christ Makosso
 1477878 k k g  # Anan Khalaili
-1477915 T d 0  # Noam Ben Harosh
+1477915 T d s  # Noam Ben Harosh
 1477918 k k g  # Ofek Melika
 1478098 S d M  # Dennis Seimen
 1478148 w k M  # Leon Avdullahu
 1478295 U k M  # Rayan
 1478502 W b t  # Christopher Boniface
-1479742 y k 0  # Joane Gadou
+1479742 y k g  # Joane Gadou
 1479921 K d 0  # Noah Darvich
 1481503 I k 0  # Dani Requena
 1481909 k k 0  # Ebenezer Akinsanmiro
@@ -2423,37 +2423,37 @@
 1486541 k b t  # Assan Ouedraogo
 1487877 T b 0 e  # Finn Jeltsch
 1487879 I d 0  # Mathys Niflore
-1487935 R k t  # Yvann Titi
-1487952 I d 0  # Ismail Bouneb
+1487935 R k s  # Yvann Titi
+1487952 I d m  # Ismail Bouneb
 1487962 k k 0  # Joan Tincres
-1489096 a k M  # Junior Almeida
+1489096 a k g  # Junior Almeida
 1489449 I y 0  # Joaquin Seys
 1490110 J k 0 ! H f  # Hector Fort
 1494508 Q b 0  # Niko Sigur
-1497826 C k g  # Mohamad Abu Rumi
-1498718 k k 0 ^  # Kingstone Mutandwa
+1497826 C k s  # Mohamad Abu Rumi
+1498718 k k c ^  # Kingstone Mutandwa
 1501917 k k t  # Viery
-1503318 k k t  # Alisson Santana
+1503318 k k g  # Alisson Santana
 1503574 C d 0  # Eivind Helland
 1503655 C d 0  # Gabriel Moscardo
 1504343 P y 0  # Aleksey Batrakov
-1506480 H b M  # Yarek Gasiorowski
+1506480 H b g  # Yarek Gasiorowski
 1507697 K k g  # Saba Goglichidze
 1508427 d d 0  # Manuel Angel
 1509423 W k 0  # David Moses
 1510384 K k 0  # Omar Fayed
-1510410 k k 0  # Cheickna Diakite
+1510410 k k g  # Cheickna Diakite
 1511063 M n t  # Jan Ziolkowski
 1512806 U k t  # Ibrahima Soumah
 1512829 y k t  # Mohamed Ouedraogo
 1513317 U k M  # Adama Camara
 1513367 k k 0  # Sahmkou Camara
-1514456 y k 0  # Pathe Mboup
+1514456 y k c  # Pathe Mboup
 1515976 Y y 0  # Mattes Hansen
 1515977 U k 0  # Ilyas Ansah
 1516030 C k t  # Gustavo Nunes
-1516203 K k t  # Newerton
-1517864 S k M h !  # Omer Niron
+1516203 K k g  # Newerton
+1517864 S k s h !  # Omer Niron
 1518938 d b 0  # Lazar Jovanovic
 1518943 U k t  # Saied Abu Farchi
 1519035 Y k t  # Giovanni Daffara
@@ -2468,26 +2468,26 @@
 1523312 I d 0  # Lucas Bretelle
 1523327 u k M  # Fares Ghedjemis
 1523822 A k 0  # Gjivai Zechiel
-1524069 R k t  # Sidiki Cherif
+1524069 R k c  # Sidiki Cherif
 1524139 I k 0  # Lorenzo Lucchesi
 1524210 k k g  # Guillaume Restes
 1524518 C k 0  # Helio Varela
 1524548 y b t  # Mamadou Coulibaly
-1525065 Y b t ! f  # Rodrigo Mora
+1525065 Y b s ! f  # Rodrigo Mora
 1526221 y k t  # Cyriaque Irie
 1526560 L k 0  # Patrick Dorgu
-1526621 y k t  # Nosa Obaretin
+1526621 y k g  # Nosa Obaretin
 1526689 I d 0 e  # Alex Jimenez
 1526704 M w 0  # Jesse Derry
 1527363 C k t  # Paul Okon-Engstler
 1529148 I k 0  # Luca Marianucci
-1529161 T d 0  # Max Finkgrafe
+1529161 T d t  # Max Finkgrafe
 1529204 C k t  # Omar Sissoko
 1529222 U d 0 e  # Pietro Comuzzo
 1530313 W k M  # Prosper Obah
 1530314 y k 0  # Geovany Quenda
 1531100 T d 0  # Dani Martinez
-1531261 S d 0  # Ariel Sharetzky
+1531261 S d t  # Ariel Sharetzky
 1531887 T d 0  # Pau Navarro
 1532137 K k 0 first=cubarsi  # Pau Cubarsi
 1532261 U k 0  # Idrissa Gueye
@@ -2495,7 +2495,7 @@
 1539619 W k 0  # Juma Bah
 1543425 C k M  # Jubayer Bushnaq
 1553099 c d 0  # Mikel Jauregizar
-1553105 I b 0  # Victor Munoz
+1553105 I b t  # Victor Munoz
 1553365 I k m  # Shaqueel van Persie
 1553376 w b 0  # Thijs Kraaijeveld
 1553404 I k 0  # Rayane Belaid
@@ -2514,21 +2514,21 @@
 1561249 K k g  # Charalampos Kostoulas
 1561552 J k t ! f  # Ayyoub Bouaddi
 1561580 S k g  # Yair Mordechai
-1561581 C k t  # Ziv Ben Shimol
+1561581 C k s  # Ziv Ben Shimol
 1563022 T k 0  # Angel Perez
 1565010 k k 0  # Arthur Avom
 1572340 w d g  # Jannik Schuster
 1573126 I k 0  # Marc Bernal
 1573544 T b g  # Anthony Bermont
-1573563 K k 0  # Adam Aznou
+1573563 K k g  # Adam Aznou
 1574189 k k 0  # Senny Mayulu
 1574198 C k 0  # Christos Mouzakitis
 1574492 I k g  # Tiago Gabriel
 1575945 F d 0  # Oso
-1576487 d d t  # Otto Stange
-1576876 Q k g  # Anis Hadj Moussa
+1576487 d d s  # Otto Stange
+1576876 Q k M  # Anis Hadj Moussa
 1577119 Q b 0  # Diego Mascardi
-1577900 r k 0  # Manga Foe Ondoa
+1577900 r k g  # Manga Foe Ondoa
 1578176 I k t  # Yoel Lago
 1580112 F k 0  # Deniz Zeitler
 1580371 S k g  # Berkay Yilmaz
@@ -2540,14 +2540,14 @@
 1583872 u k 0  # Buba Sangare
 1585595 F b t  # Pavel Kacor
 1585676 k k B  # Gustavo Varela
-1585726 c k 0  # Peio Canales
+1585726 c k t  # Peio Canales
 1585827 I n 0  # Vetle Auklend
 1586390 I k 0  # Iker Luque
 1586401 T d M  # Luka Djuric
 1586552 c k 0  # Chema Andres
 1586559 k k 0  # Rayan Fofana
 1587901 k k 0  # Kofi Amoako
-1588805 I b t  # Tal Archel
+1588805 I b g  # Tal Archel
 1592168 I d 0  # Matteo Dagasso
 1592417 y k g  # Luck Zogbe
 1593857 W k M  # Ibrahim Mbaye
@@ -2559,45 +2559,45 @@
 1597668 N k t  # Rio Ngumoha
 1598170 I k g  # Samir El Mourabet
 1598982 d k 0  # Gerard Martin
-1599483 T k M  # Guy Deznet
+1599483 T k g  # Guy Deznet
 1600732 C k 0  # David Otorbi
 1602352 U k 0  # Malick Yalcouye
 1603025 k k 0  # Rockson Yeboah
 1603531 d k g  # Alejandro Gomes Rodriguez
 1603681 a k t  # Francis Onyeka
 1603755 K k g  # Gessime Yassine
-1603990 y k 0  # Noah Edjouma
-1605748 c d s  # Matias Moreno
+1603990 y k g  # Noah Edjouma
+1605748 c d g  # Matias Moreno
 1605895 d k 0  # Niv Yehoshua
 1607014 l k 0  # Alieu Njie
 1607333 k k g  # George Hemmings
-1607439 C k g  # Liran Hazan
+1607439 C k s  # Liran Hazan
 1607566 T d 0  # Franco Mastantuono
 1609209 K d 0  # Giovanni Leoni
 1609327 R k t  # Ibrahima Ba
 1609364 T r 0  # Rafel Bauza
 1609810 P k s  # Maor Erlich
 1610106 N k 0  # Joseph Kalulu
-1610744 I k 0  # Carlos Espi
-1610970 C k g  # Yonatan Kay Laish
+1610744 I k t  # Carlos Espi
+1610970 C k M  # Yonatan Kay Laish
 1611149 F k 0  # Ryunosuke Sato
 1611220 C k 0  # Julian Vignolo
 1611469 P r 0  # Benjamin Brantlind
-1612237 T k M  # Yarin Levi
-1612843 a k 0  # Cheveyo Tsawa
+1612237 T k g  # Yarin Levi
+1612843 a k g  # Cheveyo Tsawa
 1613300 y k 0  # Stephen Mfuni
-1613676 C k 0 e  # Said El Mala
+1613676 C k c e  # Said El Mala
 1614857 k k 0  # Alasana Yirajang
 1614872 C d M  # Inigo Arguibide
 1615459 V k g  # Adrian Lahdo
 1615927 L k 0  # Caleb Yirenkyi
 1618922 a k 0  # Lior Kasa
-1621125 T d g  # Ariel Cohen
+1621125 T d s  # Ariel Cohen
 1621150 T y 0  # Jonathan Asp Jensen
 1621219 c d 0  # Juan Rodriguez
 1624039 d b 0  # Jesus Rodriguez
 1624072 k k M  # Christian Nwachukwu
-1624586 k k t  # Bazoumana Toure
+1624586 k k s  # Bazoumana Toure
 1627706 d k 0  # Keita Kosugi
 1631628 l k t  # Macaulay Zepa
 1632788 y k g  # Rayan Bamba
@@ -2609,7 +2609,7 @@
 1636186 d n 0  # Niklas Fuglestad
 1636513 K k 0  # Souza
 1637438 F d 0  # Alberto Risco
-1637860 I n s  # Iker Cordoba
+1637860 I n 0  # Iker Cordoba
 1638922 U k 0  # Keyliane Abdallah
 1640832 k k 0  # Arsene Kouassi
 1640973 K k M  # Rafik Messali
@@ -2624,18 +2624,18 @@
 1645922 E k 0 f  # Matteo Palma
 1646629 A k 0  # Salim Musah
 1646943 S d 0  # Patrice Covic
-1647186 k k 0  # Genesis Antwi
+1647186 k k c  # Genesis Antwi
 1647807 I d 0  # Oskar Pietuszewski
-1648049 T d 0  # Diego Arroyo
-1648470 F k t  # Eduardo Felicissimo
+1648049 T d t  # Diego Arroyo
+1648470 F k g  # Eduardo Felicissimo
 1649293 P k g  # Paco Cortes
 1651122 C k t  # Oumar Konate
 1656860 C k g  # Alysson
-1658184 u k t  # Loai Halaf
-1658900 k k M  # Boni Amian
+1658184 u k g  # Loai Halaf
+1658900 k k s  # Boni Amian
 1659420 I k 0  # Vitalie Becker
 1660228 T n 0  # Jan Leszczynski
-1661170 C k 0  # Dor Hevron
+1661170 C k t  # Dor Hevron
 1661207 P n 0  # Mikel Amondarain
 1661503 F k M  # Xayal Aliyev
 1662379 C d 0  # Pablo Garcia
@@ -2643,12 +2643,12 @@
 1663855 I k 0  # Joao Simoes
 1664214 U k M  # Ido Cohen
 1664716 k k t  # Dayann Methalie
-1664718 R k 0  # Mathis Saka
+1664718 R k g  # Mathis Saka
 1664722 C k 0  # Jaydee Canvot
 1664759 F n 0  # Nathan De Cat
 1665352 R k t  # Reigan Heskey
 1665438 Q w 0  # Toni Fernandez
-1666019 y k t  # Fabio Balde
+1666019 y k c  # Fabio Balde
 1666193 U k 0  # Nazar Domchak
 1666482 L y t  # Christ Tape
 1666494 R k 0  # Christ Inao Oulai
@@ -2661,7 +2661,7 @@
 1668295 C d g  # Noa Boisse
 1668299 C k 0  # Ismail Diallo
 1669433 C k t  # Sankhoun Diawara
-1669616 y k 0  # Ibrahim Kante
+1669616 y k c  # Ibrahim Kante
 1669618 k k t  # Alexi Koum
 1669619 d d t  # Izan Merino
 1669622 d b g  # Chupe
@@ -2670,8 +2670,8 @@
 1670161 I d 0  # Jorge Salinas
 1670272 c b g  # Matteo Cichella
 1670276 d d 0  # Matia Barzic
-1670281 u k 0  # Ali Houary
-1670284 I b 0  # Adam Zulevic
+1670281 u k c  # Ali Houary
+1670284 I b t  # Adam Zulevic
 1670570 a k 0  # Chizaram Ezenwata
 1671347 I k s  # Ori Azo
 1671553 k k t  # Jeremiaha Maluze
@@ -2683,7 +2683,7 @@
 1677224 d d 0  # Jacobo Ortega
 1678681 T y 0 e  # Hennes Behrens
 1678727 k k 0  # Ayoni Santos
-1679978 k k 0  # Aristide Zossou
+1679978 k k c  # Aristide Zossou
 1680173 a k 0  # Ayoube Amaimouni-Echghouyab
 1680328 a k 0  # Ryan McAidoo
 1680389 T b M  # Tamir Haimovich
@@ -2703,10 +2703,10 @@
 1686118 A k 0  # Lucas Herrington
 1687255 T d t  # Jose Angel
 1688956 I n 0  # Ruben Muller
-1688980 d b 0  # Marius Louer
+1688980 d b t  # Marius Louer
 1690093 K k 0  # Jan Virgili
 1690114 A k 0  # Elikya Legros
-1690128 a k 0  # Malik Pimpong
+1690128 a k g  # Malik Pimpong
 1690655 k k t  # Jocelin Ta Bi
 1690831 U k 0  # Bil Nsongo
 1691190 I d t  # Flavio Goncalves
@@ -2718,7 +2718,7 @@
 1693531 R k 0  # Sascha Britschgi
 1693550 Q d 0  # Diego Diaz
 1694764 I k 0  # Oscar Lopez
-1694887 T k 0  # Luca Meirelles
+1694887 T k c  # Luca Meirelles
 1695316 d d 0  # Mikkel Hansen
 1695681 k k 0  # Aladji Bamba
 1695701 k k 0  # Axel Tape
@@ -2740,7 +2740,7 @@
 1703371 A k g  # Djylian N'Guessan
 1705081 U k 0  # Christian Kofane
 1705134 C k t  # Robinio Vaz
-1705649 w d M  # Alessandro Romano
+1705649 w d 0  # Alessandro Romano
 1707465 C k 0  # Mansour Badjie
 1707510 F b 0  # Lorenzo Venturino
 1708842 k k 0  # Hamza Abdelkarim
@@ -2752,7 +2752,7 @@
 1712326 k k 0  # Salvador Blopa
 1712399 d d 0  # Valde
 1713981 U k t  # Awajo Asefa
-1714103 d n 0  # Mick Schmetgens
+1714103 d n c  # Mick Schmetgens
 1714197 I k 0  # Sota Nakamura
 1717331 C k t  # Rafita
 1717491 S b 0  # Love Arrhov
@@ -2764,8 +2764,8 @@
 1721789 C k g  # Allan
 1724551 U k 0  # Job Ochieng
 1724715 K k M  # Anis  Forat Ayias
-1726962 a k 0  # Floyd Samba
-1727044 k k 0  # Souleymane Sagnan
+1726962 a k c  # Floyd Samba
+1727044 k k g  # Souleymane Sagnan
 1727689 d b 0  # Roger Hinojo
 1729841 y k t H  # Brian Madjo
 1730149 k k 0  # Raif Adam
@@ -2775,25 +2775,25 @@
 1735847 k k g  # Simone Cinquegrano
 1737700 d d t  # Lennart Karl
 1738340 y k 0  # Rudy Matondo
-1738366 R k t  # Otavio
+1738366 R k g  # Otavio
 1739906 P d t  # Mathys de Carvalho
-1740666 d b 0  # Tim Binder
+1740666 d b g  # Tim Binder
 1741323 y k 0  # Renato Nhaga
 1744576 U k 0  # Telli Siwe
 1744791 y k t  # Samuel Isife
-1746273 w d M  # Roee Alkokin
+1746273 w d g  # Roee Alkokin
 1746591 B k 0  # Alessio Cacciamani
 1748405 W k t  # Prosper Peter
 1750565 k k t  # Kaua Prates
 1751162 T d t  # Amin Cosic
 1751857 J k m ! f  # Ilyas Azizi
-1752860 k k t  # Amit Lemkin
-1755657 E k 0 f  # Mertcan Ayhan
-1756283 y k 0  # Nael Kane
+1752860 k k g  # Amit Lemkin
+1755657 E k g f  # Mertcan Ayhan
+1756283 y k c  # Nael Kane
 1756869 y k 0  # Javison Idele
 1760691 k k 0  # Christ Batola
 1761151 I k 0  # Samuele Inacio
-1763598 u k 0  # Djibril Coulibaly
+1763598 u k c  # Djibril Coulibaly
 1768322 y k 0  # Daniel Dappa
 1780239 A k 0  # Ifeanyi Ndukwe
 1781770 y k t  # Toumani Diakite
@@ -2808,7 +2808,7 @@
 1787535 G d 0  # Christian Comotto
 1787809 T y 0  # Yehonatan Ozer
 1791727 R k 0  # Alexis Vossah
-1791729 C k 0  # Seny Koumbassa
+1791729 C k g  # Seny Koumbassa
 1791739 U k 0  # Pape Cabral
 1791769 F k 0  # Sergio Martinez
 1791882 Z k M  # William Harhouz
@@ -2818,7 +2818,7 @@
 1792975 k k g  # Yaad Gonen
 1792980 C k m  # Yarin Swisa
 1792982 C k B  # Ron Unger
-1792984 C k 0  # Ido Sharon
+1792984 C k s  # Ido Sharon
 1793019 C k t  # Nadav Zamir
 1793025 y k 0  # Israel Daphah
 1793199 A d g  # Montrell Culbreath
@@ -2840,17 +2840,17 @@
 1800491 T d 0  # Emanuele Lulli
 1800611 I d 0  # Nacho Perez
 1801952 T d 0  # Niklas Mohr
-1804095 I k 0  # Yasin Zor
+1804095 I k c  # Yasin Zor
 1804634 l k 0  # Shafiq Nandja
 1805112 F k 0  # Giulio Vinciati
 1807301 W k 0  # Joseph Liteta
 1810011 R k t  # Rayan Mandengue
-1810868 A k 0  # Paul Erevbenagie
+1810868 A k g  # Paul Erevbenagie
 1811265 W k t  # Jules Ahoka
 1813700 d k M  # Alejandro Santiago
 1814264 U k 0  # Tadjidine Mmadi
 1815149 I k 0 first=espart  # Xavi Espart
-1815791 L b M  # Ilane Toure
+1815791 L b g  # Ilane Toure
 1816726 r k t ~  # Enzo Koffi
 1817272 F d 0  # Nicola Grandu
 1817857 d b 0  # Matteo Papaccioli
@@ -2859,11 +2859,11 @@
 1821727 F k 0  # Brian Farinas
 1825995 I k t  # Hugo Burcio
 1829355 k k 0  # Juan Angulo
-1830551 k k t  # Yvan Maye
+1830551 k k s  # Yvan Maye
 1830575 d b 0  # Leonardo Bovio
 1830661 k k 0  # Emmanuel Mbemba
 1830689 y k t  # David Boly
-1832893 k k 0  # Harouna Djibirin
+1832893 k k c  # Harouna Djibirin
 1834912 K k 0  # Amir Bouhamdi
 1836083 a k 0  # Yanis Musuayi
 1837416 C d 0  # Ilay Ben Simon
@@ -2879,7 +2879,7 @@
 1843609 J d 0 ! f  # Simone Lontani
 1844131 a k 0  # Noah Donkor
 1844134 U k 0  # Abdou-Salam Konate
-1845066 V k t  # Noah Codjo-Evora
+1845066 V k g  # Noah Codjo-Evora
 1845173 c k 0  # Luca Reggiani
 1845215 I b t  # Jan-Luca Riedl
 1845327 a k 0  # Safouane Benzahra
@@ -2888,7 +2888,7 @@
 1858963 U k 0  # Jykese Fields
 1859341 C k 0  # Umaru
 1860819 A d 0  # Samba Konate
-1861022 k k 0  # Yael Trepy
+1861022 k k g  # Yael Trepy
 1863770 U k 0  # Mamoudou Cissokho
 1875448 F d 0  # Tim Schnitzer
 1875615 a k 0  # Kareem Tunde
@@ -2915,7 +2915,7 @@
 1946407 A b 0  # Mael Gernigon
 1958964 l k t  # Bane Diatta
 1959218 I k g  # Alvaro Padilla
-1975572 a k 0  # Mathieu Nguefack
+1975572 a k g  # Mathieu Nguefack
 1975804 U k 0  # Yaya Dieme
 1980586 E n 0 ! f  # Mezian Mesloub
 1988951 C k 0  # Lamfia Dioubate
@@ -2942,6 +2942,6 @@
 2357741 A k t  # Youssef Khoudda
 2422581 d n 0  # Jannes von Diczelski
 2429394 F b 0  # Marc Scuri
-2445582 T k 0  # Adnane Kharroubi
+2445582 T k t  # Adnane Kharroubi
 2472043 A d 0  # Ilies Belmokhtar
 2472759 U k 0  # Oscar Gonzalez
