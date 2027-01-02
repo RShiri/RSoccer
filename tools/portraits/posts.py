@@ -16,7 +16,7 @@ from xi import XI  # noqa: F401
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "who.json"), encoding="utf-8") as fh:
     WHO = json.load(fh)
 _LINES, _M = players(), measures()
-_KEEPERS = {"joan-garcia", "roberto", "fortuno", "raya", "kelleher", "lunin", "soria", "de-gea", "mandas"}
+_KEEPERS = {"joan-garcia", "fortuno", "raya", "kelleher", "lunin", "soria", "de-gea", "mandas"}
 
 
 def _shirt(club, keeper):

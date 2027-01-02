@@ -226,7 +226,7 @@
 419774 Z n 0  # Sven Michel
 420568 C n t  # Diego Llorente
 420731 T r M  # Gautier Lloris
-421365 W k g  # Djene Dakonam
+421365 W k g first=dakonam  # Djene Dakonam
 421786 k b g  # Mario Lemina
 422685 C k B  # Bruno Fernandes
 423058 y k g  # Wylan Cyprien
@@ -1184,7 +1184,7 @@
 956921 C d t  # Abdel Abqar
 956925 a k M  # Georginio Rutter
 957107 k k M  # Ze Pedro
-957118 U k g H  # Nuno Tavares
+957118 U k g H first=tavares  # Nuno Tavares
 957203 a k M  # Ederson
 958010 Q k g  # Amar Dedic
 958421 k k M  # Joao Mario
@@ -1872,7 +1872,7 @@
 1251334 Q d t  # Jack Hinshelwood
 1252070 r k t  # Nathan Ngoy
 1252132 r k t  # Promise David
-1252373 Q k 0  # Roberto Fernandez
+1252373 Q k 0 first=roberto  # Roberto Fernandez
 1253827 k k g  # Daniel Jebbison
 1253852 y k 0  # Castello Lukeba
 1253890 Y d 0  # Arda Guler
@@ -1920,7 +1920,7 @@
 1276988 M k 0  # Dariusz Stalmach
 1277343 Y k 0  # Federico Redondo
 1279040 X p 0  # Gavi
-1279557 c y 0 e  # Clemens Riedel
+1279557 c y 0 e first=riedel  # Clemens Riedel
 1279764 I k 0  # Ameen Al-Dakhil
 1280020 Q b 0  # Julen Agirrezabala
 1280082 B k 0  # Matias Soule
@@ -2227,7 +2227,7 @@
 1392232 T b t  # Marc Aguado
 1392779 k k t  # Karl Etta Eyong
 1393542 d k 0  # Christian Ordonez
-1393669 K k M  # Quilindschy Hartman
+1393669 K k M first=hartman  # Quilindschy Hartman
 1393672 U k t  # Jean-Matteo Bahoya
 1395322 c d 0  # Wiktor Nowak
 1395447 I k g  # Nathaniel Brown
@@ -2331,7 +2331,7 @@
 1428146 C k s  # Mor Siman Tov
 1428153 y k g  # Ngal'ayel Mukau
 1428420 k k t  # Emmanuel Biumla
-1428426 a k m  # Arthur Atta
+1428426 a k m first=atta  # Arthur Atta
 1428427 C k 0  # Nobel Mendy
 1428849 K d 0  # Manu Bueno
 1429286 C d 0  # Umarali Rakhmonaliev
@@ -2339,7 +2339,7 @@
 1429871 C k M  # Ali Dembele
 1429912 U k 0  # Michael Kayode
 1430151 T b t  # Brajan Gruda
-1430406 I k M  # Andres Garcia
+1430406 I k M first=andres-garcia  # Andres Garcia
 1430832 T d t  # Harry Amass
 1431121 C d t  # Asier Osambela
 1431307 k k 0  # Selu Diallo
