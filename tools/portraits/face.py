@@ -23,11 +23,11 @@ def strands(seed,pts,n,col,w,ln,ang,jit=.12,curl=.18):
 #   nlen / nwid, mwid / mlow    nose length and width, mouth width, mouth lower (px)
 #   ear, neck                   ear size, neck width
 #   hairw, hairh                hair wider than the head, hair higher
-HEAD=dict(fore=1,cheek=1,jaw=1,chin=1,low=1,up=1,space=1,eye=1,tilt=0,brow=0,bang=0,nlen=1,nwid=1,mwid=1,mlow=0,ear=1,neck=0,hairw=1,hairh=1)
+HEAD=dict(corner=1,fore=1,cheek=1,jaw=1,chin=1,low=1,up=1,space=1,eye=1,tilt=0,brow=0,bang=0,nlen=1,nwid=1,mwid=1,mlow=0,ear=1,neck=0,hairw=1,hairh=1)
 NUM=re.compile(r'-?\d+(?:\.\d+)?')
 def shaped(o,head,chin):
   H=dict(HEAD);bad=set(head)-set(H);assert not bad,bad;H.update(head)
-  K=[(40,(1+H['fore'])/2),(150,H['fore']),(245,H['cheek']),(330,H['jaw']),(chin-8,H['chin']),(chin+40,H['chin'])]
+  K=[(40,(1+H['fore'])/2),(150,H['fore']),(245,H['cheek']),(330,H['jaw']),(362,(H['jaw']+H['chin'])/2*H['corner']),(chin-8,H['chin']),(chin+40,H['chin'])]
   def sx(y):
     if y<=K[0][0]:return K[0][1]
     for (a,p),(b,q) in zip(K,K[1:]):
@@ -65,15 +65,15 @@ def shaped(o,head,chin):
   bits=re.split(r'<!--([a-z]+-?\d?)-->',o);out=bend(bits[0],all_)
   for name,txt in zip(bits[1::2],bits[2::2]):out+=bend(txt,part(name))
   return out
-def portrait(id,skin,hair,hairpath,flow,beard=None,bcol=None,bden=1,eye='#5a3a1e',brow=None,bw=11,w=86,jaw=66,chin=392,shirt='#c8102e',trim='#fff',hi=None,nose=1,eyes=1,mous=True,ear=1,sides=None,nhair=60,brow_y=0,smile=0,lip=None,lips=1,young=0,tex=None,behind='',extra='',goat=None,stripes=None,head=None,grin=0,tash=None,long_beard=0):
+def portrait(id,skin,hair,hairpath,flow,beard=None,bcol=None,bden=1,eye='#5a3a1e',brow=None,bw=11,w=86,jaw=66,chin=392,shirt='#c8102e',trim='#fff',hi=None,nose=1,eyes=1,mous=True,ear=1,sides=None,nhair=60,brow_y=0,smile=0,lip=None,lips=1,young=0,tex=None,behind='',extra='',goat=None,stripes=None,head=None,grin=0,tash=None,long_beard=0,chin_tuft=None):
   sh=mix(skin,'#4a1408',.27);dk=mix(skin,'#3a0f05',.5);lt=mix(skin,'#ffffff',.22);hd=mix(hair,'#1a0d00',.5) if hair else INK;hl=hi or (mix(hair,'#ffffff',.22) if hair else INK);brow=brow or hd;bcol=bcol or hair
   F=face(w,jaw,chin);l,r=200-w,200+w;o=f'<defs><clipPath id="f{id}"><path d="{F}"/></clipPath>'
   if hairpath:o+=f'<clipPath id="h{id}"><path d="{hairpath}"/></clipPath>'
   B=''
   if beard:
     c=chin
-    if beard=='full':
-      e=30 if long_beard else 9
+    if beard in('full','trim'):
+      e=30 if long_beard else 9 if beard=='full' else 4
       B=f'M{l-3},236 C{l+4},270 {l+12},298 {l+26},312 C{l+42},322 166,302 200,305 C234,302 {r-42},322 {r-26},312 C{r-12},298 {r-4},270 {r+3},236 C{r+6},285 {r+2},318 {200+jaw+12},{c-54} C{200+jaw},{c-14} 238,{c+e} 200,{c+e} C162,{c+e} {200-jaw},{c-14} {200-jaw-12},{c-54} C{l-2},318 {l-6},285 {l-3},236 Z'
     else:B=f'M{l+1},252 C{l+8},275 {l+14},305 {l+24},320 C{l+40},326 164,306 200,308 C236,306 {r-40},326 {r-24},320 C{r-14},305 {r-8},275 {r-1},252 C{r+1},285 {r-4},310 {200+jaw+8},{c-58} C{200+jaw-6},{c-22} 234,{c+3} 200,{c+3} C166,{c+3} {200-jaw+6},{c-22} {200-jaw-8},{c-58} C{l+4},310 {l-1},285 {l+1},252 Z'
     o+=f'<clipPath id="b{id}"><path d="{B}"/></clipPath>'
@@ -92,7 +92,11 @@ def portrait(id,skin,hair,hairpath,flow,beard=None,bcol=None,bden=1,eye='#5a3a1e
   if sides:o+=f'<path d="M{l-6},120 L{l+26},128 C{l+16},160 {l+14},190 {l+15},222 L{l+6},262 L{l-6},262 Z M{r+6},120 L{r-26},128 C{r-16},160 {r-14},190 {r-15},222 L{r-6},262 L{r+6},262 Z" fill="{mix(hair,skin,sides)}"/>'+strands(id+'s',lambda R:(R.choice([l+R.uniform(0,15),r-R.uniform(0,15)]),R.uniform(130,240),1.57),60,mix(hd,skin,sides*.6),2.4,13,0)
   o+='</g>'
   if beard:
-    if beard=='full':
+    if beard=='trim':
+      o+=f'<path d="{B}" fill="{mix(skin,bcol,.74*bden)}"/><g clip-path="url(#b{id})">'
+      pt=lambda R:(lambda x,y:(x,y,1.57+(200-x)*.006))(R.uniform(l,r),R.uniform(255,chin+4))
+      o+=strands(id+'1',pt,190,mix(bcol,'#000000',.25),3,12,0)+'</g>'
+    elif beard=='full':
       o+=f'<path d="{B}" fill="{bcol}" stroke="{INK}" stroke-width="6"/><g clip-path="url(#b{id})">'
       pt=lambda R:(lambda x,y:(x,y,1.57+(200-x)*.006))(R.uniform(l,r),R.uniform(255,chin+14))
       o+=strands(id+'1',pt,150,mix(bcol,'#000000',.5),4,20,0)+strands(id+'2',pt,90,mix(bcol,'#ffffff',.2),2.6,16,0)+'</g>'
@@ -103,14 +107,16 @@ def portrait(id,skin,hair,hairpath,flow,beard=None,bcol=None,bden=1,eye='#5a3a1e
   o+=f'<path d="{F}" stroke="{INK}" stroke-width="7"/>' if beard!='full' else f'<path d="M{l},252 L{l},205 M{r},252 L{r},205" stroke="{INK}" stroke-width="7"/>'
   # moustache
   if beard and mous:
-    o+=f'<path d="M200,303 C184,296 160,304 148,328 C164,322 182,318 200,318 C218,318 236,322 252,328 C240,304 216,296 200,303 Z" fill="{bcol if beard=="full" else mix(skin,bcol,min(1,.62*bden))}" {"stroke=%r stroke-width=%r"%(INK,"4") if beard=="full" else ""}/>'
+    o+=f'<path d="M200,303 C184,296 160,304 148,328 C164,322 182,318 200,318 C218,318 236,322 252,328 C240,304 216,296 200,303 Z" fill="{bcol if beard=="full" else mix(skin,bcol,min(1,(.8 if beard=="trim" else .62)*bden))}" {"stroke=%r stroke-width=%r"%(INK,"4") if beard=="full" else ""}/>'
+  if chin_tuft:o+=f'<path d="M172,374 C182,364 190,362 200,362 C210,362 218,364 228,374 C226,{chin-6} 214,{chin+2} 200,{chin+2} C186,{chin+2} 174,{chin-6} 172,374 Z" fill="{mix(skin,chin_tuft,.8)}"/>'
   if tash:o+=f'<path d="M200,308 C186,301 166,309 152,328 C168,325 184,320 200,320 C216,320 232,325 248,328 C234,309 214,301 200,308 Z" fill="{mix(tash,skin,.12)}"/>'
   if goat:
     gc=mix(skin,goat[0],goat[1]);o+=f'<path d="M200,305 C184,300 164,308 152,326 C150,334 151,342 154,350 L161,350 C160,342 160,336 162,331 C176,321 190,317 200,317 C210,317 224,321 238,331 C240,336 240,342 239,350 L246,350 C249,342 250,334 248,326 C236,308 216,300 200,305 Z" fill="{gc}"/><path d="M170,372 C180,362 190,360 200,360 C210,360 220,362 230,372 C228,{chin-6} 214,{chin+1} 200,{chin+1} C186,{chin+1} 172,{chin-6} 170,372 Z" fill="{gc}"/>'+(f'<path d="M154,346 C158,362 164,370 172,378 L176,370 C168,362 164,354 161,346 Z M246,346 C242,362 236,370 228,378 L224,370 C232,362 236,354 239,346 Z" fill="{gc}"/>' if len(goat)>2 else '')
   # mouth
   o+='<!--mouth-->'
   lp=lip or mix(skin,'#b0302e',.4);m=smile*7
-  if grin:o+=f'<path d="M157,{328-m} C178,334 222,334 243,{328-m} C240,350 222,364 200,364 C178,364 160,350 157,{328-m} Z" fill="#fbf7f0" stroke="{INK}" stroke-width="5"/><path d="M166,346 C186,354 214,354 234,346" stroke="#c9bdb0" stroke-width="2.5"/><path d="M180,374 C192,379 208,379 220,374" stroke="{dk}" stroke-width="4"/>'
+  if grin==.5:o+=f'<path d="M160,{332-m} C180,{337} 220,{337} 240,{332-m} C228,352 214,358 200,358 C186,358 172,352 160,{332-m} Z" fill="{lp}" stroke="{INK}" stroke-width="4.5"/><path d="M168,{335-m*.8} C184,338 216,338 232,{335-m*.8} C222,347 212,349 200,349 C188,349 178,347 168,{335-m*.8} Z" fill="#fbf7f0"/><path d="M184,369 C194,373 206,373 216,369" stroke="{dk}" stroke-width="4"/>'
+  elif grin:o+=f'<path d="M157,{328-m} C178,334 222,334 243,{328-m} C240,350 222,364 200,364 C178,364 160,350 157,{328-m} Z" fill="#fbf7f0" stroke="{INK}" stroke-width="5"/><path d="M166,346 C186,354 214,354 234,346" stroke="#c9bdb0" stroke-width="2.5"/><path d="M180,374 C192,379 208,379 220,374" stroke="{dk}" stroke-width="4"/>'
   else:o+=f'<path d="M164,{334-m} C180,{334-7*lips} 192,{334-9*lips} 200,{334-5*lips} C208,{334-9*lips} 220,{334-7*lips} 236,{334-m} C222,{345+7*lips} 178,{345+7*lips} 164,{334-m} Z" fill="{lp}" stroke="{INK}" stroke-width="4"/><path d="M160,{334-m} C180,{338} 220,{338} 240,{334-m}" stroke="{INK}" stroke-width="5"/><path d="M184,363 C194,367 206,367 216,363" stroke="{dk}" stroke-width="4"/>'
   # nose
   nw=22*nose;o+=f'<!--nose--><path d="M212,228 C216,250 218,262 {200+nw+2},282 C{200+nw+4},294 {200+nw-8},296 {200+nw-12},292 C208,300 192,300 {200-nw+12},292 L200,286 Z" fill="{sh}"/><path d="M{200-nw},276 C{200-nw-6},292 {200-nw+6},298 {200-nw+12},291 C192,301 208,301 {200+nw-12},291 C{200+nw-6},298 {200+nw+6},292 {200+nw},276 M189,246 C187,256 184,264 {200-nw+3},271" stroke="{INK}" stroke-width="4.5"/>'

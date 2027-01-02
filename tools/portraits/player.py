@@ -16,7 +16,7 @@ def skin_of(m):
     """The tone as light as the photo's skin, with a fifth of the photo's own hue."""
     c = m.get("skin", "#d9a586")
     l = _lum(c)  # noqa: E741
-    l = l if l < 110 else l + (min(l, 185) - 110) * .2  # noqa: E741
+    l = l + max(0, min(l, 190) - 150) * .35  # noqa: E741
     L = [_lum(t) for t in TONES]
     l = max(L[0], min(L[-2], l))  # noqa: E741
     k = next(i for i in range(len(L) - 1) if l <= L[i + 1] + .01)
@@ -25,12 +25,15 @@ def skin_of(m):
 
 def args(line, m, kit=None):
     d = spec(line, skin_of(m), seed=sum(map(ord, line)) + int(m.get("low", 0) * 1e4) % 7)
-    h = dict(head(m) if m else {}, **{})
+    form = next((t[5:] for t in line.split() if t.startswith("form=")), None)
+    h = head(m, form) if m else {}
     h.update(d["head"])
     d["head"] = h
     if m:
         d["lips"] = max(.6, min(1.6, 1 + .22 * (m["lips"] - NORM["lips"][0]) / NORM["lips"][1]))
-        d["grin"] = int(m["smile"] > .45 and m["gap"] > .035)
+        d["grin"] = int(m["smile"] > .45 and m["gap"] > .035 and "c" not in line.split()[3:])
+        if "j" in line.split()[3:]:
+            d["grin"] = .5
         d["smile"] = m["smile"] * .9
     d.update(kit or dict(shirt="#3b4a5a", trim="#ffffff"))
     d["hair"] = d["hair"] or "#1d1310"
