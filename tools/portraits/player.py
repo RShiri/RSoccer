@@ -24,6 +24,10 @@ def skin_of(m):
 
 
 def args(line, m, kit=None):
+    first = next((t[6:] for t in line.split() if t.startswith("first=")), None)
+    if first:       # the first drawing of this player (people.py / first.py / xi.py) was the better likeness: kept as it was
+        from xi import P
+        return {**{k: v for k, v in P[first].items() if k not in ("shirt", "trim", "stripes")}, **(kit or dict(shirt="#3b4a5a", trim="#ffffff"))}
     d = spec(line, skin_of(m), seed=sum(map(ord, line)) + int(m.get("low", 0) * 1e4) % 7)
     form = next((t[5:] for t in line.split() if t.startswith("form=")), None)
     h = head(m, form) if m else {}

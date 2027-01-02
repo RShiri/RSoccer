@@ -610,7 +610,7 @@
 696365 R k t  # Marcus Rashford
 696443 U k M  # Issa Diop
 696646 R k g  # Axel Disasi
-696679 J k g j + u low=1.05 cheek=1.07 jaw=1.06 chin=1.1 fore=1.06 brow=3  # Raphinha
+696679 R k g first=raphinha  # Raphinha
 698653 Q k 0  # Igor Zubeldia
 699461 C k 0  # Jean-Victor Makengo
 700074 L k B  # Jordan Torunarigha
@@ -618,7 +618,7 @@
 701154 k k 0  # Kylian Mbappe
 704151 k k B  # Arnaut Danjuma
 704523 l k M  # Christopher Nkunku
-705450 y k t  # Jules Kounde
+705450 l k g first=kounde  # Jules Kounde
 705484 T k M  # Eray Comert
 706297 Z k 0  # Jean-Philippe Mateta
 706500 U r 0  # Steffen Tigges

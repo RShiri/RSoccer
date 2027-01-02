@@ -20,6 +20,7 @@ beard  0 none       t light stubble s stubble        m moustache      g moustach
 marks  ~ wavy ends (style V)   h white headband   H black headband   e blue or grey eyes   v green eyes   f curls over the forehead (J E H), parted (V)   c closed mouth   j slight smile   u moustache not joined to the chin   + heavy eyebrows   - thin eyebrows   ^ high hair   _ flat hair
        low=1.04 any part of the head (face.HEAD), when the measured photo misleads
        i ears that stand out   form=square the kind of head (heads.TYPES), when the measured one misleads
+       first=raphinha the player's first drawing instead (the user chose it); the codes before it are then only a description
        < skin darker than the photo's light shows   > lighter
 """
 COL = dict(k=("#1b1412", "#4a3c35"), d=("#33241c", "#654a3a"), b=("#553a28", "#8b6446"), n=("#8a6340", "#bd9364"), y=("#c39a55", "#ecd08e"),
