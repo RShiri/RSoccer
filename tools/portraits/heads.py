@@ -51,4 +51,17 @@ def head(m, form=None):
             out[k] = round(v, 3)
     for k, v in TYPES[form or kind(m)][1].items():
         out[k] = round(out.get(k, HEAD[k]) + v, 3)
-    return out
+    return calm(out)
+
+
+CALM = .45      # the user's choice (2027-01-02): heads differ, but mildly; 1 = the full caricature, 0 = one head for everyone
+BASE = dict(fore=1.03, cheek=1.03, jaw=1.03, chin=1.03, low=1.0)        # the head of the first drawings, a little wider
+
+
+def calm(out):
+    """Most of the way back to one calm head: CALM of what sets this player apart is kept."""
+    o = {}
+    for k, v in out.items():
+        mid = GAIN[k][0] if k in GAIN else 1
+        o[k] = round(BASE.get(k, HEAD[k]) + CALM * (v - mid), 3)
+    return {**BASE, **o}

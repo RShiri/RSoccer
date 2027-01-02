@@ -569,7 +569,7 @@
 673356 I d M  # Pablo Maffeo
 673689 I d 0  # Pepelu
 674014 C d s  # David Brooks
-675088 Q k s  # Rodri
+675088 Q k s first=rodri  # Rodri
 675327 C y t  # Pasquale Mazzocchi
 676533 Q w M  # Aitor Ruibal
 678192 Z n 0  # Jon Guridi
@@ -610,7 +610,7 @@
 696365 R k t  # Marcus Rashford
 696443 U k M  # Issa Diop
 696646 R k g  # Axel Disasi
-696679 R k g first=raphinha  # Raphinha
+696679 R k g first=raphinha exact  # Raphinha
 698653 Q k 0  # Igor Zubeldia
 699461 C k 0  # Jean-Victor Makengo
 700074 L k B  # Jordan Torunarigha
@@ -618,7 +618,7 @@
 701154 k k 0  # Kylian Mbappe
 704151 k k B  # Arnaut Danjuma
 704523 l k M  # Christopher Nkunku
-705450 l k g first=kounde  # Jules Kounde
+705450 l k g first=kounde exact  # Jules Kounde
 705484 T k M  # Eray Comert
 706297 Z k 0  # Jean-Philippe Mateta
 706500 U r 0  # Steffen Tigges
@@ -1024,7 +1024,7 @@
 904021 Q k M  # Romain Faivre
 904098 C d s  # Mert Muldur
 906920 S d 0  # Ivan Lepinjica
-906937 V r 0 e  # Anthony Gordon
+906937 V r 0 e first=gordon  # Anthony Gordon
 906945 k k t  # Ismail Jakobs
 907296 C k M  # Marco Wolff
 913574 C k M  # Yoav Gerafi
@@ -1109,7 +1109,7 @@
 940134 k k g  # Pedrao
 940446 U k 0  # Brian Brobbey
 940461 c k t  # Raz Shlomo
-940573 T k M ^  # Eric Garcia
+940573 T k M ^ first=eric-garcia  # Eric Garcia
 940608 r k m  # Juan Cruz
 940743 C d 0  # Dani Vivian
 940829 w k M  # Carlos Augusto
@@ -1449,7 +1449,7 @@
 1083185 R k g  # Femi Azeez
 1083204 S k g  # Borja Sainz
 1083225 k k B  # Samuel Silva
-1083323 Q w t  # Pedri
+1083323 Q w t first=pedri  # Pedri
 1083562 k k t  # Juan Cabal
 1083796 k k g  # Kevin Schade
 1084981 D k t  # Noni Madueke
@@ -1623,7 +1623,7 @@
 1165232 I k 0  # Giuseppe Aurelio
 1165710 C k M  # Goncalo Inacio
 1166344 k k 0  # Kevin Carlos
-1167220 C k s  # Joan Garcia
+1167220 C k s first=joan-garcia  # Joan Garcia
 1167529 d d t  # Rafa Obrador
 1168311 K k g  # Yasin Ayari
 1168852 C d t  # Inigo Sainz-Maza
@@ -2262,7 +2262,7 @@
 1403692 I k t  # Youssef Enriquez
 1403695 P b M  # Adrian Nino
 1404077 A k g  # Sebastian Otoa
-1404415 I b 0  # Fermin Lopez
+1404415 I b 0 first=fermin  # Fermin Lopez
 1404949 T d g  # Martim Fernandes
 1405567 d n 0  # Mikulas Konecny
 1405996 F n 0  # David Puczka
@@ -2394,7 +2394,7 @@
 1463271 a k t  # Jahmai Simpson-Pusey
 1463337 C k m  # Isaac
 1466558 Q y 0  # Teun Gijselhart
-1467236 I k 0 H  # Lamine Yamal
+1467236 I k 0 H first=yamal  # Lamine Yamal
 1469120 K k 0  # Alex Amorim
 1469758 u k g  # Simon Ebonog
 1473534 y r t  # Jeremy Jacquet
@@ -2489,7 +2489,7 @@
 1531100 T d 0  # Dani Martinez
 1531261 S d 0  # Ariel Sharetzky
 1531887 T d 0  # Pau Navarro
-1532137 K k 0  # Pau Cubarsi
+1532137 K k 0 first=cubarsi  # Pau Cubarsi
 1532261 U k 0  # Idrissa Gueye
 1536436 C d 0  # Konstantinos Karetsas
 1539619 W k 0  # Juma Bah
@@ -2849,7 +2849,7 @@
 1811265 W k t  # Jules Ahoka
 1813700 d k M  # Alejandro Santiago
 1814264 U k 0  # Tadjidine Mmadi
-1815149 I k 0  # Xavi Espart
+1815149 I k 0 first=espart  # Xavi Espart
 1815791 L b M  # Ilane Toure
 1816726 r k t ~  # Enzo Koffi
 1817272 F d 0  # Nicola Grandu

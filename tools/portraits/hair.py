@@ -17,10 +17,10 @@ style  Z bald       U buzz cut      C short crop     F fringe         Q quiff   
        y locs that fall over the forehead   r cornrows with tails on the neck
 colour k black      d dark brown    b brown          n light brown    y blond         w bleached      r ginger     g grey     p pink
 beard  0 none       t light stubble s stubble        m moustache      g moustache and chin   M trimmed beard   c chin only   B short full beard    L long full beard
-marks  ~ wavy ends (style V)   h white headband   H black headband   e blue or grey eyes   v green eyes   f curls over the forehead (J E H), parted (V)   c closed mouth   j slight smile   u moustache not joined to the chin   + heavy eyebrows   - thin eyebrows   ^ high hair   _ flat hair
+marks  ~ wavy ends (style V)   h white headband   H black headband   e blue or grey eyes   v green eyes   f curls over the forehead (J E H), parted (V)    u moustache not joined to the chin   + heavy eyebrows   - thin eyebrows   ^ high hair   _ flat hair
        low=1.04 any part of the head (face.HEAD), when the measured photo misleads
        i ears that stand out   form=square the kind of head (heads.TYPES), when the measured one misleads
-       first=raphinha the player's first drawing instead (the user chose it); the codes before it are then only a description
+       first=raphinha (exact = with the first head too) the player's first drawing instead (the user chose it); the codes before it are then only a description
        < skin darker than the photo's light shows   > lighter
 """
 COL = dict(k=("#1b1412", "#4a3c35"), d=("#33241c", "#654a3a"), b=("#553a28", "#8b6446"), n=("#8a6340", "#bd9364"), y=("#c39a55", "#ecd08e"),
@@ -225,7 +225,7 @@ def spec(line, skin, seed=1):
     bc = COL["k"][0] if dark else mix(own[0], "#6b3a20", .12)
     d = dict(skin=skin, hair=col[0], hi=col[1], brow=COL["k"][0] if dark else mix(own[0], "#1a0d00", .25), sides=.35, nhair=80, flow=up, young=1,
              bw=11 + 3 * ("+" in marks) - 3 * ("-" in marks), eye="#5f8299" if "e" in marks else "#6f8a62" if "v" in marks else "#2e190f" if dark else "#5a3a1e")
-    h = dict(hairw=1.03, hairh=1.0)
+    h = dict(hairw=1.02, hairh=.95)
     curl = lambda top, hl, b, n, size, cnt, w=84, out=10, lo=6: dict(  # noqa: E731
         hairpath=curly(w, top, hl, 180, b, n, seed % 7 + 2, out, lo), tex=curltex(seed % 7 + 2, (86, top - 12, 314, 186), cnt, size, 5.5 if size > 9 else 4.5))
     if st == "Z":
@@ -320,7 +320,7 @@ def spec(line, skin, seed=1):
     if "i" in marks:
         h["ear"] = 1.3
     if "^" in marks and st != "G":
-        h["hairh"] = 1.18
+        h["hairh"] = 1.06
     if "_" in marks:
         h["hairh"] = .84
     if "h" in marks or "H" in marks:
