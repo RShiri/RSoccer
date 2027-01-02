@@ -239,11 +239,9 @@
     return '<img class="crest ' + (cls || "") + '" src="' + esc(url) +
       '" alt="" width="22" height="22" loading="lazy" onerror="this.style.visibility=\'hidden\'" title="' + safe + '">';
   }
-  // Player headshot (FotMob, matched by team+surname at build time — see build_players.py).
-  // Not every player has one (name-matching isn't perfect); a plain placeholder dot is a
-  // less code fallback than swapping in a broken-image icon.
+  // The player's drawn portrait, or his shirt with the number (art.js); a plain dot when neither is known.
   function photoImg(p, cls) {
-    var url = p && p.photo;
+    var url = p && window.RS_ART.src(p.photo, p.team, { season: season });
     if (!url) return '<span class="ph-photo ' + (cls || "") + ' noimg" aria-hidden="true"></span>';
     return '<img class="ph-photo ' + (cls || "") + '" src="' + esc(url) +
       '" alt="" width="22" height="22" loading="lazy" onerror="this.style.visibility=\'hidden\'">';

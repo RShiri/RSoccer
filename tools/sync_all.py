@@ -374,7 +374,7 @@ def on_main():
 HAND_EDITED = ["site", "tools", "tests", ".github", "assets", ".gitignore", ".nojekyll", "home.js", "home.css", "cross.js",
                "sw.js", "404.html", "status.html", "CLAUDE.md", "PLAN.md", "README.md", "README_HE.md", "ARCHIVE_PLAN.md",
                "DEVELOPMENT.md", "PROGRESS.md", "leagues/seriea/site", ":(glob)leagues/*/league.json", "leagues/teams_he.json",
-               "leagues/roles.json", "leagues/player_photos.json"]
+               "leagues/roles.json", "leagues/player_photos.json", ":(glob)art/*.webp"]
 # index.html is both: written by hand, and make_pages.py re-versions its links (?v=) and its <!--rs-meta--> block.
 # A change beyond those is a hand edit (index_hand_edited()).
 
@@ -388,7 +388,7 @@ def generated_paths():
                          hub.js + health.json (build_hub.js), cross/ + cross_index.js (build_cross.js)
       write_run()        run.json"""
     keys = [lg["key"] for lg in R.read_leagues(ROOT)]
-    out = keys + ["team_logos", "pv", "roles", "cross", "cross_index.js", "hub.js", "health.json", "run.json", "search.js",
+    out = keys + ["team_logos", "art/data.js", "pv", "roles", "cross", "cross_index.js", "hub.js", "health.json", "run.json", "search.js",
                   "leagues.js", "rsoccer.js", "sitemap.xml", "index.html"]
     out += [f"leagues/{k}/site" for k in keys if k != "seriea"]       # Serie A's own files are hand-edited (HAND_EDITED)
     return out

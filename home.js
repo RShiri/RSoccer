@@ -232,9 +232,9 @@
       "</th><th class='l'>" + T("League", "ליגה") + "</th><th class='hide-s'>" + T("Apps", "הופעות") + "</th><th class='hide-s'>" +
       T("Mins", "דקות") + "</th><th>" + T("Per 90", "ל־90") + "</th><th>" + esc(T(S.en, S.he)) + "</th></tr></thead><tbody>";
     rows.forEach(function (x, i) {
-      var l = x[0], p = x[1], v = S.f(p), p90 = p.min ? v * 90 / p.min : 0;
+      var l = x[0], p = x[1], pic = window.RS_ART.src(p.ph, p.t, { season: l.season }), v = S.f(p), p90 = p.min ? v * 90 / p.min : 0;
       h += "<tr><td class='rk l'>" + (i + 1) + "</td><td class='l'>" +
-        (p.ph ? '<img class="ph" src="' + esc(p.ph) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<img class="ph crest" alt="" src="' + esc((l.crests && l.crests[p.t]) || ("team_logos/" + crestDir(l) + "/" + encodeURIComponent(p.t) + ".png")) + '" onerror="this.style.visibility=\'hidden\'">') +
+        (pic ? '<img class="ph" src="' + esc(pic) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<img class="ph crest" alt="" src="' + esc((l.crests && l.crests[p.t]) || ("team_logos/" + crestDir(l) + "/" + encodeURIComponent(p.t) + ".png")) + '" onerror="this.style.visibility=\'hidden\'">') +
         '<a class="pl" style="--acc:' + esc(l.accent) + '" href="' + esc(playerUrl(l, p)) + '">' + esc(p.n) + "</a></td>" +
         "<td class='l hide-s'>" + teamCell(l, p.t) + "</td><td class='l'><span class='tag' style='--acc:" + esc(l.accent) + "' title='" + esc(nm(l)) + "'><span class='full'>" + esc(nm(l)) + "</span><span class='abbr'>" + esc(l.short || nm(l)) + "</span></span></td>" +
         "<td class='hide-s'>" + p.mp + "</td><td class='hide-s'>" + p.min.toLocaleString("en-US") + "</td><td>" + p90.toFixed(2) +
@@ -286,12 +286,13 @@
     var max = Math.max.apply(null, top.map(function (p) { return Math.max(p.g || 0, p.xg || 0); })) || 1;
     return "<ol class='scorers' style='--acc:" + esc(l.accent) + "'>" + top.map(function (p, i) {
       var g = p.g || 0, x = p.xg || 0, d = g - x;
-      var face = p.ph
-        ? '<img class="face" width="44" height="44" src="' + esc(p.ph) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
+      var pic = window.RS_ART.src(p.ph, p.t, { season: l.season });      // the drawn portrait, or the shirt with the number (site/art.js)
+      var face = pic
+        ? '<img class="face" width="44" height="44" src="' + esc(pic) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
         : '<span class="face crest">' + crest(l, p.t, 26) + "</span>";
       return "<li><span class='rk'>" + (i + 1) + "</span>" + face +
         "<div class='who'><a class='pl' href='" + esc(playerUrl(l, p)) + "'>" + esc(p.n) + "</a>" +
-        "<span class='club'>" + (p.ph ? crest(l, p.t, 14) : "") + esc(p.t) + "</span>" +
+        "<span class='club'>" + (pic ? crest(l, p.t, 14) : "") + esc(p.t) + "</span>" +
         "<div class='gx' title='" + esc(T("Goals " + g + " · xG " + x.toFixed(1), "שערים " + g + " · xG " + x.toFixed(1))) + "'>" +
           "<i class='g' style='width:" + (g / max * 100).toFixed(1) + "%'></i><i class='x' style='--x:" + (x / max * 100).toFixed(1) + "%'></i></div>" +
         "<span class='gxl'>xG " + x.toFixed(1) + " · <b class='" + (d >= 0 ? "pos" : "neg") + "'>" + (d >= 0 ? "+" : "") + d.toFixed(1) + "</b> " +

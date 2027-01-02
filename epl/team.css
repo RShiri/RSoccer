@@ -60,9 +60,10 @@
 .tp-turf { fill: #10140f; }
 .tp-ln { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: .35; }
 .tp-goal { fill: var(--text); }
-.tp-pl circle { fill: var(--accent); stroke: #0c0d10; stroke-width: .6; }
+.tp-pl circle { fill: #e6ebdd; stroke: var(--accent); stroke-width: .6; }
+.tp-rolebg { fill: var(--accent); stroke: #0c0d10; stroke-width: .25; }
 .tp-pl.moved circle { stroke: var(--text); stroke-width: .7; }
-.tp-pos { font: 700 2.4px var(--font-display); text-anchor: middle; fill: var(--accent-ink); }
+.tp-pos { font: 700 2.2px var(--font-display); text-anchor: middle; fill: var(--accent-ink); }
 .tp-name { font: 700 2.7px var(--font-display); text-anchor: middle; fill: var(--text); text-transform: uppercase; letter-spacing: .01em; }
 .tp-shape { font: 800 5px var(--font-display); fill: rgba(168, 85, 247, .6); font-style: italic; direction: ltr; unicode-bidi: plaintext; }
 .tp-shot { fill: none; stroke: rgba(185, 191, 201, .4); stroke-width: .25; }

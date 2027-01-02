@@ -107,7 +107,7 @@
   }
   function clubCrest(D, c, t, size) { var cl = D.club[c.k + "~" + t]; return crestImg(c, t, cl && cl.crest, size); }
   function photo(p, cls) {
-    var u = typeof p.ph === "number" ? "https://images.fotmob.com/image_resources/playerimages/" + p.ph + ".png" : (p.ph || "");
+    var u = window.RS_ART.src(p.ph, p.t, { season: S.season });      // the drawn portrait, or the shirt with the number (site/art.js)
     return u ? '<img class="' + (cls || "ph") + '" src="' + esc(u) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<span class="' + (cls || "ph") + ' none"></span>';
   }
   function compName(c) { return he() ? c.he : c.n; }

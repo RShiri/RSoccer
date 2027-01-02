@@ -16,7 +16,8 @@ const mm=t=>Math.floor(Math.min(t,END-.01))+"'",sur=n=>String(n||"").split(" ").
 
 /* ---------- the match, in one shape ---------- */
 const flat=s=>["starters","subs"].flatMap((k,i)=>((M.lineups&&M.lineups[s]||{})[k]||[]).map(p=>({...p,st:!i,mins:p.mins||0})));
-const LN={home:flat("home"),away:flat("away")},LU={},NUM={},PH={};for(const s in LN)LN[s].forEach(p=>{LU[p.name]={...p,s};NUM[p.name]=p.num;if(p.photo)PH[p.name]=p.photo});
+/* pictures: art.js, a portrait or the shirt he wore */
+const LN={home:flat("home"),away:flat("away")},LU={},NUM={},PH={};for(const s in LN)LN[s].forEach(p=>{LU[p.name]={...p,s};NUM[p.name]=p.num;PH[p.name]=RS_ART.src(p.photo,NM[s],{num:p.num??""})});
 const KEY=1,AST=2,CRS=4,THR=8,PRG=16,X={df:[],gk:[],mom:[],mv:{},form:["",""],S:null,ev:[]};
 const P=(M.passes||[]).filter(p=>p.x!=null&&p.ex!=null).map(p=>{const s=p.team,o={s,t:p.min+(p.sec||0)/60,ok:p.ok,pl:p.player,rc:p.recv,x:wx(s,p.x),y:wy(s,p.y),X:wx(s,p.ex),Y:wy(s,p.ey),r:[0,p.x,p.y,p.ex,p.ey],f:(p.key?KEY:0)|(p.assist?AST:0)|(p.cross?CRS:0)|(p.through?THR:0)|(p.prog?PRG:0)};o.len=Math.hypot(o.X-o.x,o.Y-o.y);return o});
 /* the scorers' list credits assists the pass feed leaves unmarked: the scorer's last pass received from that player */
@@ -110,7 +111,7 @@ let lg=U.he()?"he":"en";const T=()=>TX[lg];
 /* ---------- state ---------- */
 const VIEWS=["chances",...(has?["attacks","passes"]:[]),...(DR.length?["dribbles"]:[]),...(has?["shape","control","defence","players"]:[])],TWO=["chances","passes","dribbles"],ONE=["attacks","shape","defence","players"];
 const top=s=>(LN[s].slice().sort((a,b)=>(b.rating||0)-(a.rating||0))[0]||{}).name;
-const st={v:"chances",over:false,d3:false,side:"home",tw:{chances:"both",passes:"home",dribbles:"both"},ty:{attacks:"third",chances:"all",passes:"prog",dribbles:"all",shape:"top",defence:"win"},sp:1,faces:false,who:"",cmp:"",pl:{home:top("home"),away:top("away")},tl:"xg",a:0,b:END,play:false,hot:null};
+const st={v:"chances",over:false,d3:false,side:"home",tw:{chances:"both",passes:"home",dribbles:"both"},ty:{attacks:"third",chances:"all",passes:"prog",dribbles:"all",shape:"top",defence:"win"},sp:1,faces:true,who:"",cmp:"",pl:{home:top("home"),away:top("away")},tl:"xg",a:0,b:END,play:false,hot:null};
 let rp=null,sty=null,sk=0,user=0;
 const inR=t=>t>=st.a&&t<=st.b,end=s=>s.goal?"goal":s.onTarget?"saved":s.blocked?"blocked":s.post?"post":"off";
 
@@ -214,7 +215,7 @@ function shape(){
   v.forEach(q=>{
     const s=sur(q.name),w=s.length*7.8,X=clamp(q.p[0],w/2+4,VW-w/2-4),spots=[[X,q.p[1]+q.r+15],[X,q.p[1]-q.r-7],[q.p[0]+q.r+w/2+5,q.p[1]+5],[q.p[0]-q.r-w/2-5,q.p[1]+5]];
     const free=([x,y])=>x-w/2>2&&x+w/2<VW-2&&!used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2+3&&Math.abs(u[1]-y)<16)&&!v.some(z=>z!==q&&Math.abs(z.p[0]-x)<w/2+z.r&&Math.abs(z.p[1]-y+5)<z.r+6),y=spots.find(free);if(y)used.push([...y,w]);
-    o+=`<g class="${near(q)?"":"off"}"><circle cx="${f1(q.p[0])}" cy="${f1(q.p[1])}" r="${f1(q.r)}" fill="var(--nod)" stroke="${c}" stroke-width="2.5"/>${st.faces&&!shot&&PH[q.name]?`<image href="${esc(PH[q.name])}" x="${f1(q.p[0]-q.r+1.5)}" y="${f1(q.p[1]-q.r+1.5)}" width="${f1(q.r*2-3)}" height="${f1(q.r*2-3)}" style="clip-path:circle(50%)"/>`:`<text x="${f1(q.p[0])}" y="${f1(q.p[1]+5)}" text-anchor="middle">${NUM[q.name]??""}</text>`}</g>`;
+    o+=`<g class="${near(q)?"":"off"}"><circle cx="${f1(q.p[0])}" cy="${f1(q.p[1])}" r="${f1(q.r)}" fill="${st.faces&&!shot&&PH[q.name]?"#e6ebdd":"var(--nod)"}" stroke="${c}" stroke-width="2.5"/>${st.faces&&!shot&&PH[q.name]?`<image href="${esc(PH[q.name])}" x="${f1(q.p[0]-q.r+1.5)}" y="${f1(q.p[1]-q.r+1.5)}" width="${f1(q.r*2-3)}" height="${f1(q.r*2-3)}" style="clip-path:circle(50%)"/>`:`<text x="${f1(q.p[0])}" y="${f1(q.p[1]+5)}" text-anchor="middle">${NUM[q.name]??""}</text>`}</g>`;
     if(y||st.hot===q.name)t+=`<g class="${near(q)?"":"off"}">${lab(...(y||spots[0]),s)}</g>`;hits.push({id:q.name,r:28,p:[q.p],tip:`<b>${bd(q.name)}</b>${q.n} ${T().times}`});
   });
   return{o:o+t,h:v.length?T().shape(v[0].name,v[0].n):"",list:links.slice(0,8).map((l,i)=>({id:l.k,h:`<span class="nb">${i+1}</span><span>${bd(l.a.name)}<small>${bd(l.b.name)}</small></span><span class="vl">${l.n}</span>`}))};

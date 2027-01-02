@@ -328,7 +328,7 @@
     }
     var p = cur, gname = (GROUPS.filter(function (g) { return g[0] === p.grp; })[0] || ["", p.grp, p.grp]);
     var peers = POOL.filter(function (q) { return q.grp === p.grp; }).length;
-    var head = "<div class='pc-head'>" + (p.photo ? "<img class='pc-photo' src='" + esc(p.photo) + "' alt='' width='64' height='64'>" : "") +
+    var head = "<div class='pc-head'>" + "<img class='pc-photo' src='" + esc(window.RS_ART.src(p.photo, p.team, { season: season })) + "' alt='' width='64' height='64'>" +
       "<div><b class='pc-pname'>" + esc(p.name) + "</b><div class='pc-sub'>" + (crestUrl(p.team) ? "<img src='" + esc(crestUrl(p.team)) + "' width='16' height='16' alt=''> " : "") +
       esc(p.team) + " · " + esc(p.code) + " · " + bi(gname[1], gname[2]) + " · " + p.mins + (he() ? " דקות" : " min") + "</div>" +
       "<div class='pc-kpis'>" + kpis(p) + "</div><div class='pc-note'>" + (he() ? "מול " + (peers - 1) + " שחקנים באותה עמדה" : "against " + (peers - 1) + " players in the same position") +
@@ -667,7 +667,7 @@
         "<span class='vs-v b" + (wb ? " win" : "") + "'>" + fmt(k, b) + "</span></div>";
     });
     function side(p, w, cls) {
-      return "<div class='vs-team" + cls + "'>" + (p.photo ? "<img src='" + esc(p.photo) + "' width='44' height='44' alt='' class='pc-photo sm'>" : "") +
+      return "<div class='vs-team" + cls + "'>" + "<img src='" + esc(window.RS_ART.src(p.photo, p.team, { season: season })) + "' width='44' height='44' alt='' class='pc-photo sm'>" +
         "<div class='pc-vsn'><b>" + esc(p.name) + "</b><span>" + esc(p.team) + " · " + esc(p.code) + " · " + p.mins + "′ · " + w + " " + (he() ? "מדדים ביתרון" : "metrics ahead") + "</span></div></div>";
     }
     host.innerHTML = scaleBar + "<div class='vs-head'>" + side(vsA, winsA, "") + "<div class='vs-mid'>" + bi("VS", "מול") + "</div>" + side(vsB, winsB, " b") + "</div><div class='vs-rows'>" + rows + "</div>";

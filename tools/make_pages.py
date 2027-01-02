@@ -27,6 +27,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from pack import read_detail, write_if_changed  # noqa: E402
 from sync_core import pairs, translate  # noqa: E402
+import art  # noqa: E402
 import rs_common  # noqa: E402
 
 SITE = os.path.join(ROOT, "site")
@@ -143,7 +144,7 @@ def render(lg, base, all_leagues):
         attr, path = m.group(1), m.group(2)
         if path == "data/index.js":
             return f'{attr}="{path}?v={dv}"'
-        if path in ("database/manifest.js", "data/domestic.js", "data/crests.js"):     # versioned by their own content
+        if path in ("database/manifest.js", "data/domestic.js", "data/crests.js", "../art/data.js"):     # versioned by their own content
             mp = os.path.join(ROOT, key, *path.split("/"))
             if os.path.exists(mp):
                 return f'{attr}="{path}?v={hashlib.sha1(open(mp, "rb").read()).hexdigest()[:10]}"'
@@ -642,6 +643,7 @@ def main():
     all_l = leagues()
     # search.js first: its version goes into every page's head (head_meta) for rsoccer.js
     print("  search.js:", "written" if search_index(all_l) else "unchanged")
+    art.main()                             # art/data.js: the players' pictures; before the pages, which carry its version
     base = next(l for l in all_l if l["key"] == BASE)
     for lg in all_l:
         if only and lg["key"] not in only:

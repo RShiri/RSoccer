@@ -49,12 +49,11 @@
     return '<img src="' + esc(crestSrc(team)) + '" alt="" width="44" height="44" loading="lazy" ' +
       'onerror="this.style.visibility=\'hidden\'">';
   }
-  // Player headshot (FotMob, matched by team+surname at build time — see
-  // build_match_details.py's _fotmob_photo_lookup). Not every player has one (name
-  // matching isn't perfect); omitting the <img> entirely is the fallback, no broken-image icon.
-  function photoImg(p) {
-    if (!p.photo) return '<span class="ph-photo noimg" aria-hidden="true"></span>';
-    return '<img class="ph-photo" src="' + esc(p.photo) + '" alt="" width="28" height="28" loading="lazy" ' +
+  // The player's drawn portrait, or his shirt with the number he wore in this match (art.js).
+  function photoImg(p, team) {
+    var url = window.RS_ART.src(p.photo, team, { num: p.num, season: SEASON });
+    if (!url) return '<span class="ph-photo noimg" aria-hidden="true"></span>';
+    return '<img class="ph-photo" src="' + esc(url) + '" alt="" width="28" height="28" loading="lazy" ' +
       'onerror="this.style.visibility=\'hidden\'">';
   }
   function qid() {
@@ -64,8 +63,8 @@
 
   /* Shared "faces instead of numbers" node renderer for the pitch SVG maps (Pass
      Network, Average Position): draws either a plain numbered circle (default,
-     matches the existing look) or the same circle with a circular-clipped player
-     photo on top, toggled per map by a checkbox in its own controls bar. Falls
+     matches the existing look) or the same circle with the player's portrait or shirt
+     (art.js) on top, toggled per map by a checkbox in its own controls bar. Falls
      back to the numbered circle when a player has no photo, so the toggle never
      produces an empty node. */
   var NS_SVG = "http://www.w3.org/2000/svg";
@@ -74,7 +73,7 @@
     var c = document.createElementNS(NS_SVG, "circle");
     c.setAttribute("cx", cx.toFixed(2)); c.setAttribute("cy", cy.toFixed(2));
     c.setAttribute("r", r.toFixed(2));
-    c.setAttribute("fill", color); c.setAttribute("fill-opacity", "0.92");
+    c.setAttribute("fill", showFaces && photo ? "#e6ebdd" : color); c.setAttribute("fill-opacity", showFaces && photo ? "1" : "0.92");   // the pictures have no ground of their own
     c.setAttribute("stroke", "#0c0d10"); c.setAttribute("stroke-width", "0.3");
     nodeG.appendChild(c);
     if (showFaces && photo) {
@@ -2099,11 +2098,11 @@
     ["home", "away"].forEach(function (sd) {
       ["starters", "subs"].forEach(function (k) {
         D.lineups[sd][k].forEach(function (p) {
-          info[sd][p.name] = { num: p.num, photo: p.photo, on: p.on != null ? p.on : 0, off: p.off != null ? p.off : maxMin, starter: k === "starters" };
+          info[sd][p.name] = { num: p.num, photo: window.RS_ART.src(p.photo, D[sd].name, { num: p.num, season: SEASON }), on: p.on != null ? p.on : 0, off: p.off != null ? p.off : maxMin, starter: k === "starters" };
         });
       });
     });
-    var hasPhotos = ["home", "away"].some(function (s) { return D.lineups[s].starters.some(function (p) { return p.photo; }); });
+    var hasPhotos = ["home", "away"].some(function (s) { return D.lineups[s].starters.length; });
 
     host.innerHTML =
       '<div class="controls-bar">' +
@@ -2348,7 +2347,7 @@
         : '<span class="rt none">–</span>';
       var mins = p.mins != null ? '<span class="mins">' + p.mins + "'</span>" : "";
       return "<li><span class='no'>" + (p.num == null ? "" : p.num) + "</span>" +
-        photoImg(p) +
+        photoImg(p, team) +
         "<span class='pname'>" + (p.motm ? "<span class='star'>★</span> " : "") +
         (SEASON ? "<a class='plink' href='index.html#" + SEASON + "/playerlab/" +
           encodeURIComponent(team + " @@ " + p.name) + "'>" + esc(p.name) + "</a>" : esc(p.name)) +

@@ -262,7 +262,7 @@
   }
 
   /* ---------- probable XI on a vertical pitch ---------- */
-  var LINE_Y = { GK: 9, D: 25, DM: 40, M: 53, AM: 68, F: 84 };
+  var LINE_Y = { GK: 8.2, D: 26, DM: 40, M: 53, AM: 68, F: 84 };
   function lineOf(code) {
     if (code === "GK") return "GK";
     if (/^D[RCL]$/.test(code)) return "D";
@@ -287,7 +287,8 @@
   function renderXI() {
     var T = TP.teams[team], xi = T.xi || [];
     if (!xi.length) { document.getElementById("tpXI").innerHTML = '<div class="empty"><b>' + bi("No line-ups yet", "עדיין אין הרכבים") + "</b></div>"; return; }
-    var W = 68, H = 105, lines = {};
+    var W = 68, H = 105, lines = {}, pics = {};
+    ((window.LL_PLAYERS || {})[season] || []).forEach(function (p) { if (p.team === team) pics[p.name] = p.photo; });
     function role(p) { return p.role || p.pos; }
     xi.forEach(function (p) { (lines[lineOf(role(p))] = lines[lineOf(role(p))] || []).push(p); });
     var hasDM = !!lines.DM, g = "";
@@ -312,16 +313,19 @@
       if (ln === "D") arr.forEach(function (p) { if (p.ap) { dmean += p.ap[0]; nd++; } });
       dmean = nd ? dmean / nd : 0;
       arr.forEach(function (p, i) {
-        var x = xs[i], lift = ln === "D" && p.ap && nd ? Math.max(-4, Math.min(8, (p.ap[0] - dmean) * 0.8)) : 0;
+        var x = xs[i], lift = ln === "D" && p.ap && nd ? Math.max(-2.5, Math.min(8, (p.ap[0] - dmean) * 0.8)) : 0;
         var y = H - (yy + lift) * H / 100;
+        var tagW = role(p).length * 1.35 + 1.5, tagX = Math.min(x + 2.2, W - 1 - tagW);      // the position, on the picture's corner
         var parts = p.name.split(" "), last = parts[parts.length - 1];
         // "Vinicius Junior" / "Ze Neto": the suffix is not the name people use
         if (parts.length > 1 && /^(junior|jr\.?|filho|neto|sobrinho)$/i.test(last)) last = parts[0];
         var info = esc(p.name) + " · " + esc(role(p)) + (role(p) !== p.pos ? " (WhoScored: " + esc(p.pos) + ")" : "") +
           " · " + p.slot + "/" + T.formations[0][1] + (p.ap ? " · avg position " + p.ap[0] + " / " + p.ap[1] : "");
-        g += '<a href="' + esc(profUrl(p.name)) + '"><g class="tp-pl' + (role(p) !== p.pos ? " moved" : "") + '" data-tip="' + info + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.2"/>' +
-          '<text x="' + x.toFixed(1) + '" y="' + (y + 1.3).toFixed(1) + '" class="tp-pos">' + esc(role(p)) + "</text>" +
-          '<text x="' + x.toFixed(1) + '" y="' + (y + 8.6).toFixed(1) + '" class="tp-name">' + esc(last) + "</text></g></a>";
+        g += '<a href="' + esc(profUrl(p.name)) + '"><g class="tp-pl' + (role(p) !== p.pos ? " moved" : "") + '" data-tip="' + info + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5"/>' +
+          '<image href="' + esc(window.RS_ART.src(pics[p.name], team, { season: season })) + '" x="' + (x - 4.7).toFixed(1) + '" y="' + (y - 4.7).toFixed(1) + '" width="9.4" height="9.4" style="clip-path:circle(50%)"/>' +
+          '<rect x="' + tagX.toFixed(1) + '" y="' + (y - 5.6).toFixed(1) + '" width="' + tagW.toFixed(1) + '" height="2.9" rx=".6" class="tp-rolebg"/>' +
+          '<text x="' + (tagX + tagW / 2).toFixed(1) + '" y="' + (y - 3.4).toFixed(1) + '" class="tp-pos">' + esc(role(p)) + "</text>" +
+          '<text x="' + x.toFixed(1) + '" y="' + (y + 8).toFixed(1) + '" class="tp-name">' + esc(last) + "</text></g></a>";
       });
     });
     g += '<text x="4" y="8" class="tp-shape">' + esc(T.formations[0][0]) + "</text>";

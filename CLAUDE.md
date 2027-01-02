@@ -166,7 +166,11 @@ tools/                         make_pages, import_league, pack, sync_all, backup
 * **xPts and Fair Pts** (2026-12-21): the table's two optional columns (buttons above it, kept in `ll-table-cols`; a phone starts with Fair Pts only).
   Fair Pts = `RS_U.fairResult()` (util.js): xG 0.4+ apart = a win, closer = a draw, unless one side has 1.8x the other in 3 of shots / on target / big chances /
   box entries. 0.4 gives 25% draws over 3,782 league games (really 24.5%). The Match Centre's "Fair result" line uses it too. `tests/test_fair_result.py`.
-* **Player photos**: the builders match FotMob ids by name; `leagues/player_photos.json` (WhoScored id -> FotMob id) fills the rest in `import_league.py`,
+* **Players are drawn, not photographed** (2027-01-02, the user's choice): every picture comes from `RS_ART.src(photo, club, {num, season})` (`site/art.js`): a portrait from
+  `art/<FotMob id>-<club>.webp`, or a shirt in the club's colours with the number for a player who has not been drawn. The data's `photo` only gives the player's id; no photo is loaded.
+  `art/data.js` (`tools/art.py`, run by make_pages) lists the portraits, club colours and last shirt numbers. New portraits: `tools/portraits/` (face.py draws; people / first / xi.py
+  describe; who.json = FotMob id + club), then `py tools/portraits/render.py <name>`. Never guess how a player looks: describe him from photos. `tests/test_art.py`.
+* **Player ids from FotMob**: the builders match FotMob ids by name; `leagues/player_photos.json` (WhoScored id -> FotMob id) fills the rest in `import_league.py`,
   also in the line-ups. A new league needs `<pkg>/backfill_fotmob_player_ids.py` once (FotMob only), then a rebuild.
 * **xG calibration checked 2026-12-21**: 109,805 non-penalty shots, 11,018 goals v 11,043 xG. Refitting on 2022-26 (Platt, isotonic, big chance / header terms) made
   2026-27 worse, so the model stays. The Premier League's 2026-27 shortfall (0.89 goals per xG) is finishing: FotMob's xG says the same.
