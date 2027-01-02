@@ -75,14 +75,14 @@
   {
    "key": "ligat",
    "season": "2026-27",
-   "played": 105,
+   "played": 112,
    "analysed": 105,
-   "waiting": 0,
-   "oldest_waiting": null,
-   "partial": 105,
+   "waiting": 7,
+   "oldest_waiting": "2026-12-29",
+   "partial": 112,
    "oldest_partial": "2026-08-22",
-   "overdue": 7,
-   "data_updated": "2026-12-24 19:31"
+   "overdue": 0,
+   "data_updated": "2027-01-02 10:00"
   }
  ]
 }

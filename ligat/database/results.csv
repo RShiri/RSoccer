@@ -104,3 +104,10 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 1000015346,2026-12-19,,,Maccabi Netanya,Beitar Jerusalem,3,1,2.8,0.93,1
 1000015348,2026-12-20,,,Hapoel Beer Sheva,Hapoel Ramat Gan,1,3,1.31,1.25,1
 1000015349,2026-12-21,,,Maccabi Haifa,Maccabi Tel Aviv,0,1,0.75,0.81,1
+1000015352,2026-12-29,,,Ironi Tiberias,Maccabi Petach Tikva,2,1,,,0
+1000015353,2026-12-29,,,Hapoel Ironi Kiryat Shmona,Hapoel Jerusalem FC,0,1,,,0
+1000015354,2026-12-29,,,Hapoel Petah Tikva,Maccabi Haifa,2,5,,,0
+1000015358,2026-12-29,,,Beitar Jerusalem,Bnei Sakhnin,2,0,,,0
+1000015357,2026-12-30,,,Hapoel Haifa,Maccabi Netanya,0,1,,,0
+1000015356,2026-12-30,,,Hapoel Ramat Gan,Hapoel Tel Aviv,0,0,,,0
+1000015355,2026-12-30,,,Maccabi Tel Aviv,Hapoel Beer Sheva,3,1,,,0
