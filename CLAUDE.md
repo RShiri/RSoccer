@@ -168,8 +168,12 @@ tools/                         make_pages, import_league, pack, sync_all, backup
   box entries. 0.4 gives 25% draws over 3,782 league games (really 24.5%). The Match Centre's "Fair result" line uses it too. `tests/test_fair_result.py`.
 * **Players are drawn, not photographed** (2027-01-02, the user's choice): every picture comes from `RS_ART.src(photo, club, {num, season})` (`site/art.js`): a portrait from
   `art/<FotMob id>-<club>.webp`, or a shirt in the club's colours with the number for a player who has not been drawn. The data's `photo` only gives the player's id; no photo is loaded.
-  `art/data.js` (`tools/art.py`, run by make_pages) lists the portraits, club colours and last shirt numbers. New portraits: `tools/portraits/` (face.py draws; people / first / xi.py
-  describe; who.json = FotMob id + club), then `py tools/portraits/render.py <name>`. Never guess how a player looks: describe him from photos. `tests/test_art.py`.
+  `art/data.js` (`tools/art.py`, run by make_pages) lists the portraits, club colours and last shirt numbers. **Everyone with a photo is drawn** (2,947 players
+  on 2027-01-02). One player = one line of `tools/portraits/players.txt` (`<FotMob id> <style> <colour> <beard> [marks]`, codes in hair.py `CODES`) and his proportions in
+  `measures.json` (head shape, eyes, nose, mouth, skin, measured on a front photo with mediapipe; heads.py turns them into the shape, so no two heads are alike; never change `norm.json`).
+  A new player: add both, then `py tools/portraits/render.py <id>` (needs `resvg-py pillow`) and make_pages. A player who changes club only needs the render.
+  face.py draws, player.py joins the parts; people / first / xi.py hold the first hair shapes; posts.py gives the same drawings to the LinkedIn and X posts.
+  Never guess how a player looks: describe him from a photo, and never publish the photo. `tests/test_art.py`.
 * **Player ids from FotMob**: the builders match FotMob ids by name; `leagues/player_photos.json` (WhoScored id -> FotMob id) fills the rest in `import_league.py`,
   also in the line-ups. A new league needs `<pkg>/backfill_fotmob_player_ids.py` once (FotMob only), then a rebuild.
 * **xG calibration checked 2026-12-21**: 109,805 non-penalty shots, 11,018 goals v 11,043 xG. Refitting on 2022-26 (Platt, isotonic, big chance / header terms) made

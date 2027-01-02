@@ -38,8 +38,14 @@ def test_shirt_number():
 
 
 def test_every_portrait_has_a_player():
-    with open(os.path.join(ROOT, "tools", "portraits", "who.json"), encoding="utf-8") as fh:
-        who = json.load(fh)
-    assert len({v[0] for v in who.values()}) == len(who)
+    here = os.path.join(ROOT, "tools", "portraits")
+    with open(os.path.join(here, "players.txt"), encoding="utf-8") as fh:
+        rows = [ln.split("#")[0].split() for ln in fh if ln.strip()]
+    ids = {r[0] for r in rows}
+    assert len(ids) == len(rows) and all(len(r) >= 4 for r in rows)
+    with open(os.path.join(here, "measures.json"), encoding="utf-8") as fh:
+        assert ids == set(json.load(fh))
+    with open(os.path.join(here, "who.json"), encoding="utf-8") as fh:
+        assert {str(v[0]) for v in json.load(fh).values()} <= ids
     if os.path.isdir(os.path.join(ROOT, "art")):
-        assert {str(v[0]) for v in who.values()} == set(art.drawn())
+        assert ids == set(art.drawn())

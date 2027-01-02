@@ -82,20 +82,26 @@ def png(body, px=PX):
     return bytes(resvg_py.svg_to_bytes(svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{BOX}" width="{px}" height="{px}">{body}</svg>'))
 
 
-def main():
+def one(job):
+    """Draws one player in one club's shirt and saves it."""
     from PIL import Image
+    f, *player = job
+    out = io.BytesIO()
+    Image.open(io.BytesIO(png(draw(*player)))).convert("RGBA").save(out, "WEBP", quality=78, method=4)
+    with open(os.path.join(ROOT, "art", f), "wb") as fh:
+        fh.write(out.getvalue())
+    return f
+
+
+def main():
+    from multiprocessing import Pool
     lines, M = players(), measures()
     want = set(sys.argv[1:]) or set(lines)
     colours = (value(os.path.join(ROOT, "art", "data.js"), "window.RS_ART_DATA =") or {}).get("clubs", {})
-    made = set()
-    for fid, clubs in clubs_of(want).items():
-        for club, keeper in clubs.items():
-            f = f"{fid}-{slug(club)}.webp"
-            out = io.BytesIO()
-            Image.open(io.BytesIO(png(draw(fid, lines[fid], M.get(fid) or {}, kit(club, keeper, colours))))).convert("RGBA").save(out, "WEBP", quality=78, method=4)
-            with open(os.path.join(ROOT, "art", f), "wb") as fh:
-                fh.write(out.getvalue())
-            made.add(f)
+    jobs = [(f"{fid}-{slug(club)}.webp", fid, lines[fid], M.get(fid) or {}, kit(club, keeper, colours))
+            for fid, clubs in clubs_of(want).items() for club, keeper in clubs.items()]
+    with Pool() as pool:
+        made = set(pool.map(one, jobs, chunksize=16))
     if not sys.argv[1:]:            # a full run leaves nothing of a player who was taken out
         for p in glob.glob(os.path.join(ROOT, "art", "*.webp")):
             if os.path.basename(p) not in made:
